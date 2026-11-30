@@ -836,7 +836,7 @@ html.verrou #porte{display:grid}
       const ext = d => {
         const o = [];
         try { const t = rt ? etatTaf(rt, { debut: d, fin: new Date(+d + 3600e3) }) : null; if (t) o.push({ id: 'taf', nom: 'TAF', nuages: t.nuages || [], poids: t.temp ? 1.8 : 3 }); } catch (e) {}
-        if (em && em.quand) { const dt = Math.abs(d - em.quand) / 3600e3, w = 6 * Math.pow(Math.max(0, 1 - dt / 3), 2); if (w > 0) o.push({ id: 'metar', nom: 'METAR', nuages: em.nuages || [], poids: w }); }
+        if (em && em.quand) { const dt = Math.abs(d - em.quand) / 3600e3, w = 12 * Math.pow(Math.max(0, 1 - dt / 4), 2); if (w > 0) o.push({ id: 'metar', nom: 'METAR', nuages: em.nuages || [], poids: w }); }
         return o;
       };
       const res = await Couches.estimerSerie(lat, lon, quand, 6, mg.pas, ext);

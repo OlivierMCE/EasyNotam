@@ -127,7 +127,7 @@
   function consensus(parModele) {
     const ok = parModele.filter(x => x.couches), W = ok.reduce((s, x) => s + x.poids, 0) || 1;
     const items = [];
-    ok.forEach(x => x.couches.forEach(l => items.push({ ...l, modele: x.id, poids: x.poids })));
+    ok.forEach(x => x.couches.forEach(l => items.push({ ...l, modele: x.id, poids: x.poids, force: !!x.force })));
     items.sort((a, b) => a.base - b.base);
     const groupes = [];
     for (const it of items) {
@@ -146,13 +146,13 @@
         baseMin: Math.min(...its.map(i => i.base)), baseMax: Math.max(...its.map(i => i.base)),
         c: cm, code: oktas(cm), phase: vote(its.map(i => ({ v: i.phase, w: i.poids }))), type: vote(its.map(i => ({ v: i.type, w: i.poids }))),
         givrage: Math.round(med(its.map(i => ({ v: i.givrage, w: i.poids })))), accord: ms.length, sur: ok.length, part: Math.min(1, pw / Wg),
-        prob: pw / Wg >= 0.5 ? 'probable' : 'possible', modeles: ms
+        prob: its.some(i => i.force) || pw / Wg >= 0.5 ? 'probable' : 'possible', force: its.some(i => i.force), modeles: ms
       };
     }).map(g => {
       if (!g.phase) g.phase = g.base < 7000 ? 'eau' : 'glace';
       if (!g.type) g.type = g.base < 2000 ? (g.c >= .6 ? 'Stratus / stratocumulus' : 'Cumulus / stratocumulus') : g.base < 6000 ? 'Altocumulus / altostratus' : 'Cirrus / cirrostratus';
       return g;
-    }).filter(g => g.part >= 0.25);
+    }).filter(g => g.force || g.part >= 0.25);
     return out.sort((a, b) => a.base - b.base);
   }
 
@@ -161,7 +161,7 @@
   const COUV = { FEW: .19, SCT: .44, BKN: .69, OVC: 1, VV: 1 }, EPAIS = { FEW: 400, SCT: 600, BKN: 900, OVC: 1300, VV: 1300 };
   function sourceExterne(id, nom, nuages, poids) {
     const lay = (nuages || []).map(x => ({ base: x.h, top: x.h + EPAIS[x.c], c: COUV[x.c], code: x.c === 'VV' ? 'OVC' : x.c }));
-    return { id, nom, ext: true, poids, portee: 5000, couches: lay };
+    return { id, nom, ext: true, poids, force: poids >= 4, portee: 5000, couches: lay };
   }
   async function estimer(lat, lon, quand, ext) {
     const cible = new Date(Math.round(+quand / 3600e3) * 3600e3), enh = (cible - Date.now()) / 3600e3;
