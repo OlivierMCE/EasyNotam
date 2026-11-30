@@ -215,19 +215,18 @@
       sh += `<ellipse cx="${(cx + 3).toFixed(1)}" cy="${(yb - H * .98).toFixed(1)}" rx="${(w * .52).toFixed(1)}" ry="${Math.max(4, H * .07).toFixed(1)}"/>`;
       return groupe(sh, true) + ombre(cx, yb, w, H * .3);
     }
-    if (fam === 'ns') return groupe(masse(x - 2, yb, w + 4, 20, 8, seed, true), true) + ombre(cx, yb, w + 4, 20);
-    if (fam === 'stratus') return groupe(masse(x - 2, yb, w + 4, 11, 9, seed, true)) + ombre(cx, yb, w, 11);
-    if (fam === 'alto') return groupe(masse(x, yb, w, 10, 6, seed, true)) + ombre(cx, yb, w, 10);
-    if (fam === 'sc') {        // stratocumulus : bande de bourgeons réguliers, une ou deux rangées
-      let g = groupe(masse(x - 1, yb, w + 2, 15, 6, seed, true)) + ombre(cx, yb, w, 15);
-      if (code === 'BKN' || code === 'OVC') g = groupe(masse(x + 3, yb - 10, w - 6, 11, 5, seed + 5, true)) + g;
-      return g;
-    }
-    // cumulus : choux-fleurs sur base plate ; plus de couverture = plus de nuages côte à côte
+    // couverture : FEW = un seul petit nuage, SCT = deux nuages bien séparés, BKN = presque continu avec des trouées, OVC = couche continue d'un bord à l'autre
+    const segs = code === 'FEW' ? [[.3, .4]] : code === 'SCT' ? [[.02, .4], [.58, .4]] : code === 'BKN' ? [[-.02, .55], [.6, .42]] : [[-.05, 1.1]];
     const hh = Math.min(30, Math.max(15, hpx * .6));
-    if (code === 'FEW') return groupe(masse(cx - w * .32, yb, w * .64, hh, 5, seed)) + ombre(cx, yb, w * .64, hh);
-    if (code === 'SCT') return groupe(masse(x - 1, yb, w * .55, hh * .85, 4, seed)) + groupe(masse(cx + w * .02, yb - 2, w * .5, hh, 4, seed + 3)) + ombre(cx, yb, w, hh);
-    return groupe(masse(x - 2, yb, w + 4, hh * 1.05, 7, seed)) + ombre(cx, yb, w + 4, hh);
+    const P = { ns: [20, 8, true, true], stratus: [11, 9, true, false], alto: [10, 6, true, false], sc: [15, 6, true, false] }[fam] || [hh, 6, false, false];
+    let g = '';
+    const rangee = (dy, k, aire) => segs.forEach(([a0, b0], i) => {
+      const sw = w * b0 * (aire || 1), sx = x + w * a0 + (w * b0 - sw) / 2, h = P[0] * (code === 'FEW' ? .85 : 1) * (aire ? .75 : 1);
+      g += groupe(masse(sx, yb - dy - (fam === 'cumulus' && i % 2 ? 2 : 0), sw, h, Math.max(3, Math.round(P[1] * b0)), seed + i * 7 + k, P[2]), P[3]) + (aire ? '' : ombre(sx + sw / 2, yb - dy, sw, h));
+    });
+    if (fam === 'sc' && (code === 'BKN' || code === 'OVC')) rangee(10, 5, .85);     // deuxième rangée au-dessus
+    rangee(0, 0);
+    return g;
   }
   const familleDe = t => /Cumulonimbus/.test(t) ? 'cb' : /Nimbostratus/.test(t) ? 'ns' : /Cirr/.test(t) ? 'cirrus' : /Alto/.test(t) ? 'alto' : /strato?cum|Cumulus \/ strato/i.test(t) ? 'sc' : /^(Brouillard|Stratus)/.test(t) && !/cumulus/i.test(t) ? 'stratus' : 'cumulus';
 
@@ -237,8 +236,8 @@
     pl: '<path d="M2.5 11.5L5 2.5M6 11.5L8.5 2.5M9.5 11.5L12 2.5"/>',                // pluie ///
     av: '<path d="M2 2.5h10L7 12.5z"/>',                                              // averses ▽
     or: '<path d="M11 1.5v11M11 7L3.5 2M11 7L3.5 12"/>',                              // orages (K inversé)
-    gi: '<path d="M7 13V6.5M2.5 1.5c0 4 2.5 5 4.5 5s4.5-1 4.5-5"/>',                  // givrage modéré
-    gf: '<path d="M7 13V6.5M2.5 1.5c0 4 2.5 5 4.5 5s4.5-1 4.5-5M4.7 12.5V8.7M9.3 12.5V8.7"/>'  // givrage fort
+    gi: '<path d="M1.5 2Q7 9.5 12.5 2M5.5 5.4V13M8.5 5.4V13"/>',                      // givrage modéré : arc + 2 traits
+    gf: '<path d="M1.5 2Q7 9.5 12.5 2M4.5 4.9V13M7 5.7V13M9.5 4.9V13"/>'                // givrage fort : arc + 3 traits
   };
   const NOMSYM = { fg: 'Brouillard', pl: 'Pluie', av: 'Averses', or: 'Orages', gi: 'Givrage modéré', gf: 'Givrage fort' };
   const symG = (k, cx, cy, sz) => `<g class="sy" transform="translate(${(cx - sz / 2).toFixed(1)} ${(cy - sz / 2).toFixed(1)}) scale(${(sz / 14).toFixed(3)})">${SYM[k]}</g>`;
