@@ -203,28 +203,33 @@
   const ombre = (cx, yb, w, h) => `<ellipse class="ba" cx="${cx.toFixed(1)}" cy="${(yb - h * .08).toFixed(1)}" rx="${(w * .46).toFixed(1)}" ry="${(h * .16).toFixed(1)}" filter="url(#cpb)"/>`;
   const groupe = (sh, dk) => `<g class="ou${dk ? ' dk' : ''}">${sh}</g><g class="in${dk ? ' dk' : ''}">${sh}</g>`;
   function nuage(fam, cx, yb, yt, w, code) {
-    const hpx = Math.max(10, yb - yt), x = cx - w / 2, seed = Math.round(cx * 7 + yb * 13);
+    const hpx = Math.max(10, yb - yt), x = cx - w / 2;
+    // même nuage = même dessin, où qu'il soit : la forme ne dépend que du type et de la couverture
+    const seed = 1000 + 37 * ['cumulus', 'sc', 'alto', 'stratus', 'ns', 'cb', 'cirrus'].indexOf(fam) + 11 * ['FEW', 'SCT', 'BKN', 'OVC'].indexOf(code);
     if (fam === 'cirrus') {
       const y = yb - 6;
       return `<g class="ck"><path d="M${x} ${y + 4} q${w * .22} -9 ${w * .5} -3 t${w * .5} -4"/><path d="M${x + 4} ${y + 10} q${w * .22} -8 ${w * .46} -3 t${w * .4} -3"/><path d="M${x + w * .2} ${y - 2} q${w * .2} -6 ${w * .4} -2"/></g>`;
     }
     if (fam === 'cb') {
-      const H = Math.min(Math.max(hpx, 60), 110), r0 = w * .28, R = alea(seed % 2147483646 + 1);
-      let sh = `<rect x="${(cx - w * .45).toFixed(1)}" y="${(yb - H * .22).toFixed(1)}" width="${(w * .9).toFixed(1)}" height="${(H * .22).toFixed(1)}" rx="${(r0 * .5).toFixed(1)}"/>`;
-      for (let i = 0; i < 10; i++) { const f = i / 9, r = r0 * (1.05 - .3 * f) * (.9 + .2 * R()); sh += `<circle cx="${(cx + (R() - .5) * w * .22 + Math.sin(f * 3) * w * .06).toFixed(1)}" cy="${(yb - H * (.14 + .76 * f)).toFixed(1)}" r="${r.toFixed(1)}"/>`; }
-      sh += `<ellipse cx="${(cx + 3).toFixed(1)}" cy="${(yb - H * .98).toFixed(1)}" rx="${(w * .52).toFixed(1)}" ry="${Math.max(4, H * .07).toFixed(1)}"/>`;
-      return groupe(sh, true) + ombre(cx, yb, w, H * .3);
+      const H = Math.min(Math.max(hpx, 70), 120), r0 = w * .21, R = alea(seed % 2147483646 + 1);
+      let tour = `<rect x="${(cx - w * .36).toFixed(1)}" y="${(yb - H * .2).toFixed(1)}" width="${(w * .72).toFixed(1)}" height="${(H * .2).toFixed(1)}" rx="${(r0 * .5).toFixed(1)}"/>`;
+      for (let i = 0; i < 11; i++) { const f = i / 10, r = r0 * (1.1 - .25 * f) * (.9 + .2 * R()); tour += `<circle cx="${(cx + (R() - .5) * w * .1 + Math.sin(f * 3) * w * .04).toFixed(1)}" cy="${(yb - H * (.12 + .7 * f)).toFixed(1)}" r="${r.toFixed(1)}"/>`; }
+      // enclume : couche plate qui s'étale loin de chaque côté du sommet
+      const ay = yb - H * .9, enc = `<ellipse cx="${(cx + w * .06).toFixed(1)}" cy="${ay.toFixed(1)}" rx="${(w * .68).toFixed(1)}" ry="${Math.max(3.5, H * .045).toFixed(1)}"/><ellipse cx="${(cx - w * .02).toFixed(1)}" cy="${(ay + H * .06).toFixed(1)}" rx="${(w * .5).toFixed(1)}" ry="${Math.max(3, H * .04).toFixed(1)}"/><ellipse cx="${(cx + w * .1).toFixed(1)}" cy="${(ay - H * .045).toFixed(1)}" rx="${(w * .36).toFixed(1)}" ry="${Math.max(3, H * .04).toFixed(1)}"/>`;
+      return groupe(tour, true) + groupe(enc, false) + ombre(cx, yb, w, H * .3);
     }
     // couverture : FEW = un seul petit nuage, SCT = deux nuages bien séparés, BKN = presque continu avec des trouées, OVC = couche continue d'un bord à l'autre
-    const segs = code === 'FEW' ? [[.3, .4]] : code === 'SCT' ? [[.02, .4], [.58, .4]] : code === 'BKN' ? [[-.02, .55], [.6, .42]] : [[-.05, 1.1]];
-    const hh = Math.min(30, Math.max(15, hpx * .6));
+    const segs = code === 'FEW' ? [[.38, .24]] : code === 'SCT' ? [[0, .32], [.66, .32]] : code === 'BKN' ? [[-.04, .46], [.5, .28], [.86, .2]] : [[-.1, 1.2]];
+    const ech = { FEW: .6, SCT: .9, BKN: 1.05, OVC: 1.3 }[code] || 1;
+    const hh = 24;
     const P = { ns: [20, 8, true, true], stratus: [11, 9, true, false], alto: [10, 6, true, false], sc: [15, 6, true, false] }[fam] || [hh, 6, false, false];
     let g = '';
     const rangee = (dy, k, aire) => segs.forEach(([a0, b0], i) => {
-      const sw = w * b0 * (aire || 1), sx = x + w * a0 + (w * b0 - sw) / 2, h = P[0] * (code === 'FEW' ? .85 : 1) * (aire ? .75 : 1);
+      const sw = w * b0 * (aire || 1), sx = x + w * a0 + (w * b0 - sw) / 2, h = P[0] * ech * (aire ? .75 : 1);
       g += groupe(masse(sx, yb - dy - (fam === 'cumulus' && i % 2 ? 2 : 0), sw, h, Math.max(3, Math.round(P[1] * b0)), seed + i * 7 + k, P[2]), P[3]) + (aire ? '' : ombre(sx + sw / 2, yb - dy, sw, h));
     });
     if (fam === 'sc' && (code === 'BKN' || code === 'OVC')) rangee(10, 5, .85);     // deuxième rangée au-dessus
+    if (code === 'OVC' && fam !== 'sc') rangee(P[0] * .45, 9, .92);                 // couche épaisse : deuxième rang qui comble les creux
     rangee(0, 0);
     return g;
   }
@@ -235,14 +240,14 @@
     fg: '<path d="M2 3.5h10M2 7h10M2 10.5h10"/>',                                    // brouillard étendu
     pl: '<path d="M2.5 11.5L5 2.5M6 11.5L8.5 2.5M9.5 11.5L12 2.5"/>',                // pluie ///
     av: '<path d="M2 2.5h10L7 12.5z"/>',                                              // averses ▽
-    or: '<path d="M11 1.5v11M11 7L3.5 2M11 7L3.5 12"/>',                              // orages (K inversé)
+    or: '<path d="M3 1.5V13M3 1.5H11.2M11.2 1.5L4.2 7.4M4.2 7.4L10.6 12.6M8.5 12.7L11 13.2L10.3 10.7"/>',   // orages
     gi: '<path d="M1.5 2Q7 9.5 12.5 2M5.5 5.4V13M8.5 5.4V13"/>',                      // givrage modéré : arc + 2 traits
     gf: '<path d="M1.5 2Q7 9.5 12.5 2M4.5 4.9V13M7 5.7V13M9.5 4.9V13"/>'                // givrage fort : arc + 3 traits
   };
   const NOMSYM = { fg: 'Brouillard', pl: 'Pluie', av: 'Averses', or: 'Orages', gi: 'Givrage modéré', gf: 'Givrage fort' };
   const symG = (k, cx, cy, sz) => `<g class="sy" transform="translate(${(cx - sz / 2).toFixed(1)} ${(cy - sz / 2).toFixed(1)}) scale(${(sz / 14).toFixed(3)})">${SYM[k]}</g>`;
   const symH = k => `<svg class="sy" viewBox="0 0 14 14" width="15" height="15" aria-label="${NOMSYM[k]}">${SYM[k]}</svg>`;
-  const estBrouillard = c => c.base < 150 && (c.code === 'BKN' || c.code === 'OVC' || /Brouillard/.test(c.type));
+  const estBrouillard = c => c.base < 150 && c.top < 1500 && (c.code === 'BKN' || c.code === 'OVC' || /Brouillard/.test(c.type));
   const phenomenes = r => {
     const o = new Set();
     r.couches.forEach(c => {
@@ -292,7 +297,7 @@
     const F = fiabilite(r0, obs, plafDe({ couches: r0.couchesModeles || r0.couches })) || fiabilite(bons[0], null, null);
 
     const tops = [];
-    serie.forEach(r => r.couches.forEach(c => tops.push(c.top)));
+    serie.forEach(r => r.couches.forEach(c => tops.push(Math.min(c.top, c.base + 4000))));   // un cumulonimbus de 30 000 ft n'écrase pas l'échelle
     (obs || []).forEach(o => tops.push(o.h));
     const ZM = Math.min(40000, Math.max(8000, Math.ceil((Math.max(0, ...tops) + 1500) / 2000) * 2000));
     const W = 360, H = 300, X0 = 46, RW = W - X0 - 8, CW = RW / N, Y0 = 8, Y1 = H - 26, y = f => Y1 - (Y1 - Y0) * Math.min(1, Math.max(0, f) / ZM);
@@ -346,7 +351,7 @@
       <div class="cp-fiab f${F.niveau}">${dots(F.niveau)}<span>Fiabilité <b>${F.mot}</b></span></div></div>`;
     const lw = (X0 / W * 100).toFixed(2) + '%';
     const ligne = (nom, f) => `<div class="cp-r"><span style="width:${lw}">${nom}</span>${serie.map(r => `<b style="width:${(CW / W * 100).toFixed(2)}%">${f(r)}</b>`).join('')}</div>`;
-    const tab = `<div class="cp-tab">${ligne('Plafond', r => { const p = plafDe(r); return !p ? '—' : p.base < 150 ? symH('fg') : ft(p.base) + ' ft'; })}${ligne('0 °C', r => r.zeroC != null ? ft(r.zeroC) + ' ft' : '—')}${ligne('Temps', r => { const q = phenomenes(r); return q.length ? q.map(symH).join('') : '—'; })}</div>`;
+    const tab = `<div class="cp-tab">${ligne('Plafond', r => { const p = plafDe(r); return !p ? '—' : p.base < 150 ? (estBrouillard(p) ? symH('fg') : '< 100 ft') : ft(p.base) + ' ft'; })}${ligne('0 °C', r => r.zeroC != null ? ft(r.zeroC) + ' ft' : '—')}${ligne('Temps', r => { const q = phenomenes(r); return q.length ? q.map(symH).join('') : '—'; })}</div>`;
     const presents = ['fg', 'pl', 'av', 'or', 'gi', 'gf'].filter(q => serie.some(r => phenomenes(r).includes(q)));
     const leg = presents.length ? `<p class="cp-leg">${presents.map(q => symH(q) + ' ' + NOMSYM[q]).join('<span class="sp"></span>')}</p>` : '';
     const srcExt = [...new Set(serie.flatMap(r => r.modeles.filter(m => m.ext).map(m => m.nom)))].join(' + ');
