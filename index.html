@@ -823,13 +823,23 @@ html.verrou #porte{display:grid}
       k => { mg.ad = k; try { localStorage.setItem('mg_ad', k); } catch (e) {} coupe(true); });
     segment(document.getElementById('seg-mg-pas'), { 1: '1 h', 3: '3 h' }, String(mg.pas),
       k => { mg.pas = +k; try { localStorage.setItem('mg_pas', k); } catch (e) {} coupe(true); });
-    const id = mg.ad, f = fenetreVol(), quand = f ? f.debut : new Date(), cle = id + mg.pas + new Date(Math.round(+quand / 3600e3) * 3600e3).toISOString();
+    const id = mg.ad, f = fenetreVol(), quand = f ? f.debut : new Date();
+    const brut = t => document.querySelector(`.checkwx-container[data-type="${t}"][data-station="${id}"] .checkwx-item[data-brut]`)?.dataset.brut;
+    const rt = brut('TAF'), rm = brut('METAR'), cle = id + mg.pas + (rt ? 'T' : '') + (rm ? 'M' : '') + new Date(Math.round(+quand / 3600e3) * 3600e3).toISOString();
     if (!force && mg.cle === cle) return;
     mg.cle = cle;
     zone.innerHTML = '<div class="cp-svg-attente"></div>';
     try {
       const [lat, lon] = await coords(id);
-      const res = await Couches.estimerSerie(lat, lon, quand, 6, mg.pas);
+      let em = null; try { em = rm ? etatMetar(rm) : null; } catch (e) {}
+      // TAF et METAR s'ajoutent aux 5 modèles dans la moyenne pondérée (le METAR pèse lourd à l'heure de l'observation, puis s'efface)
+      const ext = d => {
+        const o = [];
+        try { const t = rt ? etatTaf(rt, { debut: d, fin: new Date(+d + 3600e3) }) : null; if (t) o.push({ id: 'taf', nom: 'TAF', nuages: t.nuages || [], poids: t.temp ? 1.8 : 3 }); } catch (e) {}
+        if (em && em.quand) { const dt = Math.abs(d - em.quand) / 3600e3, w = 6 * Math.pow(Math.max(0, 1 - dt / 3), 2); if (w > 0) o.push({ id: 'metar', nom: 'METAR', nuages: em.nuages || [], poids: w }); }
+        return o;
+      };
+      const res = await Couches.estimerSerie(lat, lon, quand, 6, mg.pas, ext);
       if (mg.cle !== cle) return;
       const proche = !f || (quand - Date.now()) < 90 * 60e3;
       const obs = f ? tafObs(id, f) : (proche ? metarObs(id) : null);

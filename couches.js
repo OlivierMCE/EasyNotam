@@ -134,24 +134,36 @@
       const g = groupes.find(g => it.base <= g.top + Math.max(300, 0.12 * g.top) && it.top >= g.base - Math.max(300, 0.12 * g.base));
       if (g) { g.items.push(it); g.base = Math.min(g.base, it.base); g.top = Math.max(g.top, it.top); } else groupes.push({ base: it.base, top: it.top, items: [it] });
     }
-    const med = (xs) => { const s = xs.slice().sort((a, b) => a.v - b.v), tot = s.reduce((q, x) => q + x.w, 0); let a = 0; for (const x of s) { a += x.w; if (a >= tot / 2) return x.v; } return s[0].v; };
-    const vote = (xs) => { const m = {}; xs.forEach(x => m[x.v] = (m[x.v] || 0) + x.w); return Object.entries(m).sort((a, b) => b[1] - a[1])[0][0]; };
+    const med = (xs) => { xs = xs.filter(x => x.v != null); if (!xs.length) return 0; const s = xs.slice().sort((a, b) => a.v - b.v), tot = s.reduce((q, x) => q + x.w, 0); let a = 0; for (const x of s) { a += x.w; if (a >= tot / 2) return x.v; } return s[0].v; };
+    const vote = (xs) => { xs = xs.filter(x => x.v != null); if (!xs.length) return null; const m = {}; xs.forEach(x => m[x.v] = (m[x.v] || 0) + x.w); return Object.entries(m).sort((a, b) => b[1] - a[1])[0][0]; };
     const out = groupes.map(g => {
       const its = g.items, ms = [...new Set(its.map(i => i.modele))], pw = ms.reduce((s, id) => s + (ok.find(o => o.id === id).poids), 0);
+      // TAF et METAR ne parlent que des basses couches : au-dessus de leur portée ils ne comptent ni pour ni contre
+      const Wg = ok.filter(o => !o.portee || g.base < o.portee || ms.includes(o.id)).reduce((s, o) => s + o.poids, 0) || 1;
       const cm = its.reduce((s, i) => s + i.c * i.poids, 0) / its.reduce((s, i) => s + i.poids, 0);
       return {
         base: med(its.map(i => ({ v: i.base, w: i.poids }))), top: med(its.map(i => ({ v: i.top, w: i.poids }))),
         baseMin: Math.min(...its.map(i => i.base)), baseMax: Math.max(...its.map(i => i.base)),
         c: cm, code: oktas(cm), phase: vote(its.map(i => ({ v: i.phase, w: i.poids }))), type: vote(its.map(i => ({ v: i.type, w: i.poids }))),
-        givrage: Math.round(med(its.map(i => ({ v: i.givrage, w: i.poids })))), accord: ms.length, sur: ok.length, part: pw / W,
-        prob: pw / W >= 0.5 ? 'probable' : 'possible', modeles: ms
+        givrage: Math.round(med(its.map(i => ({ v: i.givrage, w: i.poids })))), accord: ms.length, sur: ok.length, part: Math.min(1, pw / Wg),
+        prob: pw / Wg >= 0.5 ? 'probable' : 'possible', modeles: ms
       };
+    }).map(g => {
+      if (!g.phase) g.phase = g.base < 7000 ? 'eau' : 'glace';
+      if (!g.type) g.type = g.base < 2000 ? (g.c >= .6 ? 'Stratus / stratocumulus' : 'Cumulus / stratocumulus') : g.base < 6000 ? 'Altocumulus / altostratus' : 'Cirrus / cirrostratus';
+      return g;
     }).filter(g => g.part >= 0.25);
     return out.sort((a, b) => a.base - b.base);
   }
 
   /* ---------- Estimation complète pour un point et une heure ---------- */
-  async function estimer(lat, lon, quand) {
+  /* TAF / METAR → pseudo-modèle : mêmes couches que les modèles, avec un poids et une portée (basses couches) */
+  const COUV = { FEW: .19, SCT: .44, BKN: .69, OVC: 1, VV: 1 }, EPAIS = { FEW: 400, SCT: 600, BKN: 900, OVC: 1300, VV: 1300 };
+  function sourceExterne(id, nom, nuages, poids) {
+    const lay = (nuages || []).map(x => ({ base: x.h, top: x.h + EPAIS[x.c], c: COUV[x.c], code: x.c === 'VV' ? 'OVC' : x.c }));
+    return { id, nom, ext: true, poids, portee: 5000, couches: lay };
+  }
+  async function estimer(lat, lon, quand, ext) {
     const cible = new Date(Math.round(+quand / 3600e3) * 3600e3), enh = (cible - Date.now()) / 3600e3;
     const rep = await Promise.all(MODELES.map(async m => {
       if (enh > m.heures) return { ...m, erreur: 'hors portée' };
@@ -164,9 +176,11 @@
         return { ...m, couches: couches(pr, d.elev), frz: pr.z0 != null ? pr.z0 * FT : (pr.frz != null ? Math.max(0, (pr.frz - d.elev) * FT) : null), low: pr.low, mid: pr.mid, high: pr.high, cape: pr.cape, pts: pr.pts.length };
       } catch (e) { return { ...m, erreur: 'indisponible' }; }
     }));
-    const cons = consensus(rep);
+    const extras = (ext ? ext(cible) : []).filter(x => x && x.poids > 0).map(x => sourceExterne(x.id, x.nom, x.nuages, x.poids));
+    const cons = consensus(rep.concat(extras));
+    const consMod = consensus(rep);
     const frz = rep.filter(x => x.frz != null).map(x => x.frz).sort((a, b) => a - b);
-    return { cible, modeles: rep, couches: cons, zeroC: frz.length ? Math.round(frz[Math.floor(frz.length / 2)] / 100) * 100 : null };
+    return { cible, modeles: rep.concat(extras), couches: cons, couchesModeles: consMod, zeroC: frz.length ? Math.round(frz[Math.floor(frz.length / 2)] / 100) * 100 : null };
   }
 
   /* ---------- Affichage : coupe verticale illustrée + indice de fiabilité ---------- */
@@ -245,7 +259,7 @@
 
   // indice de fiabilité global (0 à 1) : accord entre modèles, nombre de modèles, cohérence avec l'observation
   function fiabilite(res, obs, plaf) {
-    const ok = res.modeles.filter(m => m.couches);
+    const ok = res.modeles.filter(m => m.couches && !m.ext);
     if (!ok.length) return null;
     const C = res.couches;
     let sc;
@@ -262,21 +276,21 @@
       sc += cmp === 'ok' ? 0.05 : -0.2;
     }
     sc = Math.max(0, Math.min(1, sc));
-    return { sc, niveau: sc >= 0.72 ? 3 : sc >= 0.5 ? 2 : 1, mot: sc >= 0.72 ? 'Bonne' : sc >= 0.5 ? 'Moyenne' : 'Faible', cmp, n: ok.length, N: res.modeles.length };
+    return { sc, niveau: sc >= 0.72 ? 3 : sc >= 0.5 ? 2 : 1, mot: sc >= 0.72 ? 'Bonne' : sc >= 0.5 ? 'Moyenne' : 'Faible', cmp, n: ok.length, N: res.modeles.filter(m => !m.ext).length };
   }
 
   /* Plusieurs heures d'un coup : les téléchargements sont partagés (une requête par modèle) */
-  async function estimerSerie(lat, lon, quand, n, pas) {
+  async function estimerSerie(lat, lon, quand, n, pas, ext) {
     const t0 = Math.round(+quand / 3600e3) * 3600e3;
-    return Promise.all(Array.from({ length: n || 5 }, (_, k) => estimer(lat, lon, new Date(t0 + k * (pas || 3) * 3600e3))));
+    return Promise.all(Array.from({ length: n || 5 }, (_, k) => estimer(lat, lon, new Date(t0 + k * (pas || 3) * 3600e3), ext)));
   }
 
   function dessiner(serie, obs) {
-    const bons = serie.filter(r => r.modeles.some(m => m.couches));
+    const bons = serie.filter(r => r.modeles.some(m => m.couches && !m.ext));
     if (!bons.length) return '<p class="couches-vide">Les modèles météo n’ont pas répondu (réseau ou limite de requêtes).</p><button type="button" class="cp-retry">Réessayer</button>';
     const N = serie.length, r0 = serie[0];
     const plafDe = r => (r.couches.find(c => (c.code === 'BKN' || c.code === 'OVC') && c.prob === 'probable') || r.couches.find(c => c.code === 'BKN' || c.code === 'OVC')) || null;
-    const F = fiabilite(r0, obs, plafDe(r0)) || fiabilite(bons[0], null, null);
+    const F = fiabilite(r0, obs, plafDe({ couches: r0.couchesModeles || r0.couches })) || fiabilite(bons[0], null, null);
 
     const tops = [];
     serie.forEach(r => r.couches.forEach(c => tops.push(c.top)));
@@ -298,7 +312,7 @@
     // nuages, colonne par colonne
     serie.forEach((r, k) => {
       const cx = X0 + (k + .5) * CW, wc = CW * .78; let labY = -1e9;
-      const ok = r.modeles.some(m => m.couches);
+      const ok = r.modeles.some(m => m.couches && !m.ext);
       if (!ok) { s += `<text x="${cx}" y="${(Y0 + Y1) / 2}" class="cp-vide" text-anchor="middle">–</text>`; return; }
       const labs = [];
       r.couches.slice().sort((a, b) => a.base - b.base).forEach((c, i) => {
@@ -336,8 +350,9 @@
     const tab = `<div class="cp-tab">${ligne('Plafond', r => { const p = plafDe(r); return !p ? '—' : p.base < 150 ? symH('fg') : ft(p.base) + ' ft'; })}${ligne('0 °C', r => r.zeroC != null ? ft(r.zeroC) + ' ft' : '—')}${ligne('Temps', r => { const q = phenomenes(r); return q.length ? q.map(symH).join('') : '—'; })}</div>`;
     const presents = ['fg', 'pl', 'av', 'or', 'gi', 'gf'].filter(q => serie.some(r => phenomenes(r).includes(q)));
     const leg = presents.length ? `<p class="cp-leg">${presents.map(q => symH(q) + ' ' + NOMSYM[q]).join('<span class="sp"></span>')}</p>` : '';
-    const raison = F.cmp === 'ok' ? ' · cohérent avec l’observation' : F.cmp === 'ecart' ? ' · écart avec l’observation' : '';
-    const sous = `<p class="cp-sous">${F.n} modèle${F.n > 1 ? 's' : ''} sur ${F.N}${raison} · altitudes en pieds au-dessus du sol · indicatif, ne remplace pas METAR et TAF</p>`;
+    const srcExt = [...new Set(serie.flatMap(r => r.modeles.filter(m => m.ext).map(m => m.nom)))].join(' + ');
+    const raison = F.cmp === 'ok' ? ' · cohérent avec le TAF/METAR' : F.cmp === 'ecart' ? ' · écart avec le TAF/METAR' : '';
+    const sous = `<p class="cp-sous">${F.n} modèle${F.n > 1 ? 's' : ''} sur ${F.N}${srcExt ? ' + ' + srcExt : ''}${raison} · altitudes en pieds au-dessus du sol · indicatif, ne remplace pas METAR et TAF</p>`;
     return `<div class="couches-res">${bandeau}${s}${tab}${leg}${sous}</div>`;
   }
 
