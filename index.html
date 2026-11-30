@@ -547,7 +547,7 @@ html.verrou #porte{display:grid}
 .cp-svg .cp-obs{fill:#B4232C}
 .cp-svg .sy,.sy{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}.sy .pl{fill:var(--ink);stroke:none}.cp-svg .cp-fog path{stroke:var(--cwl);stroke-width:2.4;stroke-linecap:round;opacity:.85}
 .cp-leg{display:flex;flex-wrap:wrap;align-items:center;gap:4px 0;margin:10px 0 0;font-size:11.5px;color:var(--sub)}.cp-leg .sp{width:14px}.cp-leg .sy{margin-right:4px}
-.cp-r b .sy{margin:0 1px}
+.cp-r b .sy{margin:0;width:13px;height:13px}.cp-r b{white-space:nowrap}
 .cp-tab{margin-top:8px;border-top:1px solid var(--sep)}
 .cp-r{display:flex;align-items:center;padding:7px 0;border-bottom:1px solid var(--sep);font-size:11.5px}
 .cp-r span{color:var(--sub);flex:none;padding-left:2px}
@@ -638,7 +638,7 @@ html.verrou #porte{display:grid}
 
   <h3 class="sect">Coupe verticale</h3>
   <section class="carte meteo">
-    <div class="ligne"><div class="seg petit" id="seg-mg-ad" role="tablist"></div></div>
+    <div class="ligne"><div class="seg petit" id="seg-mg-ad" role="tablist"></div><div class="seg petit" id="seg-mg-pas" role="tablist"></div></div>
     <div id="coupe"><div class="cp-svg-attente"></div></div>
   </section>
 
@@ -816,18 +816,20 @@ html.verrou #porte{display:grid}
     const m = document.querySelector(`.checkwx-container[data-type="METAR"][data-station="${id}"] .checkwx-item[data-brut]`)?.dataset.brut;
     try { return m ? (etatMetar(m).nuages || null) : null; } catch (e) { return null; }
   }
-  const mg = { ad: ids.includes(localStorage.getItem('mg_ad')) ? localStorage.getItem('mg_ad') : ids[0], cle: null };
+  const mg = { ad: ids.includes(localStorage.getItem('mg_ad')) ? localStorage.getItem('mg_ad') : ids[0], pas: localStorage.getItem('mg_pas') === '3' ? 3 : 1, cle: null };
   async function coupe(force) {
     const zone = document.getElementById('coupe'); if (!zone || !mg.ad || !window.Couches) return;
     segment(document.getElementById('seg-mg-ad'), Object.fromEntries(ids.map(i => [i, i])), mg.ad,
       k => { mg.ad = k; try { localStorage.setItem('mg_ad', k); } catch (e) {} coupe(true); });
-    const id = mg.ad, f = fenetreVol(), quand = f ? f.debut : new Date(), cle = id + new Date(Math.round(+quand / 3600e3) * 3600e3).toISOString();
+    segment(document.getElementById('seg-mg-pas'), { 1: '1 h', 3: '3 h' }, String(mg.pas),
+      k => { mg.pas = +k; try { localStorage.setItem('mg_pas', k); } catch (e) {} coupe(true); });
+    const id = mg.ad, f = fenetreVol(), quand = f ? f.debut : new Date(), cle = id + mg.pas + new Date(Math.round(+quand / 3600e3) * 3600e3).toISOString();
     if (!force && mg.cle === cle) return;
     mg.cle = cle;
     zone.innerHTML = '<div class="cp-svg-attente"></div>';
     try {
       const [lat, lon] = await coords(id);
-      const res = await Couches.estimerSerie(lat, lon, quand, 5, 3);
+      const res = await Couches.estimerSerie(lat, lon, quand, 6, mg.pas);
       if (mg.cle !== cle) return;
       const proche = !f || (quand - Date.now()) < 90 * 60e3;
       const obs = f ? tafObs(id, f) : (proche ? metarObs(id) : null);

@@ -175,51 +175,58 @@
   const CL = { eau: 'cw', surfondue: 'cs', mixte: 'cm', glace: 'ci' };
 
   /* Nuages dessinés : formes arrondies, dégradé gris-blanc (ombre en dessous), contour selon la composition */
-  const puff = (cx, yb, r) => `<circle cx="${cx.toFixed(1)}" cy="${(yb - r * .7).toFixed(1)}" r="${r.toFixed(1)}"/>`;
+  /* Nuages dessinés : silhouette faite de bourgeons posés sur une base plate, ombre douce dessous */
+  const alea = g => () => (g = (g * 16807) % 2147483647) / 2147483647;
+  function masse(x0, yb, w, h, nb, seed, aplat) {
+    const R = alea(Math.floor(Math.abs(seed)) % 2147483646 + 1), pas = w / nb;
+    let sh = `<rect x="${x0.toFixed(1)}" y="${(yb - h * .3).toFixed(1)}" width="${w.toFixed(1)}" height="${(h * .3).toFixed(1)}" rx="${(h * .15).toFixed(1)}"/>`;
+    for (let i = 0; i < nb; i++) {
+      const t = (i + .5) / nb, dome = Math.pow(Math.sin(Math.PI * t), aplat ? .35 : .8), ht = h * (.3 + .7 * dome * (.78 + .44 * R())), r = Math.max(ht / 2, pas * .62);
+      sh += `<circle cx="${(x0 + w * t + (R() - .5) * pas * .3).toFixed(1)}" cy="${(yb - Math.min(r, ht / 2 + h * .04)).toFixed(1)}" r="${Math.min(r, Math.max(ht / 2, pas * .62)).toFixed(1)}"/>`;
+    }
+    return sh;
+  }
+  const ombre = (cx, yb, w, h) => `<ellipse class="ba" cx="${cx.toFixed(1)}" cy="${(yb - h * .08).toFixed(1)}" rx="${(w * .46).toFixed(1)}" ry="${(h * .16).toFixed(1)}" filter="url(#cpb)"/>`;
+  const groupe = (sh, dk) => `<g class="ou${dk ? ' dk' : ''}">${sh}</g><g class="in${dk ? ' dk' : ''}">${sh}</g>`;
   function nuage(fam, cx, yb, yt, w, code) {
-    const hpx = Math.max(10, yb - yt), x = cx - w / 2;
+    const hpx = Math.max(10, yb - yt), x = cx - w / 2, seed = Math.round(cx * 7 + yb * 13);
     if (fam === 'cirrus') {
       const y = yb - 6;
       return `<g class="ck"><path d="M${x} ${y + 4} q${w * .22} -9 ${w * .5} -3 t${w * .5} -4"/><path d="M${x + 4} ${y + 10} q${w * .22} -8 ${w * .46} -3 t${w * .4} -3"/><path d="M${x + w * .2} ${y - 2} q${w * .2} -6 ${w * .4} -2"/></g>`;
     }
-    if (fam === 'stratus' || fam === 'ns') {
-      const t = fam === 'ns' ? 15 : 10, o = code === 'OVC' ? 1 : .8;
-      let g = `<rect class="cf ${fam === 'ns' ? 'sombre' : ''}" x="${x - 2}" y="${yb - t}" width="${w + 4}" height="${t}" rx="${t / 2}" style="opacity:${o}"/><rect class="cf" x="${x + w * .1}" y="${yb - t * 1.7}" width="${w * .65}" height="${t * .8}" rx="${t * .4}" style="opacity:${o}"/>`;
+    if (fam === 'cb') {
+      const H = Math.min(Math.max(hpx, 60), 110), r0 = w * .28, R = alea(seed % 2147483646 + 1);
+      let sh = `<rect x="${(cx - w * .45).toFixed(1)}" y="${(yb - H * .22).toFixed(1)}" width="${(w * .9).toFixed(1)}" height="${(H * .22).toFixed(1)}" rx="${(r0 * .5).toFixed(1)}"/>`;
+      for (let i = 0; i < 10; i++) { const f = i / 9, r = r0 * (1.05 - .3 * f) * (.9 + .2 * R()); sh += `<circle cx="${(cx + (R() - .5) * w * .22 + Math.sin(f * 3) * w * .06).toFixed(1)}" cy="${(yb - H * (.14 + .76 * f)).toFixed(1)}" r="${r.toFixed(1)}"/>`; }
+      sh += `<ellipse cx="${(cx + 3).toFixed(1)}" cy="${(yb - H * .98).toFixed(1)}" rx="${(w * .52).toFixed(1)}" ry="${Math.max(4, H * .07).toFixed(1)}"/>`;
+      return groupe(sh, true) + ombre(cx, yb, w, H * .3);
+    }
+    if (fam === 'ns') return groupe(masse(x - 2, yb, w + 4, 20, 8, seed, true), true) + ombre(cx, yb, w + 4, 20);
+    if (fam === 'stratus') return groupe(masse(x - 2, yb, w + 4, 11, 9, seed, true)) + ombre(cx, yb, w, 11);
+    if (fam === 'alto') return groupe(masse(x, yb, w, 10, 6, seed, true)) + ombre(cx, yb, w, 10);
+    if (fam === 'sc') {        // stratocumulus : bande de bourgeons réguliers, une ou deux rangées
+      let g = groupe(masse(x - 1, yb, w + 2, 15, 6, seed, true)) + ombre(cx, yb, w, 15);
+      if (code === 'BKN' || code === 'OVC') g = groupe(masse(x + 3, yb - 10, w - 6, 11, 5, seed + 5, true)) + g;
       return g;
     }
-    if (fam === 'alto') {
-      const h = 8;
-      return `<g class="cf2">${[0, 1, 2].map(i => `<ellipse class="cf" cx="${x + w * (.2 + i * .3)}" cy="${yb - h / 2 - (i % 2) * 4}" rx="${w * .2}" ry="${h / 2}"/>`).join('')}</g>`;
-    }
-    if (fam === 'cb') {
-      const H = Math.min(hpx, 110), w0 = w * .7, r0 = w * .27;
-      let sh = `<rect x="${cx - w0 / 2}" y="${yb - H * .3}" width="${w0}" height="${H * .3}" rx="${r0 * .6}"/>`;
-      [[0, .3], [-.05, .5], [.04, .68], [0, .84]].forEach(([dx, f], i) => { sh += `<circle cx="${cx + dx * w}" cy="${yb - H * f}" r="${r0 * (1 - i * .08)}"/>`; });
-      sh += `<ellipse cx="${cx + 3}" cy="${yb - H * .98}" rx="${w * .5}" ry="${Math.max(4, H * .07)}"/>`;
-      return `<g class="ou dk">${sh}</g><g class="in dk">${sh}</g>`;
-    }
-    // cumulus, stratocumulus : base plate, sommet en choux-fleurs (bourgeons de tailles variées)
-    const n = code === 'FEW' ? 1 : code === 'SCT' ? 2 : 3, hh = Math.min(30, Math.max(14, hpx * .65)), ww = w * (n === 1 ? .62 : 1) * (code === 'BKN' ? 1 : .92), pos = [[.12, .34], [.28, .6], [.46, .85], [.63, .66], [.8, .45], [.9, .3]];
-    let sh = '';
-    for (let u = 0; u < n; u++) {
-      const x0 = cx - ww / 2 + (n === 1 ? 0 : u * ww / n * .98), wu = n === 1 ? ww : ww / n * 1.12;
-      sh += `<rect x="${x0.toFixed(1)}" y="${(yb - hh * .34).toFixed(1)}" width="${wu.toFixed(1)}" height="${(hh * .34).toFixed(1)}" rx="${(hh * .17).toFixed(1)}"/>`;
-      pos.forEach(([fx, fh], q) => { const r = hh * (.2 + fh * .3) * (n === 1 ? 1 : .8) * (q % 2 ? .92 : 1); sh += `<circle cx="${(x0 + wu * fx).toFixed(1)}" cy="${(yb - hh * .3 - r * .55 - (fh - .3) * hh * .35).toFixed(1)}" r="${r.toFixed(1)}"/>`; });
-    }
-    const g = `<g class="ou">${sh}</g><g class="in">${sh}</g><rect class="ba" x="${(cx - ww / 2).toFixed(1)}" y="${(yb - hh * .26).toFixed(1)}" width="${ww.toFixed(1)}" height="${(hh * .26).toFixed(1)}" rx="${(hh * .13).toFixed(1)}"/>`;
-    return g;
+    // cumulus : choux-fleurs sur base plate ; plus de couverture = plus de nuages côte à côte
+    const hh = Math.min(30, Math.max(15, hpx * .6));
+    if (code === 'FEW') return groupe(masse(cx - w * .32, yb, w * .64, hh, 5, seed)) + ombre(cx, yb, w * .64, hh);
+    if (code === 'SCT') return groupe(masse(x - 1, yb, w * .55, hh * .85, 4, seed)) + groupe(masse(cx + w * .02, yb - 2, w * .5, hh, 4, seed + 3)) + ombre(cx, yb, w, hh);
+    return groupe(masse(x - 2, yb, w + 4, hh * 1.05, 7, seed)) + ombre(cx, yb, w + 4, hh);
   }
-  const familleDe = t => /Cumulonimbus/.test(t) ? 'cb' : /Nimbostratus/.test(t) ? 'ns' : /Cirr/.test(t) ? 'cirrus' : /Alto/.test(t) ? 'alto' : /^(Brouillard|Stratus)/.test(t) && !/cumulus/i.test(t) ? 'stratus' : 'cumulus';
+  const familleDe = t => /Cumulonimbus/.test(t) ? 'cb' : /Nimbostratus/.test(t) ? 'ns' : /Cirr/.test(t) ? 'cirrus' : /Alto/.test(t) ? 'alto' : /strato?cum|Cumulus \/ strato/i.test(t) ? 'sc' : /^(Brouillard|Stratus)/.test(t) && !/cumulus/i.test(t) ? 'stratus' : 'cumulus';
 
   /* Symboles météo à la manière des cartes TEMSI (tracés simples) */
   const SYM = {
-    fg: '<path d="M2 3.5h10M2 7h10M2 10.5h10"/>',                                   // brouillard ≡
-    pl: '<circle cx="4.2" cy="7" r="1.9" class="pl"/><circle cx="9.8" cy="7" r="1.9" class="pl"/>',   // pluie ●●
-    av: '<path d="M2 2.5h10L7 12z"/><circle cx="7" cy="5.6" r="1.3" class="pl"/>',  // averse ▽ avec point
-    or: '<path d="M8.5 1L4.5 7.2h5L5.5 13"/><path d="M3.4 10.6l2.1 2.6 2.2-2.4"/>',  // orage (K inversé simplifié)
-    gi: '<path d="M7 3v9"/><path d="M3 5.5c0-3 8-3 8 0"/>'                         // givrage
+    fg: '<path d="M2 3.5h10M2 7h10M2 10.5h10"/>',                                    // brouillard étendu
+    pl: '<path d="M2.5 11.5L5 2.5M6 11.5L8.5 2.5M9.5 11.5L12 2.5"/>',                // pluie ///
+    av: '<path d="M2 2.5h10L7 12.5z"/>',                                              // averses ▽
+    or: '<path d="M11 1.5v11M11 7L3.5 2M11 7L3.5 12"/>',                              // orages (K inversé)
+    gi: '<path d="M7 13V6.5M2.5 1.5c0 4 2.5 5 4.5 5s4.5-1 4.5-5"/>',                  // givrage modéré
+    gf: '<path d="M7 13V6.5M2.5 1.5c0 4 2.5 5 4.5 5s4.5-1 4.5-5M4.7 12.5V8.7M9.3 12.5V8.7"/>'  // givrage fort
   };
-  const NOMSYM = { fg: 'Brouillard', pl: 'Pluie', av: 'Averse', or: 'Orage', gi: 'Givrage' };
+  const NOMSYM = { fg: 'Brouillard', pl: 'Pluie', av: 'Averses', or: 'Orages', gi: 'Givrage modéré', gf: 'Givrage fort' };
   const symG = (k, cx, cy, sz) => `<g class="sy" transform="translate(${(cx - sz / 2).toFixed(1)} ${(cy - sz / 2).toFixed(1)}) scale(${(sz / 14).toFixed(3)})">${SYM[k]}</g>`;
   const symH = k => `<svg class="sy" viewBox="0 0 14 14" width="15" height="15" aria-label="${NOMSYM[k]}">${SYM[k]}</svg>`;
   const estBrouillard = c => c.base < 150 && (c.code === 'BKN' || c.code === 'OVC' || /Brouillard/.test(c.type));
@@ -230,9 +237,9 @@
       else if (/Cumulonimbus/.test(c.type)) { o.add('or'); o.add('av'); }
       else if (/congestus/.test(c.type)) o.add('av');
       else if (/Nimbostratus/.test(c.type) && c.c >= .6) o.add('pl');
-      if (c.givrage) o.add('gi');
+      if (c.givrage) o.add(c.givrage >= 2 ? 'gf' : 'gi');
     });
-    return ['fg', 'pl', 'av', 'or', 'gi'].filter(k => o.has(k));
+    return ['fg', 'pl', 'av', 'or', 'gi', 'gf'].filter(k => o.has(k));
   };
   const hautDessin = (fam, yb, yt) => fam === 'cb' ? yb - Math.min(Math.max(10, yb - yt), 110) - 6 : fam === 'ns' ? yb - 26 : fam === 'stratus' || fam === 'alto' || fam === 'cirrus' ? yb - 17 : yb - Math.min(30, Math.max(14, (yb - yt) * .65)) * 1.2;
 
@@ -277,7 +284,7 @@
     const ZM = Math.min(40000, Math.max(8000, Math.ceil((Math.max(0, ...tops) + 1500) / 2000) * 2000));
     const W = 360, H = 300, X0 = 46, RW = W - X0 - 8, CW = RW / N, Y0 = 8, Y1 = H - 26, y = f => Y1 - (Y1 - Y0) * Math.min(1, Math.max(0, f) / ZM);
     let s = `<svg class="cp-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Coupe verticale des nuages estimés">
-<defs><linearGradient id="cpg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--ciel1)"/><stop offset="1" style="stop-color:var(--ciel2)"/></linearGradient>
+<defs><filter id="cpb" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="2"/></filter><linearGradient id="cpg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--ciel1)"/><stop offset="1" style="stop-color:var(--ciel2)"/></linearGradient>
 <linearGradient id="cpn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--n1)"/><stop offset="1" style="stop-color:var(--n2)"/></linearGradient>
 <linearGradient id="cps" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--s1)"/><stop offset="1" style="stop-color:var(--s2)"/></linearGradient></defs>
 <rect x="${X0}" y="${Y0}" width="${RW}" height="${Y1 - Y0}" rx="12" class="cp-ciel"/>`;
@@ -299,12 +306,10 @@
         let haut;
         if (fog) { s += `<g class="cp-n cp-fog" style="animation-delay:${k * 90}ms"><path d="M${cx - wc / 2} ${Y1 - 5}h${wc}M${cx - wc / 2 + 6} ${Y1 - 11}h${wc - 12}M${cx - wc / 2 + 2} ${Y1 - 17}h${wc - 4}"/></g>`; haut = Y1 - 19; }
         else { s += `<g class="cp-n ${cls}" style="animation-delay:${k * 90 + i * 60}ms">${nuage(fam, cx, yb, yt, wc, c.code)}</g>`; haut = hautDessin(fam, yb, yt); }
-        const ph = fog ? ['fg'] : phenomenes({ couches: [c] }).filter(q => q !== 'gi');
-        const gi = !fog && c.givrage ? ['gi'] : [];
-        const sy = ph.concat(gi);
+        const sy = fog ? ['fg'] : phenomenes({ couches: [c] });
         sy.forEach((q, j) => { s += symG(q, cx + (j - (sy.length - 1) / 2) * 15, haut - 8, 13); });
-        const txt = fog ? 'Brouill. ?' : c.code + (c.base < 100 ? ' <100' : ' ' + ft(c.base).replace(' ', ''));
-        labs.push({ ly: Math.min(yb + 10, Y1 - 3) , yb, haut, txt, fog });
+        const txt = fog ? '' : c.code + (c.base < 100 ? ' <100' : ' ' + ft(c.base).replace(' ', ''));
+        if (!fog) labs.push({ ly: Math.min(yb + 10, Y1 - 3), yb, haut, txt, fog });
       });
       // étiquettes : une par couche, décalées pour ne pas se chevaucher (de bas en haut)
       let prev = 1e9;
@@ -328,8 +333,8 @@
       <div class="cp-fiab f${F.niveau}">${dots(F.niveau)}<span>Fiabilité <b>${F.mot}</b></span></div></div>`;
     const lw = (X0 / W * 100).toFixed(2) + '%';
     const ligne = (nom, f) => `<div class="cp-r"><span style="width:${lw}">${nom}</span>${serie.map(r => `<b style="width:${(CW / W * 100).toFixed(2)}%">${f(r)}</b>`).join('')}</div>`;
-    const tab = `<div class="cp-tab">${ligne('Plafond', r => { const p = plafDe(r); return !p ? '—' : p.base < 150 ? symH('fg') + '?' : ft(p.base) + ' ft'; })}${ligne('0 °C', r => r.zeroC != null ? ft(r.zeroC) + ' ft' : '—')}${ligne('Temps', r => { const q = phenomenes(r); return q.length ? q.map(symH).join('') : '—'; })}</div>`;
-    const presents = ['fg', 'pl', 'av', 'or', 'gi'].filter(q => serie.some(r => phenomenes(r).includes(q)));
+    const tab = `<div class="cp-tab">${ligne('Plafond', r => { const p = plafDe(r); return !p ? '—' : p.base < 150 ? symH('fg') : ft(p.base) + ' ft'; })}${ligne('0 °C', r => r.zeroC != null ? ft(r.zeroC) + ' ft' : '—')}${ligne('Temps', r => { const q = phenomenes(r); return q.length ? q.map(symH).join('') : '—'; })}</div>`;
+    const presents = ['fg', 'pl', 'av', 'or', 'gi', 'gf'].filter(q => serie.some(r => phenomenes(r).includes(q)));
     const leg = presents.length ? `<p class="cp-leg">${presents.map(q => symH(q) + ' ' + NOMSYM[q]).join('<span class="sp"></span>')}</p>` : '';
     const raison = F.cmp === 'ok' ? ' · cohérent avec l’observation' : F.cmp === 'ecart' ? ' · écart avec l’observation' : '';
     const sous = `<p class="cp-sous">${F.n} modèle${F.n > 1 ? 's' : ''} sur ${F.N}${raison} · altitudes en pieds au-dessus du sol · indicatif, ne remplace pas METAR et TAF</p>`;
