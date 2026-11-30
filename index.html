@@ -147,9 +147,6 @@
   .seg.petit{width:max-content;max-width:100%}
   .seg button:disabled{opacity:.35;cursor:default}
   .seg button[aria-selected=true]:disabled{opacity:.6}
-  .mgram{position:relative;height:205px;border-radius:12px;overflow:hidden;background:var(--fill)}
-  .mgram iframe{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;transition:opacity .6s}
-  .mgram iframe.ok{opacity:1}
   .bouton{display:block;text-align:center;margin-top:10px;padding:10px;border-radius:10px;background:var(--fill);
     color:var(--blue);font-weight:600;text-decoration:none;transition:transform .3s var(--spring)}
   .bouton:active{transform:scale(.97)}
@@ -276,7 +273,7 @@
   .bouton{border-radius:980px;background:var(--accent-soft)}
   .deco input,.cle input{border-radius:12px}
   .deco-ico{background:var(--blue);border-radius:9px}
-  .cam,.map,.mgram{border-radius:18px}
+  .cam,.map{border-radius:18px}
   .icon{color:var(--blue)}
   /* ---------- Bascule Météo / NOTAM (en haut, au centre) ---------- */
   .bascule{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;grid-template-columns:1fr 1fr;padding:3px;border-radius:980px;width:210px;
@@ -488,6 +485,7 @@ h1,.date,.search,.carte{animation:rise .8s var(--ease2) both}
 @media (prefers-reduced-motion: reduce){h1,.date,.search,.carte{animation:none}}
 </style>
 <script src="auth-config.js"></script>
+<script src="couches.js" defer></script>
 <script>try{var c=window.EB_AUTH&&window.EB_AUTH.firebase;if(c&&c.apiKey)document.documentElement.classList.add('verrou')}catch(e){}</script>
 <script type="module" src="auth.js"></script>
 <style id="porte-css">
@@ -513,6 +511,48 @@ html.verrou #porte{display:grid}
 #porte-oubli{border:0;background:none;color:var(--sub);font:500 13px Inter,sans-serif;cursor:pointer;align-self:flex-start;padding:0}
 #compte{text-align:center;font-size:12px;color:var(--sub);padding:6px 16px 28px}
 #compte button{border:0;background:none;color:var(--blue);font:600 12px Inter,sans-serif;cursor:pointer;padding:0 0 0 6px}
+</style>
+<style id="couches-css">
+.cp-tete{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:2px 0 8px}
+.cp-tete>div:first-child{display:flex;align-items:baseline;gap:8px}
+.cp-tete b{font:700 16px 'Inter Tight',Inter,sans-serif;letter-spacing:-.01em}
+.cp-tete span{font:500 12px 'JetBrains Mono',monospace;color:var(--sub)}
+.cp-fiab{display:flex;align-items:center;gap:8px;padding:6px 11px;border-radius:999px;background:var(--fill);font:500 12px Inter,sans-serif;color:var(--sub)}
+.cp-fiab b{color:var(--ink);font:600 12px Inter,sans-serif}
+.fb-d{display:inline-flex;gap:3px}.fb-d i{width:6px;height:12px;border-radius:2px;background:var(--sep)}
+.f3 .fb-d i.on{background:#0B7A55}.f2 .fb-d i.on{background:#D98200}.f1 .fb-d i.on{background:#B4232C}
+.cp-svg{width:100%;height:auto;display:block;overflow:visible;--nm:#F2F5FA;--ciel1:#B9D0F0;--ciel2:#EEF4FC;--n1:#FFFFFF;--n2:#B7C2D3;--s1:#6D7889;--s2:#3E4757;--cwl:#8A9BB4;--csl:#1D6FD8;--cil:#2FA6CB;--cml:#7A6FD0;--k:#5B6577}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cp-svg{--nm:#7E8FAB;--ciel1:#1B2B47;--ciel2:#101826;--n1:#8FA0BC;--n2:#4A5A75;--s1:#55627A;--s2:#2A3447;--cwl:#B3C2DA;--csl:#6FA8F5;--cil:#6FD0EA;--cml:#A79DF0;--k:#9AA6BA}}
+:root[data-theme="dark"] .cp-svg{--nm:#7E8FAB;--ciel1:#1B2B47;--ciel2:#101826;--n1:#8FA0BC;--n2:#4A5A75;--s1:#55627A;--s2:#2A3447;--cwl:#B3C2DA;--csl:#6FA8F5;--cil:#6FD0EA;--cml:#A79DF0;--k:#9AA6BA}
+.cp-ciel{fill:url(#cpg)}
+.cp-svg .cp-g{stroke:var(--sub);stroke-opacity:.25;stroke-width:.6;stroke-dasharray:2 4}
+.cp-svg .cp-v{stroke:var(--sub);stroke-opacity:.12;stroke-width:.6}
+.cp-svg .cp-t{font:500 9.5px 'JetBrains Mono',monospace;fill:var(--sub)}
+.cp-svg .cp-sol{fill:var(--sub);opacity:.55}
+.cp-svg .cp-0{fill:none;stroke:#2796BB;stroke-width:1.2;stroke-dasharray:5 4}.cp-svg .cp-z{font:700 9.5px Inter,sans-serif;fill:#2796BB}
+.cp-svg .cp-vide{font:500 13px Inter,sans-serif;fill:var(--sub)}
+.cp-svg .cf{fill:url(#cpn);stroke:var(--cwl);stroke-width:.9}
+.cp-svg .cf.sombre{fill:url(#cps)}
+.cp-svg .ou *{fill:var(--nm);stroke:var(--cwl);stroke-width:1.8}.cp-svg .in *{fill:var(--nm);stroke:none}.cp-svg .ba{fill:var(--n2);opacity:.45}
+.cp-svg .cs .ou *{stroke:var(--csl)}.cp-svg .ci .ou *{stroke:var(--cil)}.cp-svg .cm .ou *{stroke:var(--cml)}
+.cp-svg .cs .cf{stroke:var(--csl);stroke-width:1.3}.cp-svg .ci .cf{stroke:var(--cil);stroke-width:1.3}.cp-svg .cm .cf{stroke:var(--cml)}
+.cp-svg .ck path{stroke:var(--cil);stroke-width:1.7;stroke-linecap:round;fill:none}
+.cp-svg .rn{stroke:var(--csl);stroke-width:1.2;stroke-linecap:round;opacity:.7}
+.cp-svg .pp{opacity:.6}
+.cp-svg .cp-n{transform-box:fill-box;transform-origin:50% 100%;animation:cpIn .9s var(--ease2) both}
+@keyframes cpIn{from{opacity:0;transform:translateY(8px) scale(.94)}to{opacity:1;transform:none}}
+.cp-svg .cp-lb{font:600 8.5px 'JetBrains Mono',monospace;fill:var(--ink)}.cp-svg .cp-giv{fill:#1D6FD8}
+.cp-svg .cp-h{font:500 10px 'JetBrains Mono',monospace;fill:var(--sub)}.cp-svg .cp-h.d0{fill:var(--ink);font-weight:700}
+.cp-svg .cp-dep{fill:#0B7A55}
+.cp-svg .cp-obs{fill:#B4232C}
+.cp-tab{margin-top:8px;border-top:1px solid var(--sep)}
+.cp-r{display:flex;align-items:center;padding:7px 0;border-bottom:1px solid var(--sep);font-size:11.5px}
+.cp-r span{color:var(--sub);flex:none;padding-left:2px}
+.cp-r b{flex:none;text-align:center;font:500 10.5px 'JetBrains Mono',monospace;color:var(--ink)}
+.cp-sous{margin:10px 0 0;font-size:11.5px;line-height:1.45;color:var(--sub)}
+.couches-vide{font-size:13px;color:var(--sub);margin:8px 0}
+.cp-svg-attente{height:240px;border-radius:14px;background:var(--fill);animation:pulse 1.4s ease-in-out infinite alternate}
+@keyframes pulse{from{opacity:.55}to{opacity:1}}
 </style>
 </head>
 <body>
@@ -592,11 +632,10 @@ html.verrou #porte{display:grid}
     </div>
   </section>
 
-  <h3 class="sect">Météogramme Windy</h3>
+  <h3 class="sect">Coupe verticale</h3>
   <section class="carte meteo">
-    <div class="ligne"><div class="seg petit" id="seg-mg-ad" role="tablist"></div><div class="seg petit" id="seg-mg-mod" role="tablist"></div></div>
-    <div class="mgram"><iframe id="mgram" title="Météogramme Windy" loading="lazy"></iframe></div>
-    <a class="bouton" id="mg-lien" href="https://www.windy.com" target="_blank" rel="noopener">Ouvrir le météogramme complet sur Windy ›</a>
+    <div class="ligne"><div class="seg petit" id="seg-mg-ad" role="tablist"></div></div>
+    <div id="coupe"><div class="cp-svg-attente"></div></div>
   </section>
 
   <h3 class="sect">Cartes</h3>
@@ -763,7 +802,36 @@ html.verrou #porte{display:grid}
     rendre(item);
     if (!item.closest('.taf')) { clearTimeout(window._majFr); window._majFr = setTimeout(() => window.majFrance && majFrance(), 700); }
   }
-  const toutRendre = () => document.querySelectorAll('.checkwx-item[data-brut]').forEach(rendre);
+  const toutRendre = () => { document.querySelectorAll('.checkwx-item[data-brut]').forEach(rendre); window.majCouches && majCouches(); };
+  /* ---------- Coupe verticale estimée (voir couches.js) ---------- */
+  function tafObs(id, f) {
+    const t = document.querySelector(`.checkwx-container[data-type="TAF"][data-station="${id}"] .checkwx-item[data-brut]`)?.dataset.brut;
+    try { return t ? (etatTaf(t, f)?.nuages || null) : null; } catch (e) { return null; }
+  }
+  function metarObs(id) {
+    const m = document.querySelector(`.checkwx-container[data-type="METAR"][data-station="${id}"] .checkwx-item[data-brut]`)?.dataset.brut;
+    try { return m ? (etatMetar(m).nuages || null) : null; } catch (e) { return null; }
+  }
+  const mg = { ad: ids.includes(localStorage.getItem('mg_ad')) ? localStorage.getItem('mg_ad') : ids[0], cle: null };
+  async function coupe(force) {
+    const zone = document.getElementById('coupe'); if (!zone || !mg.ad || !window.Couches) return;
+    segment(document.getElementById('seg-mg-ad'), Object.fromEntries(ids.map(i => [i, i])), mg.ad,
+      k => { mg.ad = k; try { localStorage.setItem('mg_ad', k); } catch (e) {} coupe(true); });
+    const id = mg.ad, f = fenetreVol(), quand = f ? f.debut : new Date(), cle = id + new Date(Math.round(+quand / 3600e3) * 3600e3).toISOString();
+    if (!force && mg.cle === cle) return;
+    mg.cle = cle;
+    zone.innerHTML = '<div class="cp-svg-attente"></div>';
+    try {
+      const [lat, lon] = await coords(id);
+      const res = await Couches.estimerSerie(lat, lon, quand, 5, 3);
+      if (mg.cle !== cle) return;
+      const proche = !f || (quand - Date.now()) < 90 * 60e3;
+      const obs = f ? tafObs(id, f) : (proche ? metarObs(id) : null);
+      zone.innerHTML = Couches.dessiner(res, obs && obs.length ? obs : null);
+    } catch (e) { if (mg.cle === cle) { zone.innerHTML = '<p class="couches-vide">Estimation impossible pour le moment.</p>'; mg.cle = null; } }
+  }
+  window.majCouches = () => coupe(false);
+
 
   // Champ heure de décollage
   const champH = document.getElementById('heure');
@@ -1127,25 +1195,7 @@ html.verrou #porte{display:grid}
     carte();
   });
 
-  /* ---------- Météogramme Windy (mode « forecast » du widget) ---------- */
-  const mg = { ad: ids.includes(localStorage.getItem('mg_ad')) ? localStorage.getItem('mg_ad') : ids[0],
-               mod: localStorage.getItem('mg_mod') || 'ecmwf' };
-  async function meteogramme() {
-    if (!mg.ad) return;
-    segment(document.getElementById('seg-mg-ad'), Object.fromEntries(ids.map(i => [i, i])), mg.ad,
-      k => { mg.ad = k; localStorage.setItem('mg_ad', k); meteogramme(); });
-    segment(document.getElementById('seg-mg-mod'), MODELES, mg.mod,
-      k => { mg.mod = k; localStorage.setItem('mg_mod', k); meteogramme(); });
-    try {
-      const [lat, lon] = await coords(mg.ad);
-      const src = `https://embed.windy.com/embed2.html?lat=${lat}&lon=${lon}&detailLat=${lat}&detailLon=${lon}&zoom=9` +
-        `&level=surface&overlay=wind&product=${mg.mod}&menu=&message=true&marker=true&calendar=now&pressure=&type=forecast&location=coordinates&detail=true&metricWind=kt&metricTemp=%C2%B0C&radarRange=-1`;
-      document.getElementById('mg-lien').href = `https://www.windy.com/${lat}/${lon}/meteogram`;
-      const f = document.getElementById('mgram');
-      if (f.src !== src) { f.classList.remove('ok'); f.onload = () => f.classList.add('ok'); f.src = src; }
-    } catch (e) { document.querySelector('.mgram').innerHTML = `<p class="vide" style="padding:12px">Position de ${esc(mg.ad)} inconnue.</p>`; }
-  }
-  meteogramme();
+  addEventListener('load', () => coupe(false));      // couches.js est chargé en différé
 
   // un aérodrome après l'autre, jamais en même temps
   const chargerWebcams = async () => { for (const id of ids) { await webcams(id); await pause(600); } };
