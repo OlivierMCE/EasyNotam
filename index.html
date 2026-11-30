@@ -550,6 +550,7 @@ html.verrou #porte{display:grid}
 .cp-r span{color:var(--sub);flex:none;padding-left:2px}
 .cp-r b{flex:none;text-align:center;font:500 10.5px 'JetBrains Mono',monospace;color:var(--ink)}
 .cp-sous{margin:10px 0 0;font-size:11.5px;line-height:1.45;color:var(--sub)}
+.cp-retry{border:1px solid var(--sep);background:var(--fill);color:var(--ink);font:600 13px Inter,sans-serif;height:38px;padding:0 16px;border-radius:12px;cursor:pointer}
 .couches-vide{font-size:13px;color:var(--sub);margin:8px 0}
 .cp-svg-attente{height:240px;border-radius:14px;background:var(--fill);animation:pulse 1.4s ease-in-out infinite alternate}
 @keyframes pulse{from{opacity:.55}to{opacity:1}}
@@ -828,8 +829,9 @@ html.verrou #porte{display:grid}
       const proche = !f || (quand - Date.now()) < 90 * 60e3;
       const obs = f ? tafObs(id, f) : (proche ? metarObs(id) : null);
       zone.innerHTML = Couches.dessiner(res, obs && obs.length ? obs : null);
-    } catch (e) { if (mg.cle === cle) { zone.innerHTML = '<p class="couches-vide">Estimation impossible pour le moment.</p>'; mg.cle = null; } }
+    } catch (e) { if (mg.cle === cle) { zone.innerHTML = '<p class="couches-vide">Estimation impossible pour le moment.</p><button type="button" class="cp-retry">Réessayer</button>'; mg.cle = null; } }
   }
+  document.addEventListener('click', e => { if (e.target.closest('.cp-retry')) coupe(true); });
   window.majCouches = () => coupe(false);
 
 

@@ -242,7 +242,7 @@
 
   function dessiner(serie, obs) {
     const bons = serie.filter(r => r.modeles.some(m => m.couches));
-    if (!bons.length) return '<p class="couches-vide">Aucun modèle n’a répondu. Réessayez dans un instant.</p>';
+    if (!bons.length) return '<p class="couches-vide">Les modèles météo n’ont pas répondu (réseau ou limite de requêtes).</p><button type="button" class="cp-retry">Réessayer</button>';
     const N = serie.length, r0 = serie[0];
     const plafDe = r => (r.couches.find(c => (c.code === 'BKN' || c.code === 'OVC') && c.prob === 'probable') || r.couches.find(c => c.code === 'BKN' || c.code === 'OVC')) || null;
     const F = fiabilite(r0, obs, plafDe(r0)) || fiabilite(bons[0], null, null);

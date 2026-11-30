@@ -36,6 +36,7 @@ else (async () => {
     if (!snap.exists()) return { ok: false, t: 'Ce compte n’est plus autorisé. Contactez l’administrateur.' };
     const d = snap.data();
     if (d.actif === false) return { ok: false, t: 'Ce compte est suspendu. Contactez l’administrateur.' };
+    if (d.illimite === true) return { ok: true };            // administrateur : pas de limite d'appareils (champ posé à la main dans Firebase)
     const id = idAppareil(), devs = d.devices || {};
     if (devs[id]) return { ok: true };
     if (Object.keys(devs).length >= MAX) return { ok: false, t: `Ce compte est déjà utilisé sur ${MAX} appareils. Demandez à l’administrateur de libérer une place.` };
