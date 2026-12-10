@@ -172,11 +172,28 @@ jobs:
         run: |
           git config user.name "cartes-meteo"
           git config user.email "cartes-meteo@users.noreply.github.com"
-          git add -A cartes
-          if git diff --cached --quiet; then
-            echo "Rien de nouveau."
-          else
-            git commit -m "Cartes TEMSI, WINTEM et fronts"
-            git pull --rebase
-            git push
-          fi
+          # Les fichiers de cartes/ sont générés : en cas de conflit (main a avancé
+          # pendant le téléchargement), on repart de la dernière version de main et
+          # on y remet nos cartes fraîches, au lieu d'un rebase qui peut échouer.
+          rm -rf /tmp/cartes-neuves
+          cp -a cartes /tmp/cartes-neuves
+          for essai in 1 2 3 4 5; do
+            git fetch -q origin main
+            git reset -q --hard origin/main
+            rm -rf cartes
+            cp -a /tmp/cartes-neuves cartes
+            git add -A cartes
+            if git diff --cached --quiet; then
+              echo "Rien de nouveau."
+              exit 0
+            fi
+            git commit -q -m "Cartes TEMSI, WINTEM et fronts"
+            if git push origin HEAD:main; then
+              echo "Envoyé (essai $essai)."
+              exit 0
+            fi
+            echo "main a bougé pendant l'envoi, nouvel essai…"
+            sleep $((RANDOM % 10 + 5))
+          done
+          echo "Échec de l'envoi après 5 essais."
+          exit 1
