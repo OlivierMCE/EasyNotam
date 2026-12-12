@@ -1,0 +1,121 @@
+/* Briefing NOTAM du jour : télécharge sur SOFIA-Briefing (sans compte) le PIB de chaque FIR métropolitaine
+   et le PIB des aérodromes français (par lots de 40, le maximum de SOFIA), pour la journée UTC entière.
+   Résultat : notam/AAAA-MM-JJ/ (PDF + index.json) et notam/dernier.json. Lancé par .github/workflows/notam-quotidien.yml. */
+const { chromium } = require('playwright');
+const fs = require('fs'), path = require('path');
+
+const B = 'https://sofia-briefing.aviation-civile.gouv.fr';
+const FIRS = { LFBB: 'Bordeaux', LFEE: 'Reims', LFFF: 'Paris', LFMM: 'Marseille', LFRR: 'Brest' };
+const LOT = 40;                       // aérodromes par PIB (limite de SOFIA)
+const pause = ms => new Promise(r => setTimeout(r, ms));
+
+// liste des aérodromes : base de l'appli (adnames.js)
+function aerodromes() {
+  const t = fs.readFileSync(path.join(__dirname, 'adnames.js'), 'utf8');
+  const m = /=\s*(\{[\s\S]*\})\s*;?\s*$/.exec(t.trim());
+  return Object.keys(JSON.parse(m[1])).filter(k => /^LF[A-Z]{2}$/.test(k)).sort();
+}
+// identifiants des NOTAM d'une réponse SOFIA (à cocher pour le PDF)
+function idsNotam(o, acc = new Set()) {
+  if (Array.isArray(o)) o.forEach(x => idsNotam(x, acc));
+  else if (o && typeof o === 'object') { if ('id' in o && 'nof' in o && 'number' in o) acc.add(String(o.id)); Object.values(o).forEach(x => idsNotam(x, acc)); }
+  return acc;
+}
+
+(async () => {
+  const maintenant = new Date();
+  const jour = maintenant.toISOString().slice(0, 10);
+  const debut = jour + 'T00:00:00Z';                       // toute la journée UTC
+  const DOSSIER = path.join('notam', jour);
+  const tmp = DOSSIER + '.tmp';
+  fs.rmSync(tmp, { recursive: true, force: true }); fs.mkdirSync(tmp, { recursive: true });
+
+  const browser = await chromium.launch();
+  const ctx = await browser.newContext({ locale: 'fr-FR', timezoneId: 'Europe/Paris', viewport: { width: 1366, height: 900 },
+    userAgent: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36' });
+  const page = await ctx.newPage();
+  await page.goto(B + '/sofia/pages/homepage.html', { waitUntil: 'networkidle', timeout: 90000 });
+  await page.goto(B + '/sofia/pages/prepavol.html', { waitUntil: 'networkidle', timeout: 90000 });
+
+  // requête faite par la page elle-même (jQuery de SOFIA), comme un clic de l'utilisateur
+  const post = (url, data) => page.evaluate(([url, data]) => new Promise(res => $.ajax({ type: 'POST', url, data, dataType: 'text', timeout: 120000,
+    success: (t, s, x) => res({ status: x.status, text: t }), error: x => res({ status: x.status, text: x.responseText || '' }) })), [url, data]);
+  const lireReponse = async texte => {
+    const m = /<div id="Message">([\s\S]*?)<\/div>/.exec(texte || '');
+    if (!m) return null;
+    const brut = await page.evaluate(h => { const t = document.createElement('textarea'); t.innerHTML = h; return t.value; }, m[1]);
+    try { return JSON.parse(brut); } catch (e) { return null; }
+  };
+
+  // un PIB : demande, puis PDF avec tous les NOTAM cochés
+  async function pib(type, liste, fichier) {
+    for (let essai = 1; essai <= 3; essai++) {
+      try {
+        const uuid = await page.evaluate(() => generateUUID());
+        const dem = type === 'fir'
+          ? { ':operation': 'postAreaPibRequest', valid_from: debut, duration: '2400', traffic: 'VI', fl_lower: '000', fl_upper: '999', fir: liste, uuid, isFromSofia: 'true' }
+          : { ':operation': 'postAeroPibRequest', valid_from: debut, duration: '2400', traffic: 'VI', aero: liste, uuid, isFromSofia: 'true' };
+        const r = await post('/sofia', dem);
+        const json = await lireReponse(r.text);
+        if (!json) throw new Error('réponse illisible (HTTP ' + r.status + ') ' + String(r.text).replace(/\s+/g, ' ').slice(0, 200));
+        const ids = [...idsNotam(json)];
+        let taille = 0;
+        if (ids.length) {
+          const op = type === 'fir' ? 'AreaPibPdf' : 'AeroPibPdf';
+          const p = type === 'fir'
+            ? { ':operation': op, selected: ids, fir: liste, fl_lower: '000', fl_upper: '999', title: 'prepa_NOTAMFIR', duration: '2400', validFrom: debut, uuid, isFromSofia: 'true' }
+            : { ':operation': op, selected: ids, aerodromes: liste, title: 'prepa_notamaero', duration: '2400', validFrom: debut, uuid, isFromSofia: 'true' };
+          const r2 = await post('/content/sofia/' + op, p);
+          if (r2.status !== 200) throw new Error('préparation du PDF : HTTP ' + r2.status);
+          const g = await ctx.request.get(`${B}/content/sofia/${op}?${new URLSearchParams({ ':operation': op, uuid, isFromSofia: 'true' })}`, { timeout: 120000 });
+          const buf = await g.body();
+          if (!g.ok() || buf.subarray(0, 5).toString() !== '%PDF-') throw new Error('PDF : HTTP ' + g.status() + ' ' + (g.headers()['content-type'] || ''));
+          fs.writeFileSync(path.join(tmp, fichier), buf); taille = buf.length;
+        }
+        console.log(fichier, ':', ids.length, 'NOTAM', taille ? '· ' + Math.round(taille / 1024) + ' ko' : '(aucun, pas de PDF)');
+        await pause(2500);
+        return { nb: ids.length, fichier: taille ? fichier : null };
+      } catch (e) {
+        console.log(fichier, 'essai', essai, ':', e.message);
+        await pause(5000 * essai);
+      }
+    }
+    return null;
+  }
+
+  const index = { date: jour, produit: maintenant.toISOString(), debut, fin: new Date(Date.parse(debut) + 864e5).toISOString().replace('.000Z', 'Z'),
+                  source: 'SOFIA-Briefing (SIA)', fir: {}, lots: [], ad: {}, absents: [] };
+
+  for (const [code, nom] of Object.entries(FIRS)) {
+    const r = await pib('fir', [code], `FIR_${code}.pdf`);
+    index.fir[code] = r ? { nom, nb: r.nb, fichier: r.fichier } : { nom, erreur: true };
+  }
+
+  // aérodromes par lots ; un lot refusé est coupé en deux jusqu'à isoler le terrain inconnu de SOFIA
+  const ads = aerodromes();
+  const file = []; for (let i = 0; i < ads.length; i += LOT) file.push(ads.slice(i, i + LOT));
+  let n = 0;
+  while (file.length) {
+    const lot = file.shift();
+    const nomF = `AD_${String(++n).padStart(2, '0')}.pdf`;
+    const r = await pib('ad', lot, nomF);
+    if (r) {
+      index.lots.push({ fichier: r.fichier, nb: r.nb, ad: lot });
+      lot.forEach(a => { index.ad[a] = r.fichier; });       // null : terrain sans NOTAM aujourd'hui
+    } else if (lot.length > 1) {
+      n--; const m = Math.ceil(lot.length / 2); file.unshift(lot.slice(0, m), lot.slice(m));
+    } else index.absents.push(lot[0]);
+  }
+  await browser.close();
+
+  const firOk = Object.values(index.fir).filter(f => !f.erreur).length;
+  console.log(`FIR : ${firOk}/${Object.keys(FIRS).length} · aérodromes : ${Object.keys(index.ad).length}/${ads.length} · absents : ${index.absents.join(' ') || 'aucun'}`);
+  if (!firOk && !index.lots.length) { console.log('Rien obtenu de SOFIA : on garde le briefing précédent.'); process.exit(1); }
+
+  index.fichiers = [...Object.values(index.fir).map(f => f.fichier), ...index.lots.map(l => l.fichier)].filter(Boolean);
+  fs.writeFileSync(path.join(tmp, 'index.json'), JSON.stringify(index, null, 1));
+  fs.rmSync(DOSSIER, { recursive: true, force: true });
+  fs.renameSync(tmp, DOSSIER);
+  const jours = fs.readdirSync('notam').filter(d => /^\d{4}-\d{2}-\d{2}$/.test(d) && fs.existsSync(path.join('notam', d, 'index.json'))).sort().reverse();
+  fs.writeFileSync(path.join('notam', 'dernier.json'), JSON.stringify({ date: jour, produit: index.produit, dossier: `notam/${jour}/`, fichiers: index.fichiers, jours }, null, 1));
+})().catch(e => { console.error(e); process.exit(1); });

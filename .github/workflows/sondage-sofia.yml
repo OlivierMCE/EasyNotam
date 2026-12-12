@@ -3,7 +3,7 @@ name: Sondage SOFIA (PIB FIR et aérodromes) - essai temporaire
 on:
   push:
     branches: [ 'essai/sondage-pib-sofia' ]
-    paths: [ '.github/workflows/sondage-sofia.yml', 'sondage/script.cjs' ]
+    paths: [ '.github/workflows/sondage-sofia.yml', 'sondage/script.cjs', 'notam_quotidien.cjs' ]
 
 permissions:
   contents: write
@@ -11,7 +11,7 @@ permissions:
 jobs:
   sondage:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -22,11 +22,11 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Sonder SOFIA
         continue-on-error: true
-        run: node sondage/script.cjs
+        run: node notam_quotidien.cjs
       - name: Enregistrer le résultat sur la branche d'essai
         run: |
           git config user.name "sondage-sofia"
           git config user.email "sondage-sofia@users.noreply.github.com"
-          git add -A sondage/resultat sondage/resultat2 sondage/resultat3
+          git add -A notam
           git commit -q -m "Résultat du sondage SOFIA" || exit 0
           git push origin HEAD:essai/sondage-pib-sofia
