@@ -85,6 +85,10 @@
     background:linear-gradient(90deg,var(--fill) 0%,color-mix(in srgb,var(--fill) 40%,var(--card)) 50%,var(--fill) 100%);
     background-size:200% 100%;animation:shimmer 1.3s ease-in-out infinite}
   @keyframes shimmer{from{background-position:150% 0}to{background-position:-50% 0}}
+  /* aucune donnée reçue de CheckWX après le chargement : message au lieu de l'animation */
+  .checkwx-container.vide:empty{height:auto;background:none;animation:none}
+  .checkwx-container.vide:empty::after{content:'Pas de données METAR sur cet aérodrome';font-size:13px;color:var(--sub);font-style:italic}
+  .checkwx-container.taf.vide:empty::after{content:'Pas de TAF sur cet aérodrome'}
   .checkwx-item,.checkwx-item *{font-family:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace !important}
   .checkwx-item{font-size:13px;font-weight:400;line-height:1.6;letter-spacing:0;
     white-space:pre-wrap;overflow-wrap:anywhere;
@@ -1226,6 +1230,9 @@ html.verrou #porte{display:grid}
   setInterval(chargerWebcams, 9 * 60000);   // les liens d'images Windy expirent après 10 min
 
   document.write('<script src="https://api.checkwx.com/widget?key=' + CLE + '&refresh=30"><\/script>');
+  // Station sans METAR/TAF : CheckWX laisse la case vide → après le chargement, on l'indique (revérifié à chaque actualisation)
+  const marquerVides = () => document.querySelectorAll('.checkwx-container').forEach(c => c.classList.toggle('vide', !c.children.length && !c.textContent.trim()));
+  addEventListener('load', () => { setTimeout(marquerVides, 8000); setInterval(marquerVides, 30000); });
 
 </script>
 <div id="vue-notam" hidden><iframe id="notam" title="NOTAM" allow="fullscreen"></iframe></div>
