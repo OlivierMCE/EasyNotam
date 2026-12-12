@@ -2341,10 +2341,39 @@ const NotamCore = (() => {
       if (titreAd(it) && !choisi(it) && r.cat.id === 'aerodrome') return Object.assign({}, r, { cat: autres });
       return r;
     }).filter(function (r) { return r && actif(r.item, cr); });
+    /* aérodromes dans l'ordre saisi (modèle puis terrains ajoutés) ; le reste garde l'ordre du briefing */
+    var rang = {}; ads.forEach(function (c, i) { if (!(c in rang)) rang[c] = i; });
+    results = results.map(function (r, n) { return { r: r, n: n, k: r.cat.id === 'aerodrome' && (codeAd(r.item) in rang) ? rang[codeAd(r.item)] : (r.cat.id === 'aerodrome' ? 1e6 : 0) }; })
+      .sort(function (x, y) { return x.k - y.k || x.n - y.n; }).map(function (x) { return x.r; });
     var counts = {}, levels = { red: 0, orange: 0, yellow: 0, grey: 0 };
     C.CATEGORIES.forEach(function (c) { counts[c.id] = 0; });
     results.forEach(function (r) { counts[r.cat.id] += 1; if (r.level) levels[r.level] += 1; });
     return Object.assign({}, a, { results: results, items: results.map(function (r) { return r.item; }), counts: counts, levels: levels, total: results.length, dup: 0 });
+  }
+  /* Contrôle : chaque NOTAM annoncé par SOFIA pour les fichiers chargés doit avoir été lu (avec les bonnes dates)
+     et, s'il concerne le vol (FIR choisie, ou terrain choisi, actif pendant le créneau), doit être affiché. */
+  function controler(brut, a, fic, ctrl, ads, cr) {
+    var lus = {}, vus = {}, sel = {}, r = { total: 0, nonLus: [], dates: [], caches: [], sans: 0 };
+    brut.items.forEach(function (it) { lus[(it.origin ? it.origin + '-' : '') + it.id] = it; });
+    a.results.forEach(function (x) { vus[(x.item.origin ? x.item.origin + '-' : '') + x.item.id] = 1; });
+    ads.forEach(function (c) { sel[c] = 1; });
+    fic.forEach(function (f) {
+      var liste = ctrl[f.d] && ctrl[f.d][f.f];
+      if (!liste) { r.sans += 1; return; }
+      var estFir = /^FIR_/.test(f.f);
+      liste.forEach(function (e) {
+        var n = e[0], deb = e[1] ? new Date(e[1]) : null, perm = e[2] === 'PERM', fin = !perm && e[2] ? new Date(e[2]) : null;
+        r.total += 1;
+        var it = lus[n];
+        if (!it) { r.nonLus.push(n); return; }
+        var okDeb = !deb || (it.start && +it.start === +deb), okFin = perm ? it.perm : (!fin || it.est || (it.end && +it.end === +fin));
+        if (!okDeb || !okFin) r.dates.push(n);
+        var concerne = estFir || String(e[3] || '').split(/\s+/).some(function (c) { return sel[c]; });
+        var actifCr = !cr.limite || (!(deb && deb > cr.fin) && !(fin && fin < cr.debut));
+        if (concerne && actifCr && !vus[n]) r.caches.push(n);
+      });
+    });
+    return r;
   }
   var brief = { cours: false };
   function jourInfo(t) { $('#jourInfo').textContent = t; }
@@ -2377,6 +2406,11 @@ const NotamCore = (() => {
       });
       fic.sort(function (x, y) { return (/^FIR/.test(y.f) - /^FIR/.test(x.f)) || (x.d < y.d ? -1 : x.d > y.d ? 1 : 0); });   // FIR d'abord
       if (!fic.length) throw new Error('rien');
+      var ctrl = {};
+      await Promise.all(jours.map(function (J) {
+        return fetch(BASE_NOTAM + J.d + '/controle.json?t=' + encodeURIComponent(J.idx.produit || ''), { cache: 'no-store' })
+          .then(function (x) { return x.ok ? x.json() : null; }).then(function (c) { if (c) ctrl[J.d] = c; }).catch(function () {});
+      }));
       var textes = [];
       for (var i = 0; i < fic.length; i++) {
         msg('Lecture du briefing (' + (i + 1) + '/' + fic.length + ')…', 'busy');
@@ -2395,6 +2429,15 @@ const NotamCore = (() => {
       var hhmm = function (d) { return d.toISOString().slice(11, 16); };
       var t = (g.cr.limite ? 'Créneau ' + hhmm(g.cr.debut) + '–' + hhmm(g.cr.fin) + ' UTC (' + hors + ' NOTAM hors créneau masqués) · ' : 'Journée entière · ')
         + 'FIR ' + g.firs.join(', ') + (g.ads.length ? ' · ' + g.ads.length + ' aérodrome' + (g.ads.length > 1 ? 's' : '') : ' · aucun aérodrome choisi (Réglages)');
+      var v = controler(brut, a, fic, ctrl, g.ads, g.cr);
+      if (v.nonLus.length || v.dates.length || v.caches.length) {
+        msg('ATTENTION, contrôle du briefing en échec : '
+          + (v.nonLus.length ? v.nonLus.length + ' NOTAM non lus (' + v.nonLus.slice(0, 12).join(' ') + (v.nonLus.length > 12 ? '…' : '') + ') ' : '')
+          + (v.dates.length ? v.dates.length + ' NOTAM aux dates mal lues (' + v.dates.slice(0, 12).join(' ') + ') ' : '')
+          + (v.caches.length ? v.caches.length + ' NOTAM concernant le vol non affichés (' + v.caches.slice(0, 12).join(' ') + ') ' : '')
+          + '— consulte le PDF SOFIA pour ces NOTAM.', 'err');
+      }
+      t = (v.total && !v.sans ? (v.nonLus.length || v.dates.length || v.caches.length ? '⚠ Contrôle en échec (voir ci-dessous) · ' : '✓ Contrôle : ' + v.total + ' NOTAM SOFIA vérifiés, aucun manquant · ') : 'Contrôle indisponible pour ce briefing · ') + t;
       if (jours.length > 1) t += ' · créneau après minuit : briefing du ' + jours[1].d.split('-').reverse().join('/') + ' ajouté';
       if (manqueSuivant) t += ' · ATTENTION : le créneau passe minuit et le briefing du ' + manqueSuivant + ' n’est pas encore disponible';
       if (sans.length) t += ' · sans NOTAM : ' + sans.join(' ');

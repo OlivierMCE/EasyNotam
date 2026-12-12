@@ -17,6 +17,18 @@ function aerodromes() {
   return Object.keys(JSON.parse(m[1])).filter(k => /^LF[A-Z]{2}$/.test(k)).sort();
 }
 // identifiants des NOTAM d'une réponse SOFIA (à cocher pour le PDF)
+// liste de contrôle d'un PIB (numéro, début, fin, champ A) : l'appli vérifie qu'elle a bien lu chacun de ces NOTAM
+function controleNotam(o, acc = new Map()) {
+  if (Array.isArray(o)) o.forEach(x => controleNotam(x, acc));
+  else if (o && typeof o === 'object') {
+    if ('id' in o && 'nof' in o && 'number' in o) {
+      const n = `${o.nof}-${o.series}${String(o.number).padStart(4, '0')}/${String(o.year).padStart(2, '0')}`;
+      if (!acc.has(n)) acc.set(n, [n, o.startValidity || '', o.endValidity || '', String(o.itemA || '').trim()]);
+    }
+    Object.values(o).forEach(x => controleNotam(x, acc));
+  }
+  return acc;
+}
 function idsNotam(o, acc = new Set()) {
   if (Array.isArray(o)) o.forEach(x => idsNotam(x, acc));
   else if (o && typeof o === 'object') { if ('id' in o && 'nof' in o && 'number' in o) acc.add(String(o.id)); Object.values(o).forEach(x => idsNotam(x, acc)); }
@@ -77,6 +89,7 @@ function idsNotam(o, acc = new Set()) {
           fs.writeFileSync(path.join(tmp, fichier), buf); taille = buf.length;
         }
         console.log(fichier, ':', ids.length, 'NOTAM', taille ? '· ' + Math.round(taille / 1024) + ' ko' : '(aucun, pas de PDF)');
+        if (taille) controle[fichier] = [...controleNotam(json).values()];
         await pause(2500);
         return { nb: ids.length, fichier: taille ? fichier : null };
       } catch (e) {
@@ -87,6 +100,7 @@ function idsNotam(o, acc = new Set()) {
     return null;
   }
 
+  const controle = {};
   const index = { date: jour, produit: maintenant.toISOString(), debut, fin: new Date(Date.parse(debut) + 864e5).toISOString().replace('.000Z', 'Z'),
                   source: 'SOFIA-Briefing (SIA)', fir: {}, lots: [], ad: {}, absents: [] };
 
@@ -118,6 +132,7 @@ function idsNotam(o, acc = new Set()) {
 
   index.fichiers = [...Object.values(index.fir).map(f => f.fichier), ...index.lots.map(l => l.fichier)].filter(Boolean);
   fs.writeFileSync(path.join(tmp, 'index.json'), JSON.stringify(index, null, 1));
+  fs.writeFileSync(path.join(tmp, 'controle.json'), JSON.stringify(controle));
   fs.rmSync(DOSSIER, { recursive: true, force: true });
   fs.renameSync(tmp, DOSSIER);
   // on ne garde que le jour même et le lendemain : les briefings passés sont déjà dans iCloud
