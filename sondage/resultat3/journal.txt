@@ -1,0 +1,6 @@
+fir-LFBB-maintenant HTTP 200 · 405284 octets · 228 NOTAM · nbNotams=114
+fir-LFBB-maintenant PDF préparé : HTTP 200 %PDF-1.4 %���� 1 0 obj <</Type/Font/Subtype/Type1/BaseFont/Helvetica/Encoding/WinAnsiEncoding>> endobj 2 0 obj <</Producer(iText� 5.5.13 �2000-2018 iText Group NV \(AGPL-version\); modified using iTex
+fir-LFBB-maintenant PDF : HTTP 200 application/pdf; name="SFBF_20261212_081902567_FIR_FR.pdf" 42215 octets inline; filename="SFBF_20261212_081902567_FIR_FR.pdf"
+ad-minuit HTTP 200 · 21596 octets · 14 NOTAM · nbNotams=14
+ad-minuit PDF préparé : HTTP 200 %PDF-1.4 %���� 1 0 obj <</Type/Font/Subtype/Type1/BaseFont/Helvetica/Encoding/WinAnsiEncoding>> endobj 2 0 obj <</Producer(iText� 5.5.13 �2000-2018 iText Group NV \(AGPL-version\); modified using iTex
+ad-minuit PDF : HTTP 200 application/pdf; name="SFBF_20261212_081907084_AD_FR.pdf" 4673 octets inline; filename="SFBF_20261212_081907084_AD_FR.pdf"
