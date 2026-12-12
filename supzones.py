@@ -8,7 +8,7 @@ from build_zones import polygones, cercle, rayon_nm
 ICI = os.path.dirname(os.path.abspath(__file__))
 DOSSIER = os.path.join(ICI, 'supaip')
 SORTIE = os.path.join(ICI, 'supzones.js')
-VERSION = 8  # à augmenter quand la lecture est améliorée : tout est relu
+VERSION = 10  # à augmenter quand la lecture est améliorée : tout est relu
 RE_FICHIER = re.compile(r'SUP-AIP-(\d+)-(\d{4})\.pdf$')
 
 # ---------- liens avec l'AIP : positions d'aérodromes, radiales, renvois vers des zones publiées ----------
@@ -179,6 +179,8 @@ def zones_tableau(chemin):
                     lignes[-1]['t'] += ' ' + m['text']
                 else:
                     lignes.append({'top': m['top'], 't': m['text']})
+            # lignes d'organisme / téléphone (sous les limites) : ce ne sont pas des noms de zone
+            lignes = [l for l in lignes if not re.search(r'Soci[ée]t[ée]|\bT[ée]l\b|\+33|ORGANISME|CONTACTER|Avant et pendant|Op[ée]rateur', l['t'], re.I)]
             noms = []
             for l in lignes:
                 if noms and l['top'] - noms[-1]['bas'] < 14 and not re.match(r'^(ZRT|ZDT|TSA|TRA|ZIT|[A-Z]{1,3}\s?\d)', l['t']):
@@ -202,7 +204,7 @@ def zones_tableau(chemin):
                 if m.group('circ'):
                     vider(); polys.append((cercle(vertex(m.group('cc')), rayon_nm(m.group('cr'), m.group('cu'))), [y], g))
                 elif m.group('arc'):
-                    attente = (vertex(m.group('ac')), m.group('dir').lower() == 'horaire')
+                    attente = (vertex(m.group('ac')), (m.group('dir').lower() == 'horaire') if m.group('dir') else None)
                 else:
                     if grp is not None and g != grp:
                         vider(); attente = None
@@ -349,7 +351,7 @@ def zones_positions(chemin):
                 break
         bande = lignes[j:fin]
         # en-têtes : lignes avant la première ligne contenant un sommet, un cercle ou un arc
-        premiere = next((k for k, l in enumerate(bande) if re.search(r"°|cercle|arc\s+(?:anti-)?horaire", l, re.I)), len(bande))
+        premiere = next((k for k, l in enumerate(bande) if re.search(r"°|cercle|arc\s+(?:(?:anti-)?horaire|de\s+[\d.,]+\s*(?:NM|km|m)\b)", l, re.I)), len(bande))
         ancres = []
         for l in bande[:premiere]:
             if re.search(r'LIMITES', l, re.I):
