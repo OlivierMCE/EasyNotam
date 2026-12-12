@@ -52,30 +52,99 @@
   /* ---------- Panneau ---------- */
   const css = document.createElement('style');
   css.textContent = `
-  #reglages{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-start;justify-content:center;background:rgba(0,0,0,.35);
-    padding:calc(env(safe-area-inset-top) + 56px) 12px 24px;overflow:auto;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+  #reglages{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:24px 16px;
+    background:rgba(10,15,26,.38);-webkit-backdrop-filter:blur(8px) saturate(140%);backdrop-filter:blur(8px) saturate(140%);animation:rgVoile .3s ease both}
   #reglages[hidden]{display:none}
-  #reglages .feuille{width:100%;max-width:560px;background:var(--card);color:var(--ink);border-radius:20px;box-shadow:0 20px 60px rgba(0,0,0,.3);padding:18px 18px 8px}
-  #reglages h2{margin:0 0 4px;font-size:22px}
-  #reglages h3{margin:18px 0 8px;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--sub)}
+  #reglages.sortie{animation:rgVoileOut .22s ease both}
+  #reglages .feuille{--r:22px;position:relative;width:100%;max-width:580px;max-height:min(860px,calc(100dvh - 48px));display:flex;flex-direction:column;
+    background:var(--bg);color:var(--ink);border-radius:var(--r);overflow:hidden;
+    box-shadow:0 0 0 1px var(--sep),0 30px 80px -20px rgba(10,15,26,.45),0 12px 30px -12px rgba(10,15,26,.25);animation:rgIn .42s var(--ease2,cubic-bezier(.22,1,.36,1)) both}
+  #reglages.sortie .feuille{animation:rgOut .22s ease both}
+  @keyframes rgVoile{from{opacity:0}}@keyframes rgVoileOut{to{opacity:0}}
+  @keyframes rgIn{from{opacity:0;transform:translateY(16px) scale(.98)}}@keyframes rgOut{to{opacity:0;transform:translateY(10px) scale(.985)}}
+  @media (max-width:600px){
+    #reglages{align-items:flex-end;padding:0}
+    #reglages .feuille{max-width:none;max-height:calc(100dvh - env(safe-area-inset-top) - 18px);border-radius:var(--r) var(--r) 0 0}
+    @keyframes rgIn{from{transform:translateY(100%)}}@keyframes rgOut{to{transform:translateY(100%)}}
+    #reglages .feuille::before{content:"";position:absolute;top:7px;left:50%;width:38px;height:5px;margin-left:-19px;border-radius:3px;background:var(--sep);z-index:2}
+  }
+  #reglages *{box-sizing:border-box}
+  #reglages .tete{display:flex;align-items:flex-start;gap:12px;padding:22px 22px 14px;border-bottom:1px solid var(--sep);background:var(--bg)}
+  #reglages .tete div{flex:1;min-width:0}
+  #reglages h2{margin:0;font:700 24px/1.1 'Inter Tight',Inter,-apple-system,sans-serif;letter-spacing:-.025em}
+  #reglages .tete p{margin:5px 0 0;font-size:12.5px;line-height:1.45;color:var(--sub)}
+  #reglages .x{flex:none;width:32px;height:32px;border-radius:50%;border:0;display:grid;place-items:center;background:var(--fill);color:var(--sub);cursor:pointer;transition:background .2s,color .2s}
+  #reglages .x:hover{color:var(--ink)}
+  #reglages .x svg{width:14px;height:14px}
+  #reglages .corps{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:6px 22px 22px}
+  #reglages h3{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:22px 4px 8px;font:600 11px Inter,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--sub)}
+  #reglages .groupe{background:var(--card);border:1px solid var(--sep);border-radius:16px;overflow:hidden}
+  #reglages .groupe>.l{display:flex;align-items:center;gap:12px;padding:12px 14px;min-height:50px}
+  #reglages .groupe>.l+.l{border-top:1px solid var(--sep)}
+  #reglages .l .lib{flex:1;min-width:0;font-size:15px;font-weight:500}
+  #reglages .l .lib small{display:block;margin-top:2px;font-size:12.5px;font-weight:400;color:var(--sub);line-height:1.4}
+  #reglages .aide{margin:8px 4px 0;font-size:12.5px;color:var(--sub);line-height:1.45}
+  #reglages .mono{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace!important;letter-spacing:.02em}
+  /* FIR */
+  #reglages .firs{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+  @media (max-width:460px){#reglages .firs{grid-template-columns:repeat(3,1fr)}#reglages .choix select{flex-basis:100%}#reglages .choix .bouton{flex:1}}
+  #reglages .fir{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:11px 12px;border-radius:14px;border:1px solid var(--sep);
+    background:var(--card);color:var(--ink);cursor:pointer;text-align:left;font:inherit;transition:border-color .2s,background .2s,box-shadow .2s;-webkit-tap-highlight-color:transparent}
+  #reglages .fir b{font:700 14px 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.02em}
+  #reglages .fir small{font-size:12px;color:var(--sub)}
+  #reglages .fir i{position:absolute;top:10px;right:10px;width:16px;height:16px;border-radius:50%;border:1.5px solid var(--sep);transition:all .2s}
+  #reglages .fir[aria-pressed=true]{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 7%,var(--card));box-shadow:0 0 0 1px var(--blue) inset}
+  #reglages .fir[aria-pressed=true] i{border-color:var(--blue);background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2 7 10.6l4.5-5' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat}
+  /* champs */
+  #reglages select,#reglages input[type=text],#reglages input[type=time]{font:inherit;font-size:16px;height:44px;padding:0 12px;border-radius:12px;border:1px solid var(--sep);
+    background:var(--fill);color:var(--ink);min-width:0;outline:0;transition:border-color .2s,box-shadow .2s,background .2s}
+  #reglages select:focus,#reglages input:focus{border-color:var(--blue);background:var(--card);box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 22%,transparent)}
+  #reglages select{flex:1 1 200px;-webkit-appearance:none;appearance:none;padding-right:36px;cursor:pointer;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 4.5 6 7.5l3-3' fill='none' stroke='%238891A0' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 12px center;background-size:12px}
+  #reglages input[type=text]{width:100%;text-transform:uppercase;font-family:'JetBrains Mono',ui-monospace,monospace!important;font-size:15px;letter-spacing:.04em}
+  #reglages input.nom{text-transform:none;font-family:Inter,-apple-system,sans-serif!important;letter-spacing:0;font-size:16px}
+  #reglages input::placeholder{color:var(--sub);opacity:.75;text-transform:none;letter-spacing:0}
+  #reglages .pile{display:grid;gap:10px;padding:14px}
   #reglages .ligne{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-  #reglages .puce{border:0;border-radius:999px;padding:8px 14px;background:var(--fill);color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
-  #reglages .puce[aria-pressed=true]{background:var(--blue);color:#fff;font-weight:600}
-  #reglages select,#reglages input[type=text]{font:inherit;font-size:16px;padding:9px 12px;border-radius:12px;border:1px solid var(--sep);background:var(--fill);color:var(--ink);min-width:0}
-  #reglages select{flex:1 1 200px}
-  #reglages input[type=text]{flex:1 1 220px;text-transform:uppercase}
-  #reglages input.nom{text-transform:none}
-  #reglages .bouton{border:0;border-radius:12px;padding:9px 14px;background:var(--fill);color:var(--blue);font:inherit;font-size:15px;font-weight:600;cursor:pointer}
-  #reglages .bouton.principal{background:var(--blue);color:#fff}
-  #reglages .bouton.danger{color:#ff3b30}
-  #reglages .aide{margin:6px 0 0;font-size:13px;color:var(--sub);line-height:1.4}
-  #reglages .editeur{margin-top:10px;padding:12px;border-radius:14px;background:var(--fill);display:grid;gap:8px}
-  #reglages .editeur input[type=text]{background:var(--card)}
-  #reglages .pied{position:sticky;bottom:0;display:flex;gap:8px;justify-content:flex-end;padding:14px 0 10px;background:var(--card);margin-top:14px;border-top:1px solid var(--sep)}
-  #reglages label.case{display:flex;gap:10px;align-items:center;font-size:15px}
-  #reglages label.case input{width:20px;height:20px}
-  #reglages label.heure{display:flex;gap:6px;align-items:center;font-size:15px}
-  #reglages input[type=time]{font:inherit;font-size:16px;padding:7px 10px;border-radius:12px;border:1px solid var(--sep);background:var(--fill);color:var(--ink)}
+  /* boutons */
+  #reglages .bouton{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:44px;border:1px solid var(--sep);border-radius:12px;padding:0 14px;
+    background:var(--card);color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer;white-space:nowrap;transition:transform .2s var(--ease2),background .2s,opacity .2s}
+  #reglages .bouton:active{transform:scale(.97)}
+  #reglages .bouton svg{width:15px;height:15px}
+  #reglages .bouton.principal{background:var(--ink);color:var(--bg);border-color:transparent}
+  #reglages .bouton.danger{color:#D92D20;margin-left:auto}
+  #reglages .bouton.lien{border:0;background:none;color:var(--blue);padding:0 4px;height:auto}
+  /* aérodromes du modèle */
+  #reglages .codes{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 14px}
+  #reglages .codes span{font:600 12px 'JetBrains Mono',ui-monospace,monospace;padding:4px 8px;border-radius:7px;background:var(--fill);color:var(--ink);letter-spacing:.03em}
+  #reglages .editeur{border-top:1px solid var(--sep);background:color-mix(in srgb,var(--fill) 55%,var(--card))}
+  #reglages .editeur .titre{font:600 13px Inter,sans-serif;color:var(--ink)}
+  /* état de synchro */
+  #reglages .sync{display:inline-flex;align-items:center;gap:6px;font:500 11px Inter,sans-serif;letter-spacing:0;text-transform:none;color:var(--sub)}
+  #reglages .sync i{width:7px;height:7px;border-radius:50%;background:#D98200}
+  #reglages .sync.ok i{background:#12B76A}#reglages .sync.erreur i{background:#D92D20}
+  /* segment Aujourd'hui / Demain */
+  #reglages .seg{display:grid;grid-template-columns:1fr 1fr;padding:3px;border-radius:12px;background:var(--fill);flex:1 1 220px}
+  #reglages .seg button{height:36px;border:0;border-radius:9px;background:none;color:var(--sub);font:500 14px Inter,sans-serif;cursor:pointer;transition:background .25s,color .25s,box-shadow .25s}
+  #reglages .seg button[aria-pressed=true]{background:var(--card);color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(11,18,32,.14),0 0 0 .5px rgba(11,18,32,.06)}
+  #reglages .heures{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  #reglages label.heure{display:flex;flex-direction:column;gap:6px;font:600 11px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--sub)}
+  #reglages label.heure input{width:100%;font-family:'JetBrains Mono',ui-monospace,monospace!important;font-size:16px}
+  #reglages .utc{font:600 10px 'JetBrains Mono',monospace;letter-spacing:.06em;padding:3px 6px;border-radius:6px;background:var(--fill);color:var(--sub)}
+  /* interrupteur */
+  #reglages .inter{position:relative;flex:none;width:51px;height:31px}
+  #reglages .inter input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer;z-index:1}
+  #reglages .inter span{position:absolute;inset:0;border-radius:999px;background:var(--pill,var(--fill));transition:background .25s}
+  #reglages .inter span::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.18),0 0 0 .5px rgba(0,0,0,.04);transition:transform .3s var(--ease2,ease)}
+  #reglages .inter input:checked+span{background:#12B76A}
+  #reglages .inter input:checked+span::after{transform:translateX(20px)}
+  #reglages .inter input:focus-visible+span{box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 30%,transparent)}
+  /* pied */
+  #reglages .pied{display:flex;gap:10px;justify-content:flex-end;padding:14px 22px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--sep);background:var(--bg)}
+  #reglages .pied .bouton{height:44px;padding:0 20px;font-size:15px}
+  @media (max-width:600px){#reglages .pied .bouton{flex:1}}
+  @media (prefers-reduced-motion: reduce){#reglages,#reglages .feuille{animation:none!important}}
   `;
   document.head.appendChild(css);
 
@@ -90,64 +159,96 @@
 
   function dessiner() {
     const m = modeles.find(x => x.id === reg.modele);
-    const etatSync = sync === 'ok' ? 'Modèles synchronisés avec ton compte.'
+    const etatSync = sync === 'ok' ? 'Synchronisé'
+      : sync === 'erreur' ? 'Synchro impossible'
+      : 'Sur cet appareil';
+    const titreSync = sync === 'ok' ? 'Modèles synchronisés avec ton compte.'
       : sync === 'erreur' ? 'Modèles gardés sur cet appareil : la synchronisation avec le compte a échoué.'
       : 'Modèles gardés sur cet appareil (synchronisés dès que tu es connecté).';
     const cr = reg.creneau;
+    const corps = $('rg-corps'), defil = corps ? corps.scrollTop : 0;
+    const ico = {
+      x: '<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 3l8 8M11 3l-8 8"/></svg>',
+      plus: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 3v10M3 8h10"/></svg>',
+      crayon: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 2.5l3 3L6 13H3v-3z"/></svg>'
+    };
     $('rg-feuille').innerHTML = `
-      <h2 id="rg-titre">Réglages</h2>
-      <p class="aide">Briefings téléchargés sur SOFIA-Briefing : le jour même tôt le matin, le lendemain vers 16 h. Seul SOFIA-Briefing fait foi.</p>
+      <div class="tete">
+        <div>
+          <h2 id="rg-titre">Réglages</h2>
+          <p>Briefings téléchargés sur SOFIA-Briefing : le jour même tôt le matin, le lendemain vers 16 h. Seul SOFIA-Briefing fait foi.</p>
+        </div>
+        <button type="button" class="x" id="rg-x" aria-label="Fermer">${ico.x}</button>
+      </div>
+      <div class="corps" id="rg-corps">
 
       <h3>FIR à afficher</h3>
-      <div class="ligne" id="rg-firs">${Object.entries(FIRS).map(([c, n]) =>
-        `<button type="button" class="puce" data-fir="${c}" aria-pressed="${reg.firs.includes(c)}">${c} <small>${n}</small></button>`).join('')}</div>
+      <div class="firs" id="rg-firs">${Object.entries(FIRS).map(([c, n]) =>
+        `<button type="button" class="fir" data-fir="${c}" aria-pressed="${reg.firs.includes(c)}"><b>${c}</b><small>${n}</small><i aria-hidden="true"></i></button>`).join('')}</div>
 
-      <h3>Modèle d'aérodromes</h3>
-      <div class="ligne">
-        <select id="rg-modele" aria-label="Modèle d'aérodromes">
-          <option value="">Aucun modèle</option>
-          ${modeles.map(x => `<option value="${esc(x.id)}"${x.id === reg.modele ? ' selected' : ''}>${esc(x.nom)} (${x.ad.length})</option>`).join('')}
-        </select>
-        <button type="button" class="bouton" id="rg-nouveau">Nouveau</button>
-        ${m ? '<button type="button" class="bouton" id="rg-modifier">Modifier</button>' : ''}
-      </div>
-      ${m && !edition ? `<p class="aide">${esc(m.ad.join(' '))}</p>` : ''}
-      ${edition ? `
-      <div class="editeur">
-        <input type="text" class="nom" id="rg-nom" placeholder="Nom du modèle (ex. Navigation Sud-Ouest)" value="${esc(edition.nom)}" aria-label="Nom du modèle">
-        <input type="text" id="rg-ads" placeholder="Codes OACI (ex. LFBH LFBL LFBI)" value="${esc(edition.ad.join(' '))}" aria-label="Aérodromes du modèle" autocapitalize="characters" spellcheck="false">
-        <div class="ligne">
-          <button type="button" class="bouton principal" id="rg-enreg">Enregistrer le modèle</button>
-          <button type="button" class="bouton" id="rg-annuler">Annuler</button>
-          ${modeles.some(x => x.id === edition.id) ? '<button type="button" class="bouton danger" id="rg-suppr">Supprimer</button>' : ''}
+      <h3>Modèle d'aérodromes <span class="sync ${sync}" title="${titreSync}"><i></i>${etatSync}</span></h3>
+      <div class="groupe">
+        <div class="pile">
+          <div class="ligne choix">
+            <select id="rg-modele" aria-label="Modèle d'aérodromes">
+              <option value="">Aucun modèle</option>
+              ${modeles.map(x => `<option value="${esc(x.id)}"${x.id === reg.modele ? ' selected' : ''}>${esc(x.nom)} (${x.ad.length})</option>`).join('')}
+            </select>
+            ${m ? `<button type="button" class="bouton" id="rg-modifier">${ico.crayon}Modifier</button>` : ''}
+            <button type="button" class="bouton" id="rg-nouveau">${ico.plus}Nouveau</button>
+          </div>
         </div>
-      </div>` : ''}
-      <p class="aide">${etatSync}</p>
+        ${m && !edition ? `<div class="codes">${m.ad.map(c => `<span>${esc(c)}</span>`).join('')}</div>` : ''}
+        ${edition ? `
+        <div class="editeur pile">
+          <div class="titre">${modeles.some(x => x.id === edition.id) ? 'Modifier le modèle' : 'Nouveau modèle'}</div>
+          <input type="text" class="nom" id="rg-nom" placeholder="Nom du modèle (ex. Navigation Sud-Ouest)" value="${esc(edition.nom)}" aria-label="Nom du modèle">
+          <input type="text" id="rg-ads" placeholder="Codes OACI (ex. LFBH LFBL LFBI)" value="${esc(edition.ad.join(' '))}" aria-label="Aérodromes du modèle" autocapitalize="characters" spellcheck="false">
+          <div class="ligne">
+            <button type="button" class="bouton principal" id="rg-enreg">Enregistrer</button>
+            <button type="button" class="bouton" id="rg-annuler">Annuler</button>
+            ${modeles.some(x => x.id === edition.id) ? '<button type="button" class="bouton danger" id="rg-suppr">Supprimer</button>' : ''}
+          </div>
+        </div>` : ''}
+      </div>
 
       <h3>Aérodromes ajoutés</h3>
-      <div class="ligne"><input type="text" id="rg-ajouts" placeholder="En plus du modèle (ex. LFCY LFDN)" value="${esc(reg.ajouts.join(' '))}" autocapitalize="characters" spellcheck="false" aria-label="Aérodromes ajoutés"></div>
+      <input type="text" id="rg-ajouts" placeholder="En plus du modèle (ex. LFCY LFDN)" value="${esc(reg.ajouts.join(' '))}" autocapitalize="characters" spellcheck="false" aria-label="Aérodromes ajoutés">
 
-      <h3>Créneau de vol</h3>
-      <div class="ligne" id="rg-cjour">
-        <button type="button" class="puce" data-j="0" aria-pressed="${!cr.jour}">Aujourd'hui</button>
-        <button type="button" class="puce" data-j="1" aria-pressed="${!!cr.jour}">Demain</button>
+      <h3>Créneau de vol <span class="utc">UTC</span></h3>
+      <div class="groupe">
+        <div class="pile">
+          <div class="seg" id="rg-cjour" role="group" aria-label="Jour du vol">
+            <button type="button" data-j="0" aria-pressed="${!cr.jour}">Aujourd'hui</button>
+            <button type="button" data-j="1" aria-pressed="${!!cr.jour}">Demain</button>
+          </div>
+          <div class="heures">
+            <label class="heure">Décollage <input type="time" id="rg-debut" value="${esc(cr.debut)}"></label>
+            <label class="heure">Atterrissage <input type="time" id="rg-fin" value="${esc(cr.fin)}"></label>
+          </div>
+          <div class="ligne" style="justify-content:space-between">
+            <span class="aide" style="margin:0">Sans heures : toute la journée.</span>
+            <button type="button" class="bouton lien" id="rg-cx">Effacer les heures</button>
+          </div>
+        </div>
       </div>
-      <div class="ligne" style="margin-top:8px">
-        <label class="heure">Décollage <input type="time" id="rg-debut" value="${esc(cr.debut)}"></label>
-        <label class="heure">Atterrissage <input type="time" id="rg-fin" value="${esc(cr.fin)}"></label>
-        <span class="aide" style="margin:0">UTC</span>
-        <button type="button" class="bouton" id="rg-cx">Effacer</button>
-      </div>
-      <p class="aide">Seuls les NOTAM actifs pendant le créneau (dates de début et de fin) et les périodes de TAF qui le recouvrent sont affichés. Sans heures : toute la journée. Le briefing du lendemain est prêt vers 16 h.</p>
+      <p class="aide">Seuls les NOTAM actifs pendant le créneau (dates de début et de fin) et les périodes de TAF qui le recouvrent sont affichés. Le briefing du lendemain est prêt vers 16 h.</p>
 
       <h3>Météo</h3>
-      <label class="case"><input type="checkbox" id="rg-meteo"${reg.meteo ? ' checked' : ''}> Afficher la météo des aérodromes du modèle</label>
-      <p class="aide">Sinon, la météo garde les aérodromes saisis à la main dans sa page.</p>
+      <div class="groupe">
+        <label class="l" for="rg-meteo">
+          <span class="lib">Météo des aérodromes du modèle<small>Sinon, la météo garde les aérodromes saisis à la main dans sa page.</small></span>
+          <span class="inter"><input type="checkbox" role="switch" id="rg-meteo"${reg.meteo ? ' checked' : ''}><span></span></span>
+        </label>
+      </div>
+      </div>
 
       <div class="pied">
         <button type="button" class="bouton" id="rg-fermer">Fermer</button>
         <button type="button" class="bouton principal" id="rg-ok">Appliquer</button>
       </div>`;
+    if (defil) $('rg-corps').scrollTop = defil;
+    $('rg-x').onclick = fermer;
 
     $('rg-firs').onclick = e => {
       const b = e.target.closest('[data-fir]'); if (!b) return;
@@ -233,10 +334,15 @@
   async function ouvrir() {
     reg = Object.assign(reg, lire('eb_reglages', {})); modeles = lire('eb_modeles', modeles);
     reg.creneau = Object.assign({}, CRENEAU, reg.creneau);
-    edition = null; boite.hidden = false; dessiner();
+    edition = null; boite.classList.remove('sortie'); boite.hidden = false; dessiner();
     document.documentElement.style.overflow = 'hidden';
   }
-  function fermer() { boite.hidden = true; document.documentElement.style.overflow = ''; $('reglages-btn') && $('reglages-btn').focus(); }
+  function fermer() {
+    if (boite.hidden || boite.classList.contains('sortie')) return;
+    const fin = () => { if (!boite.classList.contains('sortie')) return; boite.classList.remove('sortie'); boite.hidden = true; };
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) fin(); else { boite.classList.add('sortie'); setTimeout(fin, 210); }
+    document.documentElement.style.overflow = ''; $('reglages-btn') && $('reglages-btn').focus();
+  }
 
   const btn = $('reglages-btn');
   if (btn) btn.addEventListener('click', ouvrir);
