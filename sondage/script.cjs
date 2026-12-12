@@ -1,54 +1,46 @@
-// Essai : relève comment SOFIA-Briefing produit un PIB (pages, scripts, opérations AJAX). Aucune donnée personnelle.
+// Essai n°2 : demande un PIB FIR (LFBB) et un PIB aérodromes (LFBH, LFBL) sur SOFIA, sans compte, et garde JSON + PDF.
 const { chromium } = require('playwright');
-const fs = require('fs'), path = require('path');
-const OUT = 'sondage/resultat', B = 'https://sofia-briefing.aviation-civile.gouv.fr';
-fs.mkdirSync(OUT + '/js', { recursive: true });
+const fs = require('fs');
+const OUT = 'sondage/resultat2', B = 'https://sofia-briefing.aviation-civile.gouv.fr';
+fs.mkdirSync(OUT, { recursive: true });
 const log = []; const L = (...a) => { const s = a.join(' '); console.log(s); log.push(s); };
+const ids = (o, acc = []) => { if (Array.isArray(o)) o.forEach(x => ids(x, acc)); else if (o && typeof o === 'object') { if ('id' in o && 'nof' in o && 'number' in o) acc.push(o.id); Object.values(o).forEach(x => ids(x, acc)); } return acc; };
 (async () => {
   const browser = await chromium.launch();
   const ctx = await browser.newContext({ locale: 'fr-FR', timezoneId: 'Europe/Paris', viewport: { width: 1366, height: 900 },
     userAgent: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36' });
-  const reqs = [];
-  ctx.on('request', r => { if (r.resourceType() === 'xhr' || r.resourceType() === 'fetch' || r.method() === 'POST') reqs.push(r.method() + ' ' + r.url() + ' ' + (r.postData() || '').slice(0, 500)); });
-  const scripts = new Set(), links = new Set();
   const page = await ctx.newPage();
-  for (const p of ['/sofia/pages/homepage.html', '/sofia/pages/prepavol.html']) {
+  await page.goto(B + '/sofia/pages/homepage.html', { waitUntil: 'networkidle', timeout: 60000 });
+  await page.goto(B + '/sofia/pages/prepavol.html', { waitUntil: 'networkidle', timeout: 60000 });
+  const post = (url, data) => page.evaluate(([url, data]) => new Promise(res => $.ajax({ type: 'POST', url, data, dataType: 'text',
+      success: (t, s, x) => res({ status: x.status, text: t }), error: x => res({ status: x.status, text: x.responseText || '' }) })), [url, data]);
+  const now = new Date(), minuit = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate())).toISOString().replace('.000Z', 'Z');
+  const maintenant = new Date(Math.ceil(now / 3e5) * 3e5).toISOString().replace('.000Z', 'Z');
+  const cas = [
+    { nom: 'fir-LFBB-minuit', op: 'postAreaPibRequest', pdf: 'AreaPibPdf', from: minuit, d: { duration: '2400', traffic: 'VI', fl_lower: '000', fl_upper: '999', fir: ['LFBB'] }, p: { fir: ['LFBB'], fl_lower: '000', fl_upper: '999', title: 'prepa_NOTAMFIR' } },
+    { nom: 'fir-LFBB-maintenant', op: 'postAreaPibRequest', pdf: 'AreaPibPdf', from: maintenant, d: { duration: '2400', traffic: 'VI', fl_lower: '000', fl_upper: '999', fir: ['LFBB'] }, p: { fir: ['LFBB'], fl_lower: '000', fl_upper: '999', title: 'prepa_NOTAMFIR' } },
+    { nom: 'fir-5-minuit', op: 'postAreaPibRequest', from: minuit, d: { duration: '2400', traffic: 'VI', fl_lower: '000', fl_upper: '999', fir: ['LFBB', 'LFEE', 'LFFF', 'LFMM', 'LFRR'] } },
+    { nom: 'ad-minuit', op: 'postAeroPibRequest', pdf: 'AeroPibPdf', from: minuit, d: { duration: '2400', traffic: 'VI', aero: ['LFBH', 'LFBL'] }, p: { aerodromes: ['LFBH', 'LFBL'], title: 'prepa_notamaero' } },
+  ];
+  for (const c of cas) {
+    const uuid = await page.evaluate(() => generateUUID());
     try {
-      await page.goto(B + p, { waitUntil: 'networkidle', timeout: 60000 });
-      await page.waitForTimeout(3000);
-      const nom = path.basename(p, '.html');
-      fs.writeFileSync(`${OUT}/${nom}.html`, await page.content());
-      fs.writeFileSync(`${OUT}/${nom}.txt`, await page.evaluate(() => document.body.innerText));
-      await page.screenshot({ path: `${OUT}/${nom}.png`, fullPage: true });
-      (await page.evaluate(() => [...document.scripts].map(s => s.src).filter(Boolean))).forEach(s => scripts.add(s));
-      (await page.evaluate(() => [...document.querySelectorAll('a[href]')].map(a => a.href + ' | ' + (a.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 60)))).forEach(s => links.add(s));
-      L('page', p, 'OK');
-    } catch (e) { L('page', p, 'ERREUR', e.message); }
+      const r = await post('/sofia', Object.assign({ ':operation': c.op, valid_from: c.from, uuid, isFromSofia: 'true' }, c.d));
+      fs.writeFileSync(`${OUT}/${c.nom}.json`, r.text);
+      let msg = null; try { msg = JSON.parse(JSON.parse(r.text)['status.message']); } catch (e) {}
+      const liste = msg ? ids(msg) : [];
+      L(c.nom, 'HTTP', r.status, '·', r.text.length, 'octets ·', liste.length, 'NOTAM', msg ? '· nbNotams=' + msg.nbNotams : '· réponse : ' + r.text.slice(0, 300).replace(/\s+/g, ' '));
+      if (!c.pdf || !liste.length) continue;
+      const p = Object.assign({ ':operation': c.pdf, selected: liste, duration: c.d.duration, validFrom: c.from, uuid, isFromSofia: 'true' }, c.p);
+      const r2 = await post('/content/sofia/' + c.pdf, p);
+      L(c.nom, 'PDF préparé : HTTP', r2.status, r2.text.slice(0, 200).replace(/\s+/g, ' '));
+      const g = await ctx.request.get(`${B}/content/sofia/${c.pdf}?${new URLSearchParams({ ':operation': c.pdf, uuid, isFromSofia: 'true' })}`, { timeout: 90000 });
+      const buf = await g.body();
+      L(c.nom, 'PDF : HTTP', g.status(), g.headers()['content-type'], buf.length, 'octets', g.headers()['content-disposition'] || '');
+      fs.writeFileSync(`${OUT}/${c.nom}.pdf`, buf);
+    } catch (e) { L(c.nom, 'ERREUR', e.message); }
+    await page.waitForTimeout(3000);
   }
-  try {
-    const champs = await page.evaluate(() => [...document.querySelectorAll('input,select,button,textarea')].map(e => [e.tagName, e.type || '', e.id || '', e.name || '', (e.value || '').slice(0, 40), (e.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 60), e.offsetParent ? 'visible' : 'cache'].join(' | ')));
-    fs.writeFileSync(`${OUT}/prepavol-champs.txt`, champs.join('\n'));
-  } catch (e) { L('champs ERREUR', e.message); }
-  const ops = new Set();
-  for (const s of scripts) {
-    if (!s.startsWith(B)) continue;
-    try {
-      const r = await ctx.request.get(s, { timeout: 30000 }); const t = await r.text();
-      const f = s.replace(B, '').replace(/[^A-Za-z0-9._-]+/g, '_').slice(-120);
-      fs.writeFileSync(`${OUT}/js/${f}`, t);
-      for (const m of t.matchAll(/["']:operation["']\s*[:,]\s*["']([A-Za-z0-9_]+)["']/g)) ops.add(m[1]);
-      for (const m of t.matchAll(/operation["']?\s*[:=]\s*["']([A-Za-z0-9_]+)["']/g)) ops.add(m[1]);
-    } catch (e) { L('script', s, 'ERREUR', e.message); }
-  }
-  for (const g of ['/content/sofia/datas/admin/medias/FAQ/Type PIB FRA/Réaliser un PIB FIR.pdf',
-                   '/content/sofia/datas/admin/medias/FAQ/Comment réaliser un dossier de vol/Comment réaliser un dossier de vol FRA/Comment réaliser un dossier de vol.pdf',
-                   '/content/sofia/datas/admin/medias/FAQ/Type PIB FRA/Comment créer et utiliser un modèle de vol.pdf']) {
-    try { const r = await ctx.request.get(B + encodeURI(g), { timeout: 60000 }); L('guide', path.basename(g), r.status());
-      if (r.ok()) fs.writeFileSync(`${OUT}/${path.basename(g).replace(/\s+/g, '_')}`, await r.body()); } catch (e) { L('guide ERREUR', e.message); }
-  }
-  fs.writeFileSync(`${OUT}/operations.txt`, [...ops].sort().join('\n'));
-  fs.writeFileSync(`${OUT}/requetes.txt`, reqs.join('\n'));
-  fs.writeFileSync(`${OUT}/liens.txt`, [...links].join('\n'));
   fs.writeFileSync(`${OUT}/journal.txt`, log.join('\n'));
   await browser.close();
 })();

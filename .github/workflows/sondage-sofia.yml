@@ -27,6 +27,6 @@ jobs:
         run: |
           git config user.name "sondage-sofia"
           git config user.email "sondage-sofia@users.noreply.github.com"
-          git add -A sondage/resultat
+          git add -A sondage/resultat sondage/resultat2
           git commit -q -m "Résultat du sondage SOFIA" || exit 0
           git push origin HEAD:essai/sondage-pib-sofia
