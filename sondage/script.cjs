@@ -1,7 +1,7 @@
 // Essai n°2 : demande un PIB FIR (LFBB) et un PIB aérodromes (LFBH, LFBL) sur SOFIA, sans compte, et garde JSON + PDF.
 const { chromium } = require('playwright');
 const fs = require('fs');
-const OUT = 'sondage/resultat2', B = 'https://sofia-briefing.aviation-civile.gouv.fr';
+const OUT = 'sondage/resultat3', B = 'https://sofia-briefing.aviation-civile.gouv.fr';
 fs.mkdirSync(OUT, { recursive: true });
 const log = []; const L = (...a) => { const s = a.join(' '); console.log(s); log.push(s); };
 const ids = (o, acc = []) => { if (Array.isArray(o)) o.forEach(x => ids(x, acc)); else if (o && typeof o === 'object') { if ('id' in o && 'nof' in o && 'number' in o) acc.push(o.id); Object.values(o).forEach(x => ids(x, acc)); } return acc; };
@@ -17,17 +17,15 @@ const ids = (o, acc = []) => { if (Array.isArray(o)) o.forEach(x => ids(x, acc))
   const now = new Date(), minuit = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate())).toISOString().replace('.000Z', 'Z');
   const maintenant = new Date(Math.ceil(now / 3e5) * 3e5).toISOString().replace('.000Z', 'Z');
   const cas = [
-    { nom: 'fir-LFBB-minuit', op: 'postAreaPibRequest', pdf: 'AreaPibPdf', from: minuit, d: { duration: '2400', traffic: 'VI', fl_lower: '000', fl_upper: '999', fir: ['LFBB'] }, p: { fir: ['LFBB'], fl_lower: '000', fl_upper: '999', title: 'prepa_NOTAMFIR' } },
     { nom: 'fir-LFBB-maintenant', op: 'postAreaPibRequest', pdf: 'AreaPibPdf', from: maintenant, d: { duration: '2400', traffic: 'VI', fl_lower: '000', fl_upper: '999', fir: ['LFBB'] }, p: { fir: ['LFBB'], fl_lower: '000', fl_upper: '999', title: 'prepa_NOTAMFIR' } },
-    { nom: 'fir-5-minuit', op: 'postAreaPibRequest', from: minuit, d: { duration: '2400', traffic: 'VI', fl_lower: '000', fl_upper: '999', fir: ['LFBB', 'LFEE', 'LFFF', 'LFMM', 'LFRR'] } },
     { nom: 'ad-minuit', op: 'postAeroPibRequest', pdf: 'AeroPibPdf', from: minuit, d: { duration: '2400', traffic: 'VI', aero: ['LFBH', 'LFBL'] }, p: { aerodromes: ['LFBH', 'LFBL'], title: 'prepa_notamaero' } },
   ];
   for (const c of cas) {
     const uuid = await page.evaluate(() => generateUUID());
     try {
       const r = await post('/sofia', Object.assign({ ':operation': c.op, valid_from: c.from, uuid, isFromSofia: 'true' }, c.d));
-      fs.writeFileSync(`${OUT}/${c.nom}.json`, r.text);
-      let msg = null; try { msg = JSON.parse(JSON.parse(r.text)['status.message']); } catch (e) {}
+      
+      let msg = null; try { const m = /<div id="Message">([\s\S]*?)<\/div>/.exec(r.text); msg = JSON.parse(await page.evaluate(h => { const t = document.createElement('textarea'); t.innerHTML = h; return t.value; }, m[1])); } catch (e) { L('lecture JSON', e.message); }
       const liste = msg ? ids(msg) : [];
       L(c.nom, 'HTTP', r.status, '·', r.text.length, 'octets ·', liste.length, 'NOTAM', msg ? '· nbNotams=' + msg.nbNotams : '· réponse : ' + r.text.slice(0, 300).replace(/\s+/g, ' '));
       if (!c.pdf || !liste.length) continue;
