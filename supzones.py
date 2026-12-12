@@ -8,7 +8,7 @@ from build_zones import polygones, cercle, rayon_nm
 ICI = os.path.dirname(os.path.abspath(__file__))
 DOSSIER = os.path.join(ICI, 'supaip')
 SORTIE = os.path.join(ICI, 'supzones.js')
-VERSION = 11  # à augmenter quand la lecture est améliorée : tout est relu
+VERSION = 12  # à augmenter quand la lecture est améliorée : tout est relu
 RE_FICHIER = re.compile(r'SUP-AIP-(\d+)-(\d{4})\.pdf$')
 
 # ---------- liens avec l'AIP : positions d'aérodromes, radiales, renvois vers des zones publiées ----------
@@ -236,6 +236,21 @@ def _sig(p):
     return (c[0], c[1], max(max(a for a, b in p) - min(a for a, b in p), max(b for a, b in p) - min(b for a, b in p)))
 
 
+def _croise(p):
+    """Vrai si le contour se recoupe : signe d'une lecture qui a mélangé deux colonnes de coordonnées."""
+    def cote(a, b, c):
+        return (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
+    seg = [(p[i], p[(i + 1) % len(p)]) for i in range(len(p))]
+    for i in range(len(seg)):
+        for j in range(i + 2, len(seg)):
+            if i == 0 and j == len(seg) - 1:
+                continue
+            (a, b), (c, d) = seg[i], seg[j]
+            if cote(a, b, c) * cote(a, b, d) < 0 and cote(c, d, a) * cote(c, d, b) < 0:
+                return True
+    return False
+
+
 def meilleur(chemin):
     best = []
     cand = []
@@ -267,11 +282,17 @@ def meilleur(chemin):
         if z is best:
             continue
         for o in z:
-            neufs = [p for p in o['p'] if tuple(p[0]) not in sommets and not _proche(p, connus)]
+            # nom qui enchaîne plusieurs zones (« CTR … 1 CTR … 2 ») : lecture qui a mélangé les colonnes
+            if len(best) >= 2 and len(re.findall(r'\b(?:ZRT|ZDT|ZIT|TSA|TRA|CTR|TMA|CTA|SIV|RMZ|TMZ)\b', o['n'])) >= 2:
+                continue
+            neufs = [p for p in o['p'] if tuple(p[0]) not in sommets and not _proche(p, connus) and not _croise(p)]
             if neufs and len(neufs) == len(o['p']):
                 best.append(o)
                 connus += [_sig(p) for p in neufs]
                 sommets |= {tuple(p[0]) for p in neufs}
+    # en-têtes et pieds de page collés au nom (« SUP AIP 045/26 », « Page 2/4 », « Date de publication : … »)
+    for o in best:
+        o['n'] = re.sub(r'^(?:SUP AIP(?: AIRAC)?\s+(?:N°\s*)?\d+/\d+\s*|Page \d+/\d+\s*|Date (?:AIRAC|de publication)\s*:\s*\d{1,2} [A-Z]{3} \d{4}\s*)+', '', o['n'])
     if len(best) == 1 and not best[0]['n'].strip():
         try:
             t = subprocess.run(['pdftotext', '-layout', chemin, '-'], capture_output=True, text=True).stdout
