@@ -1,5 +1,4 @@
 SUP AIP dont les contours sont incomplets (trouvées / annoncées) :
-  053/2026 : 93 / 95
   162/2026 : 1 / 2
   193/2026 : 0 / 1
-Total : 3
+Total : 2

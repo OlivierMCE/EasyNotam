@@ -8,7 +8,7 @@ from build_zones import polygones, cercle, rayon_nm
 ICI = os.path.dirname(os.path.abspath(__file__))
 DOSSIER = os.path.join(ICI, 'supaip')
 SORTIE = os.path.join(ICI, 'supzones.js')
-VERSION = 13  # à augmenter quand la lecture est améliorée : tout est relu
+VERSION = 14  # à augmenter quand la lecture est améliorée : tout est relu
 RE_FICHIER = re.compile(r'SUP-AIP-(\d+)-(\d{4})\.pdf$')
 
 # ---------- liens avec l'AIP : positions d'aérodromes, radiales, renvois vers des zones publiées ----------
@@ -172,7 +172,7 @@ def zones_tableau(chemin):
                     if o <= pos: y = top
                 return y
             # noms : mots à gauche de la colonne des coordonnées
-            gauche = sorted([m for m in mots if m['x1'] < x0 + 3 and m['top'] > cm[0]['top'] - 40 and not re.match(r'^(Page|FR|©|SIA|SUP|AIP|Date)', m['text'])], key=lambda m: (round(m['top']), m['x0']))
+            gauche = sorted([m for m in mots if m['x1'] < x0 + 3 and m['top'] > cm[0]['top'] - 40 and not re.match(r'^(Page|FR|©|SIA|SUP|AIP|Date|\d{1,3}/\d{2,4}$)', m['text'])], key=lambda m: (round(m['top']), m['x0']))
             lignes = []
             for m in gauche:
                 if lignes and abs(lignes[-1]['top'] - m['top']) < 3:
@@ -191,32 +191,57 @@ def zones_tableau(chemin):
                 if not noms:
                     return 0
                 return min(range(len(noms)), key=lambda i: abs((noms[i]['haut'] + noms[i]['bas']) / 2 - y))
-            polys, pts, ys, grp, attente = [], [], [], None, None
-            def vider():
-                nonlocal pts, ys, grp
-                if len(pts) >= 4 and abs(pts[0][0] - pts[-1][0]) < 1e-9 and abs(pts[0][1] - pts[-1][1]) < 1e-9:
-                    pts = pts[:-1]
-                if len(pts) >= 3:
-                    polys.append((pts, ys, grp))
-                pts, ys, grp = [], [], None
-            for m in RE_TOKEN.finditer(texte):
-                y = haut(m.start()); g = quel(y)
-                if m.group('circ'):
-                    vider(); polys.append((cercle(vertex(m.group('cc')), rayon_nm(m.group('cr'), m.group('cu'))), [y], g))
-                elif m.group('arc'):
-                    attente = (vertex(m.group('ac')), (m.group('dir').lower() == 'horaire') if m.group('dir') else None)
-                else:
-                    if grp is not None and g != grp:
-                        vider(); attente = None
-                    v = vertex(m.group('v'))
-                    if attente and pts:
-                        pts += arc(pts[-1], v, attente[0], attente[1])
-                    attente = None
-                    pts.append(v); ys.append(y); grp = g
-            vider()
+            def lire(par_fermeture):
+                """par_fermeture : une zone se termine quand on revient à son premier sommet (tableaux où chaque
+                contour est refermé) ; sinon, une zone se termine quand le nom le plus proche change."""
+                polys, pts, ys, grp, attente, ouvert = [], [], [], None, None, False
+                def vider():
+                    nonlocal pts, ys, grp
+                    if len(pts) >= 4 and abs(pts[0][0] - pts[-1][0]) < 1e-9 and abs(pts[0][1] - pts[-1][1]) < 1e-9:
+                        pts = pts[:-1]
+                    if len(pts) >= 3:
+                        polys.append((pts, ys, grp))
+                    pts, ys, grp = [], [], None
+                for m in RE_TOKEN.finditer(texte):
+                    y = haut(m.start()); g = quel(y)
+                    if m.group('circ'):
+                        vider(); polys.append((cercle(vertex(m.group('cc')), rayon_nm(m.group('cr'), m.group('cu'))), [y], g))
+                    elif m.group('arc'):
+                        attente = (vertex(m.group('ac')), (m.group('dir').lower() == 'horaire') if m.group('dir') else None)
+                    else:
+                        if grp is not None and g != grp and not par_fermeture:
+                            if len(pts) == 1 and ouvert:
+                                # 1er sommet d'une zone, juste après la fermeture de la précédente : il reste dans cette zone
+                                grp = g
+                            else:
+                                vider(); attente = None
+                        v = vertex(m.group('v'))
+                        if attente and pts:
+                            pts += arc(pts[-1], v, attente[0], attente[1])
+                        attente = None
+                        ouvert = ouvert and not pts
+                        pts.append(v); ys.append(y); grp = g
+                        # retour au premier sommet : le contour est fermé, le sommet suivant ouvre la zone suivante
+                        if len(pts) >= 4 and abs(pts[0][0] - v[0]) < 1e-9 and abs(pts[0][1] - v[1]) < 1e-9:
+                            vider(); attente = None; ouvert = True
+                reste = len(pts)
+                vider()
+                return polys, reste
+            polys, reste = lire(True)
+            fermes = bool(polys) and reste == 0 and noms and all(len(p) < 200 for p, y, g in polys)
+            if not fermes:
+                polys, reste = lire(False)
+            hl = sorted(m['bottom'] - m['top'] for m in col)[len(col) // 2] if col else 10
             for p, y, g in polys:
-                nom = noms[g]['t'] if noms else ''
-                out.append({'n': nom[:80], 'p': [[[round(a, 4), round(b, 4)] for a, b in p]]})
+                if not noms:
+                    les_noms = ['']
+                elif fermes:
+                    # noms à hauteur du contour (deux noms pour un même contour : « ZRT X » et « ZRT X HIGH »)
+                    les_noms = [n['t'] for n in noms if min(y) - 2 * hl <= (n['haut'] + n['bas']) / 2 <= max(y) + 2 * hl] or [noms[g]['t']]
+                else:
+                    les_noms = [noms[g]['t']]
+                for nom in les_noms:
+                    out.append({'n': nom[:80], 'p': [[[round(a, 4), round(b, 4)] for a, b in p]]})
     return out
 
 
@@ -251,6 +276,20 @@ def _croise(p):
     return False
 
 
+RE_TYPE = re.compile(r'\b(?:ZRT|ZDT|ZIT|TSA|TRA|CTR|TMA|CTA|SIV|RMZ|TMZ)\b')
+
+
+def colle(nom):
+    """Nom qui enchaîne plusieurs zones (« ZRT A ZRT B ») : lecture qui a mélangé les colonnes."""
+    return len(RE_TYPE.findall(re.sub(r'\b(ZRT|ZDT)\s*/\s*(?:ZRT|ZDT)\b', r'\1', nom))) >= 2
+
+
+def propre(z):
+    """Au moins deux zones, chacune avec son propre nom, sans nom collé."""
+    noms = [o['n'].strip() for o in z]
+    return len(z) >= 2 and all(noms) and not any(colle(n) for n in noms) and len(set(noms)) == len(noms)
+
+
 def meilleur(chemin):
     best = []
     cand = []
@@ -275,6 +314,17 @@ def meilleur(chemin):
     for z in cand:
         if score(z) > score(best):
             best = z
+    # lecture par colonnes complète et propre (un nom par zone) : elle passe devant une lecture du texte
+    # qui a trouvé autant de contours mais en mélangeant les colonnes (noms collés, contours en double)
+    pos = cand[0] if cand else []
+    if pos is not best and propre(pos) and any(colle(o['n']) for o in best):
+        distincts = []
+        for o in best:
+            for p in o['p']:
+                if not _proche(p, distincts):
+                    distincts.append(_sig(p))
+        if sum(len(o['p']) for o in pos) >= len(distincts) - 1:
+            best = pos
     # on ajoute les zones trouvées par les autres méthodes et absentes du meilleur résultat
     connus = [_sig(p) for o in best for p in o['p']]
     sommets = {tuple(p[0]) for o in best for p in o['p']}
@@ -290,6 +340,18 @@ def meilleur(chemin):
                 best.append(o)
                 connus += [_sig(p) for p in neufs]
                 sommets |= {tuple(p[0]) for p in neufs}
+    # noms collés (« CTR … TMA … 1 TMA … 2 ») : on reprend le nom de la même zone lue colonne par colonne
+    propres = [o for z in cand if z is not best for o in z if o['n'].strip() and not colle(o['n'])]
+    for o in best:
+        if colle(o['n']):
+            for q in propres:
+                if q['p'] and o['p'] and _proche(o['p'][0], [_sig(q['p'][0])]) and tuple(o['p'][0][0]) == tuple(q['p'][0][0]):
+                    o['n'] = q['n']
+                    break
+    # reste d'une mention « (ERNIP : LFR1P11) » coupée sur deux lignes : « ZRT CHARLIE 1.1 LFR1P11) »
+    for o in best:
+        if o['n'].count(')') > o['n'].count('('):
+            o['n'] = re.sub(r'\s*[^\s()]*\)\s*$', '', o['n'])
     # en-têtes et pieds de page collés au nom (« SUP AIP 045/26 », « Page 2/4 », « Date de publication : … »)
     for o in best:
         o['n'] = re.sub(r'^(?:SUP AIP(?: AIRAC)?\s+(?:N°\s*)?\d+/\d+\s*|Page \d+/\d+\s*|Date (?:AIRAC|de publication)\s*:\s*\d{1,2} [A-Z]{3} \d{4}\s*)+', '', o['n'])
@@ -301,7 +363,14 @@ def meilleur(chemin):
                 best[0]['n'] = m.group(1).strip()
         except Exception:
             pass
-    return best
+    # même zone (nom et géométrie) publiée deux fois dans le SUP : on n'en garde qu'une
+    vus, uniques = set(), []
+    for o in best:
+        cle = (o['n'].strip(), json.dumps(o['p']))
+        if cle not in vus:
+            vus.add(cle)
+            uniques.append(o)
+    return uniques
 
 
 RE_DMS = re.compile(r"(\d{1,3})\s*°\s*(\d{1,2})\s*['’′]\s*(\d{1,2}(?:[.,]\d+)?)?\s*(?:\"|”|″|''|’’|′′)?\s*([NSEWO])\b")
@@ -360,19 +429,23 @@ def zones_positions(chemin):
 
     out = []
     i = 0
+    suite = False
     while i < len(lignes):
-        if not re.search(r'LIMITES LAT[ÉE]RALES ET VERTICALES', lignes[i], re.I):
+        if not suite and not re.search(r'LIMITES LAT[ÉE]RALES ET VERTICALES', lignes[i], re.I):
             i += 1
             continue
+        suite = False
         j = i + 1
         fin = len(lignes)
         for m in range(j, len(lignes)):
             if re.search(r'LIMITES VERTICALES|ORGANISMES|INFORMATION DES USAGERS', lignes[m], re.I):
                 fin = m
                 break
-        bande = lignes[j:fin]
+        # lignes d'en-tête / pied de page (« Page 12/15 », « FR », « © SIA », « SUP AIP 077/26 … Date de publication ») ignorées
+        bande = ['' if re.search(r'Date de publication\s*:|^\s*(?:Page \d+/\d+|FR|©?\s*SIA|©)\s*$', l) else l
+                 for l in lignes[j:fin]]
         # en-têtes : lignes avant la première ligne contenant un sommet, un cercle ou un arc
-        premiere = next((k for k, l in enumerate(bande) if re.search(r"°|cercle|arc\s+(?:(?:anti[\s-]?)?horaire|de\s+[\d.,]+\s*(?:NM|km|m)\b)", l, re.I)), len(bande))
+        premiere = next((k for k, l in enumerate(bande) if re.search(r"°|identiques?\s+à|cercle|arc\s+(?:(?:anti[\s-]?)?horaire|de\s+[\d.,]+\s*(?:NM|km|m)\b)", l, re.I)), len(bande))
         ancres = []
         for l in bande[:premiere]:
             if re.search(r'LIMITES', l, re.I):
@@ -407,6 +480,17 @@ def zones_positions(chemin):
                     nom = re.sub(r'\s+', ' ', ' '.join(noms[c])).strip()[:80]
                     out.append({'n': nom, 'p': [[[round(a, 4), round(b, 4)] for a, b in p] for p in polys]})
         i = fin
+        # deuxième rangée de colonnes sous la première (noms, puis « LIMITES LATÉRALES » répété) :
+        # on saute les limites verticales de la rangée précédente et on relit à partir des noms
+        if i < len(lignes) and re.search(r'LIMITES VERTICALES', lignes[i], re.I):
+            k = i + 1
+            while k < len(lignes) and lignes[k].strip():
+                k += 1
+            while k < len(lignes) and not lignes[k].strip():
+                k += 1
+            if any(len(re.findall(r'LIMITES LAT[ÉE]RALES', l, re.I)) >= 2 for l in lignes[k:k + 15]):
+                i = k - 1
+                suite = True
     return out
 
 
