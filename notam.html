@@ -591,10 +591,25 @@ const NotamCore = (() => {
     });
   }
 
+  /* points d'un arc autour de c, de a à b (horaire : true / false ; null = le plus court) */
+  function arcPts(a, b, c, horaire) {
+    const k = Math.cos(c.lat * Math.PI / 180);
+    const xy = function (p) { return [(p.lon - c.lon) * k * 60, (p.lat - c.lat) * 60]; };
+    const pa = xy(a), pb = xy(b), a0 = Math.atan2(pa[0], pa[1]), a1 = Math.atan2(pb[0], pb[1]);
+    const r = (Math.hypot(pa[0], pa[1]) + Math.hypot(pb[0], pb[1])) / 2, T = 2 * Math.PI, mod = function (x) { return ((x % T) + T) % T; };
+    if (horaire == null) horaire = mod(a1 - a0) <= Math.PI;
+    let bal = horaire ? mod(a1 - a0) : -mod(a0 - a1);
+    if (Math.abs(bal) < 1e-9) bal = horaire ? T : -T;
+    const n = Math.max(2, Math.floor(Math.abs(bal) * 180 / Math.PI / 5)), out = [];
+    for (let i = 1; i < n; i++) { const g = a0 + bal * i / n; out.push([c.lat + r * Math.cos(g) / 60, c.lon + r * Math.sin(g) / (60 * k)]); }
+    return out;
+  }
+
   function geoOf(it) {
     const q = it.q && it.q.pos ? it.q.pos : null;
     const out = { q: q, shapes: [], exact: false };
-    const t = (it.fields.E || '').replace(/\s*\n\s*/g, '');
+    // « AU LIEU DE : » (ancienne version citée par un NOTAM qui modifie un SUP AIP) : ces coordonnées ne sont plus valables
+    const t = (it.fields.E || '').replace(/\s*\n\s*/g, '').replace(/AU\s*LIEU\s*DE\s*:[\s\S]*?(?=-{5,}|MODIFICATION\s*\d|$)/g, ' ');
     const hits = [];
     let m;
     COORD_RE.lastIndex = 0;
@@ -603,11 +618,26 @@ const NotamCore = (() => {
       if (lat == null || lon == null || lat < 30 || lat > 62 || lon < -20 || lon > 30) continue;
       hits.push({ lat: lat, lon: lon, at: m.index, end: m.index + m[0].length });
     }
+    /* sommets à la suite ; « ARC [ANTI-]HORAIRE DE 0.8NM DE RAYON CENTRE SUR <centre>, <fin> » : le centre n'est pas un sommet,
+       l'arc est tracé du sommet précédent jusqu'à <fin> (sens non précisé : le plus court) */
+    const SEP = /^[\s,\-–—]*$/;
+    const ARC = /^[\s,\-–—]*(?:PUIS\s+|THEN\s+)?(?:UN\s+|AN\s+)?ARC\s+(?:DE\s+CERCLE\s+)?(?:(ANTI[\s-]?HORAIRE|HORAIRE|ANTI[\s-]?CLOCKWISE|COUNTER[\s-]?CLOCKWISE|CLOCKWISE)\s+)?(?:DE\s+|OF\s+|RADIUS\s+)?(\d+(?:[.,]\d+)?)\s*(NM|KM|M)\s+(?:DE\s+RAYON\s+|RADIUS\s+)?(?:CENTR[EÉ]E?\s+SUR|CENT(?:RED|ERED)\s+ON)\s*(?:LE\s+POINT\s*)?$/;
     const runs = [];
+    let pend = null, prev = null;
     hits.forEach(function (h) {
-      const last = runs[runs.length - 1];
-      if (last && /^[\s,\-–—]*$/.test(t.slice(last[last.length - 1].end, h.at))) last.push(h); else runs.push([h]);
+      const last = runs[runs.length - 1], gap = prev ? t.slice(prev.end, h.at) : '';
+      const am = last && !pend && ARC.exec(gap);
+      if (am) { pend = { c: h, dir: am[1] ? !/ANTI|COUNTER/.test(am[1]) : null }; prev = h; return; }
+      if (pend && SEP.test(gap)) {
+        const a = last[last.length - 1];
+        arcPts(a, h, pend.c, pend.dir).forEach(function (p) { last.push({ lat: p[0], lon: p[1], arc: true }); });
+        last.push(h);
+      } else if (pend) { runs.push([pend.c]); runs.push([h]); }   // arc mal formé : le centre redevient un point
+      else if (last && SEP.test(gap)) last.push(h);
+      else runs.push([h]);
+      pend = null; prev = h;
     });
+    if (pend) runs.push([pend.c]);
     runs.forEach(function (r) {
       if (r.length >= 3) {
         const p = r.map(function (h) { return [h.lat, h.lon]; });
