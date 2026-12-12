@@ -11,7 +11,11 @@
   const nouvelId = () => 'm' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 
   let modeles = lire('eb_modeles', []);
-  const CRENEAU = { jour: 0, debut: '', fin: '' };
+  const CRENEAU = { jour: 0, debut: '', fin: '', duree: '' };
+  /* créneau : heure de décollage + temps de vol → heure d'atterrissage (fin), qui peut passer minuit */
+  const minutes = h => { const m = /^(\d\d?):(\d\d)$/.exec(h || ''); return m ? +m[1] * 60 + +m[2] : null; };
+  const hhmm = n => String(Math.floor(n / 60) % 24).padStart(2, '0') + ':' + String(n % 60).padStart(2, '0');
+  const dureeDe = cr => { if (cr.duree) return cr.duree; const a = minutes(cr.debut), b = minutes(cr.fin); const n = a != null && b != null ? ((b - a) + 1440) % 1440 : 0; return n ? hhmm(n) : ''; };
   let reg = Object.assign({ firs: Object.keys(FIRS), modele: null, ajouts: [], creneau: Object.assign({}, CRENEAU), meteo: false }, lire('eb_reglages', {}));
   if (!lire('eb_reglages', {}).creneau && localStorage.getItem('deco'))     // ancienne heure de décollage de la page Météo
     reg.creneau = { jour: +(localStorage.getItem('deco_jour') || 0), debut: localStorage.getItem('deco'), fin: localStorage.getItem('deco_fin') || '' };
@@ -129,7 +133,9 @@
   #reglages .seg{display:grid;grid-template-columns:1fr 1fr;padding:3px;border-radius:12px;background:var(--fill);flex:1 1 220px}
   #reglages .seg button{height:36px;border:0;border-radius:9px;background:none;color:var(--sub);font:500 14px Inter,sans-serif;cursor:pointer;transition:background .25s,color .25s,box-shadow .25s}
   #reglages .seg button[aria-pressed=true]{background:var(--card);color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(11,18,32,.14),0 0 0 .5px rgba(11,18,32,.06)}
-  #reglages .heures{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  #reglages .heures{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+  #reglages .heures > label{min-width:0}
+  #reglages .heures input,#reglages .heures select{width:100%;min-width:0;box-sizing:border-box;flex:none;-webkit-appearance:none;appearance:none}
   #reglages label.heure{display:flex;flex-direction:column;gap:6px;font:600 11px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--sub)}
   #reglages label.heure input{width:100%;font-family:'JetBrains Mono',ui-monospace,monospace!important;font-size:16px}
   #reglages .utc{font:600 10px 'JetBrains Mono',monospace;letter-spacing:.06em;padding:3px 6px;border-radius:6px;background:var(--fill);color:var(--sub)}
@@ -227,7 +233,9 @@
           </div>
           <div class="heures">
             <label class="heure">Décollage <input type="time" id="rg-debut" value="${esc(cr.debut)}"></label>
-            <label class="heure">Atterrissage <input type="time" id="rg-fin" value="${esc(cr.fin)}"></label>
+            <label class="heure">Temps de vol <select id="rg-duree" aria-label="Temps de vol">
+              <option value="">—</option>${(() => { const d = dureeDe(cr), md = minutes(d); let o = md && md % 15 ? `<option value="${d}" selected>${Math.floor(md / 60)} h ${String(md % 60).padStart(2, '0')}</option>` : ''; for (let n = 15; n <= 720; n += 15) { const v = hhmm(n); o += `<option value="${v}"${v === d ? ' selected' : ''}>${Math.floor(n / 60)} h ${String(n % 60).padStart(2, '0')}</option>`; } return o; })()}
+            </select></label>
           </div>
           <div class="ligne" style="justify-content:space-between">
             <span class="aide" style="margin:0">Sans heures : toute la journée.</span>
@@ -275,7 +283,7 @@
       const b = e.target.closest('[data-j]'); if (!b) return;
       $('rg-cjour').querySelectorAll('[data-j]').forEach(x => x.setAttribute('aria-pressed', x === b));
     };
-    $('rg-cx').onclick = () => { $('rg-debut').value = ''; $('rg-fin').value = ''; };
+    $('rg-cx').onclick = () => { $('rg-debut').value = ''; $('rg-duree').value = ''; };
     $('rg-fermer').onclick = fermer;
     $('rg-ok').onclick = appliquer;
   }
@@ -302,8 +310,10 @@
     reg.ajouts = codes($('rg-ajouts').value);
     reg.creneau = {
       jour: +(($('rg-cjour').querySelector('[aria-pressed=true]') || {}).dataset || {}).j || 0,
-      debut: $('rg-debut').value || '', fin: $('rg-fin').value || ''
+      debut: $('rg-debut').value || '', duree: $('rg-duree').value || '', fin: ''
     };
+    const a = minutes(reg.creneau.debut), d = minutes(reg.creneau.duree);
+    if (a != null && d) reg.creneau.fin = hhmm((a + d) % 1440);
     reg.meteo = $('rg-meteo').checked;
   }
 
