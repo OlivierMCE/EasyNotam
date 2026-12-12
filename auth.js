@@ -11,7 +11,7 @@ else (async () => {
   const msg = (t, ok) => { const m = $('porte-msg'); m.textContent = t || ''; m.className = ok ? 'ok' : ''; };
   const ouvrir = email => { html.classList.remove('verrou'); $('compte-mail').textContent = email || ''; $('compte').hidden = false;
     try { localStorage.setItem('eb_ok', JSON.stringify({ t: Date.now(), e: email })); } catch (e) {} };
-  const fermer = t => { html.classList.add('verrou'); $('compte').hidden = true; msg(t); try { localStorage.removeItem('eb_ok'); } catch (e) {} };
+  const fermer = t => { window.EB_COMPTE = null; html.classList.add('verrou'); $('compte').hidden = true; msg(t); try { localStorage.removeItem('eb_ok'); } catch (e) {} };
 
   let A, F, auth, db;
   try {
@@ -46,7 +46,13 @@ else (async () => {
 
   async function controle(user) {
     const r = await verifier(user);
-    if (r.ok) { ouvrir(user.email); return true; }
+    if (r.ok) {
+      ouvrir(user.email);
+      // compte prêt : les Réglages (reglages.js) y synchronisent les modèles d'aérodromes de cette personne
+      window.EB_COMPTE = { uid: user.uid, db, F };
+      dispatchEvent(new CustomEvent('eb-compte', { detail: window.EB_COMPTE }));
+      return true;
+    }
     await A.signOut(auth); fermer(r.t); return false;
   }
 
