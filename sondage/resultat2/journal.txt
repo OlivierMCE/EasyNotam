@@ -1,0 +1,4 @@
+fir-LFBB-minuit HTTP 200 · 402472 octets · 0 NOTAM · réponse : <html> <head> <title></title> </head> <body> <h1></h1> <table> <tbody> <tr> <td>Status</td> <td><div id="Status">200</div></td> </tr> <tr> <td>Message</td> <td><div id="Message
+fir-LFBB-maintenant HTTP 200 · 405284 octets · 0 NOTAM · réponse : <html> <head> <title></title> </head> <body> <h1></h1> <table> <tbody> <tr> <td>Status</td> <td><div id="Status">200</div></td> </tr> <tr> <td>Message</td> <td><div id="Message
+fir-5-minuit HTTP 200 · 1783383 octets · 0 NOTAM · réponse : <html> <head> <title></title> </head> <body> <h1></h1> <table> <tbody> <tr> <td>Status</td> <td><div id="Status">200</div></td> </tr> <tr> <td>Message</td> <td><div id="Message
+ad-minuit HTTP 200 · 21595 octets · 0 NOTAM · réponse : <html> <head> <title></title> </head> <body> <h1></h1> <table> <tbody> <tr> <td>Status</td> <td><div id="Status">200</div></td> </tr> <tr> <td>Message</td> <td><div id="Message
