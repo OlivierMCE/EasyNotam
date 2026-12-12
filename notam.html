@@ -537,6 +537,7 @@ const NotamCore = (() => {
     { id: 'radio', label: 'Radiocommunications', tone: 'violet' },
     { id: 'obstacle', label: 'Obstacle', tone: 'brown' },
     { id: 'other', label: 'Autre', tone: 'grey' },
+    { id: 'autres_ad', label: 'Autres aérodromes (en route)', tone: 'slate' },
     { id: 'nonfact', label: 'Non facteurs', tone: 'grey' }
   ];
   /* Marqueurs d'importance des NOTAM d'aérodrome */
@@ -2319,23 +2320,60 @@ const NotamCore = (() => {
     return { firs: firs.length ? firs : FIRS_TOUTES.slice(), cr: creneau(r.creneau), mod: mod, ads: codes((mod ? mod.ad : []).concat(r.ajouts || [])) };
   }
   function codeAd(it) { var m = /^([A-Z]{2}[A-Z0-9]{2})\b/.exec(it.place || ''); return m ? m[1] : (it.locs && it.locs[0]) || ''; }
-  /* garde les NOTAM en route et, côté aérodromes, seulement ceux du modèle et des terrains ajoutés */
-  /* actif pendant le créneau : seulement les dates de début et de fin du NOTAM (pas les horaires détaillés) */
+  /* actif pendant le créneau : seulement les dates de début et de fin du NOTAM (pas les horaires détaillés).
+     Prudence : bornes incluses, fin estimée (EST) ou date illisible = gardé. */
   function actif(it, cr) {
     if (!cr.limite) return true;
-    if (it.start && it.start >= cr.fin) return false;
-    if (!it.perm && it.end && it.end <= cr.debut) return false;
+    if (it.start && it.start > cr.fin) return false;
+    if (!it.perm && !it.est && it.end && it.end < cr.debut) return false;
     return true;
   }
   function filtrerAd(a, ads, cr) {
     var set = {}; ads.forEach(function (c) { set[c] = 1; });
-    /* un NOTAM rangé sous un aérodrome (section aérodromes, ou fichier FIR quand le lieu est un terrain) n'est gardé que pour les terrains choisis */
-    var surAd = function (it) { return it.area === 'ad' || (/^[A-Z]{2}[A-Z0-9]{2}\s+\S/.test(it.place || '') && !/ FIR\b/.test(it.place)); };
-    var results = a.results.filter(function (r) { return (!surAd(r.item) || set[codeAd(r.item)]) && actif(r.item, cr); });
+    var autres = C.CATEGORIES.filter(function (c) { return c.id === 'autres_ad'; })[0];
+    var choisi = function (it) { return set[codeAd(it)] || (it.locs || []).some(function (l) { return set[l]; }); };
+    var titreAd = function (it) { return /^[A-Z]{2}[A-Z0-9]{2}\s+\S/.test(it.place || '') && !/ FIR\b/.test(it.place); };
+    var results = a.results.map(function (r) {
+      var it = r.item;
+      /* section aérodromes des PIB aérodromes : seulement les terrains choisis */
+      if (it.area === 'ad') return choisi(it) ? r : null;
+      /* fichier FIR : tout est gardé ; un NOTAM d'aérodrome d'un autre terrain va dans « Autres aérodromes (en route) » */
+      if (titreAd(it) && !choisi(it) && r.cat.id === 'aerodrome') return Object.assign({}, r, { cat: autres });
+      return r;
+    }).filter(function (r) { return r && actif(r.item, cr); });
+    /* aérodromes dans l'ordre saisi (modèle puis terrains ajoutés) ; le reste garde l'ordre du briefing */
+    var rang = {}; ads.forEach(function (c, i) { if (!(c in rang)) rang[c] = i; });
+    results = results.map(function (r, n) { return { r: r, n: n, k: r.cat.id === 'aerodrome' && (codeAd(r.item) in rang) ? rang[codeAd(r.item)] : (r.cat.id === 'aerodrome' ? 1e6 : 0) }; })
+      .sort(function (x, y) { return x.k - y.k || x.n - y.n; }).map(function (x) { return x.r; });
     var counts = {}, levels = { red: 0, orange: 0, yellow: 0, grey: 0 };
     C.CATEGORIES.forEach(function (c) { counts[c.id] = 0; });
     results.forEach(function (r) { counts[r.cat.id] += 1; if (r.level) levels[r.level] += 1; });
     return Object.assign({}, a, { results: results, items: results.map(function (r) { return r.item; }), counts: counts, levels: levels, total: results.length, dup: 0 });
+  }
+  /* Contrôle : chaque NOTAM annoncé par SOFIA pour les fichiers chargés doit avoir été lu (avec les bonnes dates)
+     et, s'il concerne le vol (FIR choisie, ou terrain choisi, actif pendant le créneau), doit être affiché. */
+  function controler(brut, a, fic, ctrl, ads, cr) {
+    var lus = {}, vus = {}, sel = {}, r = { total: 0, nonLus: [], dates: [], caches: [], sans: 0 };
+    brut.items.forEach(function (it) { lus[(it.origin ? it.origin + '-' : '') + it.id] = it; });
+    a.results.forEach(function (x) { vus[(x.item.origin ? x.item.origin + '-' : '') + x.item.id] = 1; });
+    ads.forEach(function (c) { sel[c] = 1; });
+    fic.forEach(function (f) {
+      var liste = ctrl[f.d] && ctrl[f.d][f.f];
+      if (!liste) { r.sans += 1; return; }
+      var estFir = /^FIR_/.test(f.f);
+      liste.forEach(function (e) {
+        var n = e[0], deb = e[1] ? new Date(e[1]) : null, perm = e[2] === 'PERM', fin = !perm && e[2] ? new Date(e[2]) : null;
+        r.total += 1;
+        var it = lus[n];
+        if (!it) { r.nonLus.push(n); return; }
+        var okDeb = !deb || (it.start && +it.start === +deb), okFin = perm ? it.perm : (!fin || it.est || (it.end && +it.end === +fin));
+        if (!okDeb || !okFin) r.dates.push(n);
+        var concerne = estFir || String(e[3] || '').split(/\s+/).some(function (c) { return sel[c]; });
+        var actifCr = !cr.limite || (!(deb && deb > cr.fin) && !(fin && fin < cr.debut));
+        if (concerne && actifCr && !vus[n]) r.caches.push(n);
+      });
+    });
+    return r;
   }
   var brief = { cours: false };
   function jourInfo(t) { $('#jourInfo').textContent = t; }
@@ -2346,21 +2384,38 @@ const NotamCore = (() => {
     if (!auto) msg('Téléchargement du briefing du jour…', 'busy');
     try {
       var jour = g.cr.date;
-      var ri = await fetch(BASE_NOTAM + jour + '/index.json?t=' + Date.now(), { cache: 'no-store' });
-      if (!ri.ok) throw new Error('absent');
-      var idx = await ri.json(), fic = [], horsListe = [], sans = [];
-      g.firs.forEach(function (f) { var x = idx.fir && idx.fir[f]; if (x && x.fichier) fic.push(x.fichier); });
-      g.ads.forEach(function (c) {
-        if (!idx.ad || !(c in idx.ad)) horsListe.push(c);
-        else if (!idx.ad[c]) sans.push(c);
-        else if (fic.indexOf(idx.ad[c]) < 0) fic.push(idx.ad[c]);
+      var lireIndex = async function (d) { var x = await fetch(BASE_NOTAM + d + '/index.json?t=' + Date.now(), { cache: 'no-store' }); return x.ok ? x.json() : null; };
+      var idx = await lireIndex(jour);
+      if (!idx) throw new Error('absent');
+      /* créneau qui passe minuit : on charge aussi le briefing du jour suivant */
+      var jours = [{ d: jour, idx: idx }], manqueSuivant = '';
+      if (g.cr.limite && g.cr.fin > new Date(Date.parse(jour) + 864e5)) {
+        var j2 = new Date(Date.parse(jour) + 864e5).toISOString().slice(0, 10), idx2 = await lireIndex(j2);
+        if (idx2) jours.push({ d: j2, idx: idx2 }); else manqueSuivant = j2.split('-').reverse().join('/');
+      }
+      var fic = [], horsListe = [], sans = [];
+      jours.forEach(function (J) {
+        g.firs.forEach(function (f) { var x = J.idx.fir && J.idx.fir[f]; if (x && x.fichier) fic.push({ d: J.d, f: x.fichier, p: J.idx.produit }); });
       });
+      jours.forEach(function (J, n) {
+        g.ads.forEach(function (c) {
+          if (!J.idx.ad || !(c in J.idx.ad)) { if (!n) horsListe.push(c); }
+          else if (!J.idx.ad[c]) { if (!n) sans.push(c); }
+          else if (!fic.some(function (x) { return x.d === J.d && x.f === J.idx.ad[c]; })) fic.push({ d: J.d, f: J.idx.ad[c], p: J.idx.produit });
+        });
+      });
+      fic.sort(function (x, y) { return (/^FIR/.test(y.f) - /^FIR/.test(x.f)) || (x.d < y.d ? -1 : x.d > y.d ? 1 : 0); });   // FIR d'abord
       if (!fic.length) throw new Error('rien');
+      var ctrl = {};
+      await Promise.all(jours.map(function (J) {
+        return fetch(BASE_NOTAM + J.d + '/controle.json?t=' + encodeURIComponent(J.idx.produit || ''), { cache: 'no-store' })
+          .then(function (x) { return x.ok ? x.json() : null; }).then(function (c) { if (c) ctrl[J.d] = c; }).catch(function () {});
+      }));
       var textes = [];
       for (var i = 0; i < fic.length; i++) {
-        msg('Lecture du briefing du jour (' + (i + 1) + '/' + fic.length + ')…', 'busy');
-        var rp = await fetch(BASE_NOTAM + jour + '/' + fic[i] + '?t=' + encodeURIComponent(idx.produit || ''), { cache: 'no-store' });
-        if (!rp.ok) throw new Error('fichier ' + fic[i] + ' introuvable');
+        msg('Lecture du briefing (' + (i + 1) + '/' + fic.length + ')…', 'busy');
+        var rp = await fetch(BASE_NOTAM + fic[i].d + '/' + fic[i].f + '?t=' + encodeURIComponent(fic[i].p || ''), { cache: 'no-store' });
+        if (!rp.ok) throw new Error('fichier ' + fic[i].f + ' introuvable');
         textes.push(await readPdf(new Uint8Array(await rp.arrayBuffer())));
       }
       var brut = C.analyze(textes.join('\n'));
@@ -2374,6 +2429,17 @@ const NotamCore = (() => {
       var hhmm = function (d) { return d.toISOString().slice(11, 16); };
       var t = (g.cr.limite ? 'Créneau ' + hhmm(g.cr.debut) + '–' + hhmm(g.cr.fin) + ' UTC (' + hors + ' NOTAM hors créneau masqués) · ' : 'Journée entière · ')
         + 'FIR ' + g.firs.join(', ') + (g.ads.length ? ' · ' + g.ads.length + ' aérodrome' + (g.ads.length > 1 ? 's' : '') : ' · aucun aérodrome choisi (Réglages)');
+      var v = controler(brut, a, fic, ctrl, g.ads, g.cr);
+      if (v.nonLus.length || v.dates.length || v.caches.length) {
+        msg('ATTENTION, contrôle du briefing en échec : '
+          + (v.nonLus.length ? v.nonLus.length + ' NOTAM non lus (' + v.nonLus.slice(0, 12).join(' ') + (v.nonLus.length > 12 ? '…' : '') + ') ' : '')
+          + (v.dates.length ? v.dates.length + ' NOTAM aux dates mal lues (' + v.dates.slice(0, 12).join(' ') + ') ' : '')
+          + (v.caches.length ? v.caches.length + ' NOTAM concernant le vol non affichés (' + v.caches.slice(0, 12).join(' ') + ') ' : '')
+          + '— consulte le PDF SOFIA pour ces NOTAM.', 'err');
+      }
+      t = (v.total && !v.sans ? (v.nonLus.length || v.dates.length || v.caches.length ? '⚠ Contrôle en échec (voir ci-dessous) · ' : '✓ Contrôle : ' + v.total + ' NOTAM SOFIA vérifiés, aucun manquant · ') : 'Contrôle indisponible pour ce briefing · ') + t;
+      if (jours.length > 1) t += ' · créneau après minuit : briefing du ' + jours[1].d.split('-').reverse().join('/') + ' ajouté';
+      if (manqueSuivant) t += ' · ATTENTION : le créneau passe minuit et le briefing du ' + manqueSuivant + ' n’est pas encore disponible';
       if (sans.length) t += ' · sans NOTAM : ' + sans.join(' ');
       if (horsListe.length) t += ' · non couverts par le briefing du jour : ' + horsListe.join(' ') + ' (importe le PDF SOFIA pour eux)';
       t += '. Récupéré le ' + C.fmtDate(new Date(idx.produit)) + ' : seul SOFIA-Briefing fait foi.';
