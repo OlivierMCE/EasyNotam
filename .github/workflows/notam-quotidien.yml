@@ -1,0 +1,63 @@
+name: Briefing NOTAM du jour (FIR et aérodromes)
+
+# Chaque matin vers 5 h (heure de Paris), puis deux mises à jour dans la journée :
+# PIB de chaque FIR métropolitaine et PIB de tous les aérodromes français, depuis SOFIA-Briefing.
+# GitHub retarde parfois le programme : le bouton « Run workflow » (ou cron-job.org) permet de le lancer à la main.
+
+on:
+  schedule:
+    - cron: '0 4 * * *'
+    - cron: '0 10 * * *'
+    - cron: '0 14 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: notam-quotidien
+  cancel-in-progress: false
+
+jobs:
+  notam:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - name: Installer le navigateur
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Télécharger les PIB sur SOFIA-Briefing
+        run: node notam_quotidien.cjs
+      - name: Enregistrer le briefing du jour
+        run: |
+          git config user.name "notam-quotidien"
+          git config user.email "notam-quotidien@users.noreply.github.com"
+          # Les fichiers de notam/ sont générés : si main a avancé pendant le téléchargement,
+          # on repart de la dernière version de main et on y remet le briefing frais.
+          rm -rf /tmp/notam-neuf
+          cp -a notam /tmp/notam-neuf
+          for essai in 1 2 3 4 5; do
+            git fetch -q origin main
+            git reset -q --hard origin/main
+            mkdir -p notam
+            cp -a /tmp/notam-neuf/. notam/
+            git add -A notam
+            if git diff --cached --quiet; then
+              echo "Rien de nouveau."
+              exit 0
+            fi
+            git commit -q -m "Briefing NOTAM du $(date -u +%F)"
+            if git push origin HEAD:main; then
+              echo "Envoyé (essai $essai)."
+              exit 0
+            fi
+            echo "main a bougé pendant l'envoi, nouvel essai…"
+            sleep $((RANDOM % 10 + 5))
+          done
+          echo "Échec de l'envoi après 5 essais."
+          exit 1
