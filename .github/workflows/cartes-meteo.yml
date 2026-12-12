@@ -16,6 +16,44 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # Filet de sécurité du briefing NOTAM : GitHub saute parfois les programmes du workflow « notam-quotidien »
+  # (aucun passage le 12/12 à 14 h ni à 15 h UTC). Ce workflow-ci est lancé toutes les 30 min par cron-job.org :
+  # s'il manque le briefing du jour (après 1 h UTC) ou du lendemain (après 14 h UTC), il le relance.
+  relance-notam:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: write
+      contents: read
+    steps:
+      - name: Relancer le briefing NOTAM s'il manque
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          BASE="https://raw.githubusercontent.com/$REPO/notam/notam"
+          H=$((10#$(date -u +%H))); AUJ=$(date -u +%F); DEM=$(date -u -d tomorrow +%F)
+          produit() { curl -sf "$BASE/$1/index.json?t=$(date +%s)" | jq -r '.produit // empty' || true; }
+          encours=$(gh api "repos/$REPO/actions/workflows/notam-quotidien.yml/runs?per_page=5" --jq '[.workflow_runs[] | select(.status != "completed")] | length')
+          if [ "$encours" -gt 0 ]; then echo "Un briefing est déjà en cours."; exit 0; fi
+          jour=""
+          # le matin (1 h - 8 h UTC) : le briefing du jour doit avoir été refait après 1 h UTC
+          if [ $H -ge 1 ] && [ $H -lt 8 ]; then
+            p=$(produit "$AUJ"); echo "Briefing du $AUJ : ${p:-absent}"
+            if [ -z "$p" ] || [[ "$p" < "${AUJ}T01:00" ]]; then jour=aujourdhui; fi
+          fi
+          # l'après-midi et le soir (14 h - 23 h UTC) : le briefing du lendemain doit exister
+          if [ -z "$jour" ] && [ $H -ge 14 ]; then
+            p=$(produit "$DEM"); echo "Briefing du $DEM : ${p:-absent}"
+            if [ -z "$p" ]; then jour=demain; fi
+          fi
+          if [ -n "$jour" ]; then
+            echo "Relance du briefing : $jour"
+            gh workflow run notam-quotidien.yml -R "$REPO" -f jour=$jour
+          else
+            echo "Rien à relancer."
+          fi
+
   cartes:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
