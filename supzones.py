@@ -8,7 +8,7 @@ from build_zones import polygones, cercle, rayon_nm
 ICI = os.path.dirname(os.path.abspath(__file__))
 DOSSIER = os.path.join(ICI, 'supaip')
 SORTIE = os.path.join(ICI, 'supzones.js')
-VERSION = 10  # à augmenter quand la lecture est améliorée : tout est relu
+VERSION = 11  # à augmenter quand la lecture est améliorée : tout est relu
 RE_FICHIER = re.compile(r'SUP-AIP-(\d+)-(\d{4})\.pdf$')
 
 # ---------- liens avec l'AIP : positions d'aérodromes, radiales, renvois vers des zones publiées ----------
@@ -351,7 +351,7 @@ def zones_positions(chemin):
                 break
         bande = lignes[j:fin]
         # en-têtes : lignes avant la première ligne contenant un sommet, un cercle ou un arc
-        premiere = next((k for k, l in enumerate(bande) if re.search(r"°|cercle|arc\s+(?:(?:anti-)?horaire|de\s+[\d.,]+\s*(?:NM|km|m)\b)", l, re.I)), len(bande))
+        premiere = next((k for k, l in enumerate(bande) if re.search(r"°|cercle|arc\s+(?:(?:anti[\s-]?)?horaire|de\s+[\d.,]+\s*(?:NM|km|m)\b)", l, re.I)), len(bande))
         ancres = []
         for l in bande[:premiere]:
             if re.search(r'LIMITES', l, re.I):
