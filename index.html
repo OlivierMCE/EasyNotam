@@ -89,6 +89,7 @@
   .checkwx-container.vide:empty{height:auto;background:none;animation:none}
   .checkwx-container.vide:empty::after{content:'Pas de données METAR sur cet aérodrome';font-size:13px;color:var(--sub);font-style:italic}
   .checkwx-container.taf.vide:empty::after{content:'Pas de TAF sur cet aérodrome'}
+  .cwx-err{margin:0;font-size:13px;color:var(--sub);font-style:italic}
   .checkwx-item,.checkwx-item *{font-family:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace !important}
   .checkwx-item{font-size:13px;font-weight:400;line-height:1.6;letter-spacing:0;
     white-space:pre-wrap;overflow-wrap:anywhere;
@@ -1265,10 +1266,55 @@ html.verrou #porte{display:grid}
   chargerWebcams();
   setInterval(chargerWebcams, 9 * 60000);   // les liens d'images Windy expirent après 10 min
 
-  document.write('<script src="https://api.checkwx.com/widget?key=' + CLE + '&refresh=30"><\/script>');
+  /* ---------- METAR / TAF : API CheckWX, par lots de 10 aérodromes ----------
+     Le widget CheckWX envoyait une seule demande pour tous les aérodromes : au-delà d'une vingtaine,
+     l'API répond 422 et chaque case affichait « HTTP Error: 422 ». */
+  const CWX_LOT = 10;
+  async function cwxLot(type, st) {
+    const r = await fetch(`https://api.checkwx.com/${type.toLowerCase()}/${st.join(',')}`, { headers: { 'X-API-Key': CLE } });
+    if (r.status === 422 && st.length > 1) {                       // lot refusé : on le coupe en deux (un code inconnu ne bloque que lui)
+      const m = Math.ceil(st.length / 2);
+      return (await cwxLot(type, st.slice(0, m))).concat(await cwxLot(type, st.slice(m)));
+    }
+    if (r.status === 422) return [];                               // code refusé seul : pas de données pour lui
+    if (!r.ok) { const e = new Error('HTTP ' + r.status); e.statut = r.status; throw e; }
+    const j = await r.json();
+    return Array.isArray(j.data) ? j.data.filter(x => typeof x === 'string') : [];
+  }
+  const cwxStation = t => (t.replace(/^\s*(METAR|SPECI|TAF)\s+(AMD\s+|COR\s+)?/, '').match(/^[A-Z0-9]{4}\b/) || [''])[0];
+  function cwxCase(type, id, html) {
+    const c = document.querySelector(`.checkwx-container[data-type="${type}"][data-station="${id}"]`);
+    if (c && c.innerHTML !== html) c.innerHTML = html;
+  }
+  let cwxWidget = false;
+  async function chargerMeteo() {
+    if (cwxWidget) return;
+    const lots = []; for (let i = 0; i < ids.length; i += CWX_LOT) lots.push(ids.slice(i, i + CWX_LOT));
+    for (const type of ['METAR', 'TAF']) for (const st of lots) {
+      try {
+        const brut = {}; (await cwxLot(type, st)).forEach(t => { const k = cwxStation(t); if (k && !brut[k]) brut[k] = t.trim(); });
+        st.forEach(id => cwxCase(type, id, brut[id] ? `<div class="checkwx-item">${esc(brut[id])}</div>` : ''));
+      } catch (e) {
+        if (!e.statut || e.statut === 401 || e.statut === 403) { secoursWidget(); return; }   // API injoignable depuis ce navigateur : widget CheckWX
+        st.forEach(id => cwxCase(type, id, `<p class="cwx-err">Météo indisponible pour le moment (CheckWX, erreur ${e.statut}). Réessaie avec ↻.</p>`));
+      }
+    }
+    marquerVides();
+  }
+  // Secours : widget CheckWX limité aux 20 premiers aérodromes (au-delà, il échoue pour tous)
+  function secoursWidget() {
+    cwxWidget = true;
+    document.querySelectorAll('.checkwx-container').forEach((c, i) => {
+      c.innerHTML = '';
+      if (i >= 40) { c.className = 'cwx-hors'; c.innerHTML = '<p class="cwx-err">Météo affichée pour les 20 premiers aérodromes seulement.</p>'; }
+    });
+    const sc = document.createElement('script'); sc.src = 'https://api.checkwx.com/widget?key=' + CLE + '&refresh=30'; document.body.appendChild(sc);
+  }
+  chargerMeteo();
+  setInterval(chargerMeteo, 30 * 60000);
   // Station sans METAR/TAF : CheckWX laisse la case vide → après le chargement, on l'indique (revérifié à chaque actualisation)
   const marquerVides = () => document.querySelectorAll('.checkwx-container').forEach(c => c.classList.toggle('vide', !c.children.length && !c.textContent.trim()));
-  addEventListener('load', () => { setTimeout(marquerVides, 8000); setInterval(marquerVides, 30000); });
+  addEventListener('load', () => { setTimeout(marquerVides, 12000); setInterval(marquerVides, 30000); });
 
 </script>
 <div id="vue-notam" hidden><iframe id="notam" title="NOTAM" allow="fullscreen"></iframe></div>
