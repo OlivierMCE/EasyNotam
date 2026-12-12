@@ -5,13 +5,19 @@ const MAX = (window.EB_AUTH && window.EB_AUTH.maxAppareils) || 2;
 const V = 'https://www.gstatic.com/firebasejs/10.12.2/';
 const $ = id => document.getElementById(id);
 const html = document.documentElement;
+// fin de l'écran de chargement (classe « charge » posée dans index.html) : fondu, au moins 0,6 s pour éviter un flash
+const pret = () => { if (!html.classList.contains('charge') || html.classList.contains('charge-fin')) return;
+  setTimeout(() => { html.classList.add('charge-fin'); setTimeout(() => html.classList.remove('charge', 'charge-fin'), 480); },
+    Math.max(0, 600 - performance.now())); };
+// filet de sécurité : si la vérification n'aboutit pas, on affiche la connexion plutôt qu'un chargement sans fin
+setTimeout(() => { if (html.classList.contains('charge') && !window.EB_COMPTE) { html.classList.add('verrou'); pret(); } }, 15000);
 
-if (!CFG || !CFG.apiKey) { html.classList.remove('verrou'); }       // pas encore configuré : l'appli reste ouverte
+if (!CFG || !CFG.apiKey) { html.classList.remove('verrou'); pret(); }       // pas encore configuré : l'appli reste ouverte
 else (async () => {
   const msg = (t, ok) => { const m = $('porte-msg'); m.textContent = t || ''; m.className = ok ? 'ok' : ''; };
-  const ouvrir = email => { html.classList.remove('verrou'); $('compte-mail').textContent = email || ''; $('compte').hidden = false;
+  const ouvrir = email => { html.classList.remove('verrou'); pret(); $('compte-mail').textContent = email || ''; $('compte').hidden = false;
     try { localStorage.setItem('eb_ok', JSON.stringify({ t: Date.now(), e: email })); } catch (e) {} };
-  const fermer = t => { window.EB_COMPTE = null; html.classList.add('verrou'); $('compte').hidden = true; msg(t); try { localStorage.removeItem('eb_ok'); } catch (e) {} };
+  const fermer = t => { window.EB_COMPTE = null; html.classList.add('verrou'); pret(); $('compte').hidden = true; msg(t); try { localStorage.removeItem('eb_ok'); } catch (e) {} };
 
   let A, F, auth, db;
   try {
@@ -22,6 +28,7 @@ else (async () => {
     // hors ligne : on laisse entrer si la dernière vérification date de moins de 48 h
     let ok = null; try { ok = JSON.parse(localStorage.getItem('eb_ok') || 'null'); } catch (e2) {}
     if (ok && Date.now() - ok.t < 48 * 3600e3) { ouvrir(ok.e); return; }
+    html.classList.add('verrou'); pret();
     msg('Connexion impossible (réseau). Réessayez en ligne.'); $('porte-go').textContent = 'Réessayer'; $('porte-form').onsubmit = ev => { ev.preventDefault(); location.reload(); }; return;
   }
 
@@ -57,7 +64,7 @@ else (async () => {
   }
 
   let creation = false;
-  A.onAuthStateChanged(auth, user => { if (creation) return; if (user) controle(user); else { html.classList.add('verrou'); $('compte').hidden = true; } });
+  A.onAuthStateChanged(auth, user => { if (creation) return; if (user) controle(user); else { html.classList.add('verrou'); $('compte').hidden = true; pret(); } });
   // revérification régulière : un compte supprimé perd l'accès à la prochaine ouverture ou dans les 5 minutes
   const recheck = () => { if (auth.currentUser) verifier(auth.currentUser).then(r => { if (!r.ok) A.signOut(auth).then(() => fermer(r.t)); }); };
   setInterval(recheck, 5 * 60000);
