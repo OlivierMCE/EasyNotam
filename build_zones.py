@@ -12,7 +12,7 @@ UA = {'User-Agent': 'Mozilla/5.0 (compatible; TriNotam-maj/1.0)'}
 NUM = r"(\d+)\s*°\s*(\d+)\s*['’′]\s*(\d+(?:[.,]\d+)?)\s*['’\"″”′]{0,2}\s*([NS])\s*[,\-–]?\s*(\d+)\s*°\s*(\d+)\s*['’′]\s*(\d+(?:[.,]\d+)?)\s*['’\"″”′]{0,2}\s*([EWO])"
 RE_TOKEN = re.compile(
     r'(?P<circ>cercle de (?P<cr>[\d.,]+)\s*(?P<cu>NM|km|m)\s*(?:de rayon\s+)?centr[ée]e?\s+sur\s*(?:le point\s*)?(?:[A-Z]{4}\s*ARP\s*)?(?:PSN\s*:?\s*)?(?P<cc>' + NUM + r'))'
-    r'|(?P<arc>arc\s+(?P<dir>anti-horaire|horaire)\s+de\s+(?P<ar>[\d.,]+)\s*(?P<au>NM|km|m)\s*(?:de rayon\s+)?centr[ée]e?\s+sur\s*(?:le point\s*)?(?:[A-Z]{4}\s*ARP\s*)?(?:PSN\s*:?\s*)?(?P<ac>' + NUM + r'))'
+    r'|(?P<arc>arc\s+(?:(?P<dir>anti-horaire|horaire)\s+)?de\s+(?P<ar>[\d.,]+)\s*(?P<au>NM|km|m)\s*(?:de rayon\s+)?centr[ée]e?\s+sur\s*(?:le point\s*)?(?:[A-Z]{4}\s*ARP\s*)?(?:PSN\s*:?\s*)?(?P<ac>' + NUM + r'))'
     r'|(?P<v>' + NUM + r')', re.I)
 RE_V = re.compile(NUM)
 
@@ -66,12 +66,14 @@ def rayon_nm(val, unite):
 
 
 def arc(p0, p1, c, horaire):
-    """Points d'un arc de cercle de p0 à p1 autour de c (sens horaire ou non)."""
+    """Points d'un arc de cercle de p0 à p1 autour de c (sens horaire, anti-horaire, ou None : sens non précisé → le plus court)."""
     k = math.cos(math.radians(c[0]))
     def xy(p): return ((p[1] - c[1]) * k * 60, (p[0] - c[0]) * 60)
     (x0, y0), (x1, y1) = xy(p0), xy(p1)
     a0, a1 = math.atan2(x0, y0), math.atan2(x1, y1)
     r = (math.hypot(x0, y0) + math.hypot(x1, y1)) / 2
+    if horaire is None:
+        horaire = (a1 - a0) % (2 * math.pi) <= math.pi
     bal = (a1 - a0) % (2 * math.pi) if horaire else -((a0 - a1) % (2 * math.pi))
     if abs(bal) < 1e-9:
         bal = 2 * math.pi if horaire else -2 * math.pi
@@ -95,7 +97,7 @@ def polygones(geo):
         if m.group('circ'):
             polys.append(cercle(vertex(m.group('cc')), rayon_nm(m.group('cr'), m.group('cu'))))
         elif m.group('arc'):
-            attente = (vertex(m.group('ac')), m.group('dir').lower() == 'horaire')
+            attente = (vertex(m.group('ac')), (m.group('dir').lower() == 'horaire') if m.group('dir') else None)
         else:
             v = vertex(m.group('v'))
             if attente and pts:
