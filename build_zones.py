@@ -92,7 +92,7 @@ def cercle(c, r_nm):
 
 def polygones(geo):
     """Texte des limites latérales -> liste de polygones [(lat, lon), ...]."""
-    polys, pts, attente = [], [], None
+    polys, pts, attente, tete = [], [], None, None
     for m in RE_TOKEN.finditer(geo):
         if m.group('circ'):
             polys.append(cercle(vertex(m.group('cc')), rayon_nm(m.group('cr'), m.group('cu'))))
@@ -102,11 +102,15 @@ def polygones(geo):
             v = vertex(m.group('v'))
             if attente and pts:
                 pts += arc(pts[-1], v, attente[0], attente[1])
+            elif attente:
+                tete = attente          # limites qui commencent par un arc : il ferme le contour (dernier sommet → premier)
             attente = None
             pts.append(v)
             if len(pts) >= 4 and abs(pts[0][0] - v[0]) < 1e-9 and abs(pts[0][1] - v[1]) < 1e-9:
                 polys.append(pts[:-1])
                 pts = []
+    if tete and len(pts) >= 2:
+        pts = pts + arc(pts[-1], pts[0], tete[0], tete[1])
     if len(pts) >= 3:
         polys.append(pts)
     return [p for p in polys if len(p) >= 3]

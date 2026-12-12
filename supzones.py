@@ -8,7 +8,7 @@ from build_zones import polygones, cercle, rayon_nm
 ICI = os.path.dirname(os.path.abspath(__file__))
 DOSSIER = os.path.join(ICI, 'supaip')
 SORTIE = os.path.join(ICI, 'supzones.js')
-VERSION = 12  # à augmenter quand la lecture est améliorée : tout est relu
+VERSION = 13  # à augmenter quand la lecture est améliorée : tout est relu
 RE_FICHIER = re.compile(r'SUP-AIP-(\d+)-(\d{4})\.pdf$')
 
 # ---------- liens avec l'AIP : positions d'aérodromes, radiales, renvois vers des zones publiées ----------
