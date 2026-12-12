@@ -18,6 +18,7 @@
   reg.creneau = Object.assign({}, CRENEAU, reg.creneau);
   let edition = null;                     // modèle en cours de modification dans le panneau
   let sync = 'local';                     // local | ok | erreur
+  let syncErr = '';                       // code Firestore de la dernière erreur (permission-denied = règle absente)
 
   /* ---------- Synchronisation avec le compte ---------- */
   async function charger(c) {
@@ -34,7 +35,7 @@
       if (!modeles.some(m => m.id === reg.modele)) reg.modele = null;
       ecrire('eb_modeles', modeles); ecrire('eb_reglages', reg);
       sync = 'ok';
-    } catch (e) { sync = 'erreur'; console.warn('Réglages : synchronisation impossible', e); }
+    } catch (e) { sync = 'erreur'; syncErr = e && e.code || ''; console.warn('Réglages : synchronisation impossible', e); }
     if (!$('reglages').hidden) dessiner();
   }
   async function envoyer() {
@@ -44,7 +45,7 @@
       await c.F.setDoc(c.F.doc(c.db, 'modeles', c.uid), { liste: modeles, reglages: { firs: reg.firs, modele: reg.modele, meteo: !!reg.meteo }, maj: Date.now() });
       localStorage.setItem('eb_modeles_uid', c.uid);
       sync = 'ok';
-    } catch (e) { sync = 'erreur'; console.warn('Réglages : enregistrement sur le compte impossible', e); }
+    } catch (e) { sync = 'erreur'; syncErr = e && e.code || ''; console.warn('Réglages : enregistrement sur le compte impossible', e); }
   }
   addEventListener('eb-compte', e => charger(e.detail));
   if (window.EB_COMPTE) charger(window.EB_COMPTE);
@@ -160,10 +161,12 @@
   function dessiner() {
     const m = modeles.find(x => x.id === reg.modele);
     const etatSync = sync === 'ok' ? 'Synchronisé'
-      : sync === 'erreur' ? 'Synchro impossible'
+      : sync === 'erreur' ? (syncErr === 'permission-denied' ? 'Synchro refusée (règle Firestore)' : 'Synchro impossible')
       : 'Sur cet appareil';
     const titreSync = sync === 'ok' ? 'Modèles synchronisés avec ton compte.'
-      : sync === 'erreur' ? 'Modèles gardés sur cet appareil : la synchronisation avec le compte a échoué.'
+      : sync === 'erreur' ? (syncErr === 'permission-denied'
+        ? 'Modèles gardés sur cet appareil : Firestore refuse l\u2019accès. Ajoute la règle « modeles/{uid} » (voir le README) dans la console Firebase.'
+        : 'Modèles gardés sur cet appareil : la synchronisation avec le compte a échoué' + (syncErr ? ' (' + syncErr + ')' : '') + '.')
       : 'Modèles gardés sur cet appareil (synchronisés dès que tu es connecté).';
     const cr = reg.creneau;
     const corps = $('rg-corps'), defil = corps ? corps.scrollTop : 0;
