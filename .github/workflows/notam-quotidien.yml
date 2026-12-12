@@ -1,15 +1,25 @@
 name: Briefing NOTAM du jour (FIR et aérodromes)
 
-# Chaque matin vers 5 h (heure de Paris), puis deux mises à jour dans la journée :
-# PIB de chaque FIR métropolitaine et PIB de tous les aérodromes français, depuis SOFIA-Briefing.
-# GitHub retarde parfois le programme : le bouton « Run workflow » (ou cron-job.org) permet de le lancer à la main.
+# Le matin, trois passages pour le briefing du jour (GitHub retarde souvent ses programmes) :
+#   1 h 30, 2 h 30, 3 h 30 UTC, soit 2 h 30 à 4 h 30 en hiver et 3 h 30 à 5 h 30 en été (heure de Paris).
+# L'après-midi, deux passages pour le briefing du lendemain : 14 h et 15 h UTC (15 h / 16 h l'hiver, 16 h / 17 h l'été).
+# Les fichiers vont sur la branche « notam », remplacée à chaque passage : elle ne contient que le jour même et le lendemain.
+# Bouton « Run workflow » (ou cron-job.org via l'API) pour lancer à la main.
 
 on:
   schedule:
-    - cron: '0 4 * * *'
-    - cron: '0 10 * * *'
+    - cron: '30 1 * * *'
+    - cron: '30 2 * * *'
+    - cron: '30 3 * * *'
     - cron: '0 14 * * *'
+    - cron: '0 15 * * *'
   workflow_dispatch:
+    inputs:
+      jour:
+        description: 'Briefing à préparer'
+        type: choice
+        options: [aujourdhui, demain]
+        default: aujourdhui
 
 permissions:
   contents: write
@@ -31,33 +41,26 @@ jobs:
         run: |
           npm install --no-save playwright
           npx playwright install --with-deps chromium
-      - name: Télécharger les PIB sur SOFIA-Briefing
-        run: node notam_quotidien.cjs
-      - name: Enregistrer le briefing du jour
+      - name: Reprendre les briefings déjà publiés (branche notam)
         run: |
+          rm -rf notam
+          if git fetch -q --depth=1 origin notam; then git archive FETCH_HEAD notam | tar -x; fi
+          ls notam 2>/dev/null || echo "Aucun briefing publié pour l'instant."
+      - name: Télécharger les PIB sur SOFIA-Briefing
+        env:
+          JOUR: ${{ ((github.event_name == 'workflow_dispatch' && inputs.jour == 'demain') || (github.event_name == 'schedule' && startsWith(github.event.schedule, '0 1'))) && 'demain' || 'aujourdhui' }}
+        run: node notam_quotidien.cjs
+      - name: Publier sur la branche notam (remplacée, sans historique)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          pub=$(mktemp -d)
+          cp -a notam "$pub/"
+          cd "$pub"
+          git init -q -b notam
           git config user.name "notam-quotidien"
           git config user.email "notam-quotidien@users.noreply.github.com"
-          # Les fichiers de notam/ sont générés : si main a avancé pendant le téléchargement,
-          # on repart de la dernière version de main et on y remet le briefing frais.
-          rm -rf /tmp/notam-neuf
-          cp -a notam /tmp/notam-neuf
-          for essai in 1 2 3 4 5; do
-            git fetch -q origin main
-            git reset -q --hard origin/main
-            mkdir -p notam
-            cp -a /tmp/notam-neuf/. notam/
-            git add -A notam
-            if git diff --cached --quiet; then
-              echo "Rien de nouveau."
-              exit 0
-            fi
-            git commit -q -m "Briefing NOTAM du $(date -u +%F)"
-            if git push origin HEAD:main; then
-              echo "Envoyé (essai $essai)."
-              exit 0
-            fi
-            echo "main a bougé pendant l'envoi, nouvel essai…"
-            sleep $((RANDOM % 10 + 5))
-          done
-          echo "Échec de l'envoi après 5 essais."
-          exit 1
+          git add -A
+          git commit -q -m "Briefing NOTAM ($(date -u '+%F %H:%M') UTC)"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:notam
+          echo "Publié : $(ls notam | tr '\n' ' ')"

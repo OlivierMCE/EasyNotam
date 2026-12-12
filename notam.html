@@ -431,7 +431,7 @@ h1,h2{font-family:var(--font-display);letter-spacing:-.025em}
     <div class="drop-row">
       <div>
         <strong>Briefing du jour</strong>
-        <small class="jour-info" id="jourInfo">FIR et aérodromes téléchargés chaque matin sur SOFIA-Briefing. Choix de la FIR et du modèle : bouton Réglages en haut.</small>
+        <small class="jour-info" id="jourInfo">FIR et aérodromes téléchargés sur SOFIA-Briefing (le jour même le matin, le lendemain vers 16 h). FIR, modèle et créneau de vol : bouton Réglages en haut.</small>
       </div>
       <div class="btnrow">
         <button class="btn primary" type="button" id="jourBtn">Charger le briefing du jour</button>
@@ -2296,19 +2296,40 @@ const NotamCore = (() => {
 
   /* ---------- Briefing du jour : PDF téléchargés chaque matin (notam/AAAA-MM-JJ/), filtrés selon les Réglages ---------- */
   var FIRS_TOUTES = ['LFBB', 'LFEE', 'LFFF', 'LFMM', 'LFRR'];
+  /* fichiers publiés par le workflow sur la branche « notam » du dépôt (jour même et lendemain) */
+  var BASE_NOTAM = 'https://raw.githubusercontent.com/OlivierMCE/EasyNotam/notam/notam/';
+  function hm(v) { var m = /^(\d{1,2}):(\d{2})$/.exec(v || ''); return m ? [+m[1], +m[2]] : null; }
+  /* créneau de vol : jour (0 aujourd'hui, 1 demain, UTC), début et fin facultatifs ; rien = toute la journée */
+  function creneau(c) {
+    c = c || {};
+    var auj = new Date(), j = c.jour === 1 || c.jour === '1' ? 1 : 0;
+    var base = Date.UTC(auj.getUTCFullYear(), auj.getUTCMonth(), auj.getUTCDate() + j);
+    var d = hm(c.debut), f = hm(c.fin);
+    var de = new Date(base + (d ? (d[0] * 60 + d[1]) * 6e4 : 0));
+    var fi = new Date(base + (f ? (f[0] * 60 + f[1]) * 6e4 : 864e5));
+    if (fi <= de) fi = new Date(+fi + 864e5);
+    return { date: new Date(base).toISOString().slice(0, 10), debut: de, fin: fi, limite: !!(d || f), jour: j };
+  }
   function lireJSON(k, d) { try { var v = JSON.parse(store.get(k)); return v == null ? d : v; } catch (e) { return d; } }
   function codes(l) { var vu = {}; return (l || []).map(function (c) { return String(c).toUpperCase().trim(); }).filter(function (c) { if (!/^[A-Z]{2}[A-Z0-9]{2}$/.test(c) || vu[c]) return false; vu[c] = 1; return true; }); }
   function choixBriefing() {
     var r = lireJSON('eb_reglages', {}) || {}, mods = lireJSON('eb_modeles', []) || [];
     var mod = mods.filter(function (m) { return m && m.id === r.modele; })[0] || null;
     var firs = codes(r.firs).filter(function (f) { return FIRS_TOUTES.indexOf(f) >= 0; });
-    return { firs: firs.length ? firs : FIRS_TOUTES.slice(), jour: r.jour || '', mod: mod, ads: codes((mod ? mod.ad : []).concat(r.ajouts || [])) };
+    return { firs: firs.length ? firs : FIRS_TOUTES.slice(), cr: creneau(r.creneau), mod: mod, ads: codes((mod ? mod.ad : []).concat(r.ajouts || [])) };
   }
   function codeAd(it) { var m = /^([A-Z]{2}[A-Z0-9]{2})\b/.exec(it.place || ''); return m ? m[1] : (it.locs && it.locs[0]) || ''; }
   /* garde les NOTAM en route et, côté aérodromes, seulement ceux du modèle et des terrains ajoutés */
-  function filtrerAd(a, ads) {
+  /* actif pendant le créneau : seulement les dates de début et de fin du NOTAM (pas les horaires détaillés) */
+  function actif(it, cr) {
+    if (!cr.limite) return true;
+    if (it.start && it.start >= cr.fin) return false;
+    if (!it.perm && it.end && it.end <= cr.debut) return false;
+    return true;
+  }
+  function filtrerAd(a, ads, cr) {
     var set = {}; ads.forEach(function (c) { set[c] = 1; });
-    var results = a.results.filter(function (r) { return r.item.area !== 'ad' || set[codeAd(r.item)]; });
+    var results = a.results.filter(function (r) { return (r.item.area !== 'ad' || set[codeAd(r.item)]) && actif(r.item, cr); });
     var counts = {}, levels = { red: 0, orange: 0, yellow: 0, grey: 0 };
     C.CATEGORIES.forEach(function (c) { counts[c.id] = 0; });
     results.forEach(function (r) { counts[r.cat.id] += 1; if (r.level) levels[r.level] += 1; });
@@ -2322,13 +2343,8 @@ const NotamCore = (() => {
     btn.disabled = true;
     if (!auto) msg('Téléchargement du briefing du jour…', 'busy');
     try {
-      var jour = g.jour;
-      if (!jour) {
-        var rd = await fetch('notam/dernier.json?t=' + Date.now(), { cache: 'no-store' });
-        if (!rd.ok) throw new Error('absent');
-        jour = (await rd.json()).date;
-      }
-      var ri = await fetch('notam/' + jour + '/index.json?t=' + Date.now(), { cache: 'no-store' });
+      var jour = g.cr.date;
+      var ri = await fetch(BASE_NOTAM + jour + '/index.json?t=' + Date.now(), { cache: 'no-store' });
       if (!ri.ok) throw new Error('absent');
       var idx = await ri.json(), fic = [], horsListe = [], sans = [];
       g.firs.forEach(function (f) { var x = idx.fir && idx.fir[f]; if (x && x.fichier) fic.push(x.fichier); });
@@ -2341,23 +2357,28 @@ const NotamCore = (() => {
       var textes = [];
       for (var i = 0; i < fic.length; i++) {
         msg('Lecture du briefing du jour (' + (i + 1) + '/' + fic.length + ')…', 'busy');
-        var rp = await fetch('notam/' + jour + '/' + fic[i], { cache: 'no-store' });
+        var rp = await fetch(BASE_NOTAM + jour + '/' + fic[i] + '?t=' + encodeURIComponent(idx.produit || ''), { cache: 'no-store' });
         if (!rp.ok) throw new Error('fichier ' + fic[i] + ' introuvable');
         textes.push(await readPdf(new Uint8Array(await rp.arrayBuffer())));
       }
-      var a = filtrerAd(C.analyze(textes.join('\n')), g.ads);
-      a.header = Object.assign({}, a.header || {}, { title: 'Briefing du jour' + (g.mod ? ' · ' + g.mod.nom : ''), production: idx.produit ? new Date(idx.produit) : (a.header && a.header.production), firs: g.firs });
+      var brut = C.analyze(textes.join('\n'));
+      var a = filtrerAd(brut, g.ads, g.cr), hors = filtrerAd(brut, g.ads, { limite: false }).total - a.total;
+      a.header = Object.assign({}, a.header || {}, { title: (g.cr.jour ? 'Briefing du lendemain' : 'Briefing du jour') + (g.mod ? ' · ' + g.mod.nom : ''),
+        production: idx.produit ? new Date(idx.produit) : (a.header && a.header.production), firs: g.firs,
+        departure: g.cr.debut, durationMin: Math.round((g.cr.fin - g.cr.debut) / 6e4), to: g.cr.fin });
       var r = adopt(a); state.fileName = 'Briefing du ' + jour.split('-').reverse().join('/'); state.pages = 0;
       msg('', '');
       render();
-      var t = 'FIR ' + g.firs.join(', ') + (g.ads.length ? ' · ' + g.ads.length + ' aérodrome' + (g.ads.length > 1 ? 's' : '') : ' · aucun aérodrome choisi (Réglages)');
+      var hhmm = function (d) { return d.toISOString().slice(11, 16); };
+      var t = (g.cr.limite ? 'Créneau ' + hhmm(g.cr.debut) + '–' + hhmm(g.cr.fin) + ' UTC (' + hors + ' NOTAM hors créneau masqués) · ' : 'Journée entière · ')
+        + 'FIR ' + g.firs.join(', ') + (g.ads.length ? ' · ' + g.ads.length + ' aérodrome' + (g.ads.length > 1 ? 's' : '') : ' · aucun aérodrome choisi (Réglages)');
       if (sans.length) t += ' · sans NOTAM : ' + sans.join(' ');
       if (horsListe.length) t += ' · non couverts par le briefing du jour : ' + horsListe.join(' ') + ' (importe le PDF SOFIA pour eux)';
       t += '. Récupéré le ' + C.fmtDate(new Date(idx.produit)) + ' : seul SOFIA-Briefing fait foi.';
       jourInfo(t);
       if (state.known.size) listMsg(resume(r), '');
     } catch (e) {
-      var why = e && e.message === 'absent' ? 'Pas encore de briefing du jour disponible.'
+      var why = e && e.message === 'absent' ? 'Le briefing ' + (g.cr.jour ? 'du lendemain' : 'du jour') + ' n’est pas encore disponible' + (g.cr.jour ? ' (il est préparé vers 16 h).' : '.')
         : e && e.message === 'rien' ? 'Rien à charger : choisis au moins une FIR ou un aérodrome dans Réglages.'
         : e && e.message === 'lecteur' ? 'Le lecteur de PDF n’a pas pu démarrer sur cet appareil. (' + (e.details || '') + ')'
         : 'Briefing du jour indisponible (' + (e && e.message ? e.message : 'erreur inconnue') + ').';

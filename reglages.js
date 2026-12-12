@@ -1,4 +1,4 @@
-/* Réglages EasyBrief : FIR affichées, modèle d'aérodromes, terrains ajoutés, jour du briefing, modèle pour la météo.
+/* Réglages EasyBrief : FIR affichées, modèle d'aérodromes, terrains ajoutés, créneau de vol, modèle pour la météo.
    Les modèles sont gardés sur l'appareil (localStorage « eb_modeles ») et synchronisés avec le compte de la personne
    dans Firestore (document modeles/{uid}). La page NOTAM relit ces réglages dès qu'ils changent. */
 (() => {
@@ -11,7 +11,11 @@
   const nouvelId = () => 'm' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 
   let modeles = lire('eb_modeles', []);
-  let reg = Object.assign({ firs: Object.keys(FIRS), modele: null, ajouts: [], jour: '', meteo: false }, lire('eb_reglages', {}));
+  const CRENEAU = { jour: 0, debut: '', fin: '' };
+  let reg = Object.assign({ firs: Object.keys(FIRS), modele: null, ajouts: [], creneau: Object.assign({}, CRENEAU), meteo: false }, lire('eb_reglages', {}));
+  if (!lire('eb_reglages', {}).creneau && localStorage.getItem('deco'))     // ancienne heure de décollage de la page Météo
+    reg.creneau = { jour: +(localStorage.getItem('deco_jour') || 0), debut: localStorage.getItem('deco'), fin: localStorage.getItem('deco_fin') || '' };
+  reg.creneau = Object.assign({}, CRENEAU, reg.creneau);
   let edition = null;                     // modèle en cours de modification dans le panneau
   let sync = 'local';                     // local | ok | erreur
 
@@ -70,6 +74,8 @@
   #reglages .pied{position:sticky;bottom:0;display:flex;gap:8px;justify-content:flex-end;padding:14px 0 10px;background:var(--card);margin-top:14px;border-top:1px solid var(--sep)}
   #reglages label.case{display:flex;gap:10px;align-items:center;font-size:15px}
   #reglages label.case input{width:20px;height:20px}
+  #reglages label.heure{display:flex;gap:6px;align-items:center;font-size:15px}
+  #reglages input[type=time]{font:inherit;font-size:16px;padding:7px 10px;border-radius:12px;border:1px solid var(--sep);background:var(--fill);color:var(--ink)}
   `;
   document.head.appendChild(css);
 
@@ -81,20 +87,16 @@
   boite.addEventListener('click', e => { if (e.target === boite) fermer(); });
   addEventListener('keydown', e => { if (e.key === 'Escape' && !boite.hidden) fermer(); });
 
-  let jours = [];
-  async function chargerJours() {
-    try { const r = await fetch('notam/dernier.json?t=' + Date.now(), { cache: 'no-store' }); if (r.ok) jours = (await r.json()).jours || []; } catch (e) {}
-  }
 
   function dessiner() {
     const m = modeles.find(x => x.id === reg.modele);
     const etatSync = sync === 'ok' ? 'Modèles synchronisés avec ton compte.'
       : sync === 'erreur' ? 'Modèles gardés sur cet appareil : la synchronisation avec le compte a échoué.'
       : 'Modèles gardés sur cet appareil (synchronisés dès que tu es connecté).';
-    const fmt = d => d.split('-').reverse().join('/');
+    const cr = reg.creneau;
     $('rg-feuille').innerHTML = `
       <h2 id="rg-titre">Réglages</h2>
-      <p class="aide">Le briefing du jour est téléchargé chaque matin sur SOFIA-Briefing. Seul SOFIA-Briefing fait foi.</p>
+      <p class="aide">Briefings téléchargés sur SOFIA-Briefing : le jour même tôt le matin, le lendemain vers 16 h. Seul SOFIA-Briefing fait foi.</p>
 
       <h3>FIR à afficher</h3>
       <div class="ligne" id="rg-firs">${Object.entries(FIRS).map(([c, n]) =>
@@ -125,11 +127,18 @@
       <h3>Aérodromes ajoutés</h3>
       <div class="ligne"><input type="text" id="rg-ajouts" placeholder="En plus du modèle (ex. LFCY LFDN)" value="${esc(reg.ajouts.join(' '))}" autocapitalize="characters" spellcheck="false" aria-label="Aérodromes ajoutés"></div>
 
-      <h3>Jour du briefing</h3>
-      <div class="ligne"><select id="rg-jour" aria-label="Jour du briefing">
-        <option value="">Le plus récent</option>
-        ${jours.map(d => `<option value="${d}"${d === reg.jour ? ' selected' : ''}>${fmt(d)}</option>`).join('')}
-      </select></div>
+      <h3>Créneau de vol</h3>
+      <div class="ligne" id="rg-cjour">
+        <button type="button" class="puce" data-j="0" aria-pressed="${!cr.jour}">Aujourd'hui</button>
+        <button type="button" class="puce" data-j="1" aria-pressed="${!!cr.jour}">Demain</button>
+      </div>
+      <div class="ligne" style="margin-top:8px">
+        <label class="heure">Décollage <input type="time" id="rg-debut" value="${esc(cr.debut)}"></label>
+        <label class="heure">Atterrissage <input type="time" id="rg-fin" value="${esc(cr.fin)}"></label>
+        <span class="aide" style="margin:0">UTC</span>
+        <button type="button" class="bouton" id="rg-cx">Effacer</button>
+      </div>
+      <p class="aide">Seuls les NOTAM actifs pendant le créneau (dates de début et de fin) et les périodes de TAF qui le recouvrent sont affichés. Sans heures : toute la journée. Le briefing du lendemain est prêt vers 16 h.</p>
 
       <h3>Météo</h3>
       <label class="case"><input type="checkbox" id="rg-meteo"${reg.meteo ? ' checked' : ''}> Afficher la météo des aérodromes du modèle</label>
@@ -158,6 +167,11 @@
         await envoyer(); dessiner();
       };
     }
+    $('rg-cjour').onclick = e => {
+      const b = e.target.closest('[data-j]'); if (!b) return;
+      $('rg-cjour').querySelectorAll('[data-j]').forEach(x => x.setAttribute('aria-pressed', x === b));
+    };
+    $('rg-cx').onclick = () => { $('rg-debut').value = ''; $('rg-fin').value = ''; };
     $('rg-fermer').onclick = fermer;
     $('rg-ok').onclick = appliquer;
   }
@@ -182,7 +196,10 @@
     if (!$('rg-firs')) return;
     reg.firs = [...$('rg-firs').querySelectorAll('[data-fir]')].filter(b => b.getAttribute('aria-pressed') === 'true').map(b => b.dataset.fir);
     reg.ajouts = codes($('rg-ajouts').value);
-    reg.jour = $('rg-jour').value;
+    reg.creneau = {
+      jour: +(($('rg-cjour').querySelector('[aria-pressed=true]') || {}).dataset || {}).j || 0,
+      debut: $('rg-debut').value || '', fin: $('rg-fin').value || ''
+    };
     reg.meteo = $('rg-meteo').checked;
   }
 
@@ -194,20 +211,30 @@
     // la page NOTAM (même site) relit les réglages ; appel direct en plus pour le cas où elle est déjà ouverte
     try { const f = $('notam'); if (f && f.contentWindow && f.contentWindow.EB_briefing) f.contentWindow.EB_briefing(false); } catch (e) {}
     envoyer();
-    // météo : liste du modèle (+ terrains ajoutés) à la place de la saisie manuelle
+    // météo : créneau de vol (clés lues par la page Météo) et, en option, aérodromes du modèle
+    let recharger = false;
+    const avant = ['deco', 'deco_fin', 'deco_jour'].map(k => localStorage.getItem(k) || '').join('|');
+    const cr = reg.creneau;
+    if (cr.debut || cr.fin) {
+      localStorage.setItem('deco', cr.debut || '00:00');
+      if (cr.fin) localStorage.setItem('deco_fin', cr.fin); else localStorage.removeItem('deco_fin');
+    } else { localStorage.removeItem('deco'); localStorage.removeItem('deco_fin'); }
+    localStorage.setItem('deco_jour', String(cr.jour || 0));
+    if (['deco', 'deco_fin', 'deco_jour'].map(k => localStorage.getItem(k) || '').join('|') !== avant) recharger = true;
     const m = modeles.find(x => x.id === reg.modele);
     if (reg.meteo && m) {
       const ids = [...new Set(m.ad.concat(reg.ajouts))].join(',');
-      if (ids !== localStorage.getItem('cwx_ids')) { localStorage.setItem('cwx_ids', ids); fermer(); location.reload(); return; }
+      if (ids !== localStorage.getItem('cwx_ids')) { localStorage.setItem('cwx_ids', ids); recharger = true; }
     }
     fermer();
+    if (recharger) location.reload();
   }
 
   async function ouvrir() {
     reg = Object.assign(reg, lire('eb_reglages', {})); modeles = lire('eb_modeles', modeles);
+    reg.creneau = Object.assign({}, CRENEAU, reg.creneau);
     edition = null; boite.hidden = false; dessiner();
     document.documentElement.style.overflow = 'hidden';
-    await chargerJours(); if (!boite.hidden) { lireChamps(); dessiner(); }
   }
   function fermer() { boite.hidden = true; document.documentElement.style.overflow = ''; $('reglages-btn') && $('reglages-btn').focus(); }
 
