@@ -2329,7 +2329,9 @@ const NotamCore = (() => {
   }
   function filtrerAd(a, ads, cr) {
     var set = {}; ads.forEach(function (c) { set[c] = 1; });
-    var results = a.results.filter(function (r) { return (r.item.area !== 'ad' || set[codeAd(r.item)]) && actif(r.item, cr); });
+    /* un NOTAM rangé sous un aérodrome (section aérodromes, ou fichier FIR quand le lieu est un terrain) n'est gardé que pour les terrains choisis */
+    var surAd = function (it) { return it.area === 'ad' || (/^[A-Z]{2}[A-Z0-9]{2}\s+\S/.test(it.place || '') && !/ FIR\b/.test(it.place)); };
+    var results = a.results.filter(function (r) { return (!surAd(r.item) || set[codeAd(r.item)]) && actif(r.item, cr); });
     var counts = {}, levels = { red: 0, orange: 0, yellow: 0, grey: 0 };
     C.CATEGORIES.forEach(function (c) { counts[c.id] = 0; });
     results.forEach(function (r) { counts[r.cat.id] += 1; if (r.level) levels[r.level] += 1; });
