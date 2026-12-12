@@ -1,6 +1,7 @@
 /* Briefing NOTAM du jour : télécharge sur SOFIA-Briefing (sans compte) le PIB de chaque FIR métropolitaine
    et le PIB des aérodromes français (par lots de 40, le maximum de SOFIA), pour la journée UTC entière.
-   Résultat : notam/AAAA-MM-JJ/ (PDF + index.json) et notam/dernier.json. Lancé par .github/workflows/notam-quotidien.yml. */
+   Résultat : notam/AAAA-MM-JJ/ (PDF + index.json) et notam/dernier.json. Lancé par .github/workflows/notam-quotidien.yml.
+   JOUR=demain : briefing du lendemain (préparé l'après-midi). Les jours passés sont retirés de notam/. */
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
 
@@ -24,7 +25,10 @@ function idsNotam(o, acc = new Set()) {
 
 (async () => {
   const maintenant = new Date();
-  const jour = maintenant.toISOString().slice(0, 10);
+  const decalage = process.env.JOUR === 'demain' ? 1 : 0;
+  const aujourdhui = maintenant.toISOString().slice(0, 10);
+  const jour = new Date(Date.parse(aujourdhui) + decalage * 864e5).toISOString().slice(0, 10);
+  console.log('Briefing du', jour, decalage ? '(lendemain)' : '(jour même)');
   const debut = jour + 'T00:00:00Z';                       // toute la journée UTC
   const DOSSIER = path.join('notam', jour);
   const tmp = DOSSIER + '.tmp';
@@ -116,6 +120,9 @@ function idsNotam(o, acc = new Set()) {
   fs.writeFileSync(path.join(tmp, 'index.json'), JSON.stringify(index, null, 1));
   fs.rmSync(DOSSIER, { recursive: true, force: true });
   fs.renameSync(tmp, DOSSIER);
+  // on ne garde que le jour même et le lendemain : les briefings passés sont déjà dans iCloud
+  fs.readdirSync('notam').filter(d => /^\d{4}-\d{2}-\d{2}(\.tmp)?$/.test(d) && d.slice(0, 10) < aujourdhui)
+    .forEach(d => { fs.rmSync(path.join('notam', d), { recursive: true, force: true }); console.log('Retiré :', d); });
   const jours = fs.readdirSync('notam').filter(d => /^\d{4}-\d{2}-\d{2}$/.test(d) && fs.existsSync(path.join('notam', d, 'index.json'))).sort().reverse();
   fs.writeFileSync(path.join('notam', 'dernier.json'), JSON.stringify({ date: jour, produit: index.produit, dossier: `notam/${jour}/`, fichiers: index.fichiers, jours }, null, 1));
 })().catch(e => { console.error(e); process.exit(1); });

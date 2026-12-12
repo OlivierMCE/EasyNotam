@@ -298,7 +298,7 @@
   .mini{display:none}
   #seg-vue{display:none}
   @media(max-width:600px){.carte{padding:8px}.map{height:min(78vh,720px);min-height:480px;border-radius:14px}}
-  #vue-notam[hidden]{display:none}
+  #vue-notam[hidden],.deco[hidden]{display:none}
   /* ---------- Curseurs (heure, altitude) et interrupteur de modèle ---------- */
   .w-ligne{display:flex;align-items:center;gap:12px;margin:2px 0 12px}
   .sw{display:inline-flex;align-items:center;gap:10px;border:0;background:transparent;padding:4px 2px;cursor:pointer;font:600 14px -apple-system,sans-serif;color:var(--sub);-webkit-tap-highlight-color:transparent}
@@ -586,7 +586,7 @@ html.verrou #porte{display:grid}
     <button>OK</button>
   </form>
 
-  <div class="deco">
+  <div class="deco" hidden>
     <span class="deco-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20h20"/><path d="M3 15l4 1 4-2 9-5a2 2 0 0 0-2-3l-6 3-6-2-2 1 4 3-3 1-2-1-1 1z"/></svg></span>
     <label for="heure">Décollage <small>UTC</small></label>
     <div class="seg petit jour" id="seg-jour" role="tablist"></div>
@@ -716,7 +716,7 @@ html.verrou #porte{display:grid}
       <div class="row"><div class="lbl">Webcams à proximité</div><div class="cams" id="cams-${id}"><div class="cam sk"></div><div class="cam sk"></div></div></div>
     </section>`).join('');
 
-  /* ---------- Heure de décollage : fenêtre de vol = décollage → décollage + 2 h ---------- */
+  /* ---------- Créneau de vol (réglé dans Réglages) : début → fin, ou début + 2 h si la fin n'est pas donnée ---------- */
   const DUREE_VOL_H = 2;
   function fenetreVol() {
     const v = localStorage.getItem('deco');                      // "HH:MM" en UTC
@@ -724,7 +724,10 @@ html.verrou #porte{display:grid}
     const [h, m] = v.split(':').map(Number), now = new Date();
     const jour = +(localStorage.getItem('deco_jour') || 0);       // 0 = aujourd'hui, 1 = demain (UTC)
     const d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + jour, h, m));
-    return { debut: d, fin: new Date(+d + DUREE_VOL_H * 3600e3) };
+    const vf = localStorage.getItem('deco_fin');
+    let fin = new Date(+d + DUREE_VOL_H * 3600e3);
+    if (vf) { const [fh, fm] = vf.split(':').map(Number); fin = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), fh, fm)); if (fin <= d) fin = new Date(+fin + 864e5); }
+    return { debut: d, fin };
   }
   const recouvre = (a, b, f) => f && a < f.fin && b > f.debut;
 
@@ -791,7 +794,7 @@ html.verrou #porte{display:grid}
     const st = item.closest('.checkwx-container')?.dataset.station, lien = item.dataset.lien;
     if (item.closest('.taf')) {
       const per = periodesTaf(toks), utiles = per.map(p => recouvre(p.deb, p.fin, f));
-      item.innerHTML = per.map((p, i) => f && !utiles[i] ? `<span class="loin">${ecrire(p.toks, st, lien)}</span>` : ecrire(p.toks, st, lien)).join('\n')
+      item.innerHTML = per.map((p, i) => f && !utiles[i] ? null : ecrire(p.toks, st, lien)).filter(x => x !== null).join('\n')
         + (f && !utiles.some(Boolean) ? '\n<span class="hors">Ce TAF ne couvre pas l\u2019heure du vol</span>' : '');
     } else {
       // METAR : observation + tendance valables 2 h → concerne le vol si on décolle avant obs + 2 h
@@ -860,8 +863,8 @@ html.verrou #porte{display:grid}
     const f = fenetreVol(), hm = d => d.toISOString().slice(11, 16);
     const auj = new Date().toISOString().slice(0, 10);
     document.getElementById('deco-info').textContent = f
-      ? `Vol ${hm(f.debut)} → ${hm(f.fin)} UTC${f.debut.toISOString().slice(0, 10) !== auj ? ' demain' : ''}${f.fin < new Date() ? ' · heure passée' : ''} · périodes hors vol estompées`
-      : 'Indique l’heure pour estomper ce qui ne concerne pas le vol';
+      ? `Créneau ${hm(f.debut)} → ${hm(f.fin)} UTC${f.debut.toISOString().slice(0, 10) !== auj ? ' demain' : ''}${f.fin < new Date() ? ' · heure passée' : ''} · TAF limités au créneau`
+      : 'Aucun créneau de vol : réglable dans Réglages';
     document.getElementById('deco-x').style.visibility = f ? 'visible' : 'hidden';
   }
   const majJour = () => segment(document.getElementById('seg-jour'), { 0: 'Aujourd\u2019hui', 1: 'Demain' },
