@@ -1,0 +1,1260 @@
+<!DOCTYPE html><html class=" history smil"><head>
+
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="format-detection" content="telephone=no">
+    <meta http-equiv="Expires" content="0">
+    <title>SOFIA-Briefing</title>
+    <link href="/content/sofia/css/style.css" rel="stylesheet">
+    <link href="/content/sofia/css/jquery.autocomplete.css" rel="stylesheet">
+    <link href="/content/sofia/css/bootstrap-multiselect.css" rel="stylesheet">
+    <script>
+        	NODE_SOFIA = "";
+        	var textUser = "anonymous";
+        	var textFormatDate = "fr";
+
+        	var validText = "Valides"
+        	var notValidText = "Non valides"
+        	var notamValid = "NOTAM valides"
+        	var notamNotValid = "NOTAM non valides"
+        	var notamNotFound = "NOTAM inexistants ou non valides depuis plus de 95 jours"
+            var txt_degagSurv = "Aérodromes de dégagement ou survolés"
+            var txt_aerodepdest = "Aérodrome de départ\/arrivée"
+
+			var txtNoResults = "Aucun résultat";
+			var errorIntegriteAero = "Erreur : l’aérodrome doit être différent de l’aérodrome départ et de l\x27aérodrome de destination";
+			var errorIsHeliportNavigation = " Les hélistations sans indicateur d\x27emplacement ne sont pas autorisées en tant qu’aérodromes de dégagement ou survolés.";
+			var errorIsHeliportLocal = "Les hélistations sans indicateur d\x27emplacement ne sont pas autorisées en tant que dégagements.";
+            var errorAeroName = "Erreur : l\x27aérodrome doit être désigné par un code OACI (4\u002D6 caractères alphanumériques) valide.";
+            var errorFirName = "Erreur : le code FIR n\x27est pas valide.";
+            var errorNofName = "Le code NOF doit être composé de 4 caractères alphabétiques.";
+            var errorNumberName = "Le Numéro doit être composé de 1 à 4 caractères numériques.";
+            var errorSeriesName = "La Série doit être composée d\x271 caractère alphabétique.";
+            var errorAnneeName = "L\x27Année doit être composée de 2 caractères numériques et ne doit pas être supérieure à l\x27année courante.";
+	        var errorWpName = "Le format du point tournant n\x27est pas valide.";
+	        var errorHeliportInAero = "Erreur : Les hélistations sans indicateur d\x27emplacement ne sont pas autorisées dans ce champ.";
+
+	        var helpPrepaRadius = "Le rayon est le rayon autour des aérodromes de départ\/destination\/dégagements\/survolés. Il est exprimé en NM et sa valeur est comprise entre 1 et 45.";
+            var helpPrepaCylinderRadius = "Le rayon définit la taille du cylindre. Il est exprimé en NM et sa valeur est comprise entre 1 et 999.";
+
+            var textUser = "anonymous";
+            var errorIdMp = "Erreur: Identifiant ou mot de passe incorrect. Veuillez vérifier vos identifiants ou cliquer sur \x22Mot de passe oublié\x22 pour le réinitialiser";
+            var errorId = "Erreur dans la saisie de l\x27identifiant (adresse mail)";
+            var errorInput = "Erreur: Tous les champs sont obligatoires.";
+            var errorConfirm = "Erreur: Les mots de passe doivent être identiques";
+            var inputError = "Erreur de saisie.";
+            var creationError = "Erreur: L\x27utilisateur n\x27a pas été créé.";
+			var creationError = "Erreur: L\x27utilisateur n\x27a pas été créé.";
+			var logOutAccountError = "Erreur: Identifiant ou mot de passe incorrect. Par mesure de sécurité, vous allez être déconnecté";
+
+			var upperLevelDefault = "999";
+			var coverZoneDefault = "FRANCE";
+            var upperLevelDefaultLow = "115";
+
+            var sessionNotamValues = "{}";
+            var sessionRouteValues = "{}";
+            var sessionOpmetValues = "{}";
+            var sessionTemsiValues = "{}";
+            var sessionWintemValues = "{}";
+
+            var sessionPibAdminValues = "{}";
+
+			var serverError = "Erreur : le serveur est actuellement indisponible. Veuillez réessayer ultérieurement.";
+			var paramError = "Erreur : la requête contient une erreur de paramètre. Veuillez réessayer ultérieurement ou contacter votre BRIA de rattachement.";
+			var otherError = "Votre requête n\x27a pas abouti, veuillez consulter la FAQ.<br>Si votre problème persiste et concerne un dépôt de plan de vol, veuillez contacter votre BRIA de rattachement.<br>Pour toute autre demande, veuillez utiliser le formulaire de contact en bas de page.";
+			var noWeatherDataError = "Erreur : Il n\x27existe pas de données météo sur cet aérodrome";
+			var unknownError = "Erreur inconnue";
+			var titleFermer = "Fermer";
+			
+			var userDisconnected = "Vous avez été déconnecté de votre session et allez être redirigé vers la page d’accueil. S\x27il y avait un dossier de vol en cours, il a été vidé.";
+
+            var typeVol_value = "";
+			var aerodep_value = "";
+			var aerodest_value = "";
+			var alt1_value = "";
+			var alt2_value = "";
+			var level_unit_value = "V";
+			var level_value = "";
+			var title_value = "";
+			var flight_rules_value = "V";
+			var departureDate_value = "";
+			var departureTime_value = "";
+			var totalEet_hour_value = "";
+			var totalEet_minute_value = "";
+			var speed_unit_value = "N";
+			var speed_value = "";
+
+			var userpref_value = '';
+
+            var prepa_aeroservices = "Installations et services";
+            var prepa_ASQLine = "Q) ";
+            var prepa_ASItemA = "A) ";
+            var prepa_ASItemD = "D) ";
+            var prepa_ASItemE = "E) ";
+            var prepa_ASItemF = "F) ";
+            var prepa_ASItemG = "G) ";
+            var prepa_ASItemX = "X) ";
+            var prepa_movement = "Aire de manœuvre";
+            var prepa_traffic = "Aire de trafic";
+            var prepa_balise = "Balisage";
+            var prepa_landingInstall = "Aides à l\x27atterrissage, installations radionavigation et GNSS";
+            var prepa_procedures = "Procédures";
+            var prepa_orga = "Organisation de l\x27espace aérien et services de la circulation aérienne";
+            var prepa_meteoEquip = "Météorologie et équipements";
+            var prepa_reglementation = "Restrictions de l\x27espace aérien";
+            var prepa_avertissement = "Avertissements";
+            var prepa_obstacles = "Obstacles";
+            var prepa_otherInfo = "Autres informations";
+            var prepa_FIROrga = "Organisation de l\x27espace aérien et procédures";
+            var prepa_FIRServices = "Services de la circulation aérienne et VOLMET";
+            var prepa_FIRInstallations = "Installations de communication et de surveillance";
+            var prepa_FIRGNSS = "GNSS \u002D installations de radionavigation";
+            var prepa_from = "DU: ";
+            var prepa_to = " AU: ";
+            var prepa_ests = "EST";
+            var prepa_filter_noneSelected = "Aucun filtre sélectionné";
+            var prepa_foreignOACIInfo = "Information : Il n\x27est pas possible de déposer un plan de vol dont l\x27aérodrome de départ est à l\x27étranger.";
+
+            var txttitreNotamRte = "PIB Route Étroite";
+
+            var waypoints = "Points tournants";
+            var lfxxLabel = "AD OU HEL SANS CODE OACI";
+
+        	var mailSuccess = "Un email vous a été envoyé, veuillez suivre les instructions";
+	        var mailMissing = "Erreur: Le champ E\u002Dmail est obligatoire.";
+    </script>
+
+	<script src="/content/sofia/scripts/jquery-3.2.1.min.js" type="text/javascript"></script>
+    <script type="text/javascript" src="/content/sofia/scripts/modernizr-custom.js"></script>
+    <script type="text/javascript" src="/content/sofia/scripts/prepa/snowtam.js"></script>
+    <script type="text/javascript" src="/content/sofia/scripts/prepa/firNotams.js"></script>
+    <script type="text/javascript" src="/content/sofia/scripts/error/check_error.js"></script>
+   <script type="text/javascript" src="/content/sofia/scripts/tools/check_user_connection.js"></script>        
+   <style>
+    .tempstyle{
+        font-size: 90%;
+        color: rgb(33, 37, 41);
+        margin-bottom: 0px;
+    }
+    .tempfond{
+        background-color: #FFFFFF;
+    }
+    .notam-text{
+    	white-space: break-spaces;
+    }
+
+
+    </style>
+    <link rel="shortcut icon" href="/content/sofia/img/favicons/favicon.ico">
+	<link rel="apple-touch-icon" sizes="57x57" href="/content/sofia/img/favicons/apple-icon-57x57.png">
+	<link rel="apple-touch-icon" sizes="60x60" href="/content/sofia/img/favicons/apple-icon-60x60.png">
+	<link rel="apple-touch-icon" sizes="72x72" href="/content/sofia/img/favicons/apple-icon-72x72.png">
+	<link rel="apple-touch-icon" sizes="76x76" href="/content/sofia/img/favicons/apple-icon-76x76.png">
+	<link rel="apple-touch-icon" sizes="114x114" href="/content/sofia/img/favicons/apple-icon-114x114.png">
+	<link rel="apple-touch-icon" sizes="120x120" href="/content/sofia/img/favicons/apple-icon-120x120.png">
+	<link rel="apple-touch-icon" sizes="144x144" href="/content/sofia/img/favicons/apple-icon-144x144.png">
+	<link rel="apple-touch-icon" sizes="152x152" href="/content/sofia/img/favicons/apple-icon-152x152.png">
+	<link rel="apple-touch-icon" sizes="180x180" href="/content/sofia/img/favicons/apple-icon-180x180.png">
+	<link rel="icon" type="image/png" sizes="192x192" href="/content/sofia/img/favicons/android-icon-192x192.png">
+	<link rel="icon" type="image/png" sizes="32x32" href="/content/sofia/img/favicons/favicon-32x32.png">
+	<link rel="icon" type="image/png" sizes="96x96" href="/content/sofia/img/favicons/favicon-96x96.png">
+	<link rel="icon" type="image/png" sizes="16x16" href="/content/sofia/img/favicons/favicon-16x16.png">
+	<link rel="manifest" href="/content/sofia/img/favicons/manifest.json">
+	<meta name="msapplication-TileColor" content="#ffffff">
+	<meta name="msapplication-TileImage" content="/content/sofia/img/favicons/ms-icon-144x144.png">
+	<meta name="theme-color" content="#ffffff">
+	
+</head>
+
+
+<body>
+    <script>
+        NODE_SOFIA = "";
+        var textUser = "anonymous";
+		var errorIdMp = "Erreur: Identifiant ou mot de passe incorrect. Veuillez vérifier vos identifiants ou cliquer sur \x22Mot de passe oublié\x22 pour le réinitialiser";
+		var errorId = "Erreur dans la saisie de l\x27identifiant (adresse mail)";
+		var errorInput = "Erreur: Tous les champs sont obligatoires.";
+		var errorConfirm = "Erreur: Les mots de passe doivent être identiques";
+        var inputError = "Erreur de saisie.";
+        var creationError = "Erreur: L\x27utilisateur n\x27a pas été créé.";
+		var creationError = "Erreur: L\x27utilisateur n\x27a pas été créé.";
+        var errorMailAlreadyExisting = "Erreur: Un compte existe déjà avec cette adresse email.";
+        var titleFermer = "Fermer";
+        var mailSuccess = "Un email vous a été envoyé, veuillez suivre les instructions";
+	    var mailMissing = "Erreur: Le champ E\u002Dmail est obligatoire.";
+    </script>
+	<svg class="svg-sprite" display="none" height="0" version="1.1" width="0" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+        <symbol id="account-circle" viewBox="0 0 20 20">
+            <path d="M10,0 C4.48,0 0,4.48 0,10 C0,15.52 4.48,20 10,20 C15.52,20 20,15.52 20,10 C20,4.48 15.52,0 10,0 L10,0 Z M10,3 C11.66,3 13,4.34 13,6 C13,7.66 11.66,9 10,9 C8.34,9 7,7.66 7,6 C7,4.34 8.34,3 10,3 L10,3 Z M10,17.2 C7.5,17.2 5.29,15.92 4,13.98 C4.03,11.99 8,10.9 10,10.9 C11.99,10.9 15.97,11.99 16,13.98 C14.71,15.92 12.5,17.2 10,17.2 L10,17.2 Z"></path>
+        </symbol>
+        <symbol id="add" viewBox="0 0 20 20">
+            <polygon points="14 8 8 8 8 14 6 14 6 8 0 8 0 6 6 6 6 0 8 0 8 6 14 6"></polygon>
+        </symbol>
+        <symbol id="archive" viewBox="0 0 24 24">
+            <path d="M17.54,2.23 L16.15,0.55 C15.88,0.21 15.47,0 15,0 L3,0 C2.53,0 2.12,0.21 1.84,0.55 L0.46,2.23 C0.17,2.57 0,3.02 0,3.5 L0,16 C0,17.1 0.9,18 2,18 L16,18 C17.1,18 18,17.1 18,16 L18,3.5 C18,3.02 17.83,2.57 17.54,2.23 L17.54,2.23 Z M9,14.5 L3.5,9 L7,9 L7,7 L11,7 L11,9 L14.5,9 L9,14.5 L9,14.5 Z M2.12,2 L2.93,1 L14.93,1 L15.87,2 L2.12,2 L2.12,2 Z" id="path-1"></path>
+        </symbol>
+        <symbol id="arrow-back" viewBox="0 0 16 16">
+            <polygon points="16 7 3.83 7 9.42 1.41 8 0 0 8 8 16 9.41 14.59 3.83 9 16 9"></polygon>
+        </symbol>
+        <symbol id="arrow-dropdown" viewBox="0 0 20 20">
+            <polygon points="0 0 5 5 10 0"></polygon>
+        </symbol>
+        <symbol id="check" viewBox="0 0 20 20">
+            <polygon points="6 11.17 1.83 7 0.41 8.41 6 14 18 2 16.59 0.59"></polygon>
+        </symbol>
+        <symbol id="chevron-right" viewBox="0 0 8 12">
+            <polygon points="2 0 0.59 1.41 5.17 6 0.59 10.59 2 12 8 6"></polygon>
+        </symbol>
+        <symbol id="clear" viewBox="0 0 20 20">
+            <polygon points="14 1.41 12.59 0 7 5.59 1.41 0 0 1.41 5.59 7 0 12.59 1.41 14 7 8.41 12.59 14 14 12.59 8.41 7"></polygon>
+        </symbol>
+        <symbol id="close" viewBox="0 0 24 24">
+            <polygon points="23.3333333 2.35 20.9833333 0 11.6666667 9.31666667 2.35 0 0 2.35 9.31666667 11.6666667 0 20.9833333 2.35 23.3333333 11.6666667 14.0166667 20.9833333 23.3333333 23.3333333 20.9833333 14.0166667 11.6666667"></polygon>
+        </symbol>
+        <symbol id="delete" viewBox="0 0 20 20">
+            <path d="M1,16 C1,17.1 1.9,18 3,18 L11,18 C12.1,18 13,17.1 13,16 L13,4 L1,4 L1,16 L1,16 Z M14,1 L10.5,1 L9.5,0 L4.5,0 L3.5,1 L0,1 L0,3 L14,3 L14,1 L14,1 Z"></path>
+        </symbol>
+        <symbol id="description" viewBox="0 0 20 20">
+            <path d="M10,0 L2,0 C0.9,0 0.01,0.9 0.01,2 L0,18 C0,19.1 0.89,20 1.99,20 L14,20 C15.1,20 16,19.1 16,18 L16,6 L10,0 L10,0 Z M12,16 L4,16 L4,14 L12,14 L12,16 L12,16 Z M12,12 L4,12 L4,10 L12,10 L12,12 L12,12 Z M9,7 L9,1.5 L14.5,7 L9,7 L9,7 Z"></path>
+        </symbol>
+        <symbol id="flight" viewBox="0 0 20 20">
+            <path d="M19,14 L19,12 L11,7 L11,1.5 C11,0.67 10.33,0 9.5,0 C8.67,0 8,0.67 8,1.5 L8,7 L0,12 L0,14 L8,11.5 L8,17 L6,18.5 L6,20 L9.5,19 L13,20 L13,18.5 L11,17 L11,11.5 L19,14 L19,14 Z"></path>
+        </symbol>
+        <symbol id="forum" viewBox="0 0 20 20">
+            <path d="M19,4 L17,4 L17,13 L4,13 L4,15 C4,15.55 4.45,16 5,16 L16,16 L20,20 L20,5 C20,4.45 19.55,4 19,4 L19,4 Z M15,10 L15,1 C15,0.45 14.55,0 14,0 L1,0 C0.45,0 0,0.45 0,1 L0,15 L4,11 L14,11 C14.55,11 15,10.55 15,10 L15,10 Z"></path>
+        </symbol>
+        <symbol id="gps-fixed" viewBox="0 0 38 38">
+            <path d="M18.3333333,11.6666667 C14.65,11.6666667 11.6666667,14.65 11.6666667,18.3333333 C11.6666667,22.0166667 14.65,25 18.3333333,25 C22.0166667,25 25,22.0166667 25,18.3333333 C25,14.65 22.0166667,11.6666667 18.3333333,11.6666667 L18.3333333,11.6666667 Z M33.2333333,16.6666667 C32.4666667,9.71666667 26.95,4.2 20,3.43333333 L20,0 L16.6666667,0 L16.6666667,3.43333333 C9.71666667,4.2 4.2,9.71666667 3.43333333,16.6666667 L0,16.6666667 L0,20 L3.43333333,20 C4.2,26.95 9.71666667,32.4666667 16.6666667,33.2333333 L16.6666667,36.6666667 L20,36.6666667 L20,33.2333333 C26.95,32.4666667 32.4666667,26.95 33.2333333,20 L36.6666667,20 L36.6666667,16.6666667 L33.2333333,16.6666667 L33.2333333,16.6666667 Z M18.3333333,30 C11.8833333,30 6.66666667,24.7833333 6.66666667,18.3333333 C6.66666667,11.8833333 11.8833333,6.66666667 18.3333333,6.66666667 C24.7833333,6.66666667 30,11.8833333 30,18.3333333 C30,24.7833333 24.7833333,30 18.3333333,30 L18.3333333,30 Z"></path>
+        </symbol>
+        <symbol id="headset-mic" viewBox="0 0 20 20">
+            <path d="M9,0 C4.03,0 0,4.03 0,9 L0,16 C0,17.66 1.34,19 3,19 L6,19 L6,11 L2,11 L2,9 C2,5.13 5.13,2 9,2 C12.87,2 16,5.13 16,9 L16,11 L12,11 L12,19 L16,19 L16,20 L9,20 L9,22 L15,22 C16.66,22 18,20.66 18,19 L18,9 C18,4.03 13.97,0 9,0 L9,0 Z"></path>
+        </symbol>
+        <symbol id="home" viewBox="0 0 20 18">
+            <polygon points="8 17 8 11 12 11 12 17 17 17 17 9 20 9 10 0 0 9 3 9 3 17"></polygon>
+        </symbol>
+        <symbol id="info" viewBox="0 0 20 20">
+            <path d="M10,0 C4.48,0 0,4.48 0,10 C0,15.52 4.48,20 10,20 C15.52,20 20,15.52 20,10 C20,4.48 15.52,0 10,0 L10,0 Z M11,15 L9,15 L9,9 L11,9 L11,15 L11,15 Z M11,7 L9,7 L9,5 L11,5 L11,7 L11,7 Z"></path>
+        </symbol>
+        <symbol id="layers" viewBox="0 0 30 33">
+            <path d="M14.9833333,27.5666667 L2.7,18.0166667 L0,20.1166667 L15,31.7833333 L30,20.1166667 L27.2833333,18 L14.9833333,27.5666667 L14.9833333,27.5666667 Z M15,23.3333333 L27.2666667,13.7833333 L30,11.6666667 L15,0 L0,11.6666667 L2.71666667,13.7833333 L15,23.3333333 L15,23.3333333 Z"></path>
+        </symbol>
+        <symbol id="local-bar" viewBox="0 0 20 20">
+            <path d="M8,10 L8,16 L3,16 L3,18 L15,18 L15,16 L10,16 L10,10 L18,2 L18,0 L0,0 L0,2 L8,10 L8,10 Z M4.5,4 L2.5,2 L15.5,2 L13.5,4 L4.5,4 L4.5,4 Z"></path>
+        </symbol>
+        <symbol id="lock" viewBox="0 0 20 20">
+            <path d="M14,7 L13,7 L13,5 C13,2.24 10.76,0 8,0 C5.24,0 3,2.24 3,5 L3,7 L2,7 C0.9,7 0,7.9 0,9 L0,19 C0,20.1 0.9,21 2,21 L14,21 C15.1,21 16,20.1 16,19 L16,9 C16,7.9 15.1,7 14,7 L14,7 Z M8,16 C6.9,16 6,15.1 6,14 C6,12.9 6.9,12 8,12 C9.1,12 10,12.9 10,14 C10,15.1 9.1,16 8,16 L8,16 Z M11.1,7 L4.9,7 L4.9,5 C4.9,3.29 6.29,1.9 8,1.9 C9.71,1.9 11.1,3.29 11.1,5 L11.1,7 L11.1,7 Z"></path>
+        </symbol>
+        <symbol id="menu" viewBox="0 0 30 20">
+            <path d="M0,20 L30,20 L30,16.6666667 L0,16.6666667 L0,20 L0,20 Z M0,11.6666667 L30,11.6666667 L30,8.33333333 L0,8.33333333 L0,11.6666667 L0,11.6666667 Z M0,0 L0,3.33333333 L30,3.33333333 L30,0 L0,0 L0,0 Z"></path>
+        </symbol>
+        <symbol id="movie" viewBox="0 0 20 20">
+            <path d="M16,0 L18,4 L15,4 L13,0 L11,0 L13,4 L10,4 L8,0 L6,0 L8,4 L5,4 L3,0 L2,0 C0.9,0 0.01,0.9 0.01,2 L0,14 C0,15.1 0.9,16 2,16 L18,16 C19.1,16 20,15.1 20,14 L20,0 L16,0 L16,0 Z"></path>
+        </symbol>
+        <symbol id="notifications" viewBox="0 0 20 20">
+            <path d="M8.5,20 C9.6,20 10.5,19.1 10.5,18 L6.5,18 C6.5,19.1 7.4,20 8.5,20 L8.5,20 Z M15,14 L15,8.5 C15,5.43 12.87,2.86 10,2.18 L10,1.5 C10,0.67 9.33,0 8.5,0 C7.67,0 7,0.67 7,1.5 L7,2.18 C4.13,2.86 2,5.43 2,8.5 L2,14 L0,16 L0,17 L17,17 L17,16 L15,14 L15,14 Z"></path>
+        </symbol>
+        <symbol id="phone-link" viewBox="0 0 20 20">
+            <path d="M4,2 L22,2 L22,0 L4,0 C2.9,0 2,0.9 2,2 L2,13 L0,13 L0,16 L14,16 L14,13 L4,13 L4,2 L4,2 Z M23,4 L17,4 C16.45,4 16,4.45 16,5 L16,15 C16,15.55 16.45,16 17,16 L23,16 C23.55,16 24,15.55 24,15 L24,5 C24,4.45 23.55,4 23,4 L23,4 Z M22,13 L18,13 L18,6 L22,6 L22,13 L22,13 Z"></path>
+        </symbol>
+        <symbol id="place" viewBox="0 0 20 20">
+            <path d="M7,0 C3.13,0 0,3.13 0,7 C0,12.25 7,20 7,20 C7,20 14,12.25 14,7 C14,3.13 10.87,0 7,0 L7,0 Z M7,9.5 C5.62,9.5 4.5,8.38 4.5,7 C4.5,5.62 5.62,4.5 7,4.5 C8.38,4.5 9.5,5.62 9.5,7 C9.5,8.38 8.38,9.5 7,9.5 L7,9.5 Z"></path>
+        </symbol>
+        <symbol id="remove-red-eye" viewBox="0 0 24 20">
+            <path d="M11,0.5 C6,0.5 1.73,3.61 0,8 C1.73,12.39 6,15.5 11,15.5 C16,15.5 20.27,12.39 22,8 C20.27,3.61 16,0.5 11,0.5 L11,0.5 Z M11,13 C8.24,13 6,10.76 6,8 C6,5.24 8.24,3 11,3 C13.76,3 16,5.24 16,8 C16,10.76 13.76,13 11,13 L11,13 Z M11,5 C9.34,5 8,6.34 8,8 C8,9.66 9.34,11 11,11 C12.66,11 14,9.66 14,8 C14,6.34 12.66,5 11,5 L11,5 Z"></path>
+        </symbol>
+        <symbol id="search" viewBox="0 0 20 20">
+            <path d="M12.5,11 L11.71,11 L11.43,10.73 C12.41,9.59 13,8.11 13,6.5 C13,2.91 10.09,0 6.5,0 C2.91,0 0,2.91 0,6.5 C0,10.09 2.91,13 6.5,13 C8.11,13 9.59,12.41 10.73,11.43 L11,11.71 L11,12.5 L16,17.49 L17.49,16 L12.5,11 L12.5,11 Z M6.5,11 C4.01,11 2,8.99 2,6.5 C2,4.01 4.01,2 6.5,2 C8.99,2 11,4.01 11,6.5 C11,8.99 8.99,11 6.5,11 L6.5,11 Z"></path>
+        </symbol>
+        <symbol id="settings" viewBox="0 0 20 20">
+            <path d="M17.43,10.98 C17.47,10.66 17.5,10.34 17.5,10 C17.5,9.66 17.47,9.34 17.43,9.02 L19.54,7.37 C19.73,7.22 19.78,6.95 19.66,6.73 L17.66,3.27 C17.54,3.05 17.27,2.97 17.05,3.05 L14.56,4.05 C14.04,3.65 13.48,3.32 12.87,3.07 L12.49,0.42 C12.46,0.18 12.25,0 12,0 L8,0 C7.75,0 7.54,0.18 7.51,0.42 L7.13,3.07 C6.52,3.32 5.96,3.66 5.44,4.05 L2.95,3.05 C2.72,2.96 2.46,3.05 2.34,3.27 L0.34,6.73 C0.21,6.95 0.27,7.22 0.46,7.37 L2.57,9.02 C2.53,9.34 2.5,9.67 2.5,10 C2.5,10.33 2.53,10.66 2.57,10.98 L0.46,12.63 C0.27,12.78 0.22,13.05 0.34,13.27 L2.34,16.73 C2.46,16.95 2.73,17.03 2.95,16.95 L5.44,15.95 C5.96,16.35 6.52,16.68 7.13,16.93 L7.51,19.58 C7.54,19.82 7.75,20 8,20 L12,20 C12.25,20 12.46,19.82 12.49,19.58 L12.87,16.93 C13.48,16.68 14.04,16.34 14.56,15.95 L17.05,16.95 C17.28,17.04 17.54,16.95 17.66,16.73 L19.66,13.27 C19.78,13.05 19.73,12.78 19.54,12.63 L17.43,10.98 L17.43,10.98 Z M10,13.5 C8.07,13.5 6.5,11.93 6.5,10 C6.5,8.07 8.07,6.5 10,6.5 C11.93,6.5 13.5,8.07 13.5,10 C13.5,11.93 11.93,13.5 10,13.5 L10,13.5 Z"></path>
+        </symbol>
+        <symbol id="store-mall-directory" viewBox="0 0 20 20">
+            <path d="M17,0 L1,0 L1,2 L17,2 L17,0 L17,0 Z M18,10 L18,8 L17,3 L1,3 L0,8 L0,10 L1,10 L1,16 L11,16 L11,10 L15,10 L15,16 L17,16 L17,10 L18,10 L18,10 Z M9,14 L3,14 L3,10 L9,10 L9,14 L9,14 Z"></path>
+        </symbol>
+        <symbol id="user" viewBox="0 0 21 21">
+            <path d="M9.66666667,0 C6.99625,0 4.83333333,2.16291667 4.83333333,4.83333333 C4.83333333,7.50375 6.99625,9.66666667 9.66666667,9.66666667 C12.3370833,9.66666667 14.5,7.50375 14.5,4.83333333 C14.5,2.16291667 12.3370833,0 9.66666667,0 L9.66666667,0 Z M9.66666667,12.0833333 C6.44041667,12.0833333 0,13.7025 0,16.9166667 L0,19.3333333 L19.3333333,19.3333333 L19.3333333,16.9166667 C19.3333333,13.6904167 12.8929167,12.0833333 9.66666667,12.0833333 L9.66666667,12.0833333 Z"></path>
+        </symbol>
+        <symbol id="little-plane" viewBox="5 5 20 20">
+            <path d="M12.9484707,23.7853375 L15.0046009,23.1206014 L20.7125833,24.9674499 C20.9058215,25.0295116 21.1196844,25.0018633 21.2869036,24.8927407 C21.3135571,24.8715632 21.3383069,24.848621 21.3608354,24.823914 C21.4791899,24.7133208 21.5455064,24.5636081 21.5448718,24.4080128 L21.5470929,22.9500055 C21.5464583,22.7585262 21.4452383,22.5791063 21.275798,22.4693954 L17.4614861,20.0031071 L17.4278519,16.2905857 L24.3650701,16.2738203 C24.5341932,16.2744085 24.6966528,16.2120527 24.8162764,16.1011654 C24.9343136,15.9905721 25.0006301,15.8408594 24.9999955,15.6852641 L24.9999955,13.6054639 C24.9955532,13.3657472 24.8349974,13.1530905 24.5941636,13.0669101 L17.4503805,10.3962007 L17.4522843,10.3400217 C17.5309757,8.99025455 17.3605834,6.51514226 15.379337,5.11978485 C15.1524646,4.96007172 14.8389682,4.96007172 14.6120958,5.11978485 C12.6216476,6.52337793 12.4534764,8.99231346 12.5432735,10.3941418 L5.39726917,13.0669101 C5.15675271,13.15662 4.9993699,13.3733946 5.00000451,13.6136996 L5.00000451,15.6934998 C4.9993699,15.8493892 5.06568645,15.9988078 5.18404086,16.109401 C5.30429909,16.2255828 5.47056641,16.291174 5.64381441,16.2905857 L12.6216476,16.2861738 L12.624186,19.9531048 L8.73340385,22.4693954 C8.5639635,22.5791063 8.46274351,22.7585262 8.4621089,22.9500055 L8.46433003,24.4080128 C8.46433003,24.4730157 8.47607028,24.5374304 8.49891617,24.5989038 C8.61314562,24.9059766 8.97423762,25.0689251 9.30582034,24.9633321 L11.1626836,24.3630108 L12.9484707,23.7853375 Z"></path>
+        </symbol>
+        <symbol id="old-plane" viewBox="0 0 30 29">
+            <path d="M17.1211466,26.3536772 C16.6190387,27.6624939 16.0264409,28.2483452 15.3312145,28.3333333 C14.6867507,28.2868732 14.1162236,27.6636271 13.4927269,26.4080695 C12.341741,26.1463062 8.48378618,25.6465761 8.32929142,24.5145346 C8.11189523,23.7371768 9.27281297,23.0130782 12.7599803,22.3649022 L11.9764712,13.6553216 C6.30872071,12.3091101 2.63726317,10.7475953 1.02831063,9.37645396 C-0.454839032,8.05970497 -0.37097045,6.49705708 1.52379739,5.78089068 C3.32917897,5.10211904 6.83069228,4.99333427 12.180625,5.82395131 C12.341741,4.44487772 12.943167,2.8742976 14.3082385,2.38929883 L14.2817537,2.07314309 L11.9930242,2.08900754 C11.1333713,2.02781611 11.1168182,0.726931563 11.9389511,0.695202672 L14.226577,0.679338226 L14.3159632,0.640810287 C14.2751325,-0.213603429 15.52654,-0.213603429 15.5662672,0.640810287 L17.766714,0.66347378 C18.7146497,0.686137274 18.64292,2.02668293 17.8207872,2.05727865 L15.6214439,2.03461515 L15.5585425,2.38929883 C16.9136822,2.88902887 17.5625602,4.45960899 17.7943023,5.77635798 C23.1519598,4.85961965 26.6413342,4.9740703 28.3749861,5.63584432 C30.3624508,6.40526993 30.4551476,7.89199512 29.0437277,9.26993554 C27.5429215,10.6875371 23.9200194,12.2671826 18.3228951,13.6156605 L17.766714,22.3637691 C21.2704344,23.018744 22.3982461,23.7269782 22.2735467,24.4352124 C22.1256732,25.5899174 18.2577866,26.0760494 17.1211466,26.3536772"></path>
+        </symbol>
+        <symbol id="calendar" viewBox="0 0 12 14">
+            <path d="M0.000,13.016 L0.000,2.075 L2.250,2.075 L2.250,0.603 L3.000,0.603 L3.000,2.075 L9.000,2.075 L9.000,0.603 L9.750,0.603 L9.750,2.075 L12.000,2.075 L12.000,13.016 L0.000,13.016 ZM11.250,2.811 L9.750,2.811 L9.750,3.546 L9.000,3.546 L9.000,2.811 L3.000,2.811 L3.000,3.546 L2.250,3.546 L2.250,2.811 L0.750,2.811 L0.750,4.282 L11.250,4.282 L11.250,2.811 ZM11.250,5.018 L0.750,5.018 L0.750,12.247 L11.250,12.247 L11.250,5.018 ZM3.990,8.981 L3.000,8.981 L3.000,8.000 L3.990,8.000 L3.990,8.981 ZM3.990,10.985 L3.000,10.985 L3.000,10.004 L3.990,10.004 L3.990,10.985 ZM5.923,7.019 L5.000,7.019 L5.000,5.996 L5.923,5.996 L5.923,7.019 ZM6.007,8.981 L5.112,8.981 L5.112,8.000 L6.007,8.000 L6.007,8.981 ZM6.007,10.985 L5.112,10.985 L5.112,10.004 L6.007,10.004 L6.007,10.985 ZM7.960,7.019 L7.000,7.019 L7.000,5.996 L7.960,5.996 L7.960,7.019 ZM8.004,8.981 L7.073,8.981 L7.073,8.000 L8.004,8.000 L8.004,8.981 ZM8.004,10.985 L7.073,10.985 L7.073,10.004 L8.004,10.004 L8.004,10.985 ZM10.000,7.019 L9.000,7.019 L9.000,5.996 L10.000,5.996 L10.000,7.019 ZM10.000,8.981 L9.061,8.981 L9.061,8.000 L10.000,8.000 L10.000,8.981 ZM10.000,10.985 L9.061,10.985 L9.061,10.004 L10.000,10.004 L10.000,10.985 Z"></path>
+        </symbol>
+        <symbol id="clock" viewBox="0 0 24 24">
+            <path d="M22 5.72l-4.6-3.86-1.29 1.53 4.6 3.86L22 5.72zM7.88 3.39L6.6 1.86 2 5.71l1.29 1.53 4.59-3.85zM12.5 8H11v6l4.75 2.85.75-1.23-4-2.37V8zM12 4c-4.97 0-9 4.03-9 9s4.02 9 9 9c4.97 0 9-4.03 9-9s-4.03-9-9-9zm0 16c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7z"></path>
+        </symbol>
+        <symbol id="agence-adresse" viewBox="0 0 14 20">
+
+            <path d="M7.000,19.991 C6.820,19.991 6.649,19.907 6.537,19.763 C6.275,19.428 0.133,11.499 0.133,7.018 C0.133,3.153 3.214,0.009 7.000,0.009 C10.786,0.009 13.867,3.153 13.867,7.018 C13.867,11.489 7.725,19.427 7.463,19.763 C7.351,19.907 7.181,19.991 7.000,19.991 L7.000,19.991 ZM7.000,1.217 C3.866,1.217 1.317,3.820 1.317,7.018 C1.317,10.414 5.568,16.457 7.000,18.395 C8.431,16.455 12.683,10.405 12.683,7.018 C12.683,3.820 10.134,1.217 7.000,1.217 ZM7.000,10.114 C5.328,10.114 3.968,8.726 3.968,7.018 C3.968,5.312 5.328,3.923 7.000,3.923 C8.672,3.923 10.032,5.312 10.032,7.018 C10.032,7.352 9.767,7.623 9.440,7.623 C9.113,7.623 8.848,7.352 8.848,7.018 C8.848,5.978 8.019,5.132 7.000,5.132 C5.981,5.132 5.152,5.978 5.152,7.018 C5.152,8.059 5.981,8.906 7.000,8.906 C7.551,8.906 8.069,8.657 8.422,8.225 C8.631,7.968 9.004,7.933 9.255,8.146 C9.507,8.360 9.541,8.741 9.332,8.997 C8.754,9.707 7.904,10.114 7.000,10.114 Z"></path>
+        </symbol>
+        <symbol id="agence-horaire" viewBox="0 0 100 100">
+
+            <path d="M50,5.5C25.463,5.5,5.5,25.463,5.5,50c0,1.381,1.119,2.5,2.5,2.5s2.5-1.119,2.5-2.5c0-21.78,17.72-39.5,39.5-39.5  S89.5,28.22,89.5,50S71.78,89.5,50,89.5c-18.051,0-33.786-12.195-38.264-29.656c-0.344-1.337-1.71-2.138-3.043-1.801  c-1.337,0.343-2.144,1.705-1.801,3.043C11.938,80.76,29.665,94.5,50,94.5c24.537,0,44.5-19.963,44.5-44.5S74.537,5.5,50,5.5z   M34.565,68.304l17.167-16.501C52.223,51.331,52.5,50.681,52.5,50V18.834c0-1.381-1.119-2.5-2.5-2.5s-2.5,1.119-2.5,2.5v30.102  L31.101,64.698c-0.995,0.957-1.026,2.54-0.07,3.535c0.491,0.511,1.146,0.768,1.803,0.768C33.456,69.001,34.081,68.77,34.565,68.304z"></path>
+        </symbol>
+        <symbol id="message-promo" viewBox="0 0 26 26">
+
+            <path d="M13.000,4.103 C12.235,4.103 11.617,4.721 11.617,5.486 L11.617,9.711 L9.495,7.634 C8.950,7.098 8.073,7.109 7.539,7.654 C7.005,8.198 7.014,9.076 7.559,9.609 L12.032,13.988 C12.295,14.247 12.643,14.383 13.000,14.383 C13.179,14.383 13.363,14.348 13.536,14.275 C14.048,14.059 14.383,13.557 14.383,13.000 L14.383,5.486 C14.383,4.721 13.765,4.103 13.000,4.103 L13.000,4.103 ZM13.000,23.235 C7.358,23.235 2.765,18.642 2.765,13.000 C2.765,7.357 7.358,2.765 13.000,2.765 C18.643,2.765 23.235,7.357 23.235,13.000 C23.235,18.642 18.643,23.235 13.000,23.235 ZM13.000,-0.001 C5.832,-0.001 -0.001,5.832 -0.001,13.000 C-0.001,20.168 5.832,26.001 13.000,26.001 C20.168,26.001 26.001,20.168 26.001,13.000 C26.001,5.832 20.168,-0.001 13.000,-0.001 Z"></path>
+        </symbol>
+        <symbol id="flight-profile" viewBox="0 0 32 32">
+			<defs> <style> .cls-1 { fill-rule: evenodd; } .cls-2 { fill: none; } </style> </defs> <path class="cls-1" d="M26,6a2,2,0,0,0-2-2H8A2,2,0,0,0,6,6V26a2,2,0,0,0,2,2h8V26H8V6H24v6h2Z" transform="translate(0 0)"></path> <rect x="10" y="18" width="6" height="2"></rect> <rect x="10" y="14" width="12" height="2"></rect> <path class="cls-1" d="M22,10v2H10V10Z" transform="translate(0 0)"></path> <path class="cls-1" d="M25,23l5,2V23l-5-2.5V18a1,1,0,0,0-2,0v2.5L18,23v2l5-2v3.5L21,28v1l3-1,3,1V28l-2-1.5Z" transform="translate(0 0)"></path> <rect id="_Transparent_Rectangle_" data-name="&lt;Transparent Rectangle&gt;" class="cls-2" width="32" height="32"></rect>
+        </symbol>
+    </defs>
+</svg>
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" class="svg-sprite" display="none" width="0" height="0" version="1.1" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+        <symbol id="account-circle" viewBox="0 0 20 20">
+            <path d="M10,0 C4.48,0 0,4.48 0,10 C0,15.52 4.48,20 10,20 C15.52,20 20,15.52 20,10 C20,4.48 15.52,0 10,0 L10,0 Z M10,3 C11.66,3 13,4.34 13,6 C13,7.66 11.66,9 10,9 C8.34,9 7,7.66 7,6 C7,4.34 8.34,3 10,3 L10,3 Z M10,17.2 C7.5,17.2 5.29,15.92 4,13.98 C4.03,11.99 8,10.9 10,10.9 C11.99,10.9 15.97,11.99 16,13.98 C14.71,15.92 12.5,17.2 10,17.2 L10,17.2 Z"></path>
+        </symbol>
+        <symbol id="add" viewBox="0 0 20 20">
+            <polygon points="14 8 8 8 8 14 6 14 6 8 0 8 0 6 6 6 6 0 8 0 8 6 14 6"></polygon>
+        </symbol>
+        <symbol id="alert" viewBox="0 0 22 19">
+            <path d="M0 19h22L11 0 0 19zm12-3h-2v-2h2v2zm0-4h-2V8h2v4z"></path>
+        </symbol>
+        <symbol id="archive" viewBox="0 0 24 24">
+            <path d="M17.54,2.23 L16.15,0.55 C15.88,0.21 15.47,0 15,0 L3,0 C2.53,0 2.12,0.21 1.84,0.55 L0.46,2.23 C0.17,2.57 0,3.02 0,3.5 L0,16 C0,17.1 0.9,18 2,18 L16,18 C17.1,18 18,17.1 18,16 L18,3.5 C18,3.02 17.83,2.57 17.54,2.23 L17.54,2.23 Z M9,14.5 L3.5,9 L7,9 L7,7 L11,7 L11,9 L14.5,9 L9,14.5 L9,14.5 Z M2.12,2 L2.93,1 L14.93,1 L15.87,2 L2.12,2 L2.12,2 Z" id="path-1"></path>
+        </symbol>
+        <symbol id="arrow-back" viewBox="0 0 16 16">
+            <polygon points="16 7 3.83 7 9.42 1.41 8 0 0 8 8 16 9.41 14.59 3.83 9 16 9"></polygon>
+        </symbol>
+        <symbol id="arrow-dropdown" viewBox="0 0 20 20">
+            <polygon points="0 0 5 5 10 0"></polygon>
+        </symbol>
+        <symbol id="check" viewBox="0 0 20 20">
+            <polygon points="6 11.17 1.83 7 0.41 8.41 6 14 18 2 16.59 0.59"></polygon>
+        </symbol>
+        <symbol id="chevron-right" viewBox="0 0 8 12">
+            <polygon points="2 0 0.59 1.41 5.17 6 0.59 10.59 2 12 8 6"></polygon>
+        </symbol>
+        <symbol id="clear" viewBox="0 0 20 20">
+            <polygon points="14 1.41 12.59 0 7 5.59 1.41 0 0 1.41 5.59 7 0 12.59 1.41 14 7 8.41 12.59 14 14 12.59 8.41 7"></polygon>
+        </symbol>
+        <symbol id="close" viewBox="0 0 24 24">
+            <polygon points="23.3333333 2.35 20.9833333 0 11.6666667 9.31666667 2.35 0 0 2.35 9.31666667 11.6666667 0 20.9833333 2.35 23.3333333 11.6666667 14.0166667 20.9833333 23.3333333 23.3333333 20.9833333 14.0166667 11.6666667"></polygon>
+        </symbol>
+        <symbol id="delete" viewBox="0 0 20 20">
+            <path d="M1,16 C1,17.1 1.9,18 3,18 L11,18 C12.1,18 13,17.1 13,16 L13,4 L1,4 L1,16 L1,16 Z M14,1 L10.5,1 L9.5,0 L4.5,0 L3.5,1 L0,1 L0,3 L14,3 L14,1 L14,1 Z"></path>
+        </symbol>
+        <symbol id="description" viewBox="0 0 20 20">
+            <path d="M10,0 L2,0 C0.9,0 0.01,0.9 0.01,2 L0,18 C0,19.1 0.89,20 1.99,20 L14,20 C15.1,20 16,19.1 16,18 L16,6 L10,0 L10,0 Z M12,16 L4,16 L4,14 L12,14 L12,16 L12,16 Z M12,12 L4,12 L4,10 L12,10 L12,12 L12,12 Z M9,7 L9,1.5 L14.5,7 L9,7 L9,7 Z"></path>
+        </symbol>
+        <symbol id="flight" viewBox="0 0 20 20">
+            <path d="M19,14 L19,12 L11,7 L11,1.5 C11,0.67 10.33,0 9.5,0 C8.67,0 8,0.67 8,1.5 L8,7 L0,12 L0,14 L8,11.5 L8,17 L6,18.5 L6,20 L9.5,19 L13,20 L13,18.5 L11,17 L11,11.5 L19,14 L19,14 Z"></path>
+        </symbol>
+        <symbol id="forum" viewBox="0 0 20 20">
+            <path d="M19,4 L17,4 L17,13 L4,13 L4,15 C4,15.55 4.45,16 5,16 L16,16 L20,20 L20,5 C20,4.45 19.55,4 19,4 L19,4 Z M15,10 L15,1 C15,0.45 14.55,0 14,0 L1,0 C0.45,0 0,0.45 0,1 L0,15 L4,11 L14,11 C14.55,11 15,10.55 15,10 L15,10 Z"></path>
+        </symbol>
+        <symbol id="gps-fixed" viewBox="0 0 38 38">
+            <path d="M18.3333333,11.6666667 C14.65,11.6666667 11.6666667,14.65 11.6666667,18.3333333 C11.6666667,22.0166667 14.65,25 18.3333333,25 C22.0166667,25 25,22.0166667 25,18.3333333 C25,14.65 22.0166667,11.6666667 18.3333333,11.6666667 L18.3333333,11.6666667 Z M33.2333333,16.6666667 C32.4666667,9.71666667 26.95,4.2 20,3.43333333 L20,0 L16.6666667,0 L16.6666667,3.43333333 C9.71666667,4.2 4.2,9.71666667 3.43333333,16.6666667 L0,16.6666667 L0,20 L3.43333333,20 C4.2,26.95 9.71666667,32.4666667 16.6666667,33.2333333 L16.6666667,36.6666667 L20,36.6666667 L20,33.2333333 C26.95,32.4666667 32.4666667,26.95 33.2333333,20 L36.6666667,20 L36.6666667,16.6666667 L33.2333333,16.6666667 L33.2333333,16.6666667 Z M18.3333333,30 C11.8833333,30 6.66666667,24.7833333 6.66666667,18.3333333 C6.66666667,11.8833333 11.8833333,6.66666667 18.3333333,6.66666667 C24.7833333,6.66666667 30,11.8833333 30,18.3333333 C30,24.7833333 24.7833333,30 18.3333333,30 L18.3333333,30 Z"></path>
+        </symbol>
+        <symbol id="headset-mic" viewBox="0 0 20 20">
+            <path d="M9,0 C4.03,0 0,4.03 0,9 L0,16 C0,17.66 1.34,19 3,19 L6,19 L6,11 L2,11 L2,9 C2,5.13 5.13,2 9,2 C12.87,2 16,5.13 16,9 L16,11 L12,11 L12,19 L16,19 L16,20 L9,20 L9,22 L15,22 C16.66,22 18,20.66 18,19 L18,9 C18,4.03 13.97,0 9,0 L9,0 Z"></path>
+        </symbol>
+        <symbol id="home" viewBox="0 0 20 18">
+            <polygon points="8 17 8 11 12 11 12 17 17 17 17 9 20 9 10 0 0 9 3 9 3 17"></polygon>
+        </symbol>
+        <symbol id="info" viewBox="0 0 20 20">
+            <path d="M10,0 C4.48,0 0,4.48 0,10 C0,15.52 4.48,20 10,20 C15.52,20 20,15.52 20,10 C20,4.48 15.52,0 10,0 L10,0 Z M11,15 L9,15 L9,9 L11,9 L11,15 L11,15 Z M11,7 L9,7 L9,5 L11,5 L11,7 L11,7 Z"></path>
+        </symbol>
+        <symbol id="layers" viewBox="0 0 30 33">
+            <path d="M14.9833333,27.5666667 L2.7,18.0166667 L0,20.1166667 L15,31.7833333 L30,20.1166667 L27.2833333,18 L14.9833333,27.5666667 L14.9833333,27.5666667 Z M15,23.3333333 L27.2666667,13.7833333 L30,11.6666667 L15,0 L0,11.6666667 L2.71666667,13.7833333 L15,23.3333333 L15,23.3333333 Z"></path>
+        </symbol>
+        <symbol id="local-bar" viewBox="0 0 20 20">
+            <path d="M8,10 L8,16 L3,16 L3,18 L15,18 L15,16 L10,16 L10,10 L18,2 L18,0 L0,0 L0,2 L8,10 L8,10 Z M4.5,4 L2.5,2 L15.5,2 L13.5,4 L4.5,4 L4.5,4 Z"></path>
+        </symbol>
+        <symbol id="lock" viewBox="0 0 20 20">
+            <path d="M14,7 L13,7 L13,5 C13,2.24 10.76,0 8,0 C5.24,0 3,2.24 3,5 L3,7 L2,7 C0.9,7 0,7.9 0,9 L0,19 C0,20.1 0.9,21 2,21 L14,21 C15.1,21 16,20.1 16,19 L16,9 C16,7.9 15.1,7 14,7 L14,7 Z M8,16 C6.9,16 6,15.1 6,14 C6,12.9 6.9,12 8,12 C9.1,12 10,12.9 10,14 C10,15.1 9.1,16 8,16 L8,16 Z M11.1,7 L4.9,7 L4.9,5 C4.9,3.29 6.29,1.9 8,1.9 C9.71,1.9 11.1,3.29 11.1,5 L11.1,7 L11.1,7 Z"></path>
+        </symbol>
+        <symbol id="menu" viewBox="0 0 30 20">
+            <path d="M0,20 L30,20 L30,16.6666667 L0,16.6666667 L0,20 L0,20 Z M0,11.6666667 L30,11.6666667 L30,8.33333333 L0,8.33333333 L0,11.6666667 L0,11.6666667 Z M0,0 L0,3.33333333 L30,3.33333333 L30,0 L0,0 L0,0 Z"></path>
+        </symbol>
+        <symbol id="movie" viewBox="0 0 20 20">
+            <path d="M16,0 L18,4 L15,4 L13,0 L11,0 L13,4 L10,4 L8,0 L6,0 L8,4 L5,4 L3,0 L2,0 C0.9,0 0.01,0.9 0.01,2 L0,14 C0,15.1 0.9,16 2,16 L18,16 C19.1,16 20,15.1 20,14 L20,0 L16,0 L16,0 Z"></path>
+        </symbol>
+        <symbol id="notifications" viewBox="0 0 20 20">
+            <path d="M8.5,20 C9.6,20 10.5,19.1 10.5,18 L6.5,18 C6.5,19.1 7.4,20 8.5,20 L8.5,20 Z M15,14 L15,8.5 C15,5.43 12.87,2.86 10,2.18 L10,1.5 C10,0.67 9.33,0 8.5,0 C7.67,0 7,0.67 7,1.5 L7,2.18 C4.13,2.86 2,5.43 2,8.5 L2,14 L0,16 L0,17 L17,17 L17,16 L15,14 L15,14 Z"></path>
+        </symbol>
+        <symbol id="phone-link" viewBox="0 0 20 20">
+            <path d="M4,2 L22,2 L22,0 L4,0 C2.9,0 2,0.9 2,2 L2,13 L0,13 L0,16 L14,16 L14,13 L4,13 L4,2 L4,2 Z M23,4 L17,4 C16.45,4 16,4.45 16,5 L16,15 C16,15.55 16.45,16 17,16 L23,16 C23.55,16 24,15.55 24,15 L24,5 C24,4.45 23.55,4 23,4 L23,4 Z M22,13 L18,13 L18,6 L22,6 L22,13 L22,13 Z"></path>
+        </symbol>
+        <symbol id="place" viewBox="0 0 20 20">
+            <path d="M7,0 C3.13,0 0,3.13 0,7 C0,12.25 7,20 7,20 C7,20 14,12.25 14,7 C14,3.13 10.87,0 7,0 L7,0 Z M7,9.5 C5.62,9.5 4.5,8.38 4.5,7 C4.5,5.62 5.62,4.5 7,4.5 C8.38,4.5 9.5,5.62 9.5,7 C9.5,8.38 8.38,9.5 7,9.5 L7,9.5 Z"></path>
+        </symbol>
+        <symbol id="remove-red-eye" viewBox="0 0 24 20">
+            <path d="M11,0.5 C6,0.5 1.73,3.61 0,8 C1.73,12.39 6,15.5 11,15.5 C16,15.5 20.27,12.39 22,8 C20.27,3.61 16,0.5 11,0.5 L11,0.5 Z M11,13 C8.24,13 6,10.76 6,8 C6,5.24 8.24,3 11,3 C13.76,3 16,5.24 16,8 C16,10.76 13.76,13 11,13 L11,13 Z M11,5 C9.34,5 8,6.34 8,8 C8,9.66 9.34,11 11,11 C12.66,11 14,9.66 14,8 C14,6.34 12.66,5 11,5 L11,5 Z"></path>
+        </symbol>
+        <symbol id="search" viewBox="0 0 20 20">
+            <path d="M12.5,11 L11.71,11 L11.43,10.73 C12.41,9.59 13,8.11 13,6.5 C13,2.91 10.09,0 6.5,0 C2.91,0 0,2.91 0,6.5 C0,10.09 2.91,13 6.5,13 C8.11,13 9.59,12.41 10.73,11.43 L11,11.71 L11,12.5 L16,17.49 L17.49,16 L12.5,11 L12.5,11 Z M6.5,11 C4.01,11 2,8.99 2,6.5 C2,4.01 4.01,2 6.5,2 C8.99,2 11,4.01 11,6.5 C11,8.99 8.99,11 6.5,11 L6.5,11 Z"></path>
+        </symbol>
+        <symbol id="settings" viewBox="0 0 20 20">
+            <path d="M17.43,10.98 C17.47,10.66 17.5,10.34 17.5,10 C17.5,9.66 17.47,9.34 17.43,9.02 L19.54,7.37 C19.73,7.22 19.78,6.95 19.66,6.73 L17.66,3.27 C17.54,3.05 17.27,2.97 17.05,3.05 L14.56,4.05 C14.04,3.65 13.48,3.32 12.87,3.07 L12.49,0.42 C12.46,0.18 12.25,0 12,0 L8,0 C7.75,0 7.54,0.18 7.51,0.42 L7.13,3.07 C6.52,3.32 5.96,3.66 5.44,4.05 L2.95,3.05 C2.72,2.96 2.46,3.05 2.34,3.27 L0.34,6.73 C0.21,6.95 0.27,7.22 0.46,7.37 L2.57,9.02 C2.53,9.34 2.5,9.67 2.5,10 C2.5,10.33 2.53,10.66 2.57,10.98 L0.46,12.63 C0.27,12.78 0.22,13.05 0.34,13.27 L2.34,16.73 C2.46,16.95 2.73,17.03 2.95,16.95 L5.44,15.95 C5.96,16.35 6.52,16.68 7.13,16.93 L7.51,19.58 C7.54,19.82 7.75,20 8,20 L12,20 C12.25,20 12.46,19.82 12.49,19.58 L12.87,16.93 C13.48,16.68 14.04,16.34 14.56,15.95 L17.05,16.95 C17.28,17.04 17.54,16.95 17.66,16.73 L19.66,13.27 C19.78,13.05 19.73,12.78 19.54,12.63 L17.43,10.98 L17.43,10.98 Z M10,13.5 C8.07,13.5 6.5,11.93 6.5,10 C6.5,8.07 8.07,6.5 10,6.5 C11.93,6.5 13.5,8.07 13.5,10 C13.5,11.93 11.93,13.5 10,13.5 L10,13.5 Z"></path>
+        </symbol>
+        <symbol id="store-mall-directory" viewBox="0 0 20 20">
+            <path d="M17,0 L1,0 L1,2 L17,2 L17,0 L17,0 Z M18,10 L18,8 L17,3 L1,3 L0,8 L0,10 L1,10 L1,16 L11,16 L11,10 L15,10 L15,16 L17,16 L17,10 L18,10 L18,10 Z M9,14 L3,14 L3,10 L9,10 L9,14 L9,14 Z"></path>
+        </symbol>
+        <symbol id="user" viewBox="0 0 21 21">
+            <path d="M9.66666667,0 C6.99625,0 4.83333333,2.16291667 4.83333333,4.83333333 C4.83333333,7.50375 6.99625,9.66666667 9.66666667,9.66666667 C12.3370833,9.66666667 14.5,7.50375 14.5,4.83333333 C14.5,2.16291667 12.3370833,0 9.66666667,0 L9.66666667,0 Z M9.66666667,12.0833333 C6.44041667,12.0833333 0,13.7025 0,16.9166667 L0,19.3333333 L19.3333333,19.3333333 L19.3333333,16.9166667 C19.3333333,13.6904167 12.8929167,12.0833333 9.66666667,12.0833333 L9.66666667,12.0833333 Z"></path>
+        </symbol>
+        <symbol id="little-plane" viewBox="5 5 20 20">
+            <path d="M12.9484707,23.7853375 L15.0046009,23.1206014 L20.7125833,24.9674499 C20.9058215,25.0295116 21.1196844,25.0018633 21.2869036,24.8927407 C21.3135571,24.8715632 21.3383069,24.848621 21.3608354,24.823914 C21.4791899,24.7133208 21.5455064,24.5636081 21.5448718,24.4080128 L21.5470929,22.9500055 C21.5464583,22.7585262 21.4452383,22.5791063 21.275798,22.4693954 L17.4614861,20.0031071 L17.4278519,16.2905857 L24.3650701,16.2738203 C24.5341932,16.2744085 24.6966528,16.2120527 24.8162764,16.1011654 C24.9343136,15.9905721 25.0006301,15.8408594 24.9999955,15.6852641 L24.9999955,13.6054639 C24.9955532,13.3657472 24.8349974,13.1530905 24.5941636,13.0669101 L17.4503805,10.3962007 L17.4522843,10.3400217 C17.5309757,8.99025455 17.3605834,6.51514226 15.379337,5.11978485 C15.1524646,4.96007172 14.8389682,4.96007172 14.6120958,5.11978485 C12.6216476,6.52337793 12.4534764,8.99231346 12.5432735,10.3941418 L5.39726917,13.0669101 C5.15675271,13.15662 4.9993699,13.3733946 5.00000451,13.6136996 L5.00000451,15.6934998 C4.9993699,15.8493892 5.06568645,15.9988078 5.18404086,16.109401 C5.30429909,16.2255828 5.47056641,16.291174 5.64381441,16.2905857 L12.6216476,16.2861738 L12.624186,19.9531048 L8.73340385,22.4693954 C8.5639635,22.5791063 8.46274351,22.7585262 8.4621089,22.9500055 L8.46433003,24.4080128 C8.46433003,24.4730157 8.47607028,24.5374304 8.49891617,24.5989038 C8.61314562,24.9059766 8.97423762,25.0689251 9.30582034,24.9633321 L11.1626836,24.3630108 L12.9484707,23.7853375 Z"></path>
+        </symbol>
+        <symbol id="old-plane" viewBox="0 0 30 29">
+            <path d="M17.1211466,26.3536772 C16.6190387,27.6624939 16.0264409,28.2483452 15.3312145,28.3333333 C14.6867507,28.2868732 14.1162236,27.6636271 13.4927269,26.4080695 C12.341741,26.1463062 8.48378618,25.6465761 8.32929142,24.5145346 C8.11189523,23.7371768 9.27281297,23.0130782 12.7599803,22.3649022 L11.9764712,13.6553216 C6.30872071,12.3091101 2.63726317,10.7475953 1.02831063,9.37645396 C-0.454839032,8.05970497 -0.37097045,6.49705708 1.52379739,5.78089068 C3.32917897,5.10211904 6.83069228,4.99333427 12.180625,5.82395131 C12.341741,4.44487772 12.943167,2.8742976 14.3082385,2.38929883 L14.2817537,2.07314309 L11.9930242,2.08900754 C11.1333713,2.02781611 11.1168182,0.726931563 11.9389511,0.695202672 L14.226577,0.679338226 L14.3159632,0.640810287 C14.2751325,-0.213603429 15.52654,-0.213603429 15.5662672,0.640810287 L17.766714,0.66347378 C18.7146497,0.686137274 18.64292,2.02668293 17.8207872,2.05727865 L15.6214439,2.03461515 L15.5585425,2.38929883 C16.9136822,2.88902887 17.5625602,4.45960899 17.7943023,5.77635798 C23.1519598,4.85961965 26.6413342,4.9740703 28.3749861,5.63584432 C30.3624508,6.40526993 30.4551476,7.89199512 29.0437277,9.26993554 C27.5429215,10.6875371 23.9200194,12.2671826 18.3228951,13.6156605 L17.766714,22.3637691 C21.2704344,23.018744 22.3982461,23.7269782 22.2735467,24.4352124 C22.1256732,25.5899174 18.2577866,26.0760494 17.1211466,26.3536772"></path>
+        </symbol>
+        <symbol id="calendar" viewBox="0 0 12 14">
+            <path d="M0.000,13.016 L0.000,2.075 L2.250,2.075 L2.250,0.603 L3.000,0.603 L3.000,2.075 L9.000,2.075 L9.000,0.603 L9.750,0.603 L9.750,2.075 L12.000,2.075 L12.000,13.016 L0.000,13.016 ZM11.250,2.811 L9.750,2.811 L9.750,3.546 L9.000,3.546 L9.000,2.811 L3.000,2.811 L3.000,3.546 L2.250,3.546 L2.250,2.811 L0.750,2.811 L0.750,4.282 L11.250,4.282 L11.250,2.811 ZM11.250,5.018 L0.750,5.018 L0.750,12.247 L11.250,12.247 L11.250,5.018 ZM3.990,8.981 L3.000,8.981 L3.000,8.000 L3.990,8.000 L3.990,8.981 ZM3.990,10.985 L3.000,10.985 L3.000,10.004 L3.990,10.004 L3.990,10.985 ZM5.923,7.019 L5.000,7.019 L5.000,5.996 L5.923,5.996 L5.923,7.019 ZM6.007,8.981 L5.112,8.981 L5.112,8.000 L6.007,8.000 L6.007,8.981 ZM6.007,10.985 L5.112,10.985 L5.112,10.004 L6.007,10.004 L6.007,10.985 ZM7.960,7.019 L7.000,7.019 L7.000,5.996 L7.960,5.996 L7.960,7.019 ZM8.004,8.981 L7.073,8.981 L7.073,8.000 L8.004,8.000 L8.004,8.981 ZM8.004,10.985 L7.073,10.985 L7.073,10.004 L8.004,10.004 L8.004,10.985 ZM10.000,7.019 L9.000,7.019 L9.000,5.996 L10.000,5.996 L10.000,7.019 ZM10.000,8.981 L9.061,8.981 L9.061,8.000 L10.000,8.000 L10.000,8.981 ZM10.000,10.985 L9.061,10.985 L9.061,10.004 L10.000,10.004 L10.000,10.985 Z"></path>
+        </symbol>
+        <symbol id="clock" viewBox="0 0 24 24">
+            <path d="M22 5.72l-4.6-3.86-1.29 1.53 4.6 3.86L22 5.72zM7.88 3.39L6.6 1.86 2 5.71l1.29 1.53 4.59-3.85zM12.5 8H11v6l4.75 2.85.75-1.23-4-2.37V8zM12 4c-4.97 0-9 4.03-9 9s4.02 9 9 9c4.97 0 9-4.03 9-9s-4.03-9-9-9zm0 16c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7z"></path>
+        </symbol>
+        <symbol id="agence-adresse" viewBox="0 0 14 20">
+
+            <path d="M7.000,19.991 C6.820,19.991 6.649,19.907 6.537,19.763 C6.275,19.428 0.133,11.499 0.133,7.018 C0.133,3.153 3.214,0.009 7.000,0.009 C10.786,0.009 13.867,3.153 13.867,7.018 C13.867,11.489 7.725,19.427 7.463,19.763 C7.351,19.907 7.181,19.991 7.000,19.991 L7.000,19.991 ZM7.000,1.217 C3.866,1.217 1.317,3.820 1.317,7.018 C1.317,10.414 5.568,16.457 7.000,18.395 C8.431,16.455 12.683,10.405 12.683,7.018 C12.683,3.820 10.134,1.217 7.000,1.217 ZM7.000,10.114 C5.328,10.114 3.968,8.726 3.968,7.018 C3.968,5.312 5.328,3.923 7.000,3.923 C8.672,3.923 10.032,5.312 10.032,7.018 C10.032,7.352 9.767,7.623 9.440,7.623 C9.113,7.623 8.848,7.352 8.848,7.018 C8.848,5.978 8.019,5.132 7.000,5.132 C5.981,5.132 5.152,5.978 5.152,7.018 C5.152,8.059 5.981,8.906 7.000,8.906 C7.551,8.906 8.069,8.657 8.422,8.225 C8.631,7.968 9.004,7.933 9.255,8.146 C9.507,8.360 9.541,8.741 9.332,8.997 C8.754,9.707 7.904,10.114 7.000,10.114 Z"></path>
+        </symbol>
+        <symbol id="agence-horaire" viewBox="0 0 100 100">
+
+            <path d="M50,5.5C25.463,5.5,5.5,25.463,5.5,50c0,1.381,1.119,2.5,2.5,2.5s2.5-1.119,2.5-2.5c0-21.78,17.72-39.5,39.5-39.5  S89.5,28.22,89.5,50S71.78,89.5,50,89.5c-18.051,0-33.786-12.195-38.264-29.656c-0.344-1.337-1.71-2.138-3.043-1.801  c-1.337,0.343-2.144,1.705-1.801,3.043C11.938,80.76,29.665,94.5,50,94.5c24.537,0,44.5-19.963,44.5-44.5S74.537,5.5,50,5.5z   M34.565,68.304l17.167-16.501C52.223,51.331,52.5,50.681,52.5,50V18.834c0-1.381-1.119-2.5-2.5-2.5s-2.5,1.119-2.5,2.5v30.102  L31.101,64.698c-0.995,0.957-1.026,2.54-0.07,3.535c0.491,0.511,1.146,0.768,1.803,0.768C33.456,69.001,34.081,68.77,34.565,68.304z"></path>
+        </symbol>
+        <symbol id="message-promo" viewBox="0 0 26 26">
+
+            <path d="M13.000,4.103 C12.235,4.103 11.617,4.721 11.617,5.486 L11.617,9.711 L9.495,7.634 C8.950,7.098 8.073,7.109 7.539,7.654 C7.005,8.198 7.014,9.076 7.559,9.609 L12.032,13.988 C12.295,14.247 12.643,14.383 13.000,14.383 C13.179,14.383 13.363,14.348 13.536,14.275 C14.048,14.059 14.383,13.557 14.383,13.000 L14.383,5.486 C14.383,4.721 13.765,4.103 13.000,4.103 L13.000,4.103 ZM13.000,23.235 C7.358,23.235 2.765,18.642 2.765,13.000 C2.765,7.357 7.358,2.765 13.000,2.765 C18.643,2.765 23.235,7.357 23.235,13.000 C23.235,18.642 18.643,23.235 13.000,23.235 ZM13.000,-0.001 C5.832,-0.001 -0.001,5.832 -0.001,13.000 C-0.001,20.168 5.832,26.001 13.000,26.001 C20.168,26.001 26.001,20.168 26.001,13.000 C26.001,5.832 20.168,-0.001 13.000,-0.001 Z"></path>
+        </symbol>
+        <symbol id="flight-profile" viewBox="0 0 32 32">
+			<defs> <style> .cls-1 { fill-rule: evenodd; } .cls-2 { fill: none; } </style> </defs> <path class="cls-1" d="M26,6a2,2,0,0,0-2-2H8A2,2,0,0,0,6,6V26a2,2,0,0,0,2,2h8V26H8V6H24v6h2Z" transform="translate(0 0)"></path> <rect x="10" y="18" width="6" height="2"></rect> <rect x="10" y="14" width="12" height="2"></rect> <path class="cls-1" d="M22,10v2H10V10Z" transform="translate(0 0)"></path> <path class="cls-1" d="M25,23l5,2V23l-5-2.5V18a1,1,0,0,0-2,0v2.5L18,23v2l5-2v3.5L21,28v1l3-1,3,1V28l-2-1.5Z" transform="translate(0 0)"></path> <rect id="_Transparent_Rectangle_" data-name="&lt;Transparent Rectangle&gt;" class="cls-2" width="32" height="32"></rect> 
+        </symbol>
+    </defs>
+</svg>
+
+<nav class="navbar navbar-expand-lg fixed-top navbar-tablet">
+    <button class="navbar-toggler collapsed" type="button" aria-controls="navbarToggler" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="toggler-bar"></span>
+        <span class="toggler-bar"></span>
+        <span class="toggler-bar mb-0"></span>
+    </button>
+    <a class="navbar-brand navbar-brand-tablet" href="/sofia/pages/homepage.html">
+  		<span class="first-image">
+  			<img src="/content/sofia/img/logo-dgac.svg" alt="Page d'accueil Sofia">
+  		</span>
+        <span class="second-image">
+            <img src="/content/sofia/img/logo-sofia.svg" alt="Page d'accueil Sofia">
+        </span>
+    </a>
+    <div class="navbar-collapse justify-content-end">
+        <a href="#" class="only-mobile navbar-collapse-close">fermer la navigation</a>
+        <ul class="navbar-nav only-mobile navbar-mobile">
+            <li>
+                <a class="nav-link" href="/sofia/pages/homepage.html">
+                    <svg class="only-mobile">
+                        <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#home"></use>
+                    </svg>
+                    Revenir à l'accueil
+                </a>
+            </li>
+        </ul>
+        <ul class="navbar-nav mt-2 mt-lg-0 navbar-primary">
+            
+
+            <!--visualisateur aip button-->
+                <li class="nav-item d-flex align-items-center">
+                    <a class="nav-link" target="_blank" href="https://www.sia.aviation-civile.gouv.fr/sofiaweb">
+                        <svg class="only-mobile">
+                            <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#description"></use>
+                        </svg>
+                        Visualisateur AIP
+                    </a>
+                </li>
+                
+            <!--PIB admin button-->
+            
+            
+                <li class="nav-item d-flex align-items-center">
+                    <a class="nav-link" href="/sofia/pages/notamadminmenu.html">
+                        <svg class="only-mobile">
+                            <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#description"></use>
+                        </svg>
+                        PIB Admin
+                    </a>
+                </li>
+            
+
+            <!--FAQ button-->
+            
+            
+                <li class="nav-item d-flex align-items-center">
+                    <a class="nav-link" href="/sofia/pages/faq.html">
+                        <svg class="only-mobile">
+                            <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#description"></use>
+                        </svg>
+                        FAQ
+                    </a>
+                </li>
+            
+
+            <!--Language section-->
+            <li class="nav-item d-flex align-items-center item-lang">
+                <div class="dropdown">
+
+                    <a class="btn-reset" id="dropdownBtn3" type="button" data-toggle="modal" data-target="#id_modalLogin" onclick="reinitLangMenu(this.childNodes);">
+                        
+                            <img id="id_imgfr" src="/content/sofia/img/french-flag.svg" alt="Langue française">
+                        
+                        
+                        <span class="xs-visible"> Changer de langue</span>
+                    </a>
+
+                    <div class="dropdown-menu" id="selectedLang" aria-labelledby="dropdownMenuButton" style="top: 44px; padding: 0; height: auto;">
+                        <div id="language" class="btn-radio" role="group" data-toggle="buttons">
+                            <a id="id_langfr" class="dropdown-item" href="javascript:lang_manage_language.changeLanguage('fr')">
+                                <img style="margin-right: 10px;" src="/content/sofia/img/french-flag.svg" alt="Langue française"> Français
+                            </a>
+                            <a id="id_langen" class="dropdown-item" href="javascript:lang_manage_language.changeLanguage('en')">
+                                <img style="margin-right: 10px;" src="/content/sofia/img/english-flag.svg" alt="Langue anglaise"> English
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </li>
+        </ul>
+    </div>
+    <div class="navbar-collapse-overlay"></div>
+    <div class="navbar-right-mobile">
+        <ul class="navbar-nav navbar-user">
+            <li class="nav-item d-flex nav-item-tablet">
+                <div class="dropdown">
+                    
+
+                    
+                        <button class="btn-reset dropdown-toggle" id="dropdownBtn2" type="button" data-toggle="modal" data-target="#id_modalLogin" onclick="reinitModal()">
+
+                            <!--button class="btn-reset dropdown-toggle" id="test" id="dropdown2" type="button" data-toggle="dropdown" onclick="reinitModal()"-->
+                            <span class="rounded-img">
+                                <svg>
+                                    <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#user"></use>
+                                </svg>
+                            </span>
+                            <span class="d-inline-block user-label">
+                                    <span id="id_but_conexion2">Se connecter</span>
+
+                                <svg class="small-svg">
+                                    <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#chevron-right"></use>
+                                </svg>
+                            </span>
+                        </button>
+                    
+                    <div class="dropdown-menu" id="connectedUser" aria-labelledby="dropdownMenuButton" style="top: 52px;">
+                        <a href="#" class="only-mobile dropdown-menu-close">Fermer la navigation</a>
+                        <div class="user-connected">
+                            <a class="dropdown-item only-mobile">
+                                <svg>
+                                    <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#user"></use>
+                                </svg>
+                                <span id="id_login_mobile">Se connecter</span>
+                            </a>
+                            <a class="dropdown-item" href="/sofia/pages/myfpl.html">
+                                <svg>
+                                    <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#description"></use>
+                                </svg>
+                                Mes dépôts de plan de vol
+                            </a>                            
+                            <a class="dropdown-item" href="/sofia/pages/myprofile.html">
+                                <svg>
+                                    <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#flight-profile"></use>
+                                </svg>
+                                Mes modèles de vol
+                            </a>
+                            <a class="dropdown-item" href="/sofia/pages/account.html">
+                                <svg>
+                                    <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#account-circle"></use>
+                                </svg>
+                                Mon compte
+                            </a>
+                            <a class="dropdown-item" href="javascript:logout('');">
+                                <svg>
+                                    <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#lock"></use>
+                                </svg>
+                                Se déconnecter
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="dropdown-overlay"></div>
+            </li>
+        </ul>
+        
+    </div>
+
+</nav>
+
+
+
+<main class="home">
+
+    <section class="cover-top">
+        <div class="cover-homepage"></div>
+        <div class="container-fluid cover-content">
+            <div class="tagline">
+                <h1>SOFIA-Briefing</h1>
+                <h2>Votre outil de préparation de vol et de gestion de vos plans de vol pour tout type d'aéronefs</h2>
+                <div class="button-group">
+                    <button class="btn btn-secondary mr-2 mb-2" id="id_but_preparation" onclick="window.location.href='/sofia/pages/prepavol.html'" type="button">
+                        Préparation
+                    </button>
+                    <button class="btn btn-primary on-dark-bg ml-0 mb-2" id="id_but_fpl" onclick="window.location.href='/sofia/pages/createfpl.html'" type="button" disabled="">
+                        Dépôt FPL
+                    </button>
+                    <span class="icon-arrow-down xs-visible"></span>
+                </div>
+            </div>
+            <img alt="" class="home-plane img-fluid" src="/content/sofia/img/home-plane.png">
+        </div>
+    </section>
+
+    <section class="diagonal-bg-to-right bg-white">
+        <div class="container-fluid">
+            <h2>Actualités</h2>
+            <div class="row">
+                <div class="col">
+                    <div class="block-card">
+                        <h3></h3>
+                        <p class="lead">
+                            </p><p><strong>ERRATUM CARTES AERONAUTIQUES « GRAND FORMAT »</strong></p><p>Cet erratum est complémentaire à la publication, à partir du cycle AIRAC 06/26 (date de mise en vigueur le 11 juin 2026), des « Corrections aux cartes non incluses dans l’AIP » (AIP France GEN 3.2.8). Par ailleurs, des NOTAM à caractère permanent (« NOTAM PERM ») ont été publiés afin de porter les informations correctes à caractère opérationnel à la connaissance des pilotes et des usagers.</p><p>Veuillez nous excuser de ces dysfonctionnements en lien avec un nouveau processus de fabrication.</p><p>Nos équipes mettent tout en œuvre pour fiabiliser la production de ces cartes et assurer l’intégrité des informations diffusées lors des prochaines éditions.</p><p><strong>Liste des erreurs identifiées au 26/05/2026 <br></strong></p><p><em><strong>Carte aéronautique à l’échelle 1 :1 000 000 édition 1-2026 : </strong></em></p><p>VOR/DME BZH manquant. Information publiée également par NOTAM PERM et intégrée à l’édition 2-2026.</p><p>Fréquence SIV 5 PROVENCE : Lire 126.260Mhz au lieu de 134.800Mhz. Information publiée également par NOTAM PERM et intégrée à l’édition 2-2026.</p><p><em><strong>Carte aéronautique OACI à l’échelle 1 :500 000 édition 2026 :</strong></em></p><p>SIV POITIERS et SIV LIMOGES : ne pas tenir compte des mentions sur la FREQ 127.675Mhz utilisable hors HOR ATS. Informations publiées également par NOTAM PERM et intégrées à l’édition 2027.</p><p>ZONES LF-CBA 16B, EU-C25 SL, EU-C25 SLP, EU-C25 SLPZ et EU-CBA C25 FW manquantes et à ajouter (Référence ENR 5.2-17 et 22). Informations publiées également par NOTAM PERM et intégrées à l’édition 2027.</p><p>TMA 1, 2, 4 et 5 LIEGE : Lire FREQ 119.280Mhz au lieu de 121.500Mhz. Informations corrigées lors de l’édition 2027.</p><p>FREQ CTR LIEGE : Lire 118.130Mhz au lieu de 121.500Mhz. Information corrigée lors de l’édition 2027.</p><p>FREQ TWR AD LIEGE : Lire 118.130Mhz au lieu de 130.630Mhz. Information corrigée lors de l’édition 2027.</p><p>Limite d’espaces au Nord de la TMA 13 LILLE sans informations : il s’agit de parties d’espaces sur le territoire français déléguées à l’ATC Belge : (U)L 607area, TMA 1 et 2 OOSTENDE et CTR KOKSIJDE (REF AIP BELGIUM ENR 2.1, ENR 2.2 et EBFN AD2.17). Ces informations, consultables dans les sections de l’AIP belge, seront intégrées lors de l’édition 2027.</p><p>Erreur d’orientation des roses VOR. Cette erreur, négligeable au centre de la projection, s'accroit à l'Ouest (5,4° sur Brest) et à l’Est (3,4° sur Strasbourg). Informations corrigées lors de l’édition 2027.</p><p>FREQ TMA 1.2, 4.8, 5 et 6 TOULOUSE : Lire 121.250Mhz au lieu de 121.255Mhz. Informations publiées également par NOTAM PERM et intégrées à l’édition 2027.</p><p>TMA GENEVE 1, 4, 5, 6, 7 et 8 : espaces de classe « C », et non « D » comme mentionné dans les étiquettes. Informations corrigées lors de l’édition 2027.</p><p>Espaces dé-classables : seule la classe d’espace la plus contraignante est dorénavant mentionnée. La légende sera modifiée à l’édition 2027 pour tenir compte de cette évolution de représentation.</p><p>Reims Prunay : le pinceau IFR doit être orienté dans l'axe de piste (en référence aux RNP, et non à la VOR A). Information corrigée lors de l’édition 2027.</p><p>TMA BALE :<br>-&nbsp;&nbsp;&nbsp; TMA Bâle AZ2 : 5500 &gt; D &gt; FL100 &gt; C &gt; FL105 (au lieu de 5500 &gt; E &gt; FL100 &gt; D &gt; FL105) <br>-&nbsp;&nbsp;&nbsp; TMA Bâle AZ3S : 2000 &gt; E &gt; 6500 &gt; C &gt; FL105 (au lieu de 2000 &gt; E &gt; 6000 &gt; D &gt; FL105) <br>-&nbsp;&nbsp;&nbsp; TMA Bâle SW2 : 1000 ASFC&nbsp; &gt; E &gt; 4500 &gt; D &gt; FL100 &gt; C &gt; FL115 (au lieu de 4500 &gt; E &gt; FL100 &gt; D &gt; FL115) <br>Informations publiées également par NOTAM PERM et intégrées à l’édition 2027.</p><p>Données étrangères (REF AIP BELGIUM AND LUXEMBOURG ENR 2.1) :<br>-&nbsp;&nbsp;&nbsp; TMA Luxembourg 5 : 2500 &gt; D &gt; FL095 &gt; C &gt; + (au lieu de 2500 &gt; D &gt; +)<br>-&nbsp;&nbsp;&nbsp; CTA Brussels S3 : FL055 &gt; C &gt; + (au lieu de FL055 &gt; D &gt; +)<br>Informations corrigées lors de l’édition 2027.</p><p>Erreur d'étiquette associée à la zone réglemeentée HOUEVILLE « R292 SFC-2000AMSL », qui est mentionnée à tort « R283 SFC-3500AMSL » (cette dernière est située à CARPIAGNE, sur le volet Sud-est). Information corrigée lors de l’édition 2027.</p><p><strong>Liste des erreurs identifiées au 18/06/2026 <br></strong></p><p><strong>Carte aéronautique OACI à l’échelle 1 :500 000 édition 2026 :</strong><br></p><p>FREQ AD GHIZONACCIA ALZITONE Tour : Lire « 118.350MHZ » (au lieu de « 123.500MHZ »). Information publiée également par NOTAM PERM et corrigée lors de l'édition 2027.<br></p><p><strong><br></strong></p><p><strong>18/05/2026 - ZONES DE SENSIBILITE MAJEURE (ZSM) - GRANDS RAPACES :</strong></p><p>Des Zones de Sensibilité Majeure du Gypaète barbu sont présentes dans les massifs des Alpes, de la Corse, du Massif Central et des Pyrénées.</p><p>Lorsqu’actives, les pilotes sont invités à contourner ces zones autant que possible. En cas d’impossibilité, il est recommandé de survoler la zone à une certaine hauteur du point le plus haut de la ZSM. Cette hauteur est variable en fonction du type d’aéronefs.</p><p>Pour connaître les zones actives, consultez le visualisateur AIP : <a href="https://www.sia.aviation-civile.gouv.fr/vaip" target="_blank">https://www.sia.aviation-civile.gouv.fr/vaip</a> ou téléchargez l’application SOFIA VAC. </p><p>Pour plus d’informations sur les ZSM, consultez le site du STAC : <a href="https://www.stac.aviation-civile.gouv.fr/fr/zsm" target="_blank">https://www.stac.aviation-civile.gouv.fr/fr/zsm</a>.</p>
+                        <p></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="diagonal-bg-to-right with-secondary-color-gradient">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-md-6 pt-5">
+                    <h2 class="on-dark-bg">Gagnez du temps avec votre espace personnel</h2>
+                    <p>Découvrez les nombreux avantages :</p>
+                    <ul class="list-unstyled">
+                        <li><span class="icon-arrow-right"></span> Créez votre dossier de vol
+                        </li>
+                        <li><span class="icon-arrow-right"></span> Configurez vos propres aéronefs
+                        </li>
+                        <li><span class="icon-arrow-right"></span> Gérez vos dépôts de plans de vol
+                        </li>
+                    </ul>
+
+                    <button class="btn btn-alternative on-dark-bg mt-4" data-target="#id_modalLogin" data-toggle="modal" id="id_but_connexion3" onclick="reinitModal()" type="button">
+                        Je me connecte
+                    </button>
+                </div>
+
+                <div class="col-md-6">
+                    <img alt="" src="/content/sofia/img/img-preparation-vol.png">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="diagonal-bg-to-right bg-white">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-lg-6">
+                    <img alt="" class="img-fluid" src="/content/sofia/img/img-preparation-vol-2.png">
+                </div>
+                <div class="col-lg-6 pt-5">
+                    <h2>Préparation de vol</h2>
+                    <p class="lead">Consultation des NOTAM et de la METEO sur le trajet // Introduction du tri opérationnel NOTAM // Préparation de vol facilitée pour les pilotes d'hélicoptères</p>
+
+                    <button class="btn btn-alternative on-light-bg mt-4" onclick="window.location.href='/sofia/pages/prepavol.html'" type="button">
+                        Préparer un plan de vol
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="diagonal-bg-to-left with-primary-color-gradient">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-md-6">
+                    <img alt="" class="img-fluid img-spec" src="/content/sofia/img/img-preparation-vol-3.png">
+                </div>
+                <div class="col-md-6 pt-5">
+                    <h2 class="on-dark-bg">Gérez vos vols, même en mobilité</h2>
+                    <p class="lead on-dark-bg">Profitez de l’ensemble des fonctionnalités depuis n’importe quel appareil : Mobile, Tablette , Ordinateur.</p>
+                    <p class="lead on-dark-bg">Préparer, Déposer, Suivre.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-6">
+                <div class="row">
+                    <div class="col-md-12">
+                        <a href="/sofia/pages/faq.html">FAQ</a> |
+                        <a href="/sofia/pages/contact.html">Contact</a> |
+                        <a href="/sofia/pages/cgu.html">Mentions légales &amp; CGU</a>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <a href="https://www.sia.aviation-civile.gouv.fr/" target="_blank">SIA</a> |
+                        <a href="https://www.ecologique-solidaire.gouv.fr/direction-generale-laviation-civile-dgac" target="_blank">DGAC</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <span class="footer-version">version 1.4.1 © 2026 - DSNA</span>
+            </div>
+
+        </div>
+    </div>
+
+</footer>
+
+
+<!-- Modal -->
+<span>
+      
+      
+<!-- Modal Save Draft Aero -->
+<div aria-hidden="true" aria-labelledby="exampleModalLabel" class="modal fade" id="modalSaveAero" role="dialog" tabindex="-1">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content" id="modal-saveAero-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="id_modalSaveAero_title">  </h5>
+
+                <button id="id_close_modal_saveAero" type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">×</span>
+                </button>
+            </div>
+            <div class="modal-body" id="id_modalSaveAero">
+				<div class="form-group mt-4">
+                    Modèle de vol sauvegardé.
+                </div>
+            </div>
+            <div class="modal-footer" id="id_modal_saveAero_footer">
+				<button id="id_close_modal_saveAero_btn" type="button" class="btn btn-secondary btn-sm" data-dismiss="modal" aria-label="Close">
+					Fermer
+				</button>
+            </div>
+        </div>
+    </div>
+</div>
+      
+<!-- Modal Save Draft Flight -->
+<div aria-hidden="true" aria-labelledby="exampleModalLabel" class="modal fade" id="modalSaveDraft" role="dialog" tabindex="-1">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content" id="modal-saveDraft-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="id_modalSaveDraft_title">  </h5>
+
+                <button id="id_close_modal_saveDraft" type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">×</span>
+                </button>
+            </div>
+            <div class="modal-body" id="id_modalSaveDraft">
+				<div class="form-group mt-4">
+                    Brouillon sauvegardé.
+                </div>
+            </div>
+            <div class="modal-footer" id="id_modal_saveDraft_footer">
+				<button id="id_close_modal_saveDraft_btn" type="button" class="btn btn-secondary btn-sm" data-dismiss="modal" aria-label="Close">
+					Fermer
+				</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <!-- Modal Error -->
+<div aria-hidden="true" aria-labelledby="exampleModalLabel" class="modal fade" id="id_modalSave" role="dialog" tabindex="-1">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Enregistrer </h5>
+                <button aria-label="Close" class="close" data-dismiss="modal" type="button">
+                    <span aria-hidden="true">×</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group mt-4">
+                    <label class="font-weight-bold"> Nom de votre préparation</label>
+                    <input class="form-control" id="id_name_save" type="text">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary btn-sm" data-dismiss="modal" onclick="validSave(document.getElementById('id_name_save').value)" type="button">Enregistrer</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+ <div class="modal fade" id="infoAerodromesModal" tabindex="-1" role="dialog" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-header text-center">
+                    <h3 class="modal-title ml-2">Attention</h3>
+
+                </div>
+                <div class="modal-body">
+                	 <h6 class=" ml-0">En effectuant votre recherche via ce menu, vous n'aurez pas connaissance des NOTAM impactant l'espace aérien situé au-dessus de(s) aérodrome(s)/hélistation(s) sélectionné(s). Pour ce faire, vous devez réaliser votre recherche via le menu "local&gt;&gt;Trajet".</h6>
+                 
+               </div>
+                  <div class="modal-footer">
+               		 <button class="btn btn-secondary btn-sm clear-right float-right" data-dismiss="modal" type="button">
+						OK
+					</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Error -->
+<div aria-hidden="true" aria-labelledby="exampleModalLabel" class="modal fade" id="modalError" role="dialog" tabindex="-1">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content" id="modal-error-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="id_modalError_title"> </h5>
+
+                <button id="id_close_modal_error" type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">×</span>
+                </button>
+            </div>
+            <div class="modal-body" id="id_modalError">
+
+            </div>
+            <div class="modal-footer" id="id_modal_error_footer">
+
+            </div>
+        </div>
+    </div>
+</div>
+
+    <!-- Modal Error Weather-->
+<div aria-hidden="true" aria-labelledby="exampleModalLabel" class="modal fade" id="modalErrorWeather" role="dialog" tabindex="-1">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="id_modalErrorWeather_title"> </h5>
+                <button aria-label="Close" class="close" data-dismiss="modal" onclick="cleanErrorWeather()" type="button">
+                    <span aria-hidden="true">×</span>
+                </button>
+            </div>
+            <div class="modal-body" id="id_modalErrorWeather">
+
+            </div>
+            <div class="modal-footer" id="id_modal_error_footerWeather">
+
+            </div>
+        </div>
+    </div>
+</div>
+
+    <!-- Modal Disconnected user-->
+<div aria-hidden="true" aria-labelledby="exampleModalLabel" class="modal fade" id="modalDisconnectedUser" role="dialog" tabindex="-1">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="id_modalDisconnectedUser_title"> </h5>
+                <button aria-label="Close" class="close" data-dismiss="modal" onclick="redirectHomePage()" type="button">
+                    <span aria-hidden="true">×</span>
+                </button>
+            </div>
+            <div class="modal-body" id="id_modalDisconnectedUser">
+
+            </div>
+            <div class="modal-footer" id="id_modal_disconnected_footerUser">
+
+            </div>
+        </div>
+    </div>
+</div>
+
+    <!-- Modal -->
+<div aria-hidden="true" aria-labelledby="exampleModalLabel" class="modal fade" id="id_modalLogin" role="dialog" tabindex="-1">
+	<div class="modal-dialog" role="document">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h5 class="modal-title" id="id_modalLogin_title">S'identifier</h5>
+				<button aria-label="Close" class="close" data-dismiss="modal" onclick="reinitModal()" type="button">
+					<span aria-hidden="true">×</span>
+				</button>
+			</div>
+			<div class="modal-body" id=" id_modalLogin_form">
+				<div role="tabpanel">
+					<!-- Nav tabs -->
+					<ul class="nav nav-tabs" role="tablist">
+						<li class="nav-item" role="presentation">
+							<a aria-controls="uploadTab" class="nav-link active" data-toggle="tab" href="#uploadTab" onclick="reinitModal()" role="tab">Se connecter</a>
+						</li>
+						<li class="nav-item" role="presentation">
+							<a aria-controls="browseTab" class="nav-link" data-toggle="tab" href="#browseTab" onclick="reinitModal()" role="tab">Créer un compte</a>
+						</li>
+					</ul>
+
+                    <!-- Tab panes -->
+					<div class="tab-content">
+						<div class="tab-pane active" id="uploadTab" role="tabpanel">
+							<form id="form_login">
+								<div class="form-group" id="div_username">
+									<label id="label_username"> E-mail</label>
+									<input class="form-control min" id="id_username_log" maxlength="50" name="username" onblur="checkFormFieldProfile(this, verifMail, this.value)" onkeydown="if(event.keyCode==32) return false;" type="text">
+									<div class="invalid-feedback">
+									    Erreur: Identifiant incorrect. Veuillez saisir une adresse email valide
+									</div>
+								</div>
+								<div class="form-group" id="div_password">
+									<label id="label_password"> Mot de passe</label>
+									<input class="form-control" id="id_password_log" name="password" onblur="checkFormFieldProfile(this, verifTxtPass, this.value)" type="password">
+									<div class="invalid-feedback">
+										Erreur: Le Mot de passe doit être composé de 8 à 16 caractères et contenir au moins 3 des 4 caractéristiques suivantes : majuscule, minuscule, chiffre, caractère spécial
+									</div>
+								</div>
+								<div id="id_resultCreation">
+								</div>
+
+								<div class="float-right clear-right">
+									<button class="btn btn-secondary btn-sm" id="but_login" type="submit">
+                                        Se connecter</button>
+									<a href="javascript:sendFormForgotPassword()">
+										Mot de passe oublié
+									</a>
+								</div>
+							</form>
+						</div>
+
+
+						<div class="tab-pane" id="browseTab" role="tabpanel">
+							<div class="form-group">
+								<label id="label_lastname">   Nom <span style="color:#6043C0"> *</span></label>
+								<input class="form-control" id="id_lastname" maxlength="30" name="username" onblur="checkFormFieldProfile(this, verifTxtName, this.value)" type="text">
+								<div class="invalid-feedback">
+									Erreur: Le nom ne peut contenir que 2 à 30 caractères alphabétiques sans caractères spéciaux sauf '-' 
+								</div>
+							</div>
+							<div class="form-group">
+								<label id="label_name"> Prénom <span style="color:#6043C0"> *</span></label>
+								<input class="form-control" id="id_name" maxlength="30" name="username" onblur="checkFormFieldProfile(this, verifTxtName, this.value)" type="text">
+								<div class="invalid-feedback">
+									Erreur: Le prénom ne peut contenir que 2 à 30 caractères alphabétiques sans caractères spéciaux sauf '-' 
+								</div>
+							</div>
+							<div class="form-group">
+								<label id="label_mail"> E-mail <span style="color:#6043C0"> *</span></label>
+								<input class="form-control min" id="id_mail" maxlength="50" name="mail" onblur="checkFormFieldProfile(this, verifMail, this.value)" onkeydown="if(event.keyCode==32) return false;" type="text">
+								<div class="invalid-feedback">
+									Erreur: Veuillez entrer un email valide (format exemple@exemple.exemple)
+								</div>
+							</div>
+							<div class="form-group">
+								<label id="label_passw_word"> Mot de passe <span style="color:#6043C0"> *</span></label>
+								<input class="form-control" id="id_password" maxlength="16" name="username" onblur="checkFormFieldProfile(this, verifTxtPass, this.value)" type="password">
+								<div class="invalid-feedback">
+									Erreur: Le Mot de passe doit être composé de 8 à 16 caractères et contenir au moins 3 des 4 caractéristiques suivantes : majuscule, minuscule, chiffre, caractère spécial
+								</div>
+							</div>
+							<div class="form-group">
+								<label id="label_confirm_passw_word"> Confirmation de mot de passe <span style="color:#6043C0"> *</span></label>
+								<input class="form-control" id="id_password_confirmation" maxlength="16" name="username" onblur="checkFormFieldProfile(this, verifTxtConfirmPass, this.value)" type="password">
+								<div class="invalid-feedback">
+									Erreur: Les mots de passe doivent être identiques
+								</div>
+							</div>
+							<div class="form-group">
+								<label id="label_phone"> Numéro de téléphone portable <span style="color:#6043C0"> *</span></label>
+								<input class="form-control" id="id_phone" maxlength="14" name="phone" onblur="checkFormFieldProfile(this, verifyPhoneFormat, this.value)" type="text">
+								<div class="invalid-feedback">
+									Erreur : Veuillez entrer un numéro de téléphone valide :<br>  • Format métropole : 9 chiffres précédés de +33 ou 10 chiffres<br>   • Format outre-mer et international : 9, 11, 12 ou 13 chiffres incluant l'indicatif, précédés de +<br>   • Les espaces, parenthèses et tirets ne sont pas autorisés
+								</div>
+							</div>
+							<div class="form-group">
+								<input id="accept_CGU" onchange="checkFormCheckboxProfile(this, verifChkCGU, this.checked)" type="checkbox">
+								<label class="form-text" for="accept_CGU" style="font-weight:300">
+									J'accepte les 
+									<a href="/sofia/pages/cgu.html" target="_blank">
+										Conditions Générales d'Utilisation
+									</a>
+									 de SOFIA-Briefing
+								</label>
+								<div class="invalid-feedback" id="errorCGU">
+									Erreur: Vous devez accepter les conditions générales pour créer votre compte
+								</div>
+							</div>
+							<div class="form-group" id="id_resultCreatelog" style="color: #dc3545;">
+
+							</div>
+							<button class="btn btn-secondary btn-sm float-right" id="id_validate" onmousedown="sendFormUser()" type="button">Valider</button>
+						</div>
+					</div>
+
+
+
+				</div>
+			</div>
+			<div class="modal-footer">
+				</div>
+		</div>
+	</div>
+</div>
+    <!-- modal Save Result -->
+<div aria-hidden="true" aria-labelledby="exampleModalLabel" class="modal fade" id="id_modalSaveResult" role="dialog" tabindex="-1">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Votre trajet est bien enregistré </h5>
+                <button aria-label="Close" class="close" data-dismiss="modal" type="button">
+                    <span aria-hidden="true">×</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+					<div class="text-center">
+                    	<button class="btn btn-primary btn-sm" data-dismiss="modal" onclick="" type="button">Déposé comme plan de vol</button>
+                    	<button class="btn mt-4 btn-secondary btn-sm" data-dismiss="modal" onclick="" type="button">Afficher le détail de ma préparation</button>
+                	</div>
+				</div>
+            </div>
+            <div class="modal-footer">
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<div aria-hidden="true" aria-labelledby="exampleModalLabel" class="modal fade" id="id_modalConfDelAccount" role="dialog" tabindex="-1">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Supprimer mon compte</h5>
+        <button aria-label="Close" class="close" data-dismiss="modal" type="button">
+          <span aria-hidden="true">×</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p>Etes-vous sûr de vouloir supprimer votre compte ? Attention, tous les Plans de Vol associés à ce compte vont être annulés.</p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-primary btn-sm" data-dismiss="modal" data-target="#id_modalLogDelAccount" data-toggle="modal" type="button">Supprimer</button>
+        <button class="btn btn-secondary btn-sm" data-dismiss="modal" type="button">Annuler</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div aria-hidden="true" aria-labelledby="exampleModalLabel" class="modal fade" id="id_modalLogDelAccount" role="dialog" tabindex="-1">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Supprimer mon compte</h5>
+        <button aria-label="Close" class="close" data-dismiss="modal" type="button">
+          <span aria-hidden="true">×</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group" id="div_username_del">
+			<label id="label_username_del"> E-mail</label>
+			<input class="form-control min" id="id_username_log_del" name="username" onblur="checkFormFieldProfile(this, verifMail, this.value)" onkeydown="if(event.keyCode==32) return false;" type="text" maxlength="50">
+			<div class="invalid-feedback">
+				Erreur: Identifiant incorrect. Veuillez saisir une adresse email valide
+			</div>
+		</div>
+		<div class="form-group" id="div_password_del">
+			<label id="label_password_del"> Mot de passe</label>
+			<input class="form-control" id="id_password_log_del" name="password" onblur="checkFormFieldProfile(this, verifTxtPass, this.value)" type="password">
+			<div class="invalid-feedback">
+				Erreur: Le Mot de passe doit être composé de 8 à 16 caractères et contenir au moins 3 des 4 caractéristiques suivantes : majuscule, minuscule, chiffre, caractère spécial
+			</div>
+		</div>
+		  <div id="id_error_log_delete">
+		  </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-primary btn-sm" onclick="sendFormConfirmLogin('');" type="button">Supprimer</button>
+        <button class="btn btn-secondary btn-sm" data-dismiss="modal" type="button">Annuler</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div aria-hidden="true" aria-labelledby="exampleModalLabel" class="modal fade" id="id_modalSaveProfile" role="dialog" tabindex="-1">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Sauvegarder comme modèle de vol</h5>
+        <button aria-label="Close" class="close" data-dismiss="modal" type="button">
+          <span aria-hidden="true">×</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group" id="div_profile_name">
+			<label id="label_profile_name"> Nom</label>
+			<input class="form-control maj" id="id_profile_name" name="profilename" type="text" maxlength="50" style="text-transform: uppercase;">
+			<div class="invalid-feedback">
+				Ce nom existe déjà
+			</div>
+		</div>
+		  <div id="id_error_log_delete">
+		  </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-primary btn-sm mb-2 save-link" data-dismiss="modal" type="button">Sauvegarder comme modèle de vol</button>
+        
+        <button class="btn btn-secondary btn-sm mb-2" data-dismiss="modal" type="button">Annuler</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div aria-hidden="true" aria-labelledby="exampleModalLabel" class="modal fade" id="modalLoader" role="dialog" tabindex="-1">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+
+            <div class="modal-body text-center p-5">
+				<p class="mb-0" id="id_loader_description"></p>
+				<div class="spinner-loader-modal" id="id_loader_description_spinner"></div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+    <!-- Modal Refresh -->
+<div aria-hidden="true" aria-labelledby="exampleModalLabel" class="modal fade" id="modalRefresh" role="dialog" tabindex="-1">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="id_modalRefresh_title"> </h5>
+                <button aria-label="Close" class="close" data-dismiss="modal" id="id_close_modal_refresh" onclick="redirectRefreshClean()" type="button">
+                    <span aria-hidden="true">×</span>
+                </button>
+            </div>
+            <div class="modal-body" id="id_modalRefresh">
+				Suite au rafraîchissement de la page, les données entrées ont été effacées et doivent être ressaisies. S'il y avait un dossier de vol en cours, il a été vidé.
+            </div>
+            <div class="modal-footer" id="id_modal_refresh_footer">
+				<button class="btn btn-secondary btn-sm" data-dismiss="modal" onclick="redirectRefreshClean()" type="button">
+					Fermer
+				</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div aria-hidden="true" aria-labelledby="exampleModalLabel" class="modal fade" id="modalinitpwd" role="dialog" tabindex="-1">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+
+            <div class="modal-body text-center p-5">
+				<p class="mb-0">Mot de passe réinitialisé, veuillez vous reconnecter.</p>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+    <!-- Modal for duplicate FPL -->
+<div aria-hidden="true" aria-labelledby="exampleModalLabel" class="modal fade" id="modalDuplicate" role="dialog" tabindex="-1">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="id_modalDuplicate_title">Dupliquer le FPL</h5>
+                <button aria-label="Close" class="close" data-dismiss="modal" id="id_close_modal_Duplicate" type="button">
+                    <span aria-hidden="true">×</span>
+                </button>
+            </div>
+            <div class="modal-body" id="id_modalDuplicate">
+				<p>Effectuez une préparation ou déposez un plan de vol à partir d'un plan de vol déjà déposé.</p>
+				<button class="btn btn-secondary btn-sm float-left ml-5" data-dismiss="modal" onclick="window.location.href='/sofia/pages/prepavol.html?action=dupliquer'" type="button">
+					Préparation
+				</button>
+                <button class="btn btn-primary on-dark-bg btn-sm float-right mr-5" id="id_deposit" onclick="window.location.href='/sofia/pages/createfpl.html?action=dupliquer'" style="border-style:solid; border: 1px solid #6043C0" type="button">
+					Dépôt FPL
+				</button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+    <!-- Modal delete aircraft -->
+<div aria-hidden="true" aria-labelledby="exampleModalLabel" class="modal fade" id="modalDeleteAircraft" role="dialog" tabindex="-1">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="id_modalDelete_title">Supprimer un aéronef</h5>
+                <button aria-label="Close" class="close" data-dismiss="modal" id="id_close_modal_Delete" type="button">
+                    <span aria-hidden="true">×</span>
+                </button>
+            </div>
+            <div class="modal-body">
+        		<p>Etes-vous sûr de vouloir supprimer cet aéronef ?</p>
+      		</div>
+		  	<div class="modal-footer">
+				<button class="btn btn-primary btn-sm" data-dismiss="modal" data-toggle="modal" onclick="delete_aircraft();" type="button">Supprimer</button>
+				<button class="btn btn-secondary btn-sm" data-dismiss="modal" onclick="window.location.href='/sofia/pages/myaircraft.html'" type="button">Annuler</button>
+		  	</div>
+        </div>
+    </div>
+</div>
+
+    <!-- Modal delete Profile -->
+<div aria-hidden="true" aria-labelledby="exampleModalLabel" class="modal fade" id="modalDeleteProfile" role="dialog" tabindex="-1">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="id_modalDelete_title">Supprimer</h5>
+                <button aria-label="Close" class="close" data-dismiss="modal" id="id_close_modal_Delete" type="button">
+                    <span aria-hidden="true">×</span>
+                </button>
+            </div>
+            <div class="modal-body">
+        		<p>Etes-vous sûr de vouloir supprimer ce modèle de vol ?</p>
+        		
+        		<p>	</p>
+      		</div>
+		  	<div class="modal-footer">
+				<button class="btn btn-primary btn-sm" data-dismiss="modal" data-toggle="modal" onclick="delete_profile(idToDelete)" );"="" type="button">Supprimer</button>
+				<button class="btn btn-secondary btn-sm" data-dismiss="modal" onclick="window.location.href='/sofia/pages/myprofile.html'" type="button">Annuler</button>
+		  	</div>
+        </div>
+    </div>
+</div>
+
+</span>
+
+
+
+<script src="/content/sofia/scripts/jquery-3.2.1.min.js" type="text/javascript"></script>
+<script src="/content/sofia/scripts/bootstrap.bundle.min.js" type="text/javascript"></script>
+<script src="/content/sofia/scripts/lang_manage_language.js" type="text/javascript"></script>
+<script src="/content/sofia/scripts/error/verify_format.js" type="text/javascript"></script>
+<script src="/content/sofia/scripts/tools/check_user_connection.js" type="text/javascript"></script>
+<script src="/content/sofia/scripts/user/user_log.js" type="text/javascript"></script>
+
+<script src="/content/sofia/scripts/navigation.js" type="text/javascript"></script>
+
+<script>
+			$(document).ready(function() {
+				connexionUserHome();
+
+			});
+
+
+
+
+</script>
+
+
+
+
+</body></html>

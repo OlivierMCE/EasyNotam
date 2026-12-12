@@ -1,0 +1,108 @@
+ 
+Visualisateur AIP
+PIB Admin
+FAQ
+ Se connecter 
+SOFIA-Briefing
+Votre outil de préparation de vol et de gestion de vos plans de vol pour tout type d'aéronefs
+Préparation Dépôt FPL
+Actualités
+
+ERRATUM CARTES AERONAUTIQUES « GRAND FORMAT »
+
+Cet erratum est complémentaire à la publication, à partir du cycle AIRAC 06/26 (date de mise en vigueur le 11 juin 2026), des « Corrections aux cartes non incluses dans l’AIP » (AIP France GEN 3.2.8). Par ailleurs, des NOTAM à caractère permanent (« NOTAM PERM ») ont été publiés afin de porter les informations correctes à caractère opérationnel à la connaissance des pilotes et des usagers.
+
+Veuillez nous excuser de ces dysfonctionnements en lien avec un nouveau processus de fabrication.
+
+Nos équipes mettent tout en œuvre pour fiabiliser la production de ces cartes et assurer l’intégrité des informations diffusées lors des prochaines éditions.
+
+Liste des erreurs identifiées au 26/05/2026
+
+
+Carte aéronautique à l’échelle 1 :1 000 000 édition 1-2026 :
+
+VOR/DME BZH manquant. Information publiée également par NOTAM PERM et intégrée à l’édition 2-2026.
+
+Fréquence SIV 5 PROVENCE : Lire 126.260Mhz au lieu de 134.800Mhz. Information publiée également par NOTAM PERM et intégrée à l’édition 2-2026.
+
+Carte aéronautique OACI à l’échelle 1 :500 000 édition 2026 :
+
+SIV POITIERS et SIV LIMOGES : ne pas tenir compte des mentions sur la FREQ 127.675Mhz utilisable hors HOR ATS. Informations publiées également par NOTAM PERM et intégrées à l’édition 2027.
+
+ZONES LF-CBA 16B, EU-C25 SL, EU-C25 SLP, EU-C25 SLPZ et EU-CBA C25 FW manquantes et à ajouter (Référence ENR 5.2-17 et 22). Informations publiées également par NOTAM PERM et intégrées à l’édition 2027.
+
+TMA 1, 2, 4 et 5 LIEGE : Lire FREQ 119.280Mhz au lieu de 121.500Mhz. Informations corrigées lors de l’édition 2027.
+
+FREQ CTR LIEGE : Lire 118.130Mhz au lieu de 121.500Mhz. Information corrigée lors de l’édition 2027.
+
+FREQ TWR AD LIEGE : Lire 118.130Mhz au lieu de 130.630Mhz. Information corrigée lors de l’édition 2027.
+
+Limite d’espaces au Nord de la TMA 13 LILLE sans informations : il s’agit de parties d’espaces sur le territoire français déléguées à l’ATC Belge : (U)L 607area, TMA 1 et 2 OOSTENDE et CTR KOKSIJDE (REF AIP BELGIUM ENR 2.1, ENR 2.2 et EBFN AD2.17). Ces informations, consultables dans les sections de l’AIP belge, seront intégrées lors de l’édition 2027.
+
+Erreur d’orientation des roses VOR. Cette erreur, négligeable au centre de la projection, s'accroit à l'Ouest (5,4° sur Brest) et à l’Est (3,4° sur Strasbourg). Informations corrigées lors de l’édition 2027.
+
+FREQ TMA 1.2, 4.8, 5 et 6 TOULOUSE : Lire 121.250Mhz au lieu de 121.255Mhz. Informations publiées également par NOTAM PERM et intégrées à l’édition 2027.
+
+TMA GENEVE 1, 4, 5, 6, 7 et 8 : espaces de classe « C », et non « D » comme mentionné dans les étiquettes. Informations corrigées lors de l’édition 2027.
+
+Espaces dé-classables : seule la classe d’espace la plus contraignante est dorénavant mentionnée. La légende sera modifiée à l’édition 2027 pour tenir compte de cette évolution de représentation.
+
+Reims Prunay : le pinceau IFR doit être orienté dans l'axe de piste (en référence aux RNP, et non à la VOR A). Information corrigée lors de l’édition 2027.
+
+TMA BALE :
+-    TMA Bâle AZ2 : 5500 > D > FL100 > C > FL105 (au lieu de 5500 > E > FL100 > D > FL105)
+-    TMA Bâle AZ3S : 2000 > E > 6500 > C > FL105 (au lieu de 2000 > E > 6000 > D > FL105)
+-    TMA Bâle SW2 : 1000 ASFC  > E > 4500 > D > FL100 > C > FL115 (au lieu de 4500 > E > FL100 > D > FL115)
+Informations publiées également par NOTAM PERM et intégrées à l’édition 2027.
+
+Données étrangères (REF AIP BELGIUM AND LUXEMBOURG ENR 2.1) :
+-    TMA Luxembourg 5 : 2500 > D > FL095 > C > + (au lieu de 2500 > D > +)
+-    CTA Brussels S3 : FL055 > C > + (au lieu de FL055 > D > +)
+Informations corrigées lors de l’édition 2027.
+
+Erreur d'étiquette associée à la zone réglemeentée HOUEVILLE « R292 SFC-2000AMSL », qui est mentionnée à tort « R283 SFC-3500AMSL » (cette dernière est située à CARPIAGNE, sur le volet Sud-est). Information corrigée lors de l’édition 2027.
+
+Liste des erreurs identifiées au 18/06/2026
+
+
+Carte aéronautique OACI à l’échelle 1 :500 000 édition 2026 :
+
+
+FREQ AD GHIZONACCIA ALZITONE Tour : Lire « 118.350MHZ » (au lieu de « 123.500MHZ »). Information publiée également par NOTAM PERM et corrigée lors de l'édition 2027.
+
+
+
+
+
+18/05/2026 - ZONES DE SENSIBILITE MAJEURE (ZSM) - GRANDS RAPACES :
+
+Des Zones de Sensibilité Majeure du Gypaète barbu sont présentes dans les massifs des Alpes, de la Corse, du Massif Central et des Pyrénées.
+
+Lorsqu’actives, les pilotes sont invités à contourner ces zones autant que possible. En cas d’impossibilité, il est recommandé de survoler la zone à une certaine hauteur du point le plus haut de la ZSM. Cette hauteur est variable en fonction du type d’aéronefs.
+
+Pour connaître les zones actives, consultez le visualisateur AIP : https://www.sia.aviation-civile.gouv.fr/vaip ou téléchargez l’application SOFIA VAC.
+
+Pour plus d’informations sur les ZSM, consultez le site du STAC : https://www.stac.aviation-civile.gouv.fr/fr/zsm.
+
+Gagnez du temps avec votre espace personnel
+
+Découvrez les nombreux avantages :
+
+ Créez votre dossier de vol
+ Configurez vos propres aéronefs
+ Gérez vos dépôts de plans de vol
+Je me connecte
+Préparation de vol
+
+Consultation des NOTAM et de la METEO sur le trajet // Introduction du tri opérationnel NOTAM // Préparation de vol facilitée pour les pilotes d'hélicoptères
+
+Préparer un plan de vol
+Gérez vos vols, même en mobilité
+
+Profitez de l’ensemble des fonctionnalités depuis n’importe quel appareil : Mobile, Tablette , Ordinateur.
+
+Préparer, Déposer, Suivre.
+
+FAQ | Contact | Mentions légales & CGU
+SIA | DGAC
+version 1.4.1 © 2026 - DSNA

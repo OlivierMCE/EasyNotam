@@ -1,0 +1,66 @@
+BUTTON | button |  |  |  |  | cache
+BUTTON | button | dropdownBtn2 |  |  | Se connecter | visible
+BUTTON | submit | id_flightrecord_print_button |  |  | Imprimer dossier de vol | visible
+BUTTON | submit | id_createFplFromPrepa |  |  | Déposer le FPL | visible
+INPUT | radio | id_flightlocal | options | L |  | visible
+INPUT | radio | id_flightnav | options | N |  | visible
+BUTTON | button |  |  |  | ? | visible
+INPUT | text | id_departureDate_val |  | 12-12-2026 |  | cache
+INPUT | text | id_departureTime_val |  | 0810 |  | cache
+INPUT | text | id_aerodep_val |  |  |  | cache
+BUTTON | button | id_button_add_waypoint |  |  | Ajouter un point tournant | cache
+BUTTON | button |  |  |  | ? | cache
+INPUT | text | id_aerodest_val |  |  |  | cache
+INPUT | text | id_aerodeplocal_val |  |  |  | cache
+BUTTON | button | id_button_add_waypoint_local |  |  | Ajouter un point tournant | cache
+BUTTON | button |  |  |  | ? | cache
+BUTTON | button | id_button_add_aerodrome |  |  | Ajouter un Aérodrome | cache
+BUTTON | button | id_close_modal_saveAero |  |  | × | cache
+BUTTON | button | id_close_modal_saveAero_btn |  |  | Fermer | cache
+BUTTON | button | id_close_modal_saveDraft |  |  | × | cache
+BUTTON | button | id_close_modal_saveDraft_btn |  |  | Fermer | cache
+BUTTON | button |  |  |  | × | cache
+INPUT | text | id_name_save |  |  |  | cache
+BUTTON | button |  |  |  | Enregistrer | cache
+BUTTON | button |  |  |  | OK | cache
+BUTTON | button | id_close_modal_error |  |  | × | cache
+BUTTON | button |  |  |  | × | cache
+BUTTON | button |  |  |  | × | cache
+BUTTON | button |  |  |  | × | cache
+INPUT | text | id_username_log | username |  |  | cache
+INPUT | password | id_password_log | password |  |  | cache
+BUTTON | submit | but_login |  |  | Se connecter | cache
+INPUT | text | id_lastname | username |  |  | cache
+INPUT | text | id_name | username |  |  | cache
+INPUT | text | id_mail | mail |  |  | cache
+INPUT | password | id_password | username |  |  | cache
+INPUT | password | id_password_confirmation | username |  |  | cache
+INPUT | text | id_phone | phone |  |  | cache
+INPUT | checkbox | accept_CGU |  | on |  | cache
+BUTTON | button | id_validate |  |  | Valider | cache
+BUTTON | button |  |  |  | × | cache
+BUTTON | button |  |  |  | Déposé comme plan de vol | cache
+BUTTON | button |  |  |  | Afficher le détail de ma préparation | cache
+BUTTON | button |  |  |  | × | cache
+BUTTON | button |  |  |  | Supprimer | cache
+BUTTON | button |  |  |  | Annuler | cache
+BUTTON | button |  |  |  | × | cache
+INPUT | text | id_username_log_del | username |  |  | cache
+INPUT | password | id_password_log_del | password |  |  | cache
+BUTTON | button |  |  |  | Supprimer | cache
+BUTTON | button |  |  |  | Annuler | cache
+BUTTON | button |  |  |  | × | cache
+INPUT | text | id_profile_name | profilename |  |  | cache
+BUTTON | button |  |  |  | Sauvegarder comme modèle de vol | cache
+BUTTON | button |  |  |  | Annuler | cache
+BUTTON | button | id_close_modal_refresh |  |  | × | cache
+BUTTON | button |  |  |  | Fermer | cache
+BUTTON | button | id_close_modal_Duplicate |  |  | × | cache
+BUTTON | button |  |  |  | Préparation | cache
+BUTTON | button | id_deposit |  |  | Dépôt FPL | cache
+BUTTON | button | id_close_modal_Delete |  |  | × | cache
+BUTTON | button |  |  |  | Supprimer | cache
+BUTTON | button |  |  |  | Annuler | cache
+BUTTON | button | id_close_modal_Delete |  |  | × | cache
+BUTTON | button |  |  |  | Supprimer | cache
+BUTTON | button |  |  |  | Annuler | cache

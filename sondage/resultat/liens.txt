@@ -1,0 +1,37 @@
+https://sofia-briefing.aviation-civile.gouv.fr/sofia/pages/homepage.html | 
+https://sofia-briefing.aviation-civile.gouv.fr/sofia/pages/homepage.html# | fermer la navigation
+https://sofia-briefing.aviation-civile.gouv.fr/sofia/pages/homepage.html | Revenir à l'accueil
+https://www.sia.aviation-civile.gouv.fr/sofiaweb | Visualisateur AIP
+https://sofia-briefing.aviation-civile.gouv.fr/sofia/pages/notamadminmenu.html | PIB Admin
+https://sofia-briefing.aviation-civile.gouv.fr/sofia/pages/faq.html | FAQ
+javascript:lang_manage_language.changeLanguage('fr') | Français
+javascript:lang_manage_language.changeLanguage('en') | English
+https://sofia-briefing.aviation-civile.gouv.fr/sofia/pages/homepage.html# | Fermer la navigation
+https://sofia-briefing.aviation-civile.gouv.fr/sofia/pages/myfpl.html | Mes dépôts de plan de vol
+https://sofia-briefing.aviation-civile.gouv.fr/sofia/pages/myprofile.html | Mes modèles de vol
+https://sofia-briefing.aviation-civile.gouv.fr/sofia/pages/account.html | Mon compte
+javascript:logout(''); | Se déconnecter
+https://www.sia.aviation-civile.gouv.fr/vaip | https://www.sia.aviation-civile.gouv.fr/vaip
+https://www.stac.aviation-civile.gouv.fr/fr/zsm | https://www.stac.aviation-civile.gouv.fr/fr/zsm
+https://sofia-briefing.aviation-civile.gouv.fr/sofia/pages/contact.html | Contact
+https://sofia-briefing.aviation-civile.gouv.fr/sofia/pages/cgu.html | Mentions légales & CGU
+https://www.sia.aviation-civile.gouv.fr/ | SIA
+https://www.ecologique-solidaire.gouv.fr/direction-generale-laviation-civile-dgac | DGAC
+https://sofia-briefing.aviation-civile.gouv.fr/sofia/pages/homepage.html#uploadTab | Se connecter
+https://sofia-briefing.aviation-civile.gouv.fr/sofia/pages/homepage.html#browseTab | Créer un compte
+javascript:sendFormForgotPassword() | Mot de passe oublié
+https://sofia-briefing.aviation-civile.gouv.fr/sofia/pages/cgu.html | Conditions Générales d'Utilisation
+https://sofia-briefing.aviation-civile.gouv.fr/sofia/pages/prepavol.html# | fermer la navigation
+https://sofia-briefing.aviation-civile.gouv.fr/sofia/pages/prepavol.html | Préparation de vol(page active)
+https://sofia-briefing.aviation-civile.gouv.fr/sofia/pages/createfpl.html | Dépôt de plan de vol
+https://sofia-briefing.aviation-civile.gouv.fr/sofia/pages/prepavol.html# | Fermer la navigation
+https://sofia-briefing.aviation-civile.gouv.fr/sofia/pages/notamform.html | Trajet
+https://sofia-briefing.aviation-civile.gouv.fr/sofia/pages/notamautre.html | Autres options
+https://sofia-briefing.aviation-civile.gouv.fr/sofia/pages/othersatlasvacfrance.html | Atlas VAC FRANCE
+https://sofia-briefing.aviation-civile.gouv.fr/sofia/pages/otherssupaip.html | SUP AIP
+https://www.sia.aviation-civile.gouv.fr/schedules | Cartes AZBA
+https://www.sia.aviation-civile.gouv.fr/calendrier-zone-centre | Zone Centre
+https://sofia-briefing.aviation-civile.gouv.fr/sofia/pages/meteoroute.html | Trajet
+https://sofia-briefing.aviation-civile.gouv.fr/sofia/pages/meteoautre.html | Autres options
+https://sofia-briefing.aviation-civile.gouv.fr/sofia/pages/prepavol.html#uploadTab | Se connecter
+https://sofia-briefing.aviation-civile.gouv.fr/sofia/pages/prepavol.html#browseTab | Créer un compte

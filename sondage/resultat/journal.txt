@@ -1,0 +1,5 @@
+page /sofia/pages/homepage.html OK
+page /sofia/pages/prepavol.html OK
+guide Réaliser un PIB FIR.pdf 200
+guide Comment réaliser un dossier de vol.pdf 200
+guide Comment créer et utiliser un modèle de vol.pdf 200
