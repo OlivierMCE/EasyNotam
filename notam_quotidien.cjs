@@ -12,7 +12,7 @@ const pause = ms => new Promise(r => setTimeout(r, ms));
 // liste des aérodromes : base de l'appli (adnames.js)
 function aerodromes() {
   const t = fs.readFileSync(path.join(__dirname, 'adnames.js'), 'utf8');
-  const m = /=\s*(\{[\s\S]*\})\s*;?\s*$/.exec(t.trim());
+  const m = /window\.TRI_AD\s*=\s*(\{[^}]*\})/.exec(t);
   return Object.keys(JSON.parse(m[1])).filter(k => /^LF[A-Z]{2}$/.test(k)).sort();
 }
 // identifiants des NOTAM d'une réponse SOFIA (à cocher pour le PDF)
