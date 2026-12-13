@@ -31,19 +31,19 @@
  "fronts": [
   {
    "ech": "20261212060000",
-   "fichier": "fronts-202612120600.png"
+   "fichier": "https://raw.githubusercontent.com/OlivierMCE/EasyNotam/cartes/cartes/fronts-202612120600.png"
   },
   {
    "ech": "20261212120000",
-   "fichier": "fronts-202612121200.png"
+   "fichier": "https://raw.githubusercontent.com/OlivierMCE/EasyNotam/cartes/cartes/fronts-202612121200.png"
   },
   {
    "ech": "20261212180000",
-   "fichier": "fronts-202612121800.png"
+   "fichier": "https://raw.githubusercontent.com/OlivierMCE/EasyNotam/cartes/cartes/fronts-202612121800.png"
   },
   {
    "ech": "20261213000000",
-   "fichier": "fronts-202612130000.png"
+   "fichier": "https://raw.githubusercontent.com/OlivierMCE/EasyNotam/cartes/cartes/fronts-202612130000.png"
   }
  ]
 }
