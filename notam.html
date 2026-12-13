@@ -420,6 +420,124 @@ body.peeking { padding-bottom: calc(46vh + 16px); }
   --line:rgba(255,255,255,.09);--line-strong:rgba(255,255,255,.16);--accent:#5B86FF;--accent-soft:rgba(91,134,255,.16);--blob-a:transparent;--blob-b:transparent;--blob-c:transparent}
 h1,h2{font-family:var(--font-display);letter-spacing:-.025em}
 </style>
+<style id="carte-briefing">
+/* Carte du briefing : source (auto / manuel), progression du chargement, tuiles Contrôle / Créé le / Valable */
+.bf { position: relative; display: grid; gap: 0; padding: 18px 18px 16px; border-radius: 22px; background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line), 0 1px 2px rgba(11,18,32,.04); container-type: inline-size; container-name: bf; overflow: hidden; }
+.bf-tete { display: flex; align-items: center; gap: 14px; }
+.bf-ico { flex: none; width: 44px; height: 44px; border-radius: 13px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); }
+.bf-ico svg { width: 22px; height: 22px; }
+.bf-txt { flex: 1; min-width: 0; display: grid; gap: 1px; }
+.bf-txt strong { font: 650 19px/1.2 var(--font-display); letter-spacing: -.02em; }
+.bf-txt small { color: var(--muted); font-size: 13px; line-height: 1.35; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.bf-mode { justify-self: start; display: inline-flex; align-items: center; gap: 6px; margin-bottom: 3px; padding: 2px 9px 2px 7px; border-radius: 99px;
+  font: 600 10.5px/1.6 var(--font); letter-spacing: .07em; text-transform: uppercase; color: var(--ok); background: var(--ok-bg); transition: color .3s, background .3s; }
+.bf-mode i { position: relative; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.bf-mode i::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: currentColor; animation: bfPing 2.4s var(--ease) infinite; }
+@keyframes bfPing { 0% { transform: scale(1); opacity: .55; } 70%, 100% { transform: scale(3); opacity: 0; } }
+.bf.src-pdf .bf-mode { color: var(--accent); background: var(--accent-soft); }
+.bf.src-pdf .bf-mode i::after { display: none; }
+.bf[data-mode="manuel"]:not(.src-pdf) .bf-mode { color: var(--muted); background: var(--fill); }
+.bf[data-mode="manuel"] .bf-mode i::after { display: none; }
+.bf-act { flex: none; display: flex; gap: 8px; align-items: center; }
+.bf-rond { width: 38px; height: 38px; border: 0; border-radius: 50%; display: grid; place-items: center; cursor: pointer; background: var(--fill); color: var(--accent);
+  transition: background .2s, transform .45s var(--spring), opacity .3s; }
+.bf-rond:hover { background: var(--fill-2); }
+.bf-rond:active { transform: scale(.9); transition-duration: .12s; }
+.bf-rond svg { width: 18px; height: 18px; }
+.bf-rond:disabled { cursor: default; }
+.bf[data-etat="charge"] .bf-rond svg { animation: bfTour .9s linear infinite; }
+@keyframes bfTour { to { transform: rotate(360deg); } }
+.bf[data-mode="manuel"] .bf-rond { display: none; }
+.bf-imp { display: none; }
+.bf[data-mode="manuel"].a-brief .bf-imp { display: inline-flex; }
+
+/* blocs repliables (hauteur animée) */
+.bf-prog, .bf-tuiles, .bf-vide { display: grid; grid-template-rows: 0fr; opacity: 0; margin-top: 0;
+  transition: grid-template-rows .5s var(--ease), opacity .35s var(--ease), margin-top .5s var(--ease); }
+.bf-prog > *, .bf-vide > * { min-height: 0; overflow: hidden; }
+.bf[data-etat="charge"] .bf-prog { grid-template-rows: 1fr; opacity: 1; margin-top: 16px; }
+.bf.a-brief .bf-tuiles { grid-template-rows: 1fr; opacity: 1; margin-top: 16px; }
+.bf.a-brief[data-etat="charge"] .bf-tuiles { opacity: .4; filter: saturate(.4); }
+.bf:not(.a-brief)[data-mode="manuel"] .bf-vide, .bf:not(.a-brief)[data-etat="erreur"] .bf-vide { grid-template-rows: 1fr; opacity: 1; margin-top: 14px; }
+.bf[data-etat="charge"] .bf-vide { grid-template-rows: 0fr !important; opacity: 0 !important; margin-top: 0 !important; }
+
+/* barre de progression */
+.bf-prog { gap: 0; }
+.bf-prog > div { display: grid; gap: 8px; }
+.bf-prog .bf-ptxt { display: flex; justify-content: space-between; gap: 12px; font-size: 12.5px; color: var(--muted); }
+.bf-pct { font-family: var(--font-mono); font-variant-numeric: tabular-nums; color: var(--ink); font-weight: 500; }
+.bf-piste { position: relative; height: 6px; border-radius: 99px; background: var(--fill); overflow: hidden; }
+.bf-piste i { position: absolute; inset: 0 auto 0 0; width: 0; border-radius: inherit; background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 70%, #7AA2FF), var(--accent));
+  transition: width .55s var(--ease), background .4s; box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 45%, transparent); }
+.bf-piste i::after { content: ""; position: absolute; inset: 0; border-radius: inherit;
+  background: linear-gradient(100deg, transparent 20%, rgba(255,255,255,.55) 50%, transparent 80%); background-size: 200% 100%; animation: bfReflet 1.2s linear infinite; }
+@keyframes bfReflet { from { background-position: 150% 0; } to { background-position: -50% 0; } }
+.bf-prog.fini .bf-piste i { background: var(--ok); box-shadow: 0 0 12px color-mix(in srgb, var(--ok) 45%, transparent); }
+.bf-prog.fini .bf-piste i::after { animation: none; opacity: 0; }
+
+/* tuiles */
+.bf-tuiles > div { min-height: 0; overflow: hidden; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.bf-tuiles { display: grid; }
+.bf-tuiles .tuile { min-height: 0; }
+.tuile { --c: var(--muted); --cb: var(--fill); display: grid; grid-template-columns: auto 1fr; grid-template-areas: "ico lab" "val val" "sous sous"; align-items: center; column-gap: 8px; row-gap: 2px;
+  padding: 12px 13px; border-radius: 16px; background: color-mix(in srgb, var(--fill) 70%, var(--surface)); box-shadow: inset 0 0 0 1px var(--line); min-width: 0; }
+.tuile[data-etat="ok"] { --c: var(--ok); --cb: var(--ok-bg); }
+.tuile[data-etat="err"] { --c: var(--err); --cb: var(--err-bg); background: color-mix(in srgb, var(--err-bg) 60%, var(--surface)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--err) 30%, transparent); }
+.tuile[data-etat="vieux"] { --c: var(--t-amber); --cb: var(--t-amber-bg); }
+.tuile[data-etat="info"] { --c: var(--accent); --cb: var(--accent-soft); }
+.t-ico { grid-area: ico; width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; color: var(--c); background: var(--cb); transition: color .3s, background .3s; }
+.t-ico svg { width: 16px; height: 16px; }
+.t-lab { grid-area: lab; font: 600 10.5px var(--font); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.t-val { grid-area: val; margin-top: 6px; font: 600 15px/1.25 var(--font-mono); letter-spacing: -.01em; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tuile small { grid-area: sous; font-size: 12px; color: var(--muted); line-height: 1.35; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tuile[data-etat="err"] .t-val, .tuile[data-etat="err"] small { color: var(--err); white-space: normal; }
+.tuile[data-etat="vieux"] small { color: var(--t-amber); }
+#tCtl .t-coche, #tCtl .t-croix { display: none; }
+#tCtl[data-etat="ok"] .t-coche { display: inline; stroke-dasharray: 12; stroke-dashoffset: 0; }
+#tCtl[data-etat="err"] .t-croix { display: inline; }
+.bf.arrive #tCtl[data-etat="ok"] .t-coche { animation: bfCoche .55s .35s var(--ease) both; }
+.bf.arrive #tCtl[data-etat="err"] .t-ico { animation: bfAlerte .6s .3s var(--ease) both; }
+@keyframes bfCoche { from { stroke-dashoffset: 12; } }
+@keyframes bfAlerte { 0%, 100% { transform: none; } 20% { transform: translateX(-3px) rotate(-6deg); } 40% { transform: translateX(3px) rotate(6deg); } 60% { transform: translateX(-2px); } 80% { transform: translateX(2px); } }
+.bf.arrive .tuile { animation: bfMonte .6s var(--spring) both; }
+.bf.arrive .tuile:nth-child(2) { animation-delay: .07s; } .bf.arrive .tuile:nth-child(3) { animation-delay: .14s; }
+@keyframes bfMonte { from { opacity: 0; transform: translateY(10px) scale(.96); } }
+
+/* état vide (mode manuel ou briefing auto indisponible) */
+.bf-vide-in { display: grid; gap: 12px; justify-items: start; padding: 16px; border-radius: 16px; border: 1.5px dashed var(--line-strong); background: color-mix(in srgb, var(--fill) 50%, var(--surface)); }
+.bf-vide p { margin: 0; color: var(--muted); font-size: 14px; }
+
+/* remarques (créneau après minuit, terrains non couverts, ...) */
+.bf-notes { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.bf-notes:not(:empty) { margin-top: 12px; }
+.bf-notes li { position: relative; padding: 8px 12px 8px 30px; border-radius: 12px; font-size: 13px; line-height: 1.4; color: var(--muted); background: var(--fill); animation: bfMonte .45s var(--ease) both; }
+.bf-notes li::before { content: "i"; position: absolute; left: 10px; top: 9px; width: 14px; height: 14px; border-radius: 50%; display: grid; place-items: center; font: 700 9.5px/1 var(--font); color: var(--surface); background: var(--muted); }
+.bf-notes li.att { color: var(--t-amber); background: var(--t-amber-bg); }
+.bf-notes li.att::before { content: "!"; background: var(--t-amber); }
+.bf-notes li.err { color: var(--err); background: var(--err-bg); }
+.bf-notes li.err::before { content: "!"; background: var(--err); }
+.bf .loaded:not(:empty) { margin-top: 12px; }
+.bf .msg:not([hidden]) { margin-top: 12px; animation: bfMonte .4s var(--ease) both; }
+
+/* dépôt d'un fichier par glisser-déposer */
+.bf-depot { position: absolute; inset: 6px; z-index: 3; display: grid; place-items: center; border-radius: 18px; border: 2px dashed var(--accent); background: color-mix(in srgb, var(--accent-soft) 85%, var(--surface));
+  color: var(--accent); font-weight: 650; opacity: 0; transform: scale(.98); pointer-events: none; transition: opacity .2s, transform .35s var(--spring); }
+.bf.over .bf-depot { opacity: 1; transform: none; }
+
+@container bf (max-width: 560px) {
+  .bf-tuiles > div { grid-template-columns: minmax(0, 1fr); gap: 0; border-radius: 16px; box-shadow: inset 0 0 0 1px var(--line); background: color-mix(in srgb, var(--fill) 70%, var(--surface)); }
+  .tuile { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "ico lab val" "ico sous val"; column-gap: 11px; row-gap: 0; padding: 10px 12px; border-radius: 0; background: none; box-shadow: none; }
+  .tuile + .tuile { box-shadow: inset 0 1px 0 var(--line); }
+  .tuile[data-etat="err"] { background: color-mix(in srgb, var(--err-bg) 60%, transparent); box-shadow: none; }
+  .t-ico { width: 30px; height: 30px; border-radius: 9px; }
+  .t-val { margin: 0; font-size: 13.5px; text-align: right; }
+  .tuile[data-etat="err"] .t-val { white-space: nowrap; }
+  .tuile[data-etat="err"] small { white-space: normal; }
+}
+@media (max-width: 420px) { .bf { padding: 16px 14px 14px; } .bf-ico { display: none; } }
+@media (prefers-reduced-motion: reduce) { .bf *, .bf { animation: none !important; transition: none !important; } }
+</style>
 
 
 <div class="shell">
@@ -427,32 +545,61 @@ h1,h2{font-family:var(--font-display);letter-spacing:-.025em}
     <h1>NOTAM</h1>
   </header>
 
-  <section class="drop" id="drop" aria-label="Importer un briefing">
-    <div class="drop-row">
-      <div>
-        <strong>Briefing du jour</strong>
-        <small class="jour-info" id="jourInfo">FIR et aérodromes téléchargés sur SOFIA-Briefing (le jour même le matin, le lendemain vers 16 h). FIR, modèle et créneau de vol : bouton Réglages en haut.</small>
+  <section class="bf" id="drop" aria-label="Briefing chargé" data-etat="attente" data-mode="auto">
+    <div class="bf-tete">
+      <span class="bf-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span>
+      <div class="bf-txt">
+        <span class="bf-mode" id="bfMode"><i></i><span>Automatique</span></span>
+        <strong id="bfTitre">Briefing du jour</strong>
+        <small id="bfSous">FIR et aérodromes téléchargés sur SOFIA-Briefing.</small>
       </div>
-      <div class="btnrow">
-        <button class="btn primary" type="button" id="jourBtn">Charger le briefing du jour</button>
-      </div>
-    </div>
-    <div class="drop-row">
-      <div>
-        <strong>Importer le PDF SOFIA-Briefing</strong>
-      </div>
-      <div class="btnrow">
-        <a class="btn" href="https://sofia-briefing.aviation-civile.gouv.fr/sofia/pages/prepavol.html" target="_blank" rel="noopener" style="text-decoration:none">Ouvrir SOFIA-Briefing</a>
-        <label class="btn" for="file" id="fileBtn" tabindex="0" role="button">Choisir un PDF</label>
-        <label class="btn" for="listFile" tabindex="0" role="button" id="listBtnTop">Importer une liste de non facteurs</label>
-        <button class="btn" type="button" id="bExport">Exporter les non facteurs</button>
-        <input id="file" type="file" accept=".pdf,application/pdf">
-        <input id="listFile" class="vh" type="file" accept=".json,application/json">
+      <div class="bf-act">
+        <button class="bf-rond" type="button" id="jourBtn" aria-label="Recharger le briefing du jour" title="Recharger le briefing du jour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg></button>
+        <label class="btn small primary bf-imp" for="file" id="fileBtn" tabindex="0" role="button">Importer un PDF</label>
       </div>
     </div>
+
+    <div class="bf-prog" id="bfProg" aria-hidden="true"><div>
+      <div class="bf-piste"><i id="bfBarre"></i></div>
+      <div class="bf-ptxt"><span id="bfEtape">Préparation…</span><span class="bf-pct" id="bfPct">0&#8239;%</span></div>
+    </div></div>
+
+    <div class="bf-tuiles" id="bfTuiles"><div>
+      <div class="tuile" id="tCtl" data-etat="na">
+        <span class="t-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="t-bouclier" d="M12 3 5 6v5c0 4.4 3 8.3 7 10 4-1.7 7-5.6 7-10V6z"/><path class="t-coche" d="m8.8 12.2 2.3 2.3 4.3-4.6"/><path class="t-croix" d="M12 8.5v4.2M12 15.6v.1"/></svg></span>
+        <span class="t-lab">Contrôle</span>
+        <b class="t-val" id="tCtlVal">—</b>
+        <small id="tCtlSous">&nbsp;</small>
+      </div>
+      <div class="tuile" id="tProd" data-etat="na">
+        <span class="t-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span>
+        <span class="t-lab">Créé le</span>
+        <b class="t-val" id="tProdVal">—</b>
+        <small id="tProdSous">&nbsp;</small>
+      </div>
+      <div class="tuile" id="tVal" data-etat="na">
+        <span class="t-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span>
+        <span class="t-lab">Valable</span>
+        <b class="t-val" id="tValVal">—</b>
+        <small id="tValSous">&nbsp;</small>
+      </div>
+    </div></div>
+
+    <div class="bf-vide" id="bfVide"><div><div class="bf-vide-in">
+      <p>Mode manuel : importe le PIB imprimé depuis SOFIA-Briefing, ou dépose le fichier ici.</p>
+      <div class="btnrow">
+        <label class="btn primary" for="file" tabindex="0" role="button" id="fileBtn2">Choisir un PDF</label>
+        <a class="btn" href="https://sofia-briefing.aviation-civile.gouv.fr/sofia/pages/prepavol.html" target="_blank" rel="noopener" style="text-decoration:none">Ouvrir SOFIA-Briefing ↗</a>
+      </div>
+    </div></div></div>
+
+    <ul class="bf-notes" id="bfNotes"></ul>
     <ul class="loaded" id="loaded"></ul>
     <p class="msg" id="importMsg" hidden role="status"></p>
     <p class="msg" id="listMsg" hidden role="status"></p>
+    <div class="bf-depot" aria-hidden="true"><span>Dépose le PDF SOFIA-Briefing</span></div>
+    <input id="file" class="vh" type="file" accept=".pdf,application/pdf">
+    <input id="listFile" class="vh" type="file" accept=".json,application/json">
   </section>
 
   <section class="catbar" aria-label="Catégories">
@@ -509,7 +656,7 @@ h1,h2{font-family:var(--font-display);letter-spacing:-.025em}
 
 
   <p class="legal">Mentions légales : outil d’aide à la lecture, non officiel. Seul le briefing du site officiel (SOFIA-Briefing, SIA) fait foi. L’auteur décline toute responsabilité en cas d’erreur, d’omission ou de bug, notamment sur un vol réel ; le commandant de bord reste seul responsable de la préparation de son vol.</p>
-  <p class="ver" id="ver">EasyBrief · version 117 · 19 nov. 2026<span id="verMotion"></span></p>
+  <p class="ver" id="ver">EasyBrief · version 118 · 13 déc. 2026<span id="verMotion"></span></p>
 </div>
 
 <button type="button" class="toMap" id="toMap" aria-hidden="true" tabindex="-1">↑ Carte</button>
@@ -1326,19 +1473,9 @@ const NotamCore = (() => {
       }).join('') + '</section>';
   }
   function renderLoaded(a) {
-    var h = a && a.header, items = [];
-    if (state.fileName) items.push('<li class="file">' + esc(state.fileName) + '</li>');
-    if (a && a.total) {
-      items.push('<li>' + a.total + ' NOTAM lus' + (a.dup ? ', ' + a.dup + ' doublon' + (a.dup > 1 ? 's' : '') + ' fusionné' + (a.dup > 1 ? 's' : '') : '') + '</li>');
-      if (state.pages) items.push('<li>' + state.pages + ' pages</li>');
-    }
-    if (h) {
-      if (h.title) items.push('<li>' + esc(h.title) + '</li>');
-      if (h.production) items.push('<li>Produit le ' + esc(C.fmtDate(h.production)) + '</li>');
-      if (h.departure) items.push('<li>Départ ' + esc(C.fmtDate(h.departure)) + (h.durationMin ? ' · ' + Math.floor(h.durationMin / 60) + ' h' + (h.durationMin % 60 ? String(h.durationMin % 60).padStart(2, '0') : '') : '') + '</li>');
-      if (h.firs && h.firs.length) items.push('<li>FIR ' + esc(h.firs.join(', ')) + '</li>');
-    }
-    if (state.known.size) items.push('<li>Liste non facteurs : ' + state.known.size + '</li>');
+    var items = [];
+    if (a && a.dup) items.push('<li>' + a.dup + ' doublon' + (a.dup > 1 ? 's' : '') + ' fusionné' + (a.dup > 1 ? 's' : '') + '</li>');
+    if (state.known.size) items.push('<li>Liste non facteurs : ' + state.known.size + ' entrée' + (state.known.size > 1 ? 's' : '') + '</li>');
     $('#loaded').innerHTML = items.join('');
   }
   function renderCats() {
@@ -2083,7 +2220,7 @@ const NotamCore = (() => {
     renderCats();
     var res = $('#results');
     if (!a || !a.total) {
-      res.innerHTML = '<div class="empty"><strong>Rien à trier pour l’instant.</strong>Importe le PDF du briefing SOFIA (PIB imprimé) : les NOTAM seront rangés dans les catégories ci-dessus.</div>';
+      res.innerHTML = '<div class="empty"><strong>Rien à trier pour l’instant.</strong>Le briefing s’affiche ici dès qu’il est chargé : automatiquement chaque jour, ou en important le PDF SOFIA-Briefing (Réglages).</div>';
       $('#status').textContent = '';
       $('#mapcard').hidden = true;
       return;
@@ -2298,20 +2435,112 @@ const NotamCore = (() => {
     var m = $('#importMsg');
     m.hidden = !text; m.textContent = text || ''; m.className = 'msg' + (kind ? ' ' + kind : '');
   }
+
+  /* ---------- Carte du briefing : mode, progression, tuiles ---------- */
+  var bf = $('#drop');
+  function modeManuel() { return !!(lireJSON('eb_reglages', {}) || {}).manuel; }
+  function setTxt(sel, t) { var e = $(sel); if (e.textContent !== t) e.textContent = t; }
+  function majMode() {
+    var m = modeManuel();
+    bf.dataset.mode = m ? 'manuel' : 'auto';
+    setTxt('#bfMode span', state.source === 'pdf' ? 'PDF importé' : m ? 'Manuel' : 'Automatique');
+    bf.classList.toggle('src-pdf', state.source === 'pdf');
+    $('#bfVide p').textContent = m
+      ? 'Mode manuel : importe le PIB imprimé depuis SOFIA-Briefing, ou dépose le fichier ici.'
+      : 'Tu peux importer toi-même le PIB imprimé depuis SOFIA-Briefing, ou déposer le fichier ici.';
+    if (!state.last && bf.dataset.etat === 'attente') {
+      setTxt('#bfTitre', m ? 'Aucun briefing chargé' : 'Briefing du jour');
+      setTxt('#bfSous', m ? 'Le chargement automatique est coupé (Réglages).' : 'FIR et aérodromes téléchargés sur SOFIA-Briefing.');
+    }
+  }
+  /* barre de progression : valeur animée, étape affichée en dessous */
+  var pg = { v: 0, raf: 0 };
+  function prog(p, etape) {
+    if (bf.dataset.etat !== 'charge') { pg.v = 0; $('#bfBarre').style.width = '0%'; $('#bfProg').classList.remove('fini'); bf.dataset.etat = 'charge'; }
+    if (etape) setTxt('#bfEtape', etape);
+    var cible = Math.max(pg.v, Math.min(100, p)), de = pg.v, t0 = performance.now();
+    pg.v = cible;
+    requestAnimationFrame(function () { $('#bfBarre').style.width = cible + '%'; });
+    cancelAnimationFrame(pg.raf);
+    (function pas(t) {
+      var k = Math.min(1, (t - t0) / 500), v = Math.round(de + (cible - de) * (1 - Math.pow(1 - k, 3)));
+      setTxt('#bfPct', v + '\u202f%');
+      if (k < 1) pg.raf = requestAnimationFrame(pas);
+    })(t0);
+  }
+  /* fin du chargement : la barre se remplit, passe au vert puis se replie */
+  function progFin(etat) {
+    return new Promise(function (ok) {
+      if (bf.dataset.etat !== 'charge') { bf.dataset.etat = etat; ok(); return; }
+      prog(100, etat === 'ok' ? 'Briefing prêt' : etape0());
+      if (etat === 'ok') $('#bfProg').classList.add('fini');
+      setTimeout(function () { bf.dataset.etat = etat; ok(); }, etat === 'ok' ? 650 : 0);
+    });
+    function etape0() { return $('#bfEtape').textContent; }
+  }
+  function age(d) {
+    var m = Math.round((Date.now() - d) / 6e4);
+    if (m < 1) return 'à l’instant';
+    if (m < 60) return 'il y a ' + m + ' min';
+    var h = Math.round(m / 60);
+    return h < 48 ? 'il y a ' + h + ' h' : 'il y a ' + Math.round(h / 24) + ' j';
+  }
+  var MOIS = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
+  function jourCourt(d) { return d.getUTCDate() + ' ' + MOIS[d.getUTCMonth()]; }
+  function hhmmZ(d) { return d.toISOString().slice(11, 16) + 'Z'; }
+  function tuile(id, etat, val, sous) {
+    var t = $('#' + id); t.dataset.etat = etat;
+    t.querySelector('.t-val').textContent = val; t.querySelector('small').textContent = sous || ' ';
+    t.title = val + (sous ? ' · ' + sous : '');
+  }
+  /* i = { titre, sous, ctl: [etat, valeur, détail], prod: Date, val: [etat, valeur, détail], notes: [[texte, classe]] } */
+  function afficherBriefing(i) {
+    setTxt('#bfTitre', i.titre); setTxt('#bfSous', i.sous);
+    tuile('tCtl', i.ctl[0], i.ctl[1], i.ctl[2]);
+    if (i.prod && !isNaN(i.prod)) {
+      var vieux = Date.now() - i.prod > 30 * 36e5;
+      tuile('tProd', vieux ? 'vieux' : 'info', jourCourt(i.prod) + ' ' + hhmmZ(i.prod), age(i.prod) + (vieux ? ' · ancien' : ''));
+    } else tuile('tProd', 'na', '—', 'Non indiqué');
+    tuile('tVal', i.val[0], i.val[1], i.val[2]);
+    $('#bfNotes').innerHTML = (i.notes || []).map(function (n) { return '<li class="' + (n[1] || '') + '">' + esc(n[0]) + '</li>'; }).join('');
+    bf.classList.add('a-brief');
+    bf.classList.remove('arrive'); void bf.offsetWidth; bf.classList.add('arrive');
+  }
+  function echecBriefing(titre, why) {
+    if (state.last) { msg(why, 'err'); return progFin('ok'); }
+    return progFin('erreur').then(function () { setTxt('#bfTitre', titre); setTxt('#bfSous', why); $('#bfNotes').innerHTML = ''; });
+  }
+
   async function importFile(file) {
     if (!file) return;
-    msg('Lecture de ' + file.name + '…', 'busy');
+    while (brief.cours) await new Promise(function (ok) { setTimeout(ok, 150); });   // chargement auto en cours : le PDF passe juste après
+    brief.cours = true;
+    msg('', '');
+    prog(8, 'Ouverture de ' + file.name);
     try {
       var text, pages = 0;
       var buf = new Uint8Array(await file.arrayBuffer());
       if (String.fromCharCode.apply(null, buf.subarray(0, 1024)).indexOf('%PDF') < 0) throw new Error('format');
-      text = await readPdf(buf);
+      prog(30, 'Lecture du PDF');
+      var lent = setInterval(function () { if (pg.v < 72) prog(pg.v + 6); }, 450);   // lecture d'un seul tenant : la barre avance doucement
+      try { text = await readPdf(buf); } finally { clearInterval(lent); }
+      prog(85, 'Tri des NOTAM');
       pages = (text.match(/SOFIA-Briefing/gi) || []).length;
       var a = C.analyze(text);
       if (!a.total) throw new Error('vide');
-      var r = adopt(a); state.fileName = file.name; state.pages = pages;
-      msg('', '');
+      var r = adopt(a); state.fileName = file.name; state.pages = pages; state.source = 'pdf'; majMode();
+      await progFin('ok');
       render();
+      var h = a.header || {};
+      var vfin = h.to || null, vdeb = h.departure || null;
+      afficherBriefing({
+        titre: 'Briefing importé',
+        sous: file.name.replace(/\.pdf$/i, '') + ' · ' + a.total + ' NOTAM' + (pages ? ' · ' + pages + ' pages' : '') + (h.firs && h.firs.length ? ' · FIR ' + h.firs.join(', ') : ''),
+        ctl: ['na', 'Non vérifié', 'Import manuel'],
+        prod: h.production || null,
+        val: vdeb ? [vfin && vfin < new Date() ? 'vieux' : 'info', jourCourt(vdeb) + ' ' + hhmmZ(vdeb), vfin ? (vfin < new Date() ? 'Périmé · ' : '') + 'jusqu’au ' + jourCourt(vfin) + ' ' + hhmmZ(vfin) : 'Durée non indiquée'] : ['na', '—', 'Non indiqué dans le PDF'],
+        notes: [['Import manuel : le contrôle automatique ne s’applique pas. Seul SOFIA-Briefing fait foi.', '']]
+      });
       var rs = $('#results'); rs.classList.add('enter'); setTimeout(function () { rs.classList.remove('enter'); }, 900);
       if (state.known.size) listMsg(resume(r), '');
     } catch (e) {
@@ -2321,8 +2550,9 @@ const NotamCore = (() => {
         : e && e.message === 'vide'
           ? 'Ce fichier ne contient aucun NOTAM reconnu. Vérifie qu’il s’agit bien du briefing imprimé de SOFIA-Briefing (PIB).'
           : 'Ce fichier n’a pas pu être lu (' + (e && e.message ? e.message : 'erreur inconnue') + ').';
+      await progFin(state.last ? 'ok' : 'attente');
       msg(why, 'err');
-    }
+    } finally { brief.cours = false; }
   }
 
   /* ---------- Briefing du jour : PDF téléchargés chaque matin (notam/AAAA-MM-JJ/), filtrés selon les Réglages ---------- */
@@ -2406,17 +2636,24 @@ const NotamCore = (() => {
     return r;
   }
   var brief = { cours: false };
-  function jourInfo(t) { $('#jourInfo').textContent = t; }
+  function nomFichier(f, plusieursJours) {
+    var m = /^FIR_([A-Z]{4})/.exec(f.f), n = /^AD_0*(\d+)/.exec(f.f);
+    var t = m ? 'FIR ' + m[1] + (FIRS_NOMS[m[1]] ? ' · ' + FIRS_NOMS[m[1]] : '') : n ? 'Aérodromes · lot ' + n[1] : f.f.replace(/\.pdf$/i, '');
+    return plusieursJours ? t + ' (' + f.d.slice(8, 10) + '/' + f.d.slice(5, 7) + ')' : t;
+  }
+  var FIRS_NOMS = { LFBB: 'Bordeaux', LFEE: 'Reims', LFFF: 'Paris', LFMM: 'Marseille', LFRR: 'Brest' };
   async function chargerBriefing(auto) {
     if (brief.cours) return; brief.cours = true;
     var g = choixBriefing(), btn = $('#jourBtn');
     btn.disabled = true;
-    if (!auto) msg('Téléchargement du briefing du jour…', 'busy');
+    msg('', '');
+    prog(4, 'Recherche du briefing ' + (g.cr.jour ? 'du lendemain' : 'du jour'));
     try {
       var jour = g.cr.date;
       var lireIndex = async function (d) { var x = await fetch(BASE_NOTAM + d + '/index.json?t=' + Date.now(), { cache: 'no-store' }); return x.ok ? x.json() : null; };
       var idx = await lireIndex(jour);
       if (!idx) throw new Error('absent');
+      prog(9, 'Briefing du ' + jour.split('-').reverse().join('/') + ' trouvé');
       /* créneau qui passe minuit : on charge aussi le briefing du jour suivant */
       var jours = [{ d: jour, idx: idx }], manqueSuivant = '';
       if (g.cr.limite && g.cr.fin > new Date(Date.parse(jour) + 864e5)) {
@@ -2437,66 +2674,93 @@ const NotamCore = (() => {
       fic.sort(function (x, y) { return (/^FIR/.test(y.f) - /^FIR/.test(x.f)) || (x.d < y.d ? -1 : x.d > y.d ? 1 : 0); });   // FIR d'abord
       if (!fic.length) throw new Error('rien');
       var ctrl = {};
+      prog(12, 'Liste de contrôle SOFIA');
       await Promise.all(jours.map(function (J) {
         return fetch(BASE_NOTAM + J.d + '/controle.json?t=' + encodeURIComponent(J.idx.produit || ''), { cache: 'no-store' })
           .then(function (x) { return x.ok ? x.json() : null; }).then(function (c) { if (c) ctrl[J.d] = c; }).catch(function () {});
       }));
-      var textes = [];
+      /* téléchargements lancés ensemble, lecture dans l'ordre : la barre avance à chaque fichier lu */
+      var textes = [], P0 = 15, P1 = 93, part = (P1 - P0) / fic.length;
+      var envois = fic.map(function (f) {
+        return fetch(BASE_NOTAM + f.d + '/' + f.f + '?t=' + encodeURIComponent(f.p || ''), { cache: 'no-store' })
+          .then(function (rp) { if (!rp.ok) throw new Error('fichier ' + f.f + ' introuvable'); return rp.arrayBuffer(); });
+      });
+      envois.forEach(function (p) { p.catch(function () {}); });
       for (var i = 0; i < fic.length; i++) {
-        msg('Lecture du briefing (' + (i + 1) + '/' + fic.length + ')…', 'busy');
-        var rp = await fetch(BASE_NOTAM + fic[i].d + '/' + fic[i].f + '?t=' + encodeURIComponent(fic[i].p || ''), { cache: 'no-store' });
-        if (!rp.ok) throw new Error('fichier ' + fic[i].f + ' introuvable');
-        textes.push(await readPdf(new Uint8Array(await rp.arrayBuffer())));
+        prog(P0 + part * i + 1, nomFichier(fic[i], jours.length > 1));
+        var buf = await envois[i];
+        prog(P0 + part * (i + .5));
+        textes.push(await readPdf(new Uint8Array(buf)));
+        prog(P0 + part * (i + 1));
       }
+      prog(96, 'Tri et contrôle des NOTAM');
       var brut = C.analyze(textes.join('\n'));
       var a = filtrerAd(brut, g.ads, g.cr), hors = filtrerAd(brut, g.ads, { limite: false }).total - a.total;
       a.header = Object.assign({}, a.header || {}, { title: (g.cr.jour ? 'Briefing du lendemain' : 'Briefing du jour') + (g.mod ? ' · ' + g.mod.nom : ''),
         production: idx.produit ? new Date(idx.produit) : (a.header && a.header.production), firs: g.firs,
         departure: g.cr.debut, durationMin: Math.round((g.cr.fin - g.cr.debut) / 6e4), to: g.cr.fin });
-      var r = adopt(a); state.fileName = 'Briefing du ' + jour.split('-').reverse().join('/'); state.pages = 0;
-      msg('', '');
+      var r = adopt(a); state.fileName = 'Briefing du ' + jour.split('-').reverse().join('/'); state.pages = 0; state.source = 'auto'; majMode();
+      var v = controler(brut, a, fic, ctrl, g.ads, g.cr);
+      var anomalies = v.nonLus.length + v.dates.length + v.caches.length;
+      await progFin('ok');
       render();
       var hhmm = function (d) { return d.toISOString().slice(11, 16); };
-      var t = (g.cr.limite ? 'Créneau ' + hhmm(g.cr.debut) + '–' + hhmm(g.cr.fin) + ' UTC (' + hors + ' NOTAM hors créneau masqués) · ' : 'Journée entière · ')
-        + 'FIR ' + g.firs.join(', ') + (g.ads.length ? ' · ' + g.ads.length + ' aérodrome' + (g.ads.length > 1 ? 's' : '') : ' · aucun aérodrome choisi (Réglages)');
-      var v = controler(brut, a, fic, ctrl, g.ads, g.cr);
-      if (v.nonLus.length || v.dates.length || v.caches.length) {
-        msg('ATTENTION, contrôle du briefing en échec : '
+      var notes = [];
+      if (anomalies) notes.push(['Contrôle du briefing en échec : '
           + (v.nonLus.length ? v.nonLus.length + ' NOTAM non lus (' + v.nonLus.slice(0, 12).join(' ') + (v.nonLus.length > 12 ? '…' : '') + ') ' : '')
           + (v.dates.length ? v.dates.length + ' NOTAM aux dates mal lues (' + v.dates.slice(0, 12).join(' ') + ') ' : '')
           + (v.caches.length ? v.caches.length + ' NOTAM concernant le vol non affichés (' + v.caches.slice(0, 12).join(' ') + ') ' : '')
-          + '— consulte le PDF SOFIA pour ces NOTAM.', 'err');
-      }
-      t = (v.total && !v.sans ? (v.nonLus.length || v.dates.length || v.caches.length ? '⚠ Contrôle en échec (voir ci-dessous) · ' : '✓ Contrôle : ' + v.total + ' NOTAM SOFIA vérifiés, aucun manquant · ') : 'Contrôle indisponible pour ce briefing · ') + t;
-      if (jours.length > 1) t += ' · créneau après minuit : briefing du ' + jours[1].d.split('-').reverse().join('/') + ' ajouté';
-      if (manqueSuivant) t += ' · ATTENTION : le créneau passe minuit et le briefing du ' + manqueSuivant + ' n’est pas encore disponible';
-      if (sans.length) t += ' · sans NOTAM : ' + sans.join(' ');
-      if (horsListe.length) t += ' · non couverts par le briefing du jour : ' + horsListe.join(' ') + ' (importe le PDF SOFIA pour eux)';
-      t += '. Récupéré le ' + C.fmtDate(new Date(idx.produit)) + ' : seul SOFIA-Briefing fait foi.';
-      jourInfo(t);
+          + '— consulte le PDF SOFIA pour ces NOTAM.', 'err']);
+      if (manqueSuivant) notes.push(['Le créneau passe minuit et le briefing du ' + manqueSuivant + ' n’est pas encore disponible.', 'att']);
+      if (horsListe.length) notes.push(['Non couverts par le briefing du jour : ' + horsListe.join(' ') + '. Importe le PDF SOFIA pour eux (Réglages).', 'att']);
+      if (jours.length > 1) notes.push(['Créneau après minuit : briefing du ' + jours[1].d.split('-').reverse().join('/') + ' ajouté.', '']);
+      if (g.cr.limite && hors) notes.push([hors + ' NOTAM hors créneau masqués.', '']);
+      if (sans.length) notes.push(['Sans NOTAM : ' + sans.join(' ') + '.', '']);
+      if (!g.ads.length) notes.push(['Aucun aérodrome choisi : ajoute un modèle ou des terrains dans Réglages.', 'att']);
+      var d0 = new Date(Date.parse(jour)), dFin = new Date(Date.parse(jours[jours.length - 1].d) + 864e5);
+      afficherBriefing({
+        titre: (g.cr.jour ? 'Briefing du lendemain' : 'Briefing du jour'),
+        sous: (g.mod ? g.mod.nom + ' · ' : '') + 'FIR ' + g.firs.join(', ') + (g.ads.length ? ' · ' + g.ads.length + ' aérodrome' + (g.ads.length > 1 ? 's' : '') : '') + ' · ' + a.total + ' NOTAM',
+        ctl: v.total && !v.sans
+          ? (anomalies ? ['err', 'En échec', anomalies + ' anomalie' + (anomalies > 1 ? 's' : '') + ' · voir ci-dessous'] : ['ok', v.total + ' NOTAM', 'vérifiés, aucun manquant'])
+          : ['na', 'Indisponible', 'Pas de liste SOFIA'],
+        prod: idx.produit ? new Date(idx.produit) : null,
+        val: [dFin < new Date() ? 'vieux' : 'info', jourCourt(d0) + (jours.length > 1 ? ' → ' + jourCourt(new Date(Date.parse(jours[1].d))) : ''),
+          (dFin < new Date() ? 'Périmé · ' : '') + (g.cr.limite ? 'créneau ' + hhmm(g.cr.debut) + '–' + hhmm(g.cr.fin) + 'Z' : 'journée entière (UTC)')],
+        notes: notes
+      });
       if (state.known.size) listMsg(resume(r), '');
     } catch (e) {
-      var why = e && e.message === 'absent' ? 'Le briefing ' + (g.cr.jour ? 'du lendemain' : 'du jour') + ' n’est pas encore disponible' + (g.cr.jour ? ' (il est préparé vers 16 h).' : '.')
+      var why = e && e.message === 'absent' ? 'Il n’est pas encore disponible' + (g.cr.jour ? ' (il est préparé vers 16 h).' : '.')
         : e && e.message === 'rien' ? 'Rien à charger : choisis au moins une FIR ou un aérodrome dans Réglages.'
         : e && e.message === 'lecteur' ? 'Le lecteur de PDF n’a pas pu démarrer sur cet appareil. (' + (e.details || '') + ')'
-        : 'Briefing du jour indisponible (' + (e && e.message ? e.message : 'erreur inconnue') + ').';
-      if (auto) { msg('', ''); jourInfo(why + ' Tu peux toujours importer un PDF SOFIA.'); } else msg(why, 'err');
+        : 'Téléchargement impossible (' + (e && e.message ? e.message : 'erreur inconnue') + ').';
+      await echecBriefing((g.cr.jour ? 'Briefing du lendemain' : 'Briefing du jour') + ' indisponible', why);
     } finally { brief.cours = false; btn.disabled = false; }
   }
   window.EB_briefing = chargerBriefing;
+  window.EB_notam = { importer: importFile, importerListe: importList, exporterListe: exportList, majMode: majMode };
   $('#jourBtn').addEventListener('click', function () { chargerBriefing(false); });
-  window.addEventListener('storage', function (e) { if (e.key === 'eb_reglages' || e.key === 'eb_modeles') { clearTimeout(brief.t); brief.t = setTimeout(function () { chargerBriefing(true); }, 300); } });
-  setTimeout(function () { if (!state.last) chargerBriefing(true); }, 400);
+  /* Réglages changés (autre page du site) : en mode automatique, le briefing se recharge, sauf si un PDF vient d'être importé à la main */
+  window.addEventListener('storage', function (e) {
+    if (e.key !== 'eb_reglages' && e.key !== 'eb_modeles') return;
+    majMode();
+    if (modeManuel() || state.source === 'pdf') return;
+    clearTimeout(brief.t); brief.t = setTimeout(function () { chargerBriefing(true); }, 300);
+  });
+  majMode();
+  setTimeout(function () { majMode(); if (!state.last && !modeManuel()) chargerBriefing(true); }, 400);
 
   /* ---------- Événements ---------- */
   var timer = null;
   $('#search').addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(render, 140); });
   $('#file').addEventListener('change', function () { var f = this.files && this.files[0]; this.value = ''; importFile(f); });
-  $('#fileBtn').addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('#file').click(); } });
-  var drop = $('#drop');
-  ['dragenter', 'dragover'].forEach(function (n) { drop.addEventListener(n, function (e) { e.preventDefault(); drop.classList.add('over'); }); });
-  ['dragleave', 'drop'].forEach(function (n) { drop.addEventListener(n, function (e) { e.preventDefault(); drop.classList.remove('over'); }); });
-  drop.addEventListener('drop', function (e) { var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]; importFile(f); });
+  ['#fileBtn', '#fileBtn2'].forEach(function (id) { $(id).addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('#file').click(); } }); });
+  var drop = $('#drop'), dropN = 0;
+  drop.addEventListener('dragenter', function (e) { e.preventDefault(); dropN++; drop.classList.add('over'); });
+  drop.addEventListener('dragover', function (e) { e.preventDefault(); });
+  drop.addEventListener('dragleave', function (e) { e.preventDefault(); if (--dropN <= 0) { dropN = 0; drop.classList.remove('over'); } });
+  drop.addEventListener('drop', function (e) { e.preventDefault(); dropN = 0; drop.classList.remove('over'); var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]; importFile(f); });
   window.addEventListener('dragover', function (e) { e.preventDefault(); });
   window.addEventListener('drop', function (e) { if (!drop.contains(e.target)) e.preventDefault(); });
 
@@ -2547,7 +2811,6 @@ const NotamCore = (() => {
     t.parentNode.innerHTML = '<button type="button" class="btn small addnote" data-note-add="' + esc(k) + '">＋ Note</button>';
   });
   $('#results').addEventListener('click', function (e) { var l = e.target.closest('.supl'); if (!l) return; e.preventDefault(); supOpen(l.getAttribute('data-sup')); });
-  $('#bExport').addEventListener('click', exportList);
   try { if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) $('#verMotion').textContent = ' · animations réduites par cet appareil'; } catch (e) { /* ignoré */ }
   $('#peekClose').addEventListener('click', peekClose);
   $('#peekFull').addEventListener('click', function () {
@@ -2556,7 +2819,6 @@ const NotamCore = (() => {
     setTimeout(function () { $('#mapcard').scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 360);
   });
   $('#listFile').addEventListener('change', function () { var f = this.files && this.files[0]; this.value = ''; importList(f); });
-  ['#listBtnTop'].forEach(function (id) { $(id).addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('#listFile').click(); } }); });
   $('#bCopy').addEventListener('click', function () {
     if (!state.last || !state.last.total) { flash('Rien à copier : importe d’abord un briefing.'); return; }
     var txt = C.buildSummary(visible(), state.notes), fb = $('#copyfb');
