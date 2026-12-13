@@ -297,6 +297,7 @@
   body.notam #maj{visibility:hidden}
   #vue-notam{position:fixed;left:0;right:0;bottom:0;top:calc(48.5px + env(safe-area-inset-top));z-index:5;animation:vue .45s var(--ease) both}
   #vue-notam iframe{width:100%;height:100%;border:0;display:block;background:var(--bg)}
+  body.carte-pleine #vue-notam{top:0;z-index:60}
   body:not(.notam) main.wrap{animation:vue .45s var(--ease) both}
   @keyframes vue{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 
@@ -1325,6 +1326,17 @@ html.verrou #porte{display:grid}
   const bas = document.getElementById('bascule'), vue = document.getElementById('vue-notam'), cadre = document.getElementById('notam');
   let charge = false;
   function chargerNotam() { if (charge) return; charge = true; cadre.src = 'notam.html'; }
+  // carte des NOTAM en plein écran : la vue passe par-dessus la barre du haut ; on renvoie les marges de sécurité de l'écran (encoche, barre d'accueil)
+  window.carteNotamPleine = function (on) {
+    const bar = vue.getBoundingClientRect().top, p = document.createElement('div');
+    p.style.cssText = 'position:fixed;left:0;top:0;width:0;visibility:hidden;pointer-events:none;height:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)';
+    document.body.appendChild(p);
+    const cs = getComputedStyle(p), r = { top: parseFloat(cs.height) || 0, bot: parseFloat(cs.paddingBottom) || 0, bar: on ? bar : 0 };
+    p.remove();
+    document.body.classList.toggle('carte-pleine', !!on);
+    vue.getBoundingClientRect();
+    return r;
+  };
   function montrer(v, memo = true) {
     const notam = v === 'notam';
     if (notam) chargerNotam();
