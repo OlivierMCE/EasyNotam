@@ -139,5 +139,12 @@ function idsNotam(o, acc = new Set()) {
   fs.readdirSync('notam').filter(d => /^\d{4}-\d{2}-\d{2}(\.tmp)?$/.test(d) && d.slice(0, 10) < aujourdhui)
     .forEach(d => { fs.rmSync(path.join('notam', d), { recursive: true, force: true }); console.log('Retiré :', d); });
   const jours = fs.readdirSync('notam').filter(d => /^\d{4}-\d{2}-\d{2}$/.test(d) && fs.existsSync(path.join('notam', d, 'index.json'))).sort().reverse();
-  fs.writeFileSync(path.join('notam', 'dernier.json'), JSON.stringify({ date: jour, produit: index.produit, dossier: `notam/${jour}/`, fichiers: index.fichiers, jours }, null, 1));
+  // dernier.json (lu par le Raccourci iCloud) : le briefing du jour avant 13 h UTC, celui du lendemain ensuite
+  // (s'il existe) — quel que soit le passage qui l'écrit, même un passage « demain » lancé le matin.
+  const demainJ = new Date(Date.now() + 864e5).toISOString().slice(0, 10);
+  let vise = new Date().getUTCHours() < 13 ? aujourdhui : demainJ;
+  if (!jours.includes(vise)) vise = jours.includes(aujourdhui) ? aujourdhui : jour;
+  const iv = vise === jour ? index : JSON.parse(fs.readFileSync(path.join('notam', vise, 'index.json'), 'utf8'));
+  fs.writeFileSync(path.join('notam', 'dernier.json'), JSON.stringify({ date: vise, produit: iv.produit, dossier: `notam/${vise}/`, fichiers: iv.fichiers, jours }, null, 1));
+  console.log('dernier.json →', vise);
 })().catch(e => { console.error(e); process.exit(1); });

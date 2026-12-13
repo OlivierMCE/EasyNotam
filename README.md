@@ -8,12 +8,12 @@ SOFIA-Briefing (sans compte), pour une journée UTC entière :
 - le PIB FIR de chaque FIR métropolitaine : LFBB, LFEE, LFFF, LFMM, LFRR ;
 - le PIB aérodromes de tous les aérodromes de `adnames.js`, par lots de 40 (le maximum de SOFIA).
 
-Horaires (UTC, GitHub peut retarder chaque passage) :
+Horaires (heure de Paris), lancés par **cron-job.org** via l'API GitHub. Les programmes GitHub, souvent retardés ou sautés, ne sont plus utilisés :
 
-| Passage | Briefing | Heure de Paris (hiver / été) |
+| Tâche cron-job.org | Passages | Briefing |
 | --- | --- | --- |
-| 1 h 30, 2 h 30, 3 h 30 | du jour même (chaque passage remplace le précédent) | 2 h 30–4 h 30 / 3 h 30–5 h 30 |
-| 14 h, 15 h | du lendemain | 15 h–16 h / 16 h–17 h |
+| NOTAM du jour | 3 h, 3 h 30, 4 h, 4 h 30 | du jour même (chaque passage remplace le précédent) |
+| NOTAM du lendemain | 15 h, 15 h 30, 16 h, 16 h 30 | du lendemain |
 
 Si aucun passage du matin n'aboutit, le briefing préparé la veille à 16 h reste celui du jour.
 
@@ -26,7 +26,7 @@ elle ne contient que le jour même et le lendemain, dans `notam/AAAA-MM-JJ/` :
 | `AD_01.pdf` … | PIB aérodromes, 40 terrains par fichier |
 | `index.json` | FIR, lots, et pour chaque aérodrome le fichier qui le contient |
 
-`notam/dernier.json` désigne le dernier briefing produit (le jour même le matin, le lendemain à partir de 16 h).
+`notam/dernier.json` désigne le briefing du jour avant 14 h (heure de Paris en hiver), puis celui du lendemain dès qu'il est prêt (vers 16 h).
 Adresse : `https://raw.githubusercontent.com/OlivierMCE/EasyNotam/notam/notam/dernier.json`.
 
 Dans l'appli, la page NOTAM charge toute seule le briefing selon les **Réglages** (roue dentée en haut
