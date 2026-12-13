@@ -33,7 +33,16 @@ Dans l'appli, la page NOTAM charge toute seule le briefing selon les **Réglages
 à gauche) : FIR affichées, modèle d'aérodromes, aérodromes ajoutés, **créneau de vol** (aujourd'hui ou
 demain, décollage et atterrissage en UTC) et option météo du modèle. Avec un créneau, seuls les NOTAM
 actifs pendant le créneau (d'après leurs dates de début et de fin) et les périodes de TAF qui le
-recouvrent sont affichés ; sans heures, toute la journée. L'import manuel d'un PDF SOFIA reste possible.
+recouvrent sont affichés ; sans heures, toute la journée.
+
+En haut de la page NOTAM, la carte du briefing indique la source (automatique, manuel ou PDF importé), le
+**contrôle** (chaque NOTAM annoncé par SOFIA a bien été lu et affiché), la date de **création** et la période de
+**validité**. Pendant le chargement, une barre de progression remplace le compteur de fichiers.
+
+Dans les Réglages, la rubrique **Briefing NOTAM** regroupe l'import manuel : le switch **Mode manuel** coupe le
+chargement automatique (on importe soi-même le PDF SOFIA), et le bouton « Choisir un PDF » reste disponible en mode
+automatique. Un PDF importé à la main n'est pas remplacé par le briefing automatique, sauf en appuyant sur
+« Appliquer » ou sur le bouton de rechargement. L'import et l'export des non facteurs y sont aussi.
 Seul SOFIA-Briefing fait foi.
 
 Si SOFIA change son site, c'est `notam_quotidien.cjs` qu'il faut adapter (opérations

@@ -16,7 +16,7 @@
   const minutes = h => { const m = /^(\d\d?):(\d\d)$/.exec(h || ''); return m ? +m[1] * 60 + +m[2] : null; };
   const hhmm = n => String(Math.floor(n / 60) % 24).padStart(2, '0') + ':' + String(n % 60).padStart(2, '0');
   const dureeDe = cr => { if (cr.duree) return cr.duree; const a = minutes(cr.debut), b = minutes(cr.fin); const n = a != null && b != null ? ((b - a) + 1440) % 1440 : 0; return n ? hhmm(n) : ''; };
-  let reg = Object.assign({ firs: Object.keys(FIRS), modele: null, ajouts: [], creneau: Object.assign({}, CRENEAU), meteo: false }, lire('eb_reglages', {}));
+  let reg = Object.assign({ firs: Object.keys(FIRS), modele: null, ajouts: [], creneau: Object.assign({}, CRENEAU), meteo: false, manuel: false }, lire('eb_reglages', {}));
   if (!lire('eb_reglages', {}).creneau && localStorage.getItem('deco'))     // ancienne heure de décollage de la page Météo
     reg.creneau = { jour: +(localStorage.getItem('deco_jour') || 0), debut: localStorage.getItem('deco'), fin: localStorage.getItem('deco_fin') || '' };
   reg.creneau = Object.assign({}, CRENEAU, reg.creneau);
@@ -46,7 +46,7 @@
     const c = window.EB_COMPTE;
     if (!c) { sync = 'local'; return; }
     try {
-      await c.F.setDoc(c.F.doc(c.db, 'modeles', c.uid), { liste: modeles, reglages: { firs: reg.firs, modele: reg.modele, meteo: !!reg.meteo }, maj: Date.now() });
+      await c.F.setDoc(c.F.doc(c.db, 'modeles', c.uid), { liste: modeles, reglages: { firs: reg.firs, modele: reg.modele, meteo: !!reg.meteo, manuel: !!reg.manuel }, maj: Date.now() });
       localStorage.setItem('eb_modeles_uid', c.uid);
       sync = 'ok';
     } catch (e) { sync = 'erreur'; syncErr = e && e.code || ''; console.warn('Réglages : enregistrement sur le compte impossible', e); }
@@ -147,6 +147,27 @@
   #reglages .inter input:checked+span{background:#12B76A}
   #reglages .inter input:checked+span::after{transform:translateX(20px)}
   #reglages .inter input:focus-visible+span{box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 30%,transparent)}
+  /* briefing : mode manuel et import */
+  #reglages .l .actions{flex:none;display:flex;gap:6px}
+  #reglages .l .bouton{height:36px;padding:0 12px;font-size:13.5px}
+  #reglages a.bouton{text-decoration:none}
+  #reglages .l .bouton svg{width:14px;height:14px}
+  #reglages .mode-ico{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;color:#fff;background:#12B76A;transition:background .35s}
+  #reglages .mode-ico svg{width:17px;height:17px}
+  #reglages .mode-ico .m{display:none}
+  #reglages .groupe.manuel .mode-ico{background:#8E8E93}
+  #reglages .groupe.manuel .mode-ico .a{display:none}#reglages .groupe.manuel .mode-ico .m{display:block}
+  #reglages .mode-txt{display:grid}
+  #reglages .mode-txt>small>span{display:block;transition:opacity .3s,transform .35s var(--ease2,ease)}
+  #reglages .mode-txt>small{display:grid!important}
+  #reglages .mode-txt>small>span{grid-area:1/1}
+  #reglages .groupe .mode-txt .t-m,#reglages .groupe.manuel .mode-txt .t-a{opacity:0;transform:translateY(4px);pointer-events:none}
+  #reglages .groupe.manuel .mode-txt .t-m{opacity:1;transform:none}
+  #reglages .l.import{transition:background .35s}
+  #reglages .groupe.manuel .l.import{background:color-mix(in srgb,var(--blue) 7%,var(--card))}
+  #reglages .l.import .bouton.pdf{transition:background .3s,color .3s,border-color .3s,transform .2s var(--ease2)}
+  #reglages .groupe.manuel .l.import .bouton.pdf{background:var(--blue);color:#fff;border-color:transparent}
+  @media (max-width:460px){#reglages .l.nf,#reglages .l.import{flex-wrap:wrap}#reglages .l.nf .actions,#reglages .l.import .actions{width:100%}#reglages .l.nf .actions .bouton,#reglages .l.import .actions .bouton{flex:1}#reglages .l.import .bouton.pdf{flex:2}}
   /* pied */
   #reglages .pied{display:flex;gap:10px;justify-content:flex-end;padding:14px 22px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--sep);background:var(--bg)}
   #reglages .pied .bouton{height:44px;padding:0 20px;font-size:15px}
@@ -179,17 +200,45 @@
     const ico = {
       x: '<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 3l8 8M11 3l-8 8"/></svg>',
       plus: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 3v10M3 8h10"/></svg>',
+      lien: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h4v4M13 3 7.5 8.5M11.5 9.5V13H3V4.5h3.5"/></svg>',
+      doc: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 2H4.5A1.5 1.5 0 0 0 3 3.5v9A1.5 1.5 0 0 0 4.5 14h7a1.5 1.5 0 0 0 1.5-1.5V5.5z"/><path d="M9.5 2v3.5H13M8 7.5v4M6.2 9.8 8 11.6l1.8-1.8"/></svg>',
       crayon: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 2.5l3 3L6 13H3v-3z"/></svg>'
     };
     $('rg-feuille').innerHTML = `
       <div class="tete">
         <div>
           <h2 id="rg-titre">Réglages</h2>
-          <p>Briefings téléchargés sur SOFIA-Briefing : le jour même tôt le matin, le lendemain vers 16 h. Seul SOFIA-Briefing fait foi.</p>
+          <p>FIR, aérodromes et créneau du briefing NOTAM, import manuel. Seul SOFIA-Briefing fait foi.</p>
         </div>
         <button type="button" class="x" id="rg-x" aria-label="Fermer">${ico.x}</button>
       </div>
       <div class="corps" id="rg-corps">
+
+      <h3>Briefing NOTAM</h3>
+      <div class="groupe${reg.manuel ? ' manuel' : ''}" id="rg-gbrief">
+        <label class="l" for="rg-manuel">
+          <span class="mode-ico" aria-hidden="true">
+            <svg class="a" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4.5 4.5 0 0 1-.7-8.95A6 6 0 0 1 17.9 8.5 4 4 0 0 1 17.5 18"/><path d="m9.5 15 2.5 2.5 2.5-2.5M12 11v6.5"/></svg>
+            <svg class="m" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 11V5.5a1.5 1.5 0 0 1 3 0V10m0-1.5a1.5 1.5 0 0 1 3 0V10m0-.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-.6a6 6 0 0 1-4.6-2.2L4.6 16a1.5 1.5 0 0 1 2.3-1.9L8 15.3"/></svg>
+          </span>
+          <span class="lib mode-txt">Mode manuel<small><span class="t-a">Désactivé : le briefing est téléchargé tout seul chaque jour (le matin, et vers 16 h pour le lendemain).</span><span class="t-m">Activé : rien n’est chargé automatiquement, tu importes toi-même le PDF de SOFIA-Briefing.</span></small></span>
+          <span class="inter"><input type="checkbox" role="switch" id="rg-manuel"${reg.manuel ? ' checked' : ''}><span></span></span>
+        </label>
+        <div class="l import">
+          <span class="lib">Importer un briefing<small>PIB imprimé de SOFIA-Briefing (PDF), même en mode automatique.</small></span>
+          <span class="actions">
+            <a class="bouton" href="https://sofia-briefing.aviation-civile.gouv.fr/sofia/pages/prepavol.html" target="_blank" rel="noopener" title="Ouvrir SOFIA-Briefing" aria-label="Ouvrir SOFIA-Briefing">${ico.lien}SOFIA</a>
+            <button type="button" class="bouton pdf" id="rg-pdf">${ico.doc}Choisir un PDF</button>
+          </span>
+        </div>
+        <div class="l nf">
+          <span class="lib">Non facteurs<small>Liste des NOTAM déjà pris en compte, à reprendre d’un jour à l’autre.</small></span>
+          <span class="actions">
+            <button type="button" class="bouton" id="rg-nf-imp">Importer</button>
+            <button type="button" class="bouton" id="rg-nf-exp">Exporter</button>
+          </span>
+        </div>
+      </div>
 
       <h3>FIR à afficher</h3>
       <div class="firs" id="rg-firs">${Object.entries(FIRS).map(([c, n]) =>
@@ -284,6 +333,10 @@
       $('rg-cjour').querySelectorAll('[data-j]').forEach(x => x.setAttribute('aria-pressed', x === b));
     };
     $('rg-cx').onclick = () => { $('rg-debut').value = ''; $('rg-duree').value = ''; };
+    $('rg-manuel').onchange = e => $('rg-gbrief').classList.toggle('manuel', e.target.checked);
+    $('rg-pdf').onclick = () => fichiers.pdf.click();
+    $('rg-nf-imp').onclick = () => fichiers.nf.click();
+    $('rg-nf-exp').onclick = () => versNotam(n => n.exporterListe());
     $('rg-fermer').onclick = fermer;
     $('rg-ok').onclick = appliquer;
   }
@@ -315,6 +368,32 @@
     const a = minutes(reg.creneau.debut), d = minutes(reg.creneau.duree);
     if (a != null && d) reg.creneau.fin = hhmm((a + d) % 1440);
     reg.meteo = $('rg-meteo').checked;
+    reg.manuel = $('rg-manuel').checked;
+  }
+
+  /* ---------- Import manuel : fichiers choisis ici, lus par la page NOTAM ---------- */
+  const fichiers = {};
+  [['pdf', '.pdf,application/pdf', n => f => n.importer(f)], ['nf', '.json,application/json', n => f => n.importerListe(f)]].forEach(([k, accept, faire]) => {
+    const i = document.createElement('input');
+    i.type = 'file'; i.accept = accept; i.hidden = true;
+    i.addEventListener('change', () => {
+      const f = i.files && i.files[0]; i.value = ''; if (!f) return;
+      if (k === 'pdf') { lireChamps(); ecrire('eb_reglages', reg); envoyer(); }     // garde le mode choisi (le briefing auto ne remplace pas ce PDF)
+      versNotam(n => faire(n)(f));
+    });
+    document.body.appendChild(i); fichiers[k] = i;
+  });
+  // ferme les Réglages, montre la page NOTAM et attend qu'elle soit prête
+  function versNotam(faire) {
+    fermer();
+    const onglet = document.querySelector('#bascule [data-v="notam"]');
+    if (onglet && onglet.getAttribute('aria-selected') !== 'true') onglet.click();
+    const t0 = Date.now();
+    (function attendre() {
+      let n = null;
+      try { const f = $('notam'); n = f && f.contentWindow && f.contentWindow.EB_notam; } catch (e) {}
+      if (n) faire(n); else if (Date.now() - t0 < 20000) setTimeout(attendre, 120);
+    })();
   }
 
   function appliquer() {
@@ -323,7 +402,11 @@
     if (!reg.firs.length) reg.firs = Object.keys(FIRS);
     ecrire('eb_reglages', reg);
     // la page NOTAM (même site) relit les réglages ; appel direct en plus pour le cas où elle est déjà ouverte
-    try { const f = $('notam'); if (f && f.contentWindow && f.contentWindow.EB_briefing) f.contentWindow.EB_briefing(false); } catch (e) {}
+    try {
+      const w = $('notam') && $('notam').contentWindow;
+      if (w && w.EB_notam) w.EB_notam.majMode();
+      if (w && w.EB_briefing && !reg.manuel) w.EB_briefing(false);
+    } catch (e) {}
     envoyer();
     // météo : créneau de vol (clés lues par la page Météo) et, en option, aérodromes du modèle
     let recharger = false;
