@@ -15,6 +15,7 @@ concurrency:
 jobs:
   maj:
     runs-on: ubuntu-24.04
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -23,12 +24,15 @@ jobs:
       - name: Télécharger les nouveaux SUP AIP
         run: python update_supaip.py
       - name: Mettre à jour les contours des zones (AIP)
+        id: zones
         continue-on-error: true
         run: python build_zones.py
       - name: Noms des aérodromes
+        id: noms
         continue-on-error: true
         run: python build_ad.py
       - name: Contours des zones créées par les SUP AIP
+        id: supzones
         continue-on-error: true
         run: |
           pip install pypdf
@@ -47,6 +51,23 @@ jobs:
             echo "Rien de nouveau."
           else
             git commit -m "Mise à jour des SUP AIP et des zones"
-            git pull --rebase
-            git push
+            # main peut avoir avancé pendant le téléchargement (cartes météo) : on réessaie
+            for essai in 1 2 3 4 5; do
+              if git pull -q --rebase origin main && git push origin HEAD:main; then
+                echo "Envoyé (essai $essai)."
+                exit 0
+              fi
+              git rebase --abort 2>/dev/null || true
+              echo "main a bougé pendant l'envoi, nouvel essai…"
+              sleep $((RANDOM % 10 + 5))
+            done
+            echo "Échec de l'envoi après 5 essais."
+            exit 1
           fi
+      # Les étapes de contours peuvent échouer sans bloquer l'envoi des SUP AIP,
+      # mais l'échec doit se voir : le passage est alors marqué en rouge (et GitHub envoie un e-mail).
+      - name: Signaler une étape en échec
+        if: steps.zones.outcome == 'failure' || steps.noms.outcome == 'failure' || steps.supzones.outcome == 'failure'
+        run: |
+          echo "::error::Étape en échec : zones=${{ steps.zones.outcome }} · noms=${{ steps.noms.outcome }} · contours SUP AIP=${{ steps.supzones.outcome }}. Les SUP AIP ont bien été enregistrés ; les contours concernés sont restés à leur version précédente."
+          exit 1

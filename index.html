@@ -1690,7 +1690,8 @@ if ('serviceWorker' in navigator) { addEventListener('load', () => navigator.ser
   window.majFrance = dessiner;
   setTimeout(() => { segCouche(); segSat(); }, 0);
   addEventListener('resize', () => dessiner(false));
-  fetch('cartes/meteo.json?t=' + Date.now(), { cache: 'no-store' })
+  // meteo.json est publié sur la branche « cartes » (sans historique), voir .github/workflows/cartes-meteo.yml
+  fetch('https://raw.githubusercontent.com/OlivierMCE/EasyNotam/cartes/cartes/meteo.json?t=' + Date.now(), { cache: 'no-store' })
     .then(r => { if (!r.ok) throw 0; return r.json(); })
     .then(d => { data = d; dessiner(); })
     .catch(() => { modeEl.innerHTML = '<i></i>Données pas encore téléchargées'; ageEl.textContent = 'lancez le workflow GitHub'; });

@@ -73,3 +73,14 @@ personnelle de l'app Raccourcis sur l'iPhone :
    5. (Facultatif) même chose pour `index.json`.
 
 Chaque jour a ainsi son dossier `iCloud Drive/EasyBrief/AAAA-MM-JJ/`. L'iPhone doit être allumé et en ligne à l'heure choisie.
+
+## Cartes météo
+
+Le workflow `.github/workflows/cartes-meteo.yml` (lancé toutes les 30 minutes par cron-job.org) publie :
+
+| Fichiers | Où | Pourquoi |
+| --- | --- | --- |
+| TEMSI et WINTEM (PDF), `cartes/index.json` | branche `main`, dossier `cartes/` | servis par le site : le PDF s'ouvre directement dans le navigateur |
+| METAR/TAF (`meteo.json`), cartes des fronts (PNG allégées à 16 couleurs) | branche **`cartes`**, remplacée à chaque passage (sans historique) | ce sont eux qui changent le plus souvent et pèsent le plus ; sur `main`, chaque version restait à vie dans l'historique du dépôt |
+
+Adresse de la météo : `https://raw.githubusercontent.com/OlivierMCE/EasyNotam/cartes/cartes/meteo.json`.
