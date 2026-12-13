@@ -290,7 +290,7 @@ input[type="search"]:focus { outline: none; box-shadow: inset 0 0 0 1px var(--ac
 .mapcard[hidden] { display: none; }
 .peekbtns { display: none; gap: 6px; }
 .mapcard.peek .peekbtns { display: inline-flex; }
-.mapcard.peek { position: fixed; left: 8px; right: 8px; bottom: calc(8px + env(safe-area-inset-bottom, 0px)); height: 46vh; z-index: 60; margin: 0; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 10px 40px rgba(0,0,0,.28), 0 0 0 1px var(--line); animation: sheetUp .42s var(--ease) both; }
+.mapcard.peek { position: fixed; left: 8px; right: 8px; bottom: calc(8px + env(safe-area-inset-bottom, 0px)); height: 52vh; z-index: 60; margin: 0; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 10px 40px rgba(0,0,0,.28), 0 0 0 1px var(--line); animation: sheetUp .42s var(--ease) both; }
 .mapcard.peek.out { animation: sheetDown .3s var(--ease) both; }
 .mapcard.peek .mapfold { flex: 1 1 auto; min-height: 0; }
 .mapcard.peek .mapfoldin { display: flex; flex-direction: column; height: 100%; }
@@ -335,7 +335,7 @@ body.peeking { padding-bottom: calc(46vh + 16px); }
 .mapview.drag { cursor: grabbing; }
 .mapview svg { display: block; width: 100%; height: 100%; }
 .mapzoom { position: absolute; right: 10px; top: 10px; display: grid; gap: 6px; }
-.mapzoom button { width: 38px; height: 38px; border: 0; border-radius: 12px; font: 600 20px/1 var(--font); color: var(--ink); background: var(--glass-card); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); box-shadow: inset 0 0 0 1px var(--glass-edge), var(--shadow); cursor: pointer; transition: transform .4s var(--spring); }
+.mapzoom button { width: 38px; height: 38px; border: 0; border-radius: 12px; font: 600 20px/1 var(--font); color: var(--ink); background: var(--glass-card); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); box-shadow: inset 0 0 0 1px var(--glass-edge), 0 1px 3px rgba(0,0,0,.10), 0 4px 14px rgba(0,0,0,.10); cursor: pointer; transition: transform .4s var(--spring); }
 .mapzoom button:active { transform: scale(.88); transition: transform .12s var(--ease); }
 .maplegend { display: flex; flex-wrap: wrap; gap: 6px 14px; padding: 0 16px 12px; color: var(--muted); font-size: 12.5px; }
 .maplegend span { display: inline-flex; align-items: center; gap: 6px; }
@@ -596,9 +596,16 @@ html.fullmap .toMap { display: none; }
 .mp-go:active { transform: scale(.94); transition: transform .1s var(--ease); }
 .mpop.red { --c: var(--t-red); } .mpop.amber { --c: var(--t-amber); } .mpop.slate { --c: var(--t-slate); } .mpop.ink { --c: var(--t-ink); }
 .mpop.violet { --c: var(--t-violet); } .mpop.brown { --c: var(--t-brown); } .mpop.blue { --c: var(--t-blue); } .mpop.green { --c: var(--t-green); } .mpop.grey { --c: var(--t-grey); }
-@media (min-width: 640px) { .mpop { right: auto; width: min(420px, calc(100% - 76px)); left: 12px; bottom: 12px; max-height: calc(100% - 24px); } }
-.mapcard.peek .mpop { max-height: 62%; }
+/* la carte est un conteneur : la bulle s'adapte à sa taille (carte de la page, carte flottante, plein écran) */
+.mapview { container-type: size; container-name: mv; }
+/* carte basse : la bulle laisse libre la colonne de boutons (+, −, fond de carte…) */
+@container mv (max-height: 620px) { .mpop { right: 58px; } }
+@container mv (min-width: 640px) { .mpop { right: auto; width: min(420px, calc(100% - 76px)); left: 12px; bottom: 12px; max-height: calc(100% - 24px); } }
+/* carte flottante (petite) : bulle compacte, la carte reste visible au-dessus */
+.mapcard.peek .mpop { max-height: 56%; }
 .mapcard.peek .mp-tags { display: none; }
+.mapcard.peek .mp-head { padding-top: 9px; }
+.mapcard.peek .mp-foot { padding-top: 6px; padding-bottom: 8px; }
 
 /* Zone choisie : contour qui respire doucement, et onde au point touché */
 .mshape.sel .f { animation: selBreath 1.8s ease-in-out infinite; }
@@ -728,7 +735,7 @@ html.fullmap .toMap { display: none; }
 
 
   <p class="legal">Mentions légales : outil d’aide à la lecture, non officiel. Seul le briefing du site officiel (SOFIA-Briefing, SIA) fait foi. L’auteur décline toute responsabilité en cas d’erreur, d’omission ou de bug, notamment sur un vol réel ; le commandant de bord reste seul responsable de la préparation de son vol.</p>
-  <p class="ver" id="ver">EasyBrief · version 120 · 13 déc. 2026<span id="verMotion"></span></p>
+  <p class="ver" id="ver">EasyBrief · version 121 · 13 déc. 2026<span id="verMotion"></span></p>
 </div>
 
 <button type="button" class="toMap" id="toMap" aria-hidden="true" tabindex="-1">↑ Carte</button>
@@ -1785,7 +1792,7 @@ const NotamCore = (() => {
   }
   function renderMap(vis) {
     var card = $('#mapcard'), a = state.last;
-    if (!a || !a.total) { card.hidden = true; return; }
+    if (!a || !a.total) { if (FS.on) { FS.busy = false; FS.want = null; fullSet(false); } popClose(true); card.hidden = true; return; }
     card.hidden = false;
     var svg = $('#msvg'); svg.innerHTML = ''; mp.shapes = []; mp.lastR = null; mp.texts = []; mp.byKey = {};
     buildBase(svg); bmInit(svg);
@@ -1934,8 +1941,11 @@ const NotamCore = (() => {
   }
   function fullSet(on, done) {
     var c = $('#mapcard');
-    if (FS.busy || FS.on === on || c.hidden) { if (done) done(); return; }
+    // appui pendant l'animation : on le garde et on l'applique juste après
+    if (FS.busy) { FS.want = on; FS.wantDone = done; return; }
+    if (FS.on === on || c.hidden) { if (done) done(); return; }
     FS.busy = true;
+    var fin = done; done = function () { if (fin) fin(); if (FS.want != null) { var w = FS.want, wd = FS.wantDone; FS.want = FS.wantDone = null; fullSet(w, wd); } };
     var calm = fsCalm() || !c.animate, root = document.documentElement;
     if (on) {
       if (c.classList.contains('peek')) { var pg = $('#peekGap'); if (pg) pg.remove(); c.classList.remove('peek', 'out'); document.body.classList.remove('peeking'); if (mp.wasShut) c.classList.add('shut'); mp.wasShut = false; }
@@ -1951,7 +1961,7 @@ const NotamCore = (() => {
         applyView();
         if (calm) { FS.busy = false; if (done) done(); return; }
         var a = c.animate([{ clipPath: fsClip(r, innerHeight, innerWidth, 24) }, { clipPath: 'inset(0px 0px 0px 0px round 0px)' }], { duration: 520, easing: 'cubic-bezier(.2, .8, .2, 1)' });
-        a.onfinish = a.oncancel = function () { FS.busy = false; if (done) done(); };
+        a.onfinish = a.oncancel = function () { a.onfinish = a.oncancel = null; FS.busy = false; if (done) done(); };
       });
     } else {
       var g2 = $('#fullGap'), t = g2 ? g2.getBoundingClientRect() : null;
@@ -1964,7 +1974,7 @@ const NotamCore = (() => {
       if (calm || !t) { end(); return; }
       var r1 = { top: t.top + FS.bar, bottom: t.bottom + FS.bar, left: t.left, right: t.right };
       var b = c.animate([{ clipPath: 'inset(0px 0px 0px 0px round 0px)' }, { clipPath: fsClip(r1, innerHeight, innerWidth, 24) }], { duration: 420, easing: 'cubic-bezier(.4, 0, .2, 1)', fill: 'forwards' });
-      b.onfinish = b.oncancel = function () { end(); requestAnimationFrame(function () { b.cancel(); }); };
+      b.onfinish = b.oncancel = function () { b.onfinish = b.oncancel = null; end(); requestAnimationFrame(function () { b.cancel(); }); };
     }
   }
   function mapGo(key) {
@@ -1998,7 +2008,8 @@ const NotamCore = (() => {
     var visible = r.top < innerHeight * 0.6 && r.bottom > innerHeight * 0.4 && !c.classList.contains('shut');
     if (!visible && !c.classList.contains('peek')) peekOpen();
     var st = document.querySelector('.strip[data-key="' + (window.CSS && CSS.escape ? CSS.escape(key) : key) + '"]');
-    if (st && window.innerWidth < 1100) {
+    // carte déjà à l'écran : on ne fait pas défiler la page (sinon la carte sort de l'écran) ; carte flottante : le NOTAM remonte au-dessus
+    if (st && !visible && window.innerWidth < 1100) {
       var sr = st.getBoundingClientRect();
       if (sr.top > 90 || sr.top < 0) setTimeout(function () { window.scrollBy({ top: sr.top - 80, behavior: 'smooth' }); }, 60);
     }
@@ -2351,6 +2362,7 @@ const NotamCore = (() => {
       mapRefresh();
     });
     $('#mpop').addEventListener('click', function (e) {
+      var l = e.target.closest('.supl'); if (l) { e.preventDefault(); supOpen(l.getAttribute('data-sup')); return; }
       var b = e.target.closest('[data-pp]'); if (!b) return;
       var a = b.getAttribute('data-pp');
       if (a === 'x') popClose();
@@ -2364,7 +2376,7 @@ const NotamCore = (() => {
       var dx = e.clientX - POP.sx, dy = e.clientY - POP.sy; POP.sx = null;
       if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5 && !(window.getSelection && String(window.getSelection()))) popStep(dx < 0 ? 1 : -1);
     });
-    $('#mFull').addEventListener('click', function () { fullSet(!FS.on); });
+    $('#mFull').addEventListener('click', function () { fullSet(FS.busy && FS.want != null ? !FS.want : !FS.on); });
     document.addEventListener('keydown', function (e) {
       if (e.key !== 'Escape') return;
       if (!$('#mpop').hidden) popClose(); else if (FS.on) fullSet(false);
