@@ -295,7 +295,6 @@ input[type="search"]:focus { outline: none; box-shadow: inset 0 0 0 1px var(--ac
 .mapcard.peek .mapfold { flex: 1 1 auto; min-height: 0; }
 .mapcard.peek .mapfoldin { display: flex; flex-direction: column; height: 100%; }
 .mapcard.peek .mapview { flex: 1 1 auto; height: auto; min-height: 0; }
-.mapcard.peek .mapinfo { max-height: 84px; overflow: auto; margin-bottom: 8px; padding: 8px 12px; }
 .mapcard.peek .mapfilters, .mapcard.peek .maplegend, .mapcard.peek #mapToggle { display: none; }
 .mapcard.peek .maphead { padding: 10px 12px 6px; }
 .mapcard.peek .maphead h2 { font-size: 16px; }
@@ -312,7 +311,6 @@ body.peeking { padding-bottom: calc(46vh + 16px); }
 @media (min-width: 1100px) {
   .mapcard.peek { left: auto; right: 14px; top: 14px; bottom: 14px; width: 460px; height: auto; animation-name: sheetIn; }
   .mapcard.peek.out { animation-name: sheetOut; }
-  .mapcard.peek .mapinfo { max-height: 120px; }
   body.peeking { padding-bottom: 0; padding-right: 490px; }
 }
 @media (prefers-reduced-motion: reduce) { .mapcard.peek, body { animation: none !important; transition: none !important; } }
@@ -342,14 +340,6 @@ body.peeking { padding-bottom: calc(46vh + 16px); }
 .maplegend { display: flex; flex-wrap: wrap; gap: 6px 14px; padding: 0 16px 12px; color: var(--muted); font-size: 12.5px; }
 .maplegend span { display: inline-flex; align-items: center; gap: 6px; }
 .maplegend svg { width: 22px; height: 14px; }
-.mapinfo { margin: 0 10px 10px; padding: 12px 14px; border-radius: 16px; background: var(--glass-card); box-shadow: inset 0 0 0 1px var(--glass-edge); font-size: 13.5px; animation: rise .35s var(--ease); }
-.mapinfo[hidden] { display: none; }
-.mapinfo .mi-row { display: flex; align-items: center; gap: 8px; padding: 7px 0; border-top: 1px solid var(--line); cursor: pointer; }
-.mapinfo .mi-row:first-of-type { border-top: 0; }
-.mapinfo .mi-id { font-weight: 650; font-size: 12.5px; flex: none; }
-.mapinfo .mi-tx { flex: 1 1 auto; min-width: 0; color: var(--muted); font-family: var(--font-mono); font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.mapinfo .mi-go { flex: none; color: var(--accent); font-weight: 600; font-size: 12.5px; }
-.mapinfo h4 { margin: 0 0 4px; font-size: 14.5px; font-weight: 650; }
 .msea { fill: var(--fill); }
 .mland { fill: var(--surface); stroke: var(--line-strong); stroke-width: 1px; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
 .mcoast { fill: none; stroke: var(--line-strong); stroke-width: 1px; vector-effect: non-scaling-stroke; stroke-dasharray: 2px 3px; }
@@ -538,6 +528,88 @@ h1,h2{font-family:var(--font-display);letter-spacing:-.025em}
 @media (max-width: 420px) { .bf { padding: 16px 14px 14px; } .bf-ico { display: none; } }
 @media (prefers-reduced-motion: reduce) { .bf *, .bf { animation: none !important; transition: none !important; } }
 </style>
+<style id="carte-plein-ecran">
+/* Carte : plein écran (le même bouton agrandit et réduit) et bulle du NOTAM touché, affichée sur la carte */
+.mapzoom { z-index: 4; }
+.mapzoom .mfull { color: var(--accent); }
+.mfull svg { display: block; overflow: visible; }
+.mfull .c { transform-box: fill-box; transform-origin: center; transition: transform .55s var(--spring); }
+.mapcard.full .mfull .c { transform: rotate(180deg); }
+.mapzoom .mfull:hover { background: var(--glass-hi); }
+
+.mapcard.full { position: fixed; inset: 0; z-index: 80; margin: 0; border-radius: 0; display: flex; flex-direction: column; background: var(--bg);
+  -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none;
+  padding: var(--fs-top, env(safe-area-inset-top, 0px)) 0 var(--fs-bot, env(safe-area-inset-bottom, 0px)); }
+.mapcard.full .mapfold { flex: 1 1 auto; min-height: 0; grid-template-rows: 1fr; }
+.mapcard.full .mapfoldin { display: flex; flex-direction: column; height: 100%; }
+.mapcard.full .mapview { flex: 1 1 auto; height: auto; min-height: 0; margin: 0 8px 8px; border-radius: 20px; }
+.mapcard.full .maplegend, .mapcard.full #mapToggle, .mapcard.full .peekbtns { display: none !important; }
+.mapcard.full .maphead { padding: 12px 16px 8px; }
+.mapcard.full .maphead h2::after { content: " · plein écran"; color: var(--muted); font-weight: 500; font-size: 14px; letter-spacing: 0; }
+.mapcard.full .mapzoom button { animation: fsBtn .5s var(--spring) both; }
+.mapcard.full .mapzoom button:nth-child(2) { animation-delay: .04s; } .mapcard.full .mapzoom button:nth-child(3) { animation-delay: .08s; }
+.mapcard.full .mapzoom button:nth-child(4) { animation-delay: .12s; } .mapcard.full .mapzoom button:nth-child(5) { animation-delay: .16s; }
+@keyframes fsBtn { from { opacity: 0; transform: translateX(10px) scale(.8); } }
+html.fullmap, html.fullmap body { overflow: hidden; overscroll-behavior: none; }
+html.fullmap .toMap { display: none; }
+
+/* Bulle du NOTAM : panneau en verre posé sur la carte */
+.mpop { position: absolute; left: 10px; right: 10px; bottom: 10px; z-index: 6; max-height: min(58%, 460px); display: flex; flex-direction: column;
+  border-radius: 20px; background: var(--glass-card); -webkit-backdrop-filter: saturate(180%) blur(22px); backdrop-filter: saturate(180%) blur(22px);
+  box-shadow: inset 0 1px 0 var(--glass-hi), inset 0 0 0 1px var(--glass-edge), 0 12px 40px rgba(0,0,0,.22); cursor: default; overflow: hidden;
+  transform-origin: var(--ox, 50%) 100%; animation: mpIn .5s var(--spring) both; touch-action: pan-y; user-select: text; -webkit-user-select: text; }
+.mpop[hidden] { display: none; }
+.mpop.out { animation: mpOut .24s var(--ease) both; pointer-events: none; }
+@keyframes mpIn { from { opacity: 0; transform: translateY(18px) scale(.94); } }
+@keyframes mpOut { to { opacity: 0; transform: translateY(14px) scale(.96); } }
+.mpop::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--c, var(--accent)); opacity: .9; }
+.mp-page { display: flex; flex-direction: column; min-height: 0; flex: 1 1 auto; }
+.mp-page.go-1 { animation: mpPrev .38s var(--ease) both; } .mp-page.go1 { animation: mpNext .38s var(--ease) both; }
+@keyframes mpNext { from { opacity: 0; transform: translateX(28px); } }
+@keyframes mpPrev { from { opacity: 0; transform: translateX(-28px); } }
+.mp-head { display: flex; align-items: center; gap: 10px; padding: 12px 12px 6px 18px; }
+.mp-dot { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 22%, transparent); }
+.mp-t { flex: 1 1 auto; min-width: 0; display: grid; gap: 1px; }
+.mp-t b { font: 650 16px/1.2 var(--font); letter-spacing: -.01em; }
+.mp-t span { color: var(--muted); font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mp-nav { flex: none; display: inline-flex; align-items: center; gap: 2px; padding: 2px; border-radius: 999px; background: var(--fill); font-size: 12px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
+.mp-nav span { min-width: 30px; text-align: center; }
+.mpop button { -webkit-tap-highlight-color: transparent; }
+.mp-nav button, .mp-x { width: 28px; height: 28px; border: 0; border-radius: 50%; display: grid; place-items: center; padding: 0; background: transparent; color: var(--ink); font: 600 17px/1 var(--font); cursor: pointer; transition: transform .4s var(--spring), background .2s; }
+.mp-nav button:active, .mp-x:active { transform: scale(.85); transition: transform .1s var(--ease); }
+.mp-x { flex: none; background: var(--fill); color: var(--muted); font-size: 13px; }
+.mp-tags { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 14px 8px 18px; }
+.mp-tags span { display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 999px; background: var(--fill); color: var(--muted); font-size: 11.5px; font-weight: 600; white-space: nowrap; }
+.mp-tags .mp-cat { background: color-mix(in srgb, var(--c) 16%, transparent); color: var(--c); }
+.mp-tags .mp-nf { background: var(--ok-bg); color: var(--ok); }
+.mp-body { flex: 1 1 auto; min-height: 0; overflow: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding: 2px 16px 10px 18px; display: grid; gap: 8px; align-content: start;
+  -webkit-mask-image: linear-gradient(#000 calc(100% - 14px), transparent); mask-image: linear-gradient(#000 calc(100% - 14px), transparent); }
+.mp-body .etext { font-size: 12.5px; line-height: 1.55; }
+.mp-body .mp-note { margin: 0; font-size: 12px; line-height: 1.4; color: var(--muted); }
+.mp-body .mp-warn { color: var(--t-red); }
+.mp-foot { display: flex; align-items: center; gap: 8px; padding: 8px 12px 12px 18px; border-top: 1px solid var(--line); }
+.mp-dots { display: inline-flex; gap: 5px; margin-right: auto; }
+.mp-dots i { width: 6px; height: 6px; border-radius: 3px; background: var(--fill-2); transition: width .35s var(--spring), background .25s; }
+.mp-dots i.on { width: 16px; background: var(--c, var(--accent)); }
+.mp-go { margin-left: auto; border: 0; padding: 7px 14px; border-radius: 999px; font: 600 13px/1 var(--font); color: var(--accent); background: var(--accent-soft); cursor: pointer; transition: transform .4s var(--spring), filter .2s; }
+.mp-go:hover { filter: brightness(.96); }
+.mp-go:active { transform: scale(.94); transition: transform .1s var(--ease); }
+.mpop.red { --c: var(--t-red); } .mpop.amber { --c: var(--t-amber); } .mpop.slate { --c: var(--t-slate); } .mpop.ink { --c: var(--t-ink); }
+.mpop.violet { --c: var(--t-violet); } .mpop.brown { --c: var(--t-brown); } .mpop.blue { --c: var(--t-blue); } .mpop.green { --c: var(--t-green); } .mpop.grey { --c: var(--t-grey); }
+@media (min-width: 640px) { .mpop { right: auto; width: min(420px, calc(100% - 76px)); left: 12px; bottom: 12px; max-height: calc(100% - 24px); } }
+.mapcard.peek .mpop { max-height: 62%; }
+.mapcard.peek .mp-tags { display: none; }
+
+/* Zone choisie : contour qui respire doucement, et onde au point touché */
+.mshape.sel .f { animation: selBreath 1.8s ease-in-out infinite; }
+@keyframes selBreath { 50% { fill-opacity: .28; } }
+.mtap { position: absolute; z-index: 3; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; pointer-events: none; border: 2px solid var(--accent); background: var(--accent-soft); animation: mtap .6s var(--ease) both; }
+@keyframes mtap { from { transform: scale(.2); opacity: .9; } to { transform: scale(1.4); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .mpop, .mpop.out, .mp-page, .mapcard.full .mapzoom button, .mshape.sel .f, .mtap { animation: none !important; }
+  .mfull .c, .mp-dots i { transition: none !important; }
+}
+</style>
 
 
 <div class="shell">
@@ -634,7 +706,7 @@ h1,h2{font-family:var(--font-display);letter-spacing:-.025em}
       <div class="mapfilters" id="mapfilters" role="group" aria-label="Filtrer la carte"></div>
       <div class="mapview" id="mapview">
         <svg id="msvg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Carte de France avec les NOTAM"></svg>
-        <div class="mapzoom"><button type="button" id="mZin" aria-label="Zoomer">+</button><button type="button" id="mZout" aria-label="Dézoomer">−</button><button type="button" id="mHome" aria-label="Recentrer" style="font-size:15px">⌖</button><button type="button" id="bBase" aria-label="Fond de carte" aria-pressed="false" aria-expanded="false" title="Fond de carte"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 12.5 9 5 9-5"/><path d="m3 16.5 9 5 9-5"/></svg></button></div>
+        <div class="mapzoom"><button type="button" id="mFull" class="mfull" aria-label="Carte en plein écran" aria-pressed="false" title="Plein écran"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="c" d="M4 9V4h5"/><path class="c" d="M20 9V4h-5"/><path class="c" d="M4 15v5h5"/><path class="c" d="M20 15v5h-5"/></svg></button><button type="button" id="mZin" aria-label="Zoomer">+</button><button type="button" id="mZout" aria-label="Dézoomer">−</button><button type="button" id="mHome" aria-label="Recentrer" style="font-size:15px">⌖</button><button type="button" id="bBase" aria-label="Fond de carte" aria-pressed="false" aria-expanded="false" title="Fond de carte"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 12.5 9 5 9-5"/><path d="m3 16.5 9 5 9-5"/></svg></button></div>
         <div class="basebar" id="basebar">
         <label class="baserow"><input type="checkbox" id="baseOn" disabled> <span>Afficher le fond de carte</span></label>
         <div class="baserow"><span id="baseName" class="basename">Aucun fichier</span><button class="btn small" type="button" id="baseChoose">Choisir un fichier .mbtiles</button><button class="btn small" type="button" id="baseRemove" hidden>Retirer</button></div>
@@ -642,8 +714,8 @@ h1,h2{font-family:var(--font-display);letter-spacing:-.025em}
         <p class="basemsg" id="baseMsg" role="status"></p>
         <input type="file" id="baseFile" hidden>
       </div>
+        <div class="mpop" id="mpop" role="dialog" aria-label="NOTAM sur la carte" hidden></div>
       </div>
-      <div class="mapinfo" id="mapinfo" hidden></div>
       <div class="maplegend">
         <span><svg viewBox="0 0 22 14"><path d="M3 11L8 3L19 5L16 12Z" fill="var(--t-amber)" fill-opacity=".25" stroke="var(--t-amber)" stroke-width="2"/></svg>Contour exact du NOTAM</span>
         <span><svg viewBox="0 0 22 14"><ellipse cx="11" cy="7" rx="8" ry="5.5" fill="var(--t-violet)" fill-opacity=".25" stroke="var(--t-violet)" stroke-width="2"/></svg>Cercle (centre et rayon du NOTAM)</span>
@@ -656,7 +728,7 @@ h1,h2{font-family:var(--font-display);letter-spacing:-.025em}
 
 
   <p class="legal">Mentions légales : outil d’aide à la lecture, non officiel. Seul le briefing du site officiel (SOFIA-Briefing, SIA) fait foi. L’auteur décline toute responsabilité en cas d’erreur, d’omission ou de bug, notamment sur un vol réel ; le commandant de bord reste seul responsable de la préparation de son vol.</p>
-  <p class="ver" id="ver">EasyBrief · version 118 · 13 déc. 2026<span id="verMotion"></span></p>
+  <p class="ver" id="ver">EasyBrief · version 120 · 13 déc. 2026<span id="verMotion"></span></p>
 </div>
 
 <button type="button" class="toMap" id="toMap" aria-hidden="true" tabindex="-1">↑ Carte</button>
@@ -1765,7 +1837,7 @@ const NotamCore = (() => {
       var plot = items;
       fitView(plot.length ? worldBox(plot) : null);
     } else applyView();
-    mp.sel = null; $('#mapinfo').hidden = true;
+    popClose(true);
   }
   function mapFilters(cats, counts, nfN) {
     var box = $('#mapfilters'), sig = cats.map(function (c) { return c.id; }).join(',') + '|' + nfN + '|' + JSON.stringify(counts);
@@ -1779,21 +1851,121 @@ const NotamCore = (() => {
       b.setAttribute('aria-pressed', id === '__done' ? (mp.hideDone ? 'true' : 'false') : (mp.off.has(id) ? 'false' : 'true'));
     });
   }
-  function mapInfo(o, keep) {
-    var box = $('#mapinfo');
-    if (!o) { box.hidden = true; return; }
-    box.hidden = false;
-    var rows = o.t === 'ad' ? o.rows : [{ r: o.res, key: o.key, done: o.done }];
-    var title = o.t === 'ad' ? '<h4>' + esc(o.code) + (o.name ? ' · ' + esc(o.name) : '') + '</h4>' : '';
-    box.innerHTML = title + rows.map(function (x) {
-      var it = x.r.item, lv = x.r.level, snip = (it.text || it.raw || '').replace(/\s+/g, ' ').slice(0, 140);
-      return '<div class="mi-row" data-go="' + esc(x.key) + '">' + '<span class="mi-id">' + esc(x.key) + '</span><span class="mi-tx">' + esc(snip) + '</span><span class="mi-go">Voir ›</span></div>';
-    }).join('') + (o.t !== 'ad' && o.zn ? '<div class="mi-row" style="cursor:default"><span class="mi-tx" style="white-space:normal;font-family:var(--font)">Contour de l’AIP : ' + esc(o.zn) + '</span></div>' : '') + (o.t !== 'ad' && o.warn ? '<div class="mi-row" style="cursor:default"><span class="mi-tx" style="white-space:normal;font-family:var(--font);color:var(--t-red)">' + esc(o.warn) + '</span></div>' : '') + (o.t !== 'ad' && o.apx ? '<div class="mi-row" style="cursor:default"><span class="mi-tx" style="white-space:normal;font-family:var(--font)">Position seule : repère au centre de la zone, sans contour.</span></div>' : '');
+  /* Bulle du NOTAM touché, affichée sur la carte. Plusieurs zones superposées au même point : on passe de l'une à l'autre (flèches ou glisser). */
+  var POP = { list: [], i: 0 };
+  function popEntries(o) {
+    if (o.t === 'ad') return o.rows.map(function (x) { return { r: x.r, key: x.key, done: x.done, tone: x.r.cat.tone, code: o.code, name: o.name }; });
+    return [{ r: o.res, key: o.key, done: o.done, tone: o.tone, zn: o.zn, warn: o.warn, apx: o.apx }];
   }
-  function mapSelect(o) {
-    if (mp.sel && mp.sel.g) mp.sel.g.classList.remove('sel');
-    if (mp.sel === o) { mp.sel = null; $('#mapinfo').hidden = true; return; }
-    mp.sel = o; o.g.classList.add('sel'); mapInfo(o);
+  function popHl(key) {
+    (mp.hl || []).forEach(function (o) { if (o.g) o.g.classList.remove('sel'); });
+    mp.hl = key && mp.byKey ? (mp.byKey[key] || []) : [];
+    mp.hl.forEach(function (o) { if (o.g) o.g.classList.add('sel'); });
+  }
+  function popPage(dir) {
+    var box = $('#mpop'), n = POP.list.length, e = POP.list[POP.i]; if (!e) return;
+    var it = e.r.item, cat = e.r.cat || {}, kw = $('#search').value.trim() ? [$('#search').value.trim()] : [];
+    var locs = it.locs && it.locs.length ? it.locs : [it.q && it.q.fir ? it.q.fir : ''];
+    var sub = (e.code ? e.code + (e.name ? ' · ' + e.name : '') : locs.slice(0, 3).join(' ') + (locs.length > 3 ? ' +' + (locs.length - 3) : '') + (placeName(it) ? ' · ' + placeName(it) : ''));
+    var end = it.perm ? 'PERM' : C.fmtDate(it.end) + (it.est ? ' EST' : '');
+    var notes = [];
+    if (it.schedule) notes.push('<p class="mp-note"><b>D)</b> ' + esc(it.schedule) + '</p>');
+    if (it.lowerTxt || it.upperTxt) notes.push('<p class="mp-note">Limites : ' + esc(it.lowerTxt || '—') + ' → ' + esc(it.upperTxt || '—') + '</p>');
+    if (e.zn) notes.push('<p class="mp-note">Contour de l’AIP : ' + esc(e.zn) + '</p>');
+    if (e.apx) notes.push('<p class="mp-note">Position seule : repère au centre de la zone, sans contour.</p>');
+    if (e.warn) notes.push('<p class="mp-note mp-warn">' + esc(e.warn) + '</p>');
+    box.className = 'mpop ' + (e.tone || 'grey');
+    box.innerHTML = '<div class="mp-page' + (dir ? ' go' + dir : '') + '">' +
+      '<div class="mp-head"><span class="mp-dot" aria-hidden="true"></span><div class="mp-t"><b>' + esc(e.key) + '</b><span>' + esc(sub) + '</span></div>' +
+      (n > 1 ? '<div class="mp-nav"><button type="button" data-pp="-1" aria-label="NOTAM précédent">‹</button><span>' + (POP.i + 1) + '/' + n + '</span><button type="button" data-pp="1" aria-label="NOTAM suivant">›</button></div>' : '') +
+      '<button type="button" class="mp-x" data-pp="x" aria-label="Fermer">✕</button></div>' +
+      '<div class="mp-tags">' + (cat.label ? '<span class="mp-cat">' + esc(cat.label) + '</span>' : '') + '<span>' + esc(C.fmtDate(it.start)) + ' → ' + esc(end) + '</span>' + (e.done ? '<span class="mp-nf">✓ non facteur</span>' : '') + '</div>' +
+      '<div class="mp-body"><pre class="etext">' + (it.text ? textHtml(it.text, kw) : esc(it.raw || '(texte vide)')) + '</pre>' + notes.join('') + '</div>' +
+      '<div class="mp-foot">' + (n > 1 ? '<span class="mp-dots" aria-hidden="true">' + POP.list.map(function (x, i) { return '<i' + (i === POP.i ? ' class="on"' : '') + '></i>'; }).join('') + '</span>' : '') +
+      '<button type="button" class="mp-go" data-pp="go">Voir dans la liste ›</button></div></div>';
+    popHl(e.key);
+  }
+  function popShow(list, at) {
+    var box = $('#mpop'), seen = {};
+    POP.list = list.filter(function (e) { if (seen[e.key]) return false; seen[e.key] = 1; return true; });
+    POP.i = 0;
+    if (!POP.list.length) { popClose(); return; }
+    var was = !box.hidden && !box.classList.contains('out');
+    clearTimeout(POP.t); box.hidden = false;
+    if (at) box.style.setProperty('--ox', Math.round(at.x) + 'px');
+    popPage(was ? 1 : 0);
+    if (!was) { box.style.animation = 'none'; void box.offsetWidth; box.style.animation = ''; }
+  }
+  function popClose(now) {
+    var box = $('#mpop'); popHl(null); mp.sel = null;
+    if (box.hidden) return;
+    if (now || !box.animate) { box.hidden = true; box.classList.remove('out'); return; }
+    box.classList.add('out'); clearTimeout(POP.t);
+    POP.t = setTimeout(function () { box.hidden = true; box.classList.remove('out'); }, 240);
+  }
+  function popStep(d) {
+    var n = POP.list.length; if (n < 2) return;
+    POP.i = (POP.i + d + n) % n; popPage(d > 0 ? 1 : -1);
+  }
+  function mapTap(e) {
+    // toutes les zones sous le doigt, de la plus haute à la plus basse
+    var els = document.elementsFromPoint ? document.elementsFromPoint(e.clientX, e.clientY) : [e.target], objs = [], list = [];
+    els.forEach(function (el) { var g = el.closest ? el.closest('.mshape') : null; if (g && g.__o && objs.indexOf(g.__o) < 0) objs.push(g.__o); });
+    var v = $('#mapview'), r = v.getBoundingClientRect(), at = { x: e.clientX - r.left, y: e.clientY - r.top };
+    if (!objs.length) { popClose(); return; }
+    var dot = document.createElement('span'); dot.className = 'mtap'; dot.style.left = at.x + 'px'; dot.style.top = at.y + 'px'; v.appendChild(dot);
+    setTimeout(function () { dot.remove(); }, 650);
+    objs.forEach(function (o) { list = list.concat(popEntries(o)); });
+    mp.sel = objs[0]; popShow(list, at);
+  }
+
+  /* Plein écran : la carte prend tout l'écran (et la barre du haut de l'appli s'efface), le même bouton la réduit */
+  var FS = { on: false, busy: false, bar: 0 };
+  function fsHost(on) {
+    // notam.html est affiché dans index.html : on lui demande de cacher sa barre ; il renvoie les marges de sécurité de l'iPhone
+    try { if (window.parent !== window && typeof window.parent.carteNotamPleine === 'function') return window.parent.carteNotamPleine(on); } catch (e) { /* ignoré */ }
+    return null;
+  }
+  function fsCalm() { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } }
+  function fsClip(r, H, W, rad) { return 'inset(' + Math.max(0, r.top) + 'px ' + Math.max(0, W - r.right) + 'px ' + Math.max(0, H - r.bottom) + 'px ' + Math.max(0, r.left) + 'px round ' + rad + 'px)'; }
+  function fsBtn() {
+    var b = $('#mFull'); b.setAttribute('aria-pressed', FS.on ? 'true' : 'false');
+    b.setAttribute('aria-label', FS.on ? 'Réduire la carte' : 'Carte en plein écran'); b.title = FS.on ? 'Réduire' : 'Plein écran';
+  }
+  function fullSet(on, done) {
+    var c = $('#mapcard');
+    if (FS.busy || FS.on === on || c.hidden) { if (done) done(); return; }
+    FS.busy = true;
+    var calm = fsCalm() || !c.animate, root = document.documentElement;
+    if (on) {
+      if (c.classList.contains('peek')) { var pg = $('#peekGap'); if (pg) pg.remove(); c.classList.remove('peek', 'out'); document.body.classList.remove('peeking'); if (mp.wasShut) c.classList.add('shut'); mp.wasShut = false; }
+      var r0 = c.getBoundingClientRect(), h0 = innerHeight;
+      var gap = document.createElement('div'); gap.id = 'fullGap'; gap.style.height = c.offsetHeight + 'px'; gap.style.marginBottom = '18px';
+      c.parentNode.insertBefore(gap, c);
+      var sa = fsHost(true);
+      FS.bar = sa ? sa.bar : 0;
+      if (sa) { root.style.setProperty('--fs-top', sa.top + 'px'); root.style.setProperty('--fs-bot', sa.bot + 'px'); }
+      c.classList.add('full'); root.classList.add('fullmap'); FS.on = true; fsBtn();
+      requestAnimationFrame(function () {
+        var dy = innerHeight - h0, r = { top: r0.top + dy, bottom: r0.bottom + dy, left: r0.left, right: r0.right };
+        applyView();
+        if (calm) { FS.busy = false; if (done) done(); return; }
+        var a = c.animate([{ clipPath: fsClip(r, innerHeight, innerWidth, 24) }, { clipPath: 'inset(0px 0px 0px 0px round 0px)' }], { duration: 520, easing: 'cubic-bezier(.2, .8, .2, 1)' });
+        a.onfinish = a.oncancel = function () { FS.busy = false; if (done) done(); };
+      });
+    } else {
+      var g2 = $('#fullGap'), t = g2 ? g2.getBoundingClientRect() : null;
+      var end = function () {
+        fsHost(false);
+        c.classList.remove('full'); root.classList.remove('fullmap'); FS.on = false; fsBtn();
+        if (g2) g2.remove();
+        FS.busy = false; applyView(); if (done) done();
+      };
+      if (calm || !t) { end(); return; }
+      var r1 = { top: t.top + FS.bar, bottom: t.bottom + FS.bar, left: t.left, right: t.right };
+      var b = c.animate([{ clipPath: 'inset(0px 0px 0px 0px round 0px)' }, { clipPath: fsClip(r1, innerHeight, innerWidth, 24) }], { duration: 420, easing: 'cubic-bezier(.4, 0, .2, 1)', fill: 'forwards' });
+      b.onfinish = b.oncancel = function () { end(); requestAnimationFrame(function () { b.cancel(); }); };
+    }
   }
   function mapGo(key) {
     var s = document.querySelector('.strip[data-key="' + (window.CSS && CSS.escape ? CSS.escape(key) : key) + '"]');
@@ -1830,10 +2002,7 @@ const NotamCore = (() => {
       var sr = st.getBoundingClientRect();
       if (sr.top > 90 || sr.top < 0) setTimeout(function () { window.scrollBy({ top: sr.top - 80, behavior: 'smooth' }); }, 60);
     }
-    (mp.hl || []).forEach(function (o) { o.g.classList.remove('sel'); });
-    if (mp.sel && mp.sel.g) mp.sel.g.classList.remove('sel');
-    mp.hl = list; list.forEach(function (o) { o.g.classList.add('sel'); });
-    mp.sel = list[0]; mapInfo(list[0]);
+    mp.sel = list[0]; popShow(popEntries(list[0]).filter(function (x) { return x.key === key; }));
     var x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
     function add(x, y, rx, ry) { x0 = Math.min(x0, x - rx); x1 = Math.max(x1, x + rx); y0 = Math.min(y0, y - ry); y1 = Math.max(y1, y + ry); }
     list.forEach(function (o) {
@@ -2145,9 +2314,9 @@ const NotamCore = (() => {
     $('#mZin').addEventListener('click', function () { var s = mapSize(); zoomAt(1.6, s.w / 2, s.h / 2); });
     $('#mZout').addEventListener('click', function () { var s = mapSize(); zoomAt(1 / 1.6, s.w / 2, s.h / 2); });
     $('#mHome').addEventListener('click', function () { if (mp.home) { mp.view = Object.assign({}, mp.home); applyView(); } });
-    v.addEventListener('wheel', function (e) { if (e.target.closest && e.target.closest('.basebar')) return; e.preventDefault(); var r = v.getBoundingClientRect(); zoomAt(Math.exp(-e.deltaY * 0.0015), e.clientX - r.left, e.clientY - r.top); }, { passive: false });
+    v.addEventListener('wheel', function (e) { if (e.target.closest && e.target.closest('.basebar, .mpop')) return; e.preventDefault(); var r = v.getBoundingClientRect(); zoomAt(Math.exp(-e.deltaY * 0.0015), e.clientX - r.left, e.clientY - r.top); }, { passive: false });
     v.addEventListener('pointerdown', function (e) {
-      if (e.target.closest('.mapzoom, .basebar')) return;
+      if (e.target.closest('.mapzoom, .basebar, .mpop')) return;
       v.setPointerCapture(e.pointerId); mp.ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY }); mp.moved = 0; mp.down = e.target;
       v.classList.add('drag');
       if (mp.ptrs.size === 2) { var p = Array.from(mp.ptrs.values()); mp.pinch = Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y); }
@@ -2170,8 +2339,7 @@ const NotamCore = (() => {
       var had = mp.ptrs.has(e.pointerId); mp.ptrs.delete(e.pointerId); mp.pinch = null;
       if (!mp.ptrs.size) v.classList.remove('drag');
       if (had && e.type === 'pointerup' && mp.moved < 6 && !mp.ptrs.size) {
-        var g = mp.down && mp.down.closest ? mp.down.closest('.mshape') : null;
-        if (g && g.__o) mapSelect(g.__o); else if (mp.sel) { mp.sel.g.classList.remove('sel'); mp.sel = null; $('#mapinfo').hidden = true; }
+        mapTap(e);
       }
     }
     v.addEventListener('pointerup', up); v.addEventListener('pointercancel', up);
@@ -2182,7 +2350,25 @@ const NotamCore = (() => {
       b.setAttribute('aria-pressed', id === '__done' ? (mp.hideDone ? 'true' : 'false') : (mp.off.has(id) ? 'false' : 'true'));
       mapRefresh();
     });
-    $('#mapinfo').addEventListener('click', function (e) { var r = e.target.closest('[data-go]'); if (r) mapGo(r.getAttribute('data-go')); });
+    $('#mpop').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-pp]'); if (!b) return;
+      var a = b.getAttribute('data-pp');
+      if (a === 'x') popClose();
+      else if (a === 'go') { var k = POP.list[POP.i] && POP.list[POP.i].key; if (k) fullSet(false, function () { setTimeout(function () { mapGo(k); }, 60); }); }
+      else popStep(+a);
+    });
+    // glisser la bulle de côté pour passer au NOTAM suivant
+    $('#mpop').addEventListener('pointerdown', function (e) { POP.sx = e.clientX; POP.sy = e.clientY; });
+    $('#mpop').addEventListener('pointerup', function (e) {
+      if (POP.sx == null) return;
+      var dx = e.clientX - POP.sx, dy = e.clientY - POP.sy; POP.sx = null;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5 && !(window.getSelection && String(window.getSelection()))) popStep(dx < 0 ? 1 : -1);
+    });
+    $('#mFull').addEventListener('click', function () { fullSet(!FS.on); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      if (!$('#mpop').hidden) popClose(); else if (FS.on) fullSet(false);
+    });
     if (window.ResizeObserver) new ResizeObserver(function () { if (mp.view && !$('#mapcard').hidden) applyView(); }).observe(v);
   }
 
