@@ -940,7 +940,18 @@ const NotamCore = (() => {
   function parsePib(text) {
     const src = String(text || '').replace(/\r\n?/g, '\n').replace(/\f/g, '\n').split('\n');
     const lines = [];
+    let seenId = false;
     for (let i = 0; i < src.length; i++) {
+      if (ID_RE.test(src[i])) seenId = true;
+      /* en-tête « PIB FIR / PIB Aérodromes » d'un fichier suivant (briefings mis bout à bout) :
+         on le saute jusqu'au premier titre ou NOTAM, sinon il se colle au dernier NOTAM du fichier précédent */
+      if (seenId && /^\s*PIB\b/.test(src[i]) && src.slice(i + 1, i + 4).some(l => /Date et Heure de production/i.test(l))) {
+        let k = i + 1;
+        while (k < src.length && !(ID_RE.test(src[k]) || MAJOR_RE.test(src[k]) || AD_MAJOR_RE.test(src[k]) || AD_ROLE_RE.test(src[k]))) k++;
+        lines.push('');
+        i = k - 1;
+        continue;
+      }
       if (FOOT_RE.test(src[i])) {
         lines.push('');
         let k = i + 1;
