@@ -1,18 +1,13 @@
 name: Briefing NOTAM du jour (FIR et aérodromes)
 
-# Le matin, trois passages pour le briefing du jour (GitHub retarde souvent ses programmes) :
-#   1 h 30, 2 h 30, 3 h 30 UTC, soit 2 h 30 à 4 h 30 en hiver et 3 h 30 à 5 h 30 en été (heure de Paris).
-# L'après-midi, deux passages pour le briefing du lendemain : 14 h et 15 h UTC (15 h / 16 h l'hiver, 16 h / 17 h l'été).
+# Lancé par cron-job.org via l'API GitHub (workflow_dispatch), plus fiable que les programmes GitHub,
+# souvent retardés de plusieurs heures ou sautés :
+#   « NOTAM du jour »      : 3 h, 3 h 30, 4 h, 4 h 30 (heure de Paris), jour = aujourdhui
+#   « NOTAM du lendemain » : 15 h, 15 h 30, 16 h, 16 h 30 (heure de Paris), jour = demain
 # Les fichiers vont sur la branche « notam », remplacée à chaque passage : elle ne contient que le jour même et le lendemain.
-# Bouton « Run workflow » (ou cron-job.org via l'API) pour lancer à la main.
+# Bouton « Run workflow » pour lancer à la main.
 
 on:
-  schedule:
-    - cron: '30 1 * * *'
-    - cron: '30 2 * * *'
-    - cron: '30 3 * * *'
-    - cron: '0 14 * * *'
-    - cron: '0 15 * * *'
   workflow_dispatch:
     inputs:
       jour:
@@ -48,7 +43,7 @@ jobs:
           ls notam 2>/dev/null || echo "Aucun briefing publié pour l'instant."
       - name: Télécharger les PIB sur SOFIA-Briefing
         env:
-          JOUR: ${{ ((github.event_name == 'workflow_dispatch' && inputs.jour == 'demain') || (github.event_name == 'schedule' && startsWith(github.event.schedule, '0 1'))) && 'demain' || 'aujourdhui' }}
+          JOUR: ${{ inputs.jour == 'demain' && 'demain' || 'aujourdhui' }}
         run: node notam_quotidien.cjs
       - name: Publier sur la branche notam (remplacée, sans historique)
         env:
