@@ -57,11 +57,11 @@
   /* ---------- Panneau ---------- */
   const css = document.createElement('style');
   css.textContent = `
-  #reglages{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:24px 16px;
+  #reglages{position:fixed;top:0;right:0;bottom:0;left:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:24px 16px;
     background:rgba(10,15,26,.38);-webkit-backdrop-filter:blur(8px) saturate(140%);backdrop-filter:blur(8px) saturate(140%);animation:rgVoile .3s ease both}
   #reglages[hidden]{display:none}
   #reglages.sortie{animation:rgVoileOut .22s ease both}
-  #reglages .feuille{--r:22px;position:relative;width:100%;max-width:580px;max-height:min(860px,calc(100dvh - 48px));display:flex;flex-direction:column;
+  #reglages .feuille{--r:22px;position:relative;width:100%;max-width:580px;max-height:min(860px,calc(100vh - 48px));max-height:min(860px,calc(100dvh - 48px));display:flex;flex-direction:column;
     background:var(--bg);color:var(--ink);border-radius:var(--r);overflow:hidden;
     box-shadow:0 0 0 1px var(--sep),0 30px 80px -20px rgba(10,15,26,.45),0 12px 30px -12px rgba(10,15,26,.25);animation:rgIn .42s var(--ease2,cubic-bezier(.22,1,.36,1)) both}
   #reglages.sortie .feuille{animation:rgOut .22s ease both}
@@ -69,7 +69,7 @@
   @keyframes rgIn{from{opacity:0;transform:translateY(16px) scale(.98)}}@keyframes rgOut{to{opacity:0;transform:translateY(10px) scale(.985)}}
   @media (max-width:600px){
     #reglages{align-items:flex-end;padding:0}
-    #reglages .feuille{max-width:none;max-height:calc(100dvh - env(safe-area-inset-top) - 18px);border-radius:var(--r) var(--r) 0 0}
+    #reglages .feuille{max-width:none;max-height:calc(100vh - env(safe-area-inset-top) - 18px);max-height:calc(100dvh - env(safe-area-inset-top) - 18px);border-radius:var(--r) var(--r) 0 0}
     @keyframes rgIn{from{transform:translateY(100%)}}@keyframes rgOut{to{transform:translateY(100%)}}
     #reglages .feuille::before{content:"";position:absolute;top:7px;left:50%;width:38px;height:5px;margin-left:-19px;border-radius:3px;background:var(--sep);z-index:2}
   }
@@ -98,7 +98,7 @@
   #reglages .fir b{font:700 14px 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.02em}
   #reglages .fir small{font-size:12px;color:var(--sub)}
   #reglages .fir i{position:absolute;top:10px;right:10px;width:16px;height:16px;border-radius:50%;border:1.5px solid var(--sep);transition:all .2s}
-  #reglages .fir[aria-pressed=true]{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 7%,var(--card));box-shadow:0 0 0 1px var(--blue) inset}
+  #reglages .fir[aria-pressed=true]{border-color:var(--blue);background:var(--card); background:color-mix(in srgb,var(--blue) 7%,var(--card));box-shadow:0 0 0 1px var(--blue) inset}
   #reglages .fir[aria-pressed=true] i{border-color:var(--blue);background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2 7 10.6l4.5-5' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat}
   /* champs */
   #reglages select,#reglages input[type=text],#reglages input[type=time]{font:inherit;font-size:16px;height:44px;padding:0 12px;border-radius:12px;border:1px solid var(--sep);
@@ -123,7 +123,7 @@
   /* aérodromes du modèle */
   #reglages .codes{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 14px}
   #reglages .codes span{font:600 12px 'JetBrains Mono',ui-monospace,monospace;padding:4px 8px;border-radius:7px;background:var(--fill);color:var(--ink);letter-spacing:.03em}
-  #reglages .editeur{border-top:1px solid var(--sep);background:color-mix(in srgb,var(--fill) 55%,var(--card))}
+  #reglages .editeur{border-top:1px solid var(--sep);background:var(--fill); background:color-mix(in srgb,var(--fill) 55%,var(--card))}
   #reglages .editeur .titre{font:600 13px Inter,sans-serif;color:var(--ink)}
   /* état de synchro */
   #reglages .sync{display:inline-flex;align-items:center;gap:6px;font:500 11px Inter,sans-serif;letter-spacing:0;text-transform:none;color:var(--sub)}
@@ -141,8 +141,8 @@
   #reglages .utc{font:600 10px 'JetBrains Mono',monospace;letter-spacing:.06em;padding:3px 6px;border-radius:6px;background:var(--fill);color:var(--sub)}
   /* interrupteur */
   #reglages .inter{position:relative;flex:none;width:51px;height:31px}
-  #reglages .inter input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer;z-index:1}
-  #reglages .inter span{position:absolute;inset:0;border-radius:999px;background:var(--pill,var(--fill));transition:background .25s}
+  #reglages .inter input{position:absolute;top:0;right:0;bottom:0;left:0;opacity:0;margin:0;cursor:pointer;z-index:1}
+  #reglages .inter span{position:absolute;top:0;right:0;bottom:0;left:0;border-radius:999px;background:var(--pill,var(--fill));transition:background .25s}
   #reglages .inter span::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.18),0 0 0 .5px rgba(0,0,0,.04);transition:transform .3s var(--ease2,ease)}
   #reglages .inter input:checked+span{background:#12B76A}
   #reglages .inter input:checked+span::after{transform:translateX(20px)}
@@ -164,7 +164,7 @@
   #reglages .groupe .mode-txt .t-m,#reglages .groupe.manuel .mode-txt .t-a{opacity:0;transform:translateY(4px);pointer-events:none}
   #reglages .groupe.manuel .mode-txt .t-m{opacity:1;transform:none}
   #reglages .l.import{transition:background .35s}
-  #reglages .groupe.manuel .l.import{background:color-mix(in srgb,var(--blue) 7%,var(--card))}
+  #reglages .groupe.manuel .l.import{background:var(--card); background:color-mix(in srgb,var(--blue) 7%,var(--card))}
   #reglages .l.import .bouton.pdf{transition:background .3s,color .3s,border-color .3s,transform .2s var(--ease2)}
   #reglages .groupe.manuel .l.import .bouton.pdf{background:var(--blue);color:#fff;border-color:transparent}
   @media (max-width:460px){#reglages .l.nf,#reglages .l.import{flex-wrap:wrap}#reglages .l.nf .actions,#reglages .l.import .actions{width:100%}#reglages .l.nf .actions .bouton,#reglages .l.import .actions .bouton{flex:1}#reglages .l.import .bouton.pdf{flex:2}}
