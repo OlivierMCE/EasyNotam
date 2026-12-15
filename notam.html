@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8">
+<script src="diag.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#12202E">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -246,7 +247,7 @@ mark.hl { color: inherit; background: transparent; padding: 0 2px; border-radius
 
 /* Verre liquide : surfaces translucides floutées sur un fond aux halos de couleur, reflet fin en haut de chaque surface */
 body { background-color: var(--bg); background-image: radial-gradient(60% 45% at 12% -5%, var(--blob-a), transparent 70%), radial-gradient(45% 40% at 95% 8%, var(--blob-b), transparent 70%), radial-gradient(55% 45% at 80% 100%, var(--blob-c), transparent 70%); background-repeat: no-repeat; background-attachment: fixed; }
-body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+body::before { content: ""; position: fixed; top:0;right:0;bottom:auto;left:0; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
 .drop, .nfbar, .empty, .cbtn, .controls {
   background: var(--glass); -webkit-backdrop-filter: saturate(180%) blur(24px); backdrop-filter: saturate(180%) blur(24px);
   box-shadow: inset 0 1px 0 var(--glass-hi), inset 0 0 0 1px var(--glass-edge), var(--shadow);
@@ -423,7 +424,7 @@ h1,h2{font-family:var(--font-display);letter-spacing:-.025em}
 .bf-mode { justify-self: start; display: inline-flex; align-items: center; gap: 6px; margin-bottom: 3px; padding: 2px 9px 2px 7px; border-radius: 99px;
   font: 600 10.5px/1.6 var(--font); letter-spacing: .07em; text-transform: uppercase; color: var(--ok); background: var(--ok-bg); transition: color .3s, background .3s; }
 .bf-mode i { position: relative; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
-.bf-mode i::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: currentColor; animation: bfPing 2.4s var(--ease) infinite; }
+.bf-mode i::after { content: ""; position: absolute; top:0;right:0;bottom:0;left:0; border-radius: 50%; background: currentColor; animation: bfPing 2.4s var(--ease) infinite; }
 @keyframes bfPing { 0% { transform: scale(1); opacity: .55; } 70%, 100% { transform: scale(3); opacity: 0; } }
 .bf.src-pdf .bf-mode { color: var(--accent); background: var(--accent-soft); }
 .bf.src-pdf .bf-mode i::after { display: none; }
@@ -458,9 +459,9 @@ h1,h2{font-family:var(--font-display);letter-spacing:-.025em}
 .bf-prog .bf-ptxt { display: flex; justify-content: space-between; gap: 12px; font-size: 12.5px; color: var(--muted); }
 .bf-pct { font-family: var(--font-mono); font-variant-numeric: tabular-nums; color: var(--ink); font-weight: 500; }
 .bf-piste { position: relative; height: 6px; border-radius: 99px; background: var(--fill); overflow: hidden; }
-.bf-piste i { position: absolute; inset: 0 auto 0 0; width: 0; border-radius: inherit; background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 70%, #7AA2FF), var(--accent));
+.bf-piste i { position: absolute; top:0;right:auto;bottom:0;left:0; width: 0; border-radius: inherit; background: linear-gradient(90deg, var(--accent), var(--accent)); background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 70%, #7AA2FF), var(--accent));
   transition: width .55s var(--ease), background .4s; box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 45%, transparent); }
-.bf-piste i::after { content: ""; position: absolute; inset: 0; border-radius: inherit;
+.bf-piste i::after { content: ""; position: absolute; top:0;right:0;bottom:0;left:0; border-radius: inherit;
   background: linear-gradient(100deg, transparent 20%, rgba(255,255,255,.55) 50%, transparent 80%); background-size: 200% 100%; animation: bfReflet 1.2s linear infinite; }
 @keyframes bfReflet { from { background-position: 150% 0; } to { background-position: -50% 0; } }
 .bf-prog.fini .bf-piste i { background: var(--ok); box-shadow: 0 0 12px color-mix(in srgb, var(--ok) 45%, transparent); }
@@ -471,9 +472,9 @@ h1,h2{font-family:var(--font-display);letter-spacing:-.025em}
 .bf-tuiles { display: grid; }
 .bf-tuiles .tuile { min-height: 0; }
 .tuile { --c: var(--muted); --cb: var(--fill); display: grid; grid-template-columns: auto 1fr; grid-template-areas: "ico lab" "val val" "sous sous"; align-items: center; column-gap: 8px; row-gap: 2px;
-  padding: 12px 13px; border-radius: 16px; background: color-mix(in srgb, var(--fill) 70%, var(--surface)); box-shadow: inset 0 0 0 1px var(--line); min-width: 0; }
+  padding: 12px 13px; border-radius: 16px; background: var(--fill); background: color-mix(in srgb, var(--fill) 70%, var(--surface)); box-shadow: inset 0 0 0 1px var(--line); min-width: 0; }
 .tuile[data-etat="ok"] { --c: var(--ok); --cb: var(--ok-bg); }
-.tuile[data-etat="err"] { --c: var(--err); --cb: var(--err-bg); background: color-mix(in srgb, var(--err-bg) 60%, var(--surface)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--err) 30%, transparent); }
+.tuile[data-etat="err"] { --c: var(--err); --cb: var(--err-bg); background: var(--err-bg); background: color-mix(in srgb, var(--err-bg) 60%, var(--surface)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--err) 30%, transparent); }
 .tuile[data-etat="vieux"] { --c: var(--t-amber); --cb: var(--t-amber-bg); }
 .tuile[data-etat="info"] { --c: var(--accent); --cb: var(--accent-soft); }
 .t-ico { grid-area: ico; width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; color: var(--c); background: var(--cb); transition: color .3s, background .3s; }
@@ -495,7 +496,7 @@ h1,h2{font-family:var(--font-display);letter-spacing:-.025em}
 @keyframes bfMonte { from { opacity: 0; transform: translateY(10px) scale(.96); } }
 
 /* état vide (mode manuel ou briefing auto indisponible) */
-.bf-vide-in { display: grid; gap: 12px; justify-items: start; padding: 16px; border-radius: 16px; border: 1.5px dashed var(--line-strong); background: color-mix(in srgb, var(--fill) 50%, var(--surface)); }
+.bf-vide-in { display: grid; gap: 12px; justify-items: start; padding: 16px; border-radius: 16px; border: 1.5px dashed var(--line-strong); background: var(--fill); background: color-mix(in srgb, var(--fill) 50%, var(--surface)); }
 .bf-vide p { margin: 0; color: var(--muted); font-size: 14px; }
 
 /* remarques (créneau après minuit, terrains non couverts, ...) */
@@ -511,15 +512,15 @@ h1,h2{font-family:var(--font-display);letter-spacing:-.025em}
 .bf .msg:not([hidden]) { margin-top: 12px; animation: bfMonte .4s var(--ease) both; }
 
 /* dépôt d'un fichier par glisser-déposer */
-.bf-depot { position: absolute; inset: 6px; z-index: 3; display: grid; place-items: center; border-radius: 18px; border: 2px dashed var(--accent); background: color-mix(in srgb, var(--accent-soft) 85%, var(--surface));
+.bf-depot { position: absolute; top:6px;right:6px;bottom:6px;left:6px; z-index: 3; display: grid; place-items: center; border-radius: 18px; border: 2px dashed var(--accent); background: var(--accent-soft); background: color-mix(in srgb, var(--accent-soft) 85%, var(--surface));
   color: var(--accent); font-weight: 650; opacity: 0; transform: scale(.98); pointer-events: none; transition: opacity .2s, transform .35s var(--spring); }
 .bf.over .bf-depot { opacity: 1; transform: none; }
 
 @container bf (max-width: 560px) {
-  .bf-tuiles > div { grid-template-columns: minmax(0, 1fr); gap: 0; border-radius: 16px; box-shadow: inset 0 0 0 1px var(--line); background: color-mix(in srgb, var(--fill) 70%, var(--surface)); }
+  .bf-tuiles > div { grid-template-columns: minmax(0, 1fr); gap: 0; border-radius: 16px; box-shadow: inset 0 0 0 1px var(--line); background: var(--fill); background: color-mix(in srgb, var(--fill) 70%, var(--surface)); }
   .tuile { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "ico lab val" "ico sous val"; column-gap: 11px; row-gap: 0; padding: 10px 12px; border-radius: 0; background: none; box-shadow: none; }
   .tuile + .tuile { box-shadow: inset 0 1px 0 var(--line); }
-  .tuile[data-etat="err"] { background: color-mix(in srgb, var(--err-bg) 60%, transparent); box-shadow: none; }
+  .tuile[data-etat="err"] { background: var(--err-bg); background: color-mix(in srgb, var(--err-bg) 60%, transparent); box-shadow: none; }
   .t-ico { width: 30px; height: 30px; border-radius: 9px; }
   .t-val { margin: 0; font-size: 13.5px; text-align: right; }
   .tuile[data-etat="err"] .t-val { white-space: nowrap; }
@@ -537,7 +538,7 @@ h1,h2{font-family:var(--font-display);letter-spacing:-.025em}
 .mapcard.full .mfull .c { transform: rotate(180deg); }
 .mapzoom .mfull:hover { background: var(--glass-hi); }
 
-.mapcard.full { position: fixed; inset: 0; z-index: 80; margin: 0; border-radius: 0; display: flex; flex-direction: column; background: var(--bg);
+.mapcard.full { position: fixed; top:0;right:0;bottom:0;left:0; z-index: 80; margin: 0; border-radius: 0; display: flex; flex-direction: column; background: var(--bg);
   -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none;
   padding: var(--fs-top, env(safe-area-inset-top, 0px)) 0 var(--fs-bot, env(safe-area-inset-bottom, 0px)); }
 .mapcard.full .mapfold { flex: 1 1 auto; min-height: 0; grid-template-rows: 1fr; }
@@ -735,7 +736,7 @@ html.fullmap .toMap { display: none; }
 
 
   <p class="legal">Mentions légales : outil d’aide à la lecture, non officiel. Seul le briefing du site officiel (SOFIA-Briefing, SIA) fait foi. L’auteur décline toute responsabilité en cas d’erreur, d’omission ou de bug, notamment sur un vol réel ; le commandant de bord reste seul responsable de la préparation de son vol.</p>
-  <p class="ver" id="ver">EasyBrief · version 121 · 13 déc. 2026<span id="verMotion"></span></p>
+  <p class="ver" id="ver">EasyBrief · version 122 · 15 déc. 2026<span id="verMotion"></span></p>
 </div>
 
 <button type="button" class="toMap" id="toMap" aria-hidden="true" tabindex="-1">↑ Carte</button>
@@ -1345,7 +1346,8 @@ const NotamCore = (() => {
   }
 
   /* ---------- Surlignage ---------- */
-  const B = '(?<![A-Za-zÀ-ÿ0-9])', A = '(?![A-Za-zÀ-ÿ0-9])';
+  /* pas de « lookbehind » (?<!…) : Safari ne le comprend qu'à partir d'iOS 16.4 ; le caractère d'avant est capturé à la place */
+  const B = '(^|[^A-Za-zÀ-ÿ0-9])', A = '(?![A-Za-zÀ-ÿ0-9])';
   const HL_DANGER = 'CLSD|CLOSED|FERM(?:É|E)(?:E|ES|S)?|FERMETURE|U\\/S|UNSERVICEABLE|HORS SERVICE|INOP|INTERDIT(?:E|ES|S)?|PROHIBITED|NOT AVBL|NON DISPONIBLE|INDISPONIBLES?|IMPRATICABLE|NON UTILISABLE|NOT AVAILABLE|NON ASSUR(?:É|E)(?:E|ES|S)?|D(?:É|E)CLASS(?:É|E)(?:E|ES|S)?';
   const HL_WARN = 'ACTIVEE?S?|ACTIVITE|ACTIVITY|ACTIVABLES?|PARACHUTAGES?|PARACHUTE|PJE|DRONES?|AERONEFS SANS EQUIPAGE A BORD|AEROMODELISME|UAS|UAV|GNSS|GPS|BROUILLAGE|PERTURBATIONS?|INTERFERENCES?|JAMMING|TRAVAUX|GRUE|CRANE|OBSTACLE|RESTRICTED|RESTREINTE?S?|DANGER(?:EUSE)?|PLANEURS?|GLIDERS?|MEETING|AIRSHOW|DEMONSTRATION|TIRS?|FIRING|VOLTIGE|AEROBATICS|BALLONS?|MIGRATION|OISEAUX|LIMITE(?:E|ES|S)?|LIMITED';
   const HL_NAV = '(?:RWY|PISTE|THR|SEUIL)[ ]?\\d{2}[LRC]?(?:\\/\\d{2}[LRC]?)?|(?:TWY|TAXIWAY|VOIE)[ ]?[A-Z]{1,2}\\d?|ILS|LOC|VOR|DME|NDB|RNAV|RNP|LPV|SID|STAR|IAP|APCH|ATIS|AFIS|TWR|APP|FREQ|PAPI|CTR|TMA|ATZ|FIR|SUP AIP|NOTAM TRIGGER|PAR NOTAM|ZRT|ZIT|ZDT';
@@ -1358,11 +1360,12 @@ const NotamCore = (() => {
     const re = new RegExp(B + '(?:' + user + '(?<danger>' + HL_DANGER + ')|(?<num>' + HL_NUM + '))' + A, 'gi');
     let out = '', last = 0, m;
     while ((m = re.exec(text))) {
-      if (!m[0]) { re.lastIndex += 1; continue; }
+      const at = m.index + m[1].length, word = m[0].slice(m[1].length);
+      if (!word) { re.lastIndex = at + 1; continue; }
       const g = m.groups;
       const cls = g.user ? 'user' : g.danger ? 'danger' : 'num';
-      out += esc(text.slice(last, m.index)) + '<mark class="hl hl-' + cls + '">' + esc(m[0]) + '</mark>';
-      last = m.index + m[0].length;
+      out += esc(text.slice(last, at)) + '<mark class="hl hl-' + cls + '">' + esc(word) + '</mark>';
+      last = at + word.length;
     }
     return out + esc(text.slice(last));
   }
@@ -1602,7 +1605,7 @@ const NotamCore = (() => {
   ];
   var CITIES = [['Paris',48.86,2.35],['Lyon',45.76,4.84],['Marseille',43.30,5.37],['Toulouse',43.60,1.44],['Bordeaux',44.84,-0.58],['Nantes',47.22,-1.55],['Lille',50.63,3.06],['Strasbourg',48.57,7.75],['Nice',43.70,7.27],['Brest',48.39,-4.49],['Rennes',48.11,-1.68],['Montpellier',43.61,3.88],['Clermont-Fd',45.78,3.08],['Dijon',47.32,5.04],['Perpignan',42.70,2.90],['Limoges',45.83,1.26],['Rouen',49.44,1.10],['Metz',49.12,6.18],['Bastia',42.70,9.45],['Ajaccio',41.93,8.74]];
   var NS = 'http://www.w3.org/2000/svg';
-  var mp = { off: new Set(), hideDone: false, open: true, view: null, shapes: [], texts: [], sel: null, lastA: null, ptrs: new Map(), pinch: null, moved: 0 };
+  var mp = { off: new Set(), hideDone: true, force: new Set(), able: {}, open: true, view: null, shapes: [], texts: [], sel: null, lastA: null, ptrs: new Map(), pinch: null, moved: 0 };
   /* Projection Web Mercator : x = longitude (°), y = -ordonnée Mercator (°). Une tuile (z, x, y) occupe exactement le carré [x·360/2^z − 180 ; …] : le fond de carte s'aligne sans déformation. */
   function mer(lat) { lat = Math.max(-85, Math.min(85, lat)); return Math.log(Math.tan(Math.PI / 4 + lat * Math.PI / 360)) * 180 / Math.PI; }
   function px(lon) { return lon; }
@@ -1804,8 +1807,16 @@ const NotamCore = (() => {
       counts[r.cat.id] += 1;
     });
     mapFilters(order, counts, nfN);
-    vis = vis.filter(function (r) { return !mp.off.has(r.cat.id) && !(mp.hideDone && state.done.has(keyOf(r.item))); });
-    var items = mapItems(vis), layer = svgEl('g', {}, svg);
+    vis = vis.filter(function (r) { return !mp.off.has(r.cat.id); });
+    // NOTAM non facteurs : retirés de la carte, sauf celui demandé par « Voir sur la carte » (mp.force)
+    var all = mapItems(vis), items = [], layer = svgEl('g', {}, svg);
+    mp.able = {};
+    all.forEach(function (o) {
+      var ks = o.rows ? o.rows.map(function (x) { return x.key; }) : [o.key];
+      ks.forEach(function (k) { mp.able[k] = 1; });
+      if (mp.hideDone && ks.every(function (k) { return state.done.has(k) && !mp.force.has(k); })) return;
+      items.push(o);
+    });
     // ordre de dessin : zones approximatives, contours, points, aérodromes
     var rank = { circle: 1, poly: 2, ad: 4 };
     items.sort(function (x, y) { var ax = x.t === 'circle' ? (x.apx ? 0 : 3) : rank[x.t], ay = y.t === 'circle' ? (y.apx ? 0 : 3) : rank[y.t]; return ax - ay; });
@@ -1850,12 +1861,12 @@ const NotamCore = (() => {
     var box = $('#mapfilters'), sig = cats.map(function (c) { return c.id; }).join(',') + '|' + nfN + '|' + JSON.stringify(counts);
     if (box.getAttribute('data-sig') !== sig) {
       box.setAttribute('data-sig', sig);
-      box.innerHTML = (nfN ? '<button type="button" class="mchip nf" data-mf="__done" aria-pressed="false"><span>Masquer les non facteurs</span><b>' + nfN + '</b></button>' : '') +
+      box.innerHTML = (nfN ? '<button type="button" class="mchip nf" data-mf="__done" aria-pressed="false"><span>Afficher les non facteurs</span><b>' + nfN + '</b></button>' : '') +
         cats.map(function (c) { return '<button type="button" class="mchip" data-mf="' + c.id + '" style="--c:var(--t-' + c.tone + ')" aria-pressed="true"><i></i><span>' + esc(c.label) + '</span><b>' + counts[c.id] + '</b></button>'; }).join('');
     }
     Array.prototype.forEach.call(box.children, function (b) {
       var id = b.getAttribute('data-mf');
-      b.setAttribute('aria-pressed', id === '__done' ? (mp.hideDone ? 'true' : 'false') : (mp.off.has(id) ? 'false' : 'true'));
+      b.setAttribute('aria-pressed', id === '__done' ? (mp.hideDone ? 'false' : 'true') : (mp.off.has(id) ? 'false' : 'true'));
     });
   }
   /* Bulle du NOTAM touché, affichée sur la carte. Plusieurs zones superposées au même point : on passe de l'une à l'autre (flèches ou glisser). */
@@ -1905,6 +1916,7 @@ const NotamCore = (() => {
   }
   function popClose(now) {
     var box = $('#mpop'); popHl(null); mp.sel = null;
+    if (!now && mp.force.size) { mp.force.clear(); setTimeout(mapRefresh, 250); }
     if (box.hidden) return;
     if (now || !box.animate) { box.hidden = true; box.classList.remove('out'); return; }
     box.classList.add('out'); clearTimeout(POP.t);
@@ -1984,7 +1996,7 @@ const NotamCore = (() => {
     s.classList.remove('flash'); void s.offsetWidth; s.classList.add('flash');
   }
   function markOnMap() {
-    document.querySelectorAll('.strip').forEach(function (s) { s.classList.toggle('onmap', !!(mp.byKey && mp.byKey[s.getAttribute('data-key')])); });
+    document.querySelectorAll('.strip').forEach(function (s) { s.classList.toggle('onmap', !!(mp.able && mp.able[s.getAttribute('data-key')])); });
   }
   function peekOpen() {
     var c = $('#mapcard'); if (c.classList.contains('peek')) return;
@@ -2003,6 +2015,9 @@ const NotamCore = (() => {
     }, 320);
   }
   function showOnMap(key) {
+    if (mp.hideDone && state.done.has(key) && mp.able && mp.able[key] && !mp.force.has(key)) {
+      mp.force.clear(); mp.force.add(key); mapRefresh();
+    }
     var list = mp.byKey && mp.byKey[key]; if (!list || !list.length) return;
     var c = $('#mapcard'), r = c.getBoundingClientRect();
     var visible = r.top < innerHeight * 0.6 && r.bottom > innerHeight * 0.4 && !c.classList.contains('shut');
@@ -2358,7 +2373,7 @@ const NotamCore = (() => {
       var b = e.target.closest('[data-mf]'); if (!b) return;
       var id = b.getAttribute('data-mf');
       if (id === '__done') mp.hideDone = !mp.hideDone; else if (mp.off.has(id)) mp.off.delete(id); else mp.off.add(id);
-      b.setAttribute('aria-pressed', id === '__done' ? (mp.hideDone ? 'true' : 'false') : (mp.off.has(id) ? 'false' : 'true'));
+      b.setAttribute('aria-pressed', id === '__done' ? (mp.hideDone ? 'false' : 'true') : (mp.off.has(id) ? 'false' : 'true'));
       mapRefresh();
     });
     $('#mpop').addEventListener('click', function (e) {
@@ -2526,8 +2541,9 @@ const NotamCore = (() => {
   /* mise à jour légère de la carte : on change seulement l'aspect des repères concernés, sans rien reconstruire */
   function mapLight(k, d) {
     if ($('#mapcard').hidden || !mp.byKey || !mp.byKey[k]) return false;
+    if (mp.hideDone && d && !mp.force.has(k)) return false;
     var chip = $('#mapfilters .mchip.nf'), n = 0;
-    Object.keys(mp.byKey).forEach(function (x) { if (state.done.has(x)) n++; });
+    Object.keys(mp.able || mp.byKey).forEach(function (x) { if (state.done.has(x)) n++; });
     if (!!chip !== (n > 0)) return false;
     mp.byKey[k].forEach(function (o) {
       if (o.rows) { o.rows.forEach(function (x) { if (x.key === k) x.done = d; }); o.done = o.rows.every(function (x) { return x.done; }); }
