@@ -24,10 +24,14 @@ elle ne contient que le jour même et le lendemain, dans `notam/AAAA-MM-JJ/` :
 | --- | --- |
 | `FIR_LFBB.pdf` … | PIB FIR imprimé, tel que SOFIA le produit |
 | `AD_01.pdf` … | PIB aérodromes, 40 terrains par fichier |
-| `index.json` | FIR, lots, et pour chaque aérodrome le fichier qui le contient |
+| `FIR_LFBB.txt` … | texte de chaque PDF, déjà lu par le job (même lecteur que l'appli, `notam-core.js`) |
+| `index.json` | FIR, lots, pour chaque aérodrome le fichier qui le contient, et `texte` (PDF → .txt) |
 
 `notam/dernier.json` désigne le briefing du jour avant 14 h (heure de Paris en hiver), puis celui du lendemain dès qu'il est prêt (vers 16 h).
 Adresse : `https://raw.githubusercontent.com/OlivierMCE/EasyNotam/notam/notam/dernier.json`.
+
+Pour aller vite, l'appli télécharge les `.txt` au lieu des PDF : le téléphone n'a plus à lancer le lecteur PDF (1,8 Mo) ni à lire
+chaque page. S'il manque un `.txt`, elle lit le PDF comme avant. L'import manuel d'un PDF utilise toujours le lecteur PDF.
 
 Dans l'appli, la page NOTAM charge toute seule le briefing selon les **Réglages** (roue dentée en haut
 à gauche) : FIR affichées, modèle d'aérodromes, aérodromes ajoutés, **créneau de vol** (aujourd'hui ou

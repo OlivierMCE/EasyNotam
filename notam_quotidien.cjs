@@ -1,6 +1,6 @@
 /* Briefing NOTAM du jour : télécharge sur SOFIA-Briefing (sans compte) le PIB de chaque FIR métropolitaine
    et le PIB des aérodromes français (par lots de 40, le maximum de SOFIA), pour la journée UTC entière.
-   Résultat : notam/AAAA-MM-JJ/ (PDF + index.json) et notam/dernier.json. Lancé par .github/workflows/notam-quotidien.yml.
+   Résultat : notam/AAAA-MM-JJ/ (PDF, leur texte en .txt, index.json) et notam/dernier.json. Lancé par .github/workflows/notam-quotidien.yml.
    JOUR=demain : briefing du lendemain (préparé l'après-midi). Les jours passés sont retirés de notam/. */
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
@@ -9,6 +9,15 @@ const B = 'https://sofia-briefing.aviation-civile.gouv.fr';
 const FIRS = { LFBB: 'Bordeaux', LFEE: 'Reims', LFFF: 'Paris', LFMM: 'Marseille', LFRR: 'Brest' };
 const LOT = 40;                       // aérodromes par PIB (limite de SOFIA)
 const pause = ms => new Promise(r => setTimeout(r, ms));
+
+// texte de chaque PDF, lu ici une fois pour toutes avec le même lecteur que l'appli (notam-core.js) :
+// le téléphone télécharge ce texte au lieu du PDF et n'a plus à lancer le lecteur PDF
+const NotamCore = require('./notam-core.js');
+let lecteurPdf = null;
+async function texteDuPdf(buf) {
+  if (!lecteurPdf) lecteurPdf = await import('pdfjs-dist/legacy/build/pdf.mjs');
+  return NotamCore.pdfToText(lecteurPdf, new Uint8Array(buf));
+}
 
 // liste des aérodromes : base de l'appli (adnames.js)
 function aerodromes() {
@@ -87,6 +96,11 @@ function idsNotam(o, acc = new Set()) {
           const buf = await g.body();
           if (!g.ok() || buf.subarray(0, 5).toString() !== '%PDF-') throw new Error('PDF : HTTP ' + g.status() + ' ' + (g.headers()['content-type'] || ''));
           fs.writeFileSync(path.join(tmp, fichier), buf); taille = buf.length;
+          try {                                    // sans texte, l'appli lit le PDF elle-même, comme avant
+            const t = await texteDuPdf(buf);
+            if (t && t.replace(/\s/g, '').length > 20) { fs.writeFileSync(path.join(tmp, fichier.replace(/\.pdf$/, '.txt')), t); textes[fichier] = fichier.replace(/\.pdf$/, '.txt'); }
+            else console.log(fichier, ': texte vide, l\'appli lira le PDF');
+          } catch (e) { console.log(fichier, ': lecture du texte impossible (' + e.message + '), l\'appli lira le PDF'); }
         }
         console.log(fichier, ':', ids.length, 'NOTAM', taille ? '· ' + Math.round(taille / 1024) + ' ko' : '(aucun, pas de PDF)');
         if (taille) controle[fichier] = [...controleNotam(json).values()];
@@ -100,7 +114,7 @@ function idsNotam(o, acc = new Set()) {
     return null;
   }
 
-  const controle = {};
+  const controle = {}, textes = {};
   const index = { date: jour, produit: maintenant.toISOString(), debut, fin: new Date(Date.parse(debut) + 864e5).toISOString().replace('.000Z', 'Z'),
                   source: 'SOFIA-Briefing (SIA)', fir: {}, lots: [], ad: {}, absents: [] };
 
@@ -131,6 +145,7 @@ function idsNotam(o, acc = new Set()) {
   if (!firOk && !index.lots.length) { console.log('Rien obtenu de SOFIA : on garde le briefing précédent.'); process.exit(1); }
 
   index.fichiers = [...Object.values(index.fir).map(f => f.fichier), ...index.lots.map(l => l.fichier)].filter(Boolean);
+  index.texte = textes;                     // PDF → texte déjà lu (FIR_LFBB.pdf → FIR_LFBB.txt)
   fs.writeFileSync(path.join(tmp, 'index.json'), JSON.stringify(index, null, 1));
   fs.writeFileSync(path.join(tmp, 'controle.json'), JSON.stringify(controle));
   fs.rmSync(DOSSIER, { recursive: true, force: true });
