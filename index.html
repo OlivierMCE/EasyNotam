@@ -981,7 +981,7 @@ html.verrou #porte{display:grid}
   const Croquis = (() => {
     let geo = null;
     fetch('pistes.json').then(r => r.ok ? r.json() : null).then(d => { geo = d; document.querySelectorAll('.croquis[data-ad]').forEach(e => dessiner(e.dataset.ad)); }).catch(() => {});
-    const C = 50, R_PISTES = 25;
+    const C = 50, R_PISTES = 24;
     function segments(ps) {
       const avec = ps.filter(p => p[2] != null && p[4] != null);
       const lat0 = avec.length ? avec.reduce((s, p) => s + p[2] + p[4], 0) / (2 * avec.length) : 0;
@@ -1007,12 +1007,10 @@ html.verrou #porte{display:grid}
       const v = (toks[i + 1] || '').match(/^(\d{3})V(\d{3})$/);
       return { dir: m[1] === 'VRB' ? null : +m[1], vrb: m[1] === 'VRB', spd: Math.round(+m[2] * f), gst: m[3] ? Math.round(+m[3] * f) : 0, entre: v ? [+v[1], +v[2]] : null };
     }
-    function fleche(d) {                                            // de l'extérieur vers les pistes, côté d'où vient le vent
-      const t = d * Math.PI / 180, ux = Math.sin(t), uy = -Math.cos(t);
-      const x0 = C + ux * 48, y0 = C + uy * 48, x1 = C + ux * 33, y1 = C + uy * 33;
-      const px = -uy, py = ux;
-      return `<line x1="${x0.toFixed(1)}" y1="${y0.toFixed(1)}" x2="${(x1 + ux * 3).toFixed(1)}" y2="${(y1 + uy * 3).toFixed(1)}"/>`
-        + `<path d="M${x1.toFixed(1)} ${y1.toFixed(1)}L${(x1 + ux * 7 + px * 4).toFixed(1)} ${(y1 + uy * 7 + py * 4).toFixed(1)}L${(x1 + ux * 7 - px * 4).toFixed(1)} ${(y1 + uy * 7 - py * 4).toFixed(1)}Z"/>`;
+    function fleche(d) {                                            // petit triangle hors du cercle, pointe sur le cercle, côté d'où vient le vent
+      const t = d * Math.PI / 180, ux = Math.sin(t), uy = -Math.cos(t), px = -uy, py = ux;
+      const xt = C + ux * 42, yt = C + uy * 42, xb = C + ux * 49, yb = C + uy * 49;
+      return `<path d="M${xt.toFixed(1)} ${yt.toFixed(1)}L${(xb + px * 3.6).toFixed(1)} ${(yb + py * 3.6).toFixed(1)}L${(xb - px * 3.6).toFixed(1)} ${(yb - py * 3.6).toFixed(1)}Z"/>`;
     }
     function dessiner(id) {
       const box = document.querySelector(`.croquis[data-ad="${id}"]`);
@@ -1024,19 +1022,18 @@ html.verrou #porte{display:grid}
       const brut = document.querySelector(`.checkwx-container[data-type="METAR"][data-station="${id}"] .checkwx-item[data-brut]`)?.dataset.brut;
       const segs = segments(ps), w = vent(brut);
       const pistes = segs.map(s => `<line x1="${s.a[0].toFixed(1)}" y1="${s.a[1].toFixed(1)}" x2="${s.b[0].toFixed(1)}" y2="${s.b[1].toFixed(1)}" stroke-width="${s.p[6] < 25 ? 2.4 : 3.6}"/>`).join('');
-      // numéros au-delà de chaque seuil, repoussés le long de la piste s'ils se chevauchent (pistes parallèles)
-      const places = [];
-      const nums = segs.flatMap(s => {
+      // numéros au-delà de chaque seuil, sans L / R / C : un seul « 18 » pour 18L et 18R, placé entre les deux
+      const grp = {};
+      segs.forEach(s => {
         const dx = s.b[0] - s.a[0], dy = s.b[1] - s.a[1], n = Math.hypot(dx, dy) || 1, ux = dx / n, uy = dy / n;
-        return [[s.p[0], s.a, -1], [s.p[1], s.b, 1]].filter(x => x[0]).map(([q, pt, sg]) => {
-          let d = 9, x, y;
-          for (let k = 0; k < 4; k++, d += 8) {
-            x = pt[0] + sg * ux * d; y = pt[1] + sg * uy * d;
-            if (!places.some(p => Math.abs(p[0] - x) < 11 && Math.abs(p[1] - y) < 8)) break;
-          }
-          places.push([x, y]);
-          return `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}">${esc(q)}</text>`;
+        [[s.p[0], s.a, -1], [s.p[1], s.b, 1]].filter(x => x[0]).forEach(([q, pt, sg]) => {
+          const t = q.replace(/[LRC]$/, '');
+          (grp[t] = grp[t] || []).push([pt[0] + sg * ux * 9, pt[1] + sg * uy * 9]);
         });
+      });
+      const nums = Object.entries(grp).map(([t, l]) => {
+        const x = l.reduce((a, p) => a + p[0], 0) / l.length, y = l.reduce((a, p) => a + p[1], 0) / l.length;
+        return `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}">${esc(t)}</text>`;
       }).join('');
       let fl = '', txt = '';
       if (w) {
@@ -1044,7 +1041,7 @@ html.verrou #porte{display:grid}
         else if (w.dir != null && w.spd > 0) fl = fleche(w.dir);
         txt = w.spd === 0 ? 'calme' : (w.vrb ? 'VRB ' : w.dir != null ? String(w.dir).padStart(3, '0') + '° ' : '') + w.spd + (w.gst ? 'G' + w.gst : '') + ' kt';
       }
-      box.innerHTML = `<svg viewBox="0 0 100 100" role="img" aria-label="Pistes${w ? ', vent ' + esc(txt) : ''}"><circle class="cq-r" cx="50" cy="50" r="47"/><text class="cq-nord" x="50" y="8">N</text><g class="cq-p">${pistes}</g><g class="cq-n">${nums}</g><g class="cq-v">${fl}</g></svg>${txt ? `<span>${esc(txt)}</span>` : ''}`;
+      box.innerHTML = `<svg viewBox="0 0 100 100" role="img" aria-label="Pistes${w ? ', vent ' + esc(txt) : ''}"><circle class="cq-r" cx="50" cy="50" r="42"/><text class="cq-nord" x="50" y="13">N</text><g class="cq-p">${pistes}</g><g class="cq-n">${nums}</g><g class="cq-v">${fl}</g></svg>${txt ? `<span>${esc(txt)}</span>` : ''}`;
     }
     return { dessiner };
   })();

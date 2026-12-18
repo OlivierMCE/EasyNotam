@@ -123,5 +123,5 @@ visibilité, face à la hauteur (H) et à la RVR ou VIS de l'approche :
 Seule la carte du SIA fait foi.
 
 En haut à droite de chaque case METAR, un petit croquis des pistes (nord en haut, d'après la position des seuils, fichier léger
-`pistes.json` écrit par le même script) montre les numéros de piste et une flèche du côté d'où vient le vent. Pas de flèche
+`pistes.json` écrit par le même script) montre les numéros de piste (sans L, R ou C : un seul « 18 » pour 18L et 18R) et un petit triangle, pointe sur le cercle, du côté d'où vient le vent. Pas de flèche
 si le vent est variable (VRB) ou calme ; deux flèches pour un vent variable entre deux directions (`220V280`).
