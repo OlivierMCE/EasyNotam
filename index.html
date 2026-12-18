@@ -113,7 +113,7 @@
   .deco-ico svg{width:19px;height:19px}
   .deco label{font-weight:600}
   .seg.jour{margin:0}
-  .seg.jour button{padding:5px 10px}
+  .seg.jour button{padding:4px 10px}
   .deco label small{color:var(--sub);font-weight:400;font-size:13px}
   .deco input{font:600 17px -apple-system,sans-serif;border:0;border-radius:8px;background:var(--fill);color:var(--ink);padding:5px 8px}
   .deco-info{flex:1;color:var(--sub);font-size:14px;min-width:140px}
@@ -123,22 +123,23 @@
   .foot{color:var(--sub);font-size:13px;text-align:center;margin:8px 0 40px}
 
   /* Menu des sections de la page Météo (dans la barre du haut, suit le défilement) */
-  .nav-m{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0 10px;-webkit-overflow-scrolling:touch}
+  .nav-m{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none;padding:0;-webkit-overflow-scrolling:touch}
   .nav-m::-webkit-scrollbar{display:none}
-  .nav-m a{flex:none;padding:6px 13px;border-radius:980px;background:var(--pill);color:var(--ink);font:600 13px -apple-system,BlinkMacSystemFont,sans-serif;
-    text-decoration:none;white-space:nowrap;transition:background .25s,color .25s,transform .35s var(--spring);-webkit-tap-highlight-color:transparent}
-  .nav-m a:active{transform:scale(.94)}
-  .nav-m a.on{background:var(--blue);color:#fff}
+  .nav-m a{flex:none;padding:6px 0 8px;color:var(--sub);font:500 13px -apple-system,BlinkMacSystemFont,sans-serif;border-bottom:2px solid transparent;
+    text-decoration:none;white-space:nowrap;transition:color .25s,border-color .25s;-webkit-tap-highlight-color:transparent}
+  .nav-m a:active{opacity:.5}
+  .nav-m a.on{color:var(--ink);font-weight:600;border-bottom-color:var(--blue)}
   .bar .wrap.nav-w{height:auto;display:block}
   body.notam .bar .wrap.nav-w{display:none}
-  main [id^=s-]{scroll-margin-top:calc(var(--haut) + 104px)}
+  main [id^=s-]{scroll-margin-top:calc(var(--haut) + 96px)}
   /* METAR décodé : pastilles lisibles au-dessus du message brut */
-  .dec{display:flex;flex-wrap:wrap;gap:6px;padding:6px 16px 10px}
+  .dec{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px 14px;padding:8px 16px 12px}
   .dec:empty{display:none}
-  .dc{display:inline-flex;align-items:baseline;gap:6px;padding:5px 10px;border-radius:11px;background:var(--pill);font-size:13.5px;font-weight:600;letter-spacing:-.01em;line-height:1.25}
-  .dc i{font-style:normal;font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--sub)}
-  .dc.alerte{background:rgba(255,59,48,.12);color:#d70015}
-  @media (prefers-color-scheme: dark){.dc.alerte{background:rgba(255,69,58,.2);color:#ff6961}}
+  .dc{display:flex;flex-direction:column;gap:1px;min-width:0;font-size:14px;font-weight:600;letter-spacing:-.01em;line-height:1.3}
+  .dc.large{grid-column:span 2}
+  .dc i{font-style:normal;font-size:10.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--sub)}
+  .dc.alerte{color:#d70015}
+  @media (prefers-color-scheme: dark){.dc.alerte{color:#ff6961}}
   .lbl .age{font-weight:500;text-transform:none;letter-spacing:0;margin-left:6px}
   .lbl .age.vieux{color:var(--red,#ff3b30)}
   /* Webcams : repliées par défaut, ouvertes d'un geste */
@@ -299,14 +300,16 @@
   .sect{font-weight:600;letter-spacing:.02em;margin:30px 4px 10px}
   .lbl{letter-spacing:.02em}
   .ad header a,.bouton{color:var(--blue)}
-  /* sélecteurs : pilules, la sélection en bleu plein */
-  .seg{background:transparent;padding:0;gap:6px;border-radius:0}
-  .seg button{border-radius:980px;background:var(--pill);padding:7px 14px;font-weight:500;font-size:13.5px;
-    transition:transform .45s var(--spring),background-color .2s,color .2s}
-  .seg button:active{transform:scale(.93);transition:transform .12s var(--ease)}
-  .seg button[aria-selected=true]{background:var(--blue);color:#fff;box-shadow:none;font-weight:600}
-  @media (prefers-color-scheme: dark){.seg button[aria-selected=true]{background:var(--blue)}}
-  .seg button[aria-selected=true]:disabled{background:var(--pill);color:var(--ink)}
+  /* sélecteurs : contrôle segmenté fin façon iOS (une piste grise, la sélection en blanc) */
+  .seg{background:rgba(118,118,128,.12);padding:2px;gap:0;border-radius:9px}
+  .seg button{border-radius:7px;background:transparent;padding:4px 11px;font-weight:500;font-size:12.5px;line-height:1.35;color:var(--ink);position:relative;
+    transition:background-color .2s,box-shadow .2s,color .2s}
+  .seg button+button::before{content:"";position:absolute;left:0;top:25%;bottom:25%;width:1px;background:var(--sep);transition:opacity .2s}
+  .seg button[aria-selected=true]::before,.seg button[aria-selected=true]+button::before{opacity:0}
+  .seg button:active{transform:none;opacity:.6}
+  .seg button[aria-selected=true]{background:#fff;color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.12),0 0 0 .5px rgba(0,0,0,.04)}
+  @media (prefers-color-scheme: dark){.seg{background:rgba(118,118,128,.24)}.seg button[aria-selected=true]{background:#636366;box-shadow:none}}
+  .seg button[aria-selected=true]:disabled{background:transparent;box-shadow:none}
   .search button,.cle button{border-radius:980px;background:var(--blue)}
   .bouton{border-radius:980px;background:var(--accent-soft)}
   .deco input,.cle input{border-radius:12px}
@@ -918,7 +921,7 @@ html.verrou #porte{display:grid}
     const st = item.closest('.checkwx-container')?.dataset.station, zone = st && document.getElementById('dec-' + st);
     if (!zone) return;
     const toks = (item.dataset.brut || '').replace(/=\s*$/, '').trim().split(/\s+/), out = [];
-    const pas = (lbl, val, alerte) => out.push(`<span class="dc${alerte ? ' alerte' : ''}"><i>${lbl}</i>${esc(val)}</span>`);
+    const pas = (lbl, val, alerte, large) => out.push(`<span class="dc${alerte ? ' alerte' : ''}${large ? ' large' : ''}"><i>${lbl}</i>${esc(val)}</span>`);
     let vent = null, visi = null, nuages = [], temp = null, qnh = null, wx = [], cavok = false, obs = null;
     for (const t of toks) {
       if (/^(TEMPO|BECMG|NOSIG|RMK)$/.test(t)) break;                // tendance : seulement l'observation
@@ -926,7 +929,7 @@ html.verrou #porte{display:grid}
       if (m = t.match(/^(\d\d)(\d\d)(\d\d)Z$/)) obs = dateMsg(m[1], m[2], m[3]);
       else if (m = t.match(/^(\d{3}|VRB)(\d{2,3})(?:G(\d{2,3}))?(KT|MPS)$/)) {
         const u = m[4] === 'MPS' ? 1.944 : 1, f = Math.round(m[2] * u), g = m[3] && Math.round(m[3] * u);
-        vent = { txt: f === 0 ? 'Calme' : (m[1] === 'VRB' ? 'Variable' : m[1] + '°') + ' ' + f + ' kt', raf: g ? ' · rafales ' + g + ' kt' : '', fort: f >= 25 || g >= 30 };
+        vent = { txt: f === 0 ? 'Calme' : (m[1] === 'VRB' ? 'Variable' : m[1] + '°') + ' ' + f + ' kt', raf: g ? ' · G' + g : '', fort: f >= 25 || g >= 30 };
       }
       else if (vent && (m = t.match(/^(\d{3})V(\d{3})$/))) vent.txt += ' (' + m[1] + '-' + m[2] + '°)';
       else if (t === 'CAVOK') cavok = true;
@@ -939,7 +942,7 @@ html.verrou #porte{display:grid}
       else if (m = t.match(/^A(\d{4})$/)) qnh = Math.round(m[1] / 100 * 33.8639) + ' hPa';
       else if (t !== st && t.length >= 2 && !/^\d/.test(t)) { const w = tempsFr(t); if (w) wx.push({ w, fort: /^\+|TS|GR|FZ|SQ|FC/.test(t) }); }
     }
-    if (vent) pas('Vent', vent.txt + vent.raf, vent.fort);
+    if (vent) pas('Vent', vent.txt + vent.raf, vent.fort, (vent.txt + vent.raf).length > 14);
     if (cavok) pas('Visi', 'CAVOK');
     else if (visi !== null) pas('Visi', visi >= 9999 ? '≥ 10 km' : visi >= 5000 ? Math.round(visi / 1000) + ' km' : visi + ' m', visi < 1500);
     wx.forEach(x => pas('Temps', x.w, x.fort));
