@@ -97,3 +97,31 @@ Le workflow `.github/workflows/cartes-meteo.yml` (lancé toutes les 30 minutes p
 | METAR/TAF (`meteo.json`), cartes des fronts (PNG allégées à 16 couleurs) | branche **`cartes`**, remplacée à chaque passage (sans historique) | ce sont eux qui changent le plus souvent et pèsent le plus ; sur `main`, chaque version restait à vie dans l'historique du dépôt |
 
 Adresse de la météo : `https://raw.githubusercontent.com/OlivierMCE/EasyNotam/cartes/cartes/meteo.json`.
+
+## Pistes et minimas IFR
+
+`build_terrains.py` construit `terrains.json`, lancé chaque matin par le workflow « Mise à jour des SUP AIP et des zones »,
+mais refait seulement quand le cycle AIRAC change (`python build_terrains.py --force` pour le refaire quand même) :
+
+- **pistes** des aérodromes qui ont une fiche AD 2 dans l'eAIP : QFU, longueur × largeur, revêtement, résistance (AD 2.12)
+  et distances déclarées TORA / TODA / ASDA / LDA (AD 2.13) ;
+- **minimas** de chaque carte IAC d'approche finale : DA ou MDA (H), RVR ou VIS et OCH par catégorie A à D,
+  pour chaque type d'approche de la carte (ILS, LOC, LPV, LNAV/VNAV, LNAV, VOR, NDB, MVL…). Le tableau « MNM AD » du PDF est
+  lu avec `pdftotext -bbox` (`minimas_iac.py`) ; les cases fusionnées valent pour toutes les catégories qu'elles couvrent ;
+- pour les terrains VFR sans fiche AD 2, pistes d'après la base libre OurAirports (non officielle).
+
+Dans l'appli, un bouton ⓘ à côté du code OACI de chaque fiche de la page Météo ouvre les pistes et les minimas du terrain,
+avec un choix de catégorie d'avion (A à D, mémorisé) et le lien vers le PDF officiel de chaque carte.
+Chaque approche est comparée à la météo : le METAR en cours, ou le TAF sur le créneau de vol s'il est réglé dans les Réglages
+(toutes les périodes du créneau, TEMPO et PROB compris, pire cas). On prend la plus basse couche SCT, BKN, OVC ou VV et la
+visibilité, face à la hauteur (H) et à la RVR ou VIS de l'approche :
+
+- **rouge** : couche sous la hauteur de décision, ou visibilité sous le minimum ;
+- **jaune** : moins de 200 ft de marge sur la couche, ou visibilité à moins de 1,5 fois le minimum ;
+- rien : au-dessus.
+
+Seule la carte du SIA fait foi.
+
+En haut à droite de chaque case METAR, un petit croquis des pistes (nord en haut, d'après la position des seuils, fichier léger
+`pistes.json` écrit par le même script) montre les numéros de piste (sans L, R ou C : un seul « 18 » pour 18L et 18R) et un petit triangle, pointe sur le cercle, du côté d'où vient le vent. Pas de flèche
+si le vent est variable (VRB) ou calme ; deux flèches pour un vent variable entre deux directions (`220V280`).
