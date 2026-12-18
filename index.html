@@ -132,14 +132,6 @@
   .bar .wrap.nav-w{height:auto;display:block}
   body.notam .bar .wrap.nav-w{display:none}
   main [id^=s-]{scroll-margin-top:calc(var(--haut) + 96px)}
-  /* METAR décodé : pastilles lisibles au-dessus du message brut */
-  .dec{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px 14px;padding:8px 16px 12px}
-  .dec:empty{display:none}
-  .dc{display:flex;flex-direction:column;gap:1px;min-width:0;font-size:14px;font-weight:600;letter-spacing:-.01em;line-height:1.3}
-  .dc.large{grid-column:span 2}
-  .dc i{font-style:normal;font-size:10.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--sub)}
-  .dc.alerte{color:#d70015}
-  @media (prefers-color-scheme: dark){.dc.alerte{color:#ff6961}}
   .lbl .age{font-weight:500;text-transform:none;letter-spacing:0;margin-left:6px}
   .lbl .age.vieux{color:var(--red,#ff3b30)}
   /* Webcams : repliées par défaut, ouvertes d'un geste */
@@ -151,7 +143,7 @@
   .webs[open] summary svg{transform:rotate(90deg)}
   .webs .cams{margin-bottom:12px}
   /* Aérodromes sur deux colonnes quand la place le permet */
-  @media (min-width:760px){#liste{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}#liste .ad{margin-bottom:0}#liste{margin-bottom:16px}}
+  @media (min-width:760px){#liste{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:stretch;margin-bottom:16px}#liste .ad{margin-bottom:0;display:flex;flex-direction:column}#liste .ad .webs{margin-top:auto}}
 
   /* Webcams : carrousel horizontal façon App Store */
   .cams{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px 0 0;padding:2px 16px 6px 0;
@@ -796,7 +788,6 @@ html.verrou #porte{display:grid}
   document.getElementById('liste').innerHTML = ids.map((id, i) => `
     <section class="ad" style="animation-delay:${i * 70}ms">
       <header><div class="titre"><h2 class="etat">${id}</h2><span class="motif"></span></div><a href="https://www.checkwx.com/weather/${id.toLowerCase()}" target="_blank" rel="noopener">Détails</a></header>
-      <div class="dec" id="dec-${id}" aria-label="METAR décodé"></div>
       <div class="row"><div class="lbl">METAR<span class="age" id="age-${id}"></span></div><div class="checkwx-container" data-type="METAR" data-station="${id}"></div></div>
       <div class="row"><div class="lbl">TAF</div><div class="checkwx-container taf" data-type="TAF" data-station="${id}"></div></div>
       <details class="row webs"${camsOuvertes ? ' open' : ''}><summary><span class="lbl">Webcams à proximité</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></summary><div class="cams" id="cams-${id}"><div class="cam sk"></div><div class="cam sk"></div></div></details>
@@ -902,62 +893,14 @@ html.verrou #porte{display:grid}
     item.dataset.brut = item.textContent.replace(/\s+/g, ' ').trim();
     if (!item.closest('.taf')) { etatCouleur(item); decoder(item); }
     rendre(item);
-    if (!item.closest('.taf')) { clearTimeout(window._majFr); window._majFr = setTimeout(() => window.majFrance && majFrance(), 700); }
+    clearTimeout(window._majFr); window._majFr = setTimeout(() => window.majFrance && majFrance(), 700);   // METAR et TAF des fiches : aussi sur la carte
   }
-  /* ---------- METAR décodé en clair : vent, visibilité, temps, nuages, température, QNH ---------- */
-  const TEMPS_FR = { DZ:'bruine', RA:'pluie', SN:'neige', SG:'neige en grains', PL:'granules de glace', GR:'grêle', GS:'grésil', UP:'précipitations',
-    BR:'brume', FG:'brouillard', FU:'fumée', VA:'cendres', DU:'poussière', SA:'sable', HZ:'brume sèche', SQ:'grains', FC:'trombe', SS:'tempête de sable', DS:'tempête de poussière', PO:'tourbillons' };
-  function tempsFr(t) {
-    const m = t.match(/^(\+|-|VC)?(MI|BC|PR|DR|BL|SH|TS|FZ)?((?:DZ|RA|SN|SG|PL|GR|GS|UP|BR|FG|FU|VA|DU|SA|HZ|PO|SQ|FC|SS|DS)*)$/);
-    if (!m || (!m[2] && !m[3])) return null;
-    const ph = (m[3].match(/../g) || []).map(c => TEMPS_FR[c]).join(' et ');
-    let x = { SH: 'averses' + (ph ? ' de ' + ph : ''), TS: 'orage' + (ph ? ' avec ' + ph : ''), FZ: ph + ' givrant' + (/pluie|bruine/.test(ph) ? 'e' : ''),
-      MI: ph + ' mince', BC: 'bancs de ' + ph, PR: ph + ' partiel', DR: ph + ' chasse basse', BL: ph + ' chasse haute' }[m[2]] || ph;
-    if (m[1] === '-') x += ' faible'; else if (m[1] === '+') x += ' fort' + (/^(pluie|bruine|neige|grêle|averses)/.test(x) ? 'e' : '');
-    else if (m[1] === 'VC') x += ' au voisinage';
-    return x.charAt(0).toUpperCase() + x.slice(1);
-  }
+  /* ---------- Heure et âge du METAR, à côté du titre ---------- */
   function decoder(item) {
-    const st = item.closest('.checkwx-container')?.dataset.station, zone = st && document.getElementById('dec-' + st);
-    if (!zone) return;
-    const toks = (item.dataset.brut || '').replace(/=\s*$/, '').trim().split(/\s+/), out = [];
-    const pas = (lbl, val, alerte, large) => out.push(`<span class="dc${alerte ? ' alerte' : ''}${large ? ' large' : ''}"><i>${lbl}</i>${esc(val)}</span>`);
-    let vent = null, visi = null, nuages = [], temp = null, qnh = null, wx = [], cavok = false, obs = null;
-    for (const t of toks) {
-      if (/^(TEMPO|BECMG|NOSIG|RMK)$/.test(t)) break;                // tendance : seulement l'observation
-      let m;
-      if (m = t.match(/^(\d\d)(\d\d)(\d\d)Z$/)) obs = dateMsg(m[1], m[2], m[3]);
-      else if (m = t.match(/^(\d{3}|VRB)(\d{2,3})(?:G(\d{2,3}))?(KT|MPS)$/)) {
-        const u = m[4] === 'MPS' ? 1.944 : 1, f = Math.round(m[2] * u), g = m[3] && Math.round(m[3] * u);
-        vent = { txt: f === 0 ? 'Calme' : (m[1] === 'VRB' ? 'Variable' : m[1] + '°') + ' ' + f + ' kt', raf: g ? ' · G' + g : '', fort: f >= 25 || g >= 30 };
-      }
-      else if (vent && (m = t.match(/^(\d{3})V(\d{3})$/))) vent.txt += ' (' + m[1] + '-' + m[2] + '°)';
-      else if (t === 'CAVOK') cavok = true;
-      else if (/^\d{4}$/.test(t) && visi === null) visi = +t;
-      else if (m = t.match(/^(\d+)SM$/)) visi = Math.round(m[1] * 1609);
-      else if (m = t.match(/^(FEW|SCT|BKN|OVC|VV)(\d{3})(CB|TCU)?$/)) nuages.push({ c: m[1], h: +m[2] * 100, t: m[3] || '' });
-      else if (/^(NSC|SKC|CLR|NCD)$/.test(t)) nuages = 'aucun';
-      else if (m = t.match(/^(M?\d\d)\/(M?\d\d)?$/)) { const n = v => v && +v.replace('M', '-'); temp = n(m[1]) + '°' + (m[2] ? ' / ' + n(m[2]) + '°' : ''); }
-      else if (m = t.match(/^Q(\d{4})$/)) qnh = +m[1] + ' hPa';
-      else if (m = t.match(/^A(\d{4})$/)) qnh = Math.round(m[1] / 100 * 33.8639) + ' hPa';
-      else if (t !== st && t.length >= 2 && !/^\d/.test(t)) { const w = tempsFr(t); if (w) wx.push({ w, fort: /^\+|TS|GR|FZ|SQ|FC/.test(t) }); }
-    }
-    if (vent) pas('Vent', vent.txt + vent.raf, vent.fort, (vent.txt + vent.raf).length > 14);
-    if (cavok) pas('Visi', 'CAVOK');
-    else if (visi !== null) pas('Visi', visi >= 9999 ? '≥ 10 km' : visi >= 5000 ? Math.round(visi / 1000) + ' km' : visi + ' m', visi < 1500);
-    wx.forEach(x => pas('Temps', x.w, x.fort));
-    if (nuages === 'aucun') pas('Nuages', 'Aucun');
-    else if (nuages.length) {
-      const pl = nuages.find(n => /BKN|OVC|VV/.test(n.c));
-      pas(pl ? 'Plafond' : 'Nuages', (pl || nuages[0]).c + ' ' + (pl || nuages[0]).h + ' ft' + (nuages.some(n => n.t === 'CB') ? ' · CB' : nuages.some(n => n.t === 'TCU') ? ' · TCU' : ''),
-        (pl && pl.h < 1000) || nuages.some(n => n.t === 'CB'));
-    }
-    if (temp) pas('Temp', temp);
-    if (qnh) pas('QNH', qnh);
-    zone.innerHTML = out.join('');
-    // âge de l'observation
-    const age = document.getElementById('age-' + st);
-    if (age) { item.dataset.obs = obs ? +obs : ''; majAge(age, obs); }
+    const st = item.closest('.checkwx-container')?.dataset.station, age = st && document.getElementById('age-' + st);
+    if (!age) return;
+    const m = (item.dataset.brut || '').match(/\b(\d\d)(\d\d)(\d\d)Z\b/), obs = m ? dateMsg(m[1], m[2], m[3]) : null;
+    item.dataset.obs = obs ? +obs : ''; majAge(age, obs);
   }
   function majAge(el, obs) {
     if (!obs) { el.textContent = ''; return; }
@@ -1629,7 +1572,7 @@ if ('serviceWorker' in navigator) { addEventListener('load', () => navigator.ser
   if (!COUCHES_FR[couche]) couche = 'nuages';
 
   const hm = d => d.toISOString().slice(11, 16), pad = n => String(n).padStart(2, '0');
-  const mesAd = () => (localStorage.getItem('cwx_ids') || '').split(',').filter(Boolean);
+  const mesAd = () => ids;                                        // mêmes aérodromes que les fiches du haut (liste par défaut comprise)
   const NOMS = { nuages: 'Nuages', vent: 'Vent', visi: 'Visibilité' };
   const W = 500, H = 480, ZMAX = 12;
   const satUrl = (couche, b, w, h, t) => 'https://view.eumetsat.int/geoserver/wms?SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&LAYERS=' + couche + '&STYLES=&CRS=EPSG:4326&BBOX=' + b + '&WIDTH=' + w + '&HEIGHT=' + h + '&FORMAT=image/jpeg&TIME=' + t;
@@ -1688,10 +1631,24 @@ if ('serviceWorker' in navigator) { addEventListener('load', () => navigator.ser
   const vue = { z: 1, x: 0, y: 0 };                               // coin haut-gauche de la vue (unités de la carte) et zoom
   const ZONE_PX = () => zone.clientWidth || 360;
 
+  // mes aérodromes absents du fichier du robot : ajoutés avec leurs coordonnées et les METAR / TAF des fiches (CheckWX)
+  const extras = {};
+  async function completer() {
+    const connus = new Set((data?.stations || []).map(s => s.id));
+    let ajout = false;
+    for (const id of mesAd()) {
+      if (connus.has(id) || extras[id]) continue;
+      try { const [lat, lon] = await coords(id); extras[id] = { id, nom: id, lat: +lat, lon: +lon, metar: null, taf: null }; ajout = true; } catch (e) {}
+    }
+    if (ajout) dessiner();
+  }
+  const brutFiche = (type, id) => document.querySelector(`.checkwx-container[data-type="${type}"][data-station="${id}"] .checkwx-item[data-brut]`)?.dataset.brut;
   function calculer() {                                           // état de chaque station selon METAR / TAF
-    const f = fenetreVol();
-    return (data?.stations || []).map(s0 => {
+    const f = fenetreVol(), mes = mesAd(), connus = new Set((data?.stations || []).map(s => s.id));
+    const liste = (data?.stations || []).concat(Object.values(extras).filter(x => mes.includes(x.id) && !connus.has(x.id)));
+    return liste.map(s0 => {
       let s = s0;
+      if (!s.taf) { const t = brutFiche('TAF', s.id); if (t) s = { ...s, taf: t }; }
       // METAR « en direct » des fiches (CheckWX) : plus récent que le fichier du robot (jusqu'à 30-60 min de retard) → on le préfère
       const live = document.querySelector(`.checkwx-container[data-type="METAR"][data-station="${s0.id}"] .checkwx-item[data-brut]`)?.dataset.brut;
       if (live && /^(METAR|SPECI)?\s*\w{4}\s+\d{6}Z/.test(live)) {
@@ -1843,7 +1800,7 @@ if ('serviceWorker' in navigator) { addEventListener('load', () => navigator.ser
   // meteo.json est publié sur la branche « cartes » (sans historique), voir .github/workflows/cartes-meteo.yml
   fetch('https://raw.githubusercontent.com/OlivierMCE/EasyNotam/cartes/cartes/meteo.json?t=' + Date.now(), { cache: 'no-store' })
     .then(r => { if (!r.ok) throw 0; return r.json(); })
-    .then(d => { data = d; dessiner(); })
+    .then(d => { data = d; dessiner(); completer(); })
     .catch(() => { modeEl.innerHTML = '<i></i>Données pas encore téléchargées'; ageEl.textContent = 'lancez le workflow GitHub'; });
   setInterval(dessiner, 5 * 60000);
 }
