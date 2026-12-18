@@ -17,6 +17,7 @@ import minimas_iac
 
 ICI = os.path.dirname(os.path.abspath(__file__))
 SORTIE = os.path.join(ICI, 'terrains.json')
+CROQUIS = os.path.join(ICI, 'pistes.json')
 OA_PISTES = 'https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/runways.csv'
 
 
@@ -33,6 +34,14 @@ def section(page, code, n):
 def span(tr, champ):
     m = re.search(r'<span[^>]*id="[^"]*%s[^"]*"[^>]*>(.*?)</span>' % re.escape(champ), tr, re.S)
     return txt(m.group(1)) if m else ''
+
+
+def dms(t):
+    m = re.match(r"(\d{2,3})°(\d{2})'([\d.]+)\"?([NSEW])", t.replace(' ', ''))
+    if not m:
+        return None
+    v = int(m.group(1)) + int(m.group(2)) / 60 + float(m.group(3)) / 3600
+    return round(-v if m.group(4) in 'SW' else v, 5)
 
 
 def pistes_aip(page, code):
@@ -56,6 +65,12 @@ def pistes_aip(page, code):
         pcn = span(tr, 'TXT_PCN_NOTE')
         if pcn:
             p['pcn'] = pcn
+        la, lo = dms(span(tr, 'RWY_CLINE_POINT.GEO_LAT')), dms(span(tr, 'RWY_CLINE_POINT.GEO_LONG'))
+        if la is not None and lo is not None:
+            p['pos'] = [la, lo]
+        vrai = re.search(r'[\d.]+', span(tr, 'VAL_TRUE_BRG'))
+        if vrai:
+            p['vrai'] = round(float(vrai.group(0)), 1)
         m = re.search(r'THR\s*:?\s*(?:<[^>]+>\s*)*(-?\d+)\s*ft', tr)
         if m:
             p['thr'] = int(m.group(1))
@@ -134,9 +149,54 @@ def pistes_ourairports(codes):
         for q, autre in (('le_ident', 'he_ident'), ('he_ident', 'le_ident')):
             if not r.get(q):
                 continue
-            out.setdefault(c, []).append({'q': r[q], 'L': m(r.get('length_ft')), 'l': m(r.get('width_ft')),
-                                          'rev': (r.get('surface') or '').lower()})
+            p = {'q': r[q], 'L': m(r.get('length_ft')), 'l': m(r.get('width_ft')), 'rev': (r.get('surface') or '').lower()}
+            pre = q[:2]
+            try:
+                p['pos'] = [round(float(r[pre + '_latitude_deg']), 5), round(float(r[pre + '_longitude_deg']), 5)]
+            except Exception:
+                pass
+            try:
+                p['vrai'] = round(float(r[pre + '_heading_degT']), 1)
+            except Exception:
+                pass
+            out.setdefault(c, []).append(p)
     return out
+
+
+def num(q):
+    m = re.match(r'(\d{2})', q)
+    return int(m.group(1)) if m else None
+
+
+def croquis(ps):
+    """Pistes deux par deux (10 et 28) : [QFU 1, QFU 2, lat 1, lon 1, lat 2, lon 2, largeur, cap vrai du QFU 1]."""
+    out, pris = [], set()
+    for i, p in enumerate(ps):
+        if i in pris:
+            continue
+        n = num(p['q'])
+        j = next((k for k in range(i + 1, len(ps)) if k not in pris and num(ps[k]['q']) is not None and n is not None
+                  and abs(num(ps[k]['q']) - n) == 18 and ps[k]['q'][2:3].translate(str.maketrans('LR', 'RL')) == p['q'][2:3]), None)
+        pris.add(i)
+        o = ps[j] if j is not None else None
+        if j is not None:
+            pris.add(j)
+        a, b = p.get('pos'), (o or {}).get('pos')
+        vrai = p.get('vrai')
+        if vrai is None and n is not None:
+            vrai = n * 10
+        if not (a and b) and vrai is None:
+            continue
+        out.append([p['q'], o['q'] if o else '', *(a or [None, None]), *(b or [None, None]), p.get('l') or 30, vrai])
+    return out
+
+
+def ecrire_croquis(ad):
+    data = {c: croquis(e.get('pistes', [])) for c, e in ad.items()}
+    data = {c: v for c, v in data.items() if v}
+    with open(CROQUIS, 'w', encoding='utf-8') as f:
+        json.dump(data, f, separators=(',', ':'), sort_keys=True)
+    print('Croquis : %d terrains.' % len(data))
 
 
 def codes_connus():
@@ -196,6 +256,7 @@ def main():
         sys.exit('Trop de cartes illisibles (%d/%d) : terrains.json n\'est pas modifié.' % (n_lues, n_iac))
     with open(SORTIE, 'w', encoding='utf-8') as f:
         json.dump({'airac': airac, 'base': base, 'ad': dict(sorted(ad.items()))}, f, ensure_ascii=False, separators=(',', ':'))
+    ecrire_croquis(ad)
     print('%d terrains, %d cartes IAC dont %d lues.' % (len(ad), n_iac, n_lues))
 
 

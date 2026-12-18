@@ -142,6 +142,18 @@
   .webs summary svg{width:16px;height:16px;color:var(--sub);transition:transform .35s var(--spring)}
   .webs[open] summary svg{transform:rotate(90deg)}
   .webs .cams{margin-bottom:12px}
+  /* Croquis des pistes et du vent, en haut à droite de la case METAR */
+  .row.met{position:relative}
+  .row.met.cq{padding-right:116px;min-height:124px;box-sizing:border-box}
+  .croquis{position:absolute;right:10px;top:4px;width:102px;text-align:center;pointer-events:none}
+  .croquis svg{width:100px;height:100px;display:block;margin:0 auto}
+  .croquis span{display:block;margin-top:1px;font:600 10.5px -apple-system,sans-serif;color:var(--sub);white-space:nowrap}
+  .cq-r{fill:var(--fill);stroke:var(--sep);stroke-width:1}
+  .cq-nord{font:700 8px -apple-system,sans-serif;fill:var(--sub);text-anchor:middle;dominant-baseline:central}
+  .cq-p line{stroke:var(--ink);stroke-linecap:butt;opacity:.8}
+  .cq-n text{font:700 9px -apple-system,sans-serif;fill:var(--sub);text-anchor:middle;dominant-baseline:central}
+  .cq-v line{stroke:var(--blue);stroke-width:2.6;stroke-linecap:round}
+  .cq-v path{fill:var(--blue)}
   /* Pistes et minimas IFR : bouton ⓘ et fenêtre */
   .info-ad{border:0;background:transparent;color:var(--blue);width:30px;height:30px;padding:3px;margin:0 -4px;cursor:pointer;border-radius:50%;-webkit-tap-highlight-color:transparent}
   .info-ad svg{width:24px;height:24px;display:block}
@@ -829,7 +841,7 @@ html.verrou #porte{display:grid}
   document.getElementById('liste').innerHTML = ids.map((id, i) => `
     <section class="ad" style="animation-delay:${i * 70}ms">
       <header><div class="titre"><h2 class="etat">${id}</h2><button type="button" class="info-ad" data-ad="${id}" aria-label="Pistes et minimas IFR de ${id}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6"/><circle cx="12" cy="7.6" r=".6" fill="currentColor"/></svg></button><span class="motif"></span></div><a href="https://www.checkwx.com/weather/${id.toLowerCase()}" target="_blank" rel="noopener">Détails</a></header>
-      <div class="row"><div class="lbl">METAR<span class="age" id="age-${id}"></span></div><div class="checkwx-container" data-type="METAR" data-station="${id}"></div></div>
+      <div class="row met"><div class="croquis" data-ad="${id}" hidden></div><div class="lbl">METAR<span class="age" id="age-${id}"></span></div><div class="checkwx-container" data-type="METAR" data-station="${id}"></div></div>
       <div class="row"><div class="lbl">TAF</div><div class="checkwx-container taf" data-type="TAF" data-station="${id}"></div></div>
       <details class="row webs"${camsOuvertes ? ' open' : ''}><summary><span class="lbl">Webcams à proximité</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></summary><div class="cams" id="cams-${id}"><div class="cam sk"></div><div class="cam sk"></div></div></details>
     </section>`).join('');
@@ -963,6 +975,80 @@ html.verrou #porte{display:grid}
     return { ouvrir };
   })();
 
+  /* ---------- Croquis des pistes et du vent, en haut à droite de la case METAR ----------
+     pistes.json (build_terrains.py) : [QFU 1, QFU 2, lat 1, lon 1, lat 2, lon 2, largeur, cap vrai du QFU 1], nord en haut.
+     Flèche = provenance du vent (vrai) ; VRB : pas de flèche ; « 220V280 » : deux flèches aux deux bornes. */
+  const Croquis = (() => {
+    let geo = null;
+    fetch('pistes.json').then(r => r.ok ? r.json() : null).then(d => { geo = d; document.querySelectorAll('.croquis[data-ad]').forEach(e => dessiner(e.dataset.ad)); }).catch(() => {});
+    const C = 50, R_PISTES = 25;
+    function segments(ps) {
+      const avec = ps.filter(p => p[2] != null && p[4] != null);
+      const lat0 = avec.length ? avec.reduce((s, p) => s + p[2] + p[4], 0) / (2 * avec.length) : 0;
+      const k = Math.cos(lat0 * Math.PI / 180);
+      const xy = (la, lo) => [lo * k, -la];
+      let segs = avec.map(p => ({ p, a: xy(p[2], p[3]), b: xy(p[4], p[5]) }));
+      // échelle : la plus grande distance au centre des pistes tient dans R_PISTES
+      const pts = segs.flatMap(s => [s.a, s.b]);
+      const cx = pts.length ? pts.reduce((s, q) => s + q[0], 0) / pts.length : 0, cy = pts.length ? pts.reduce((s, q) => s + q[1], 0) / pts.length : 0;
+      const ray = Math.max(1e-9, ...pts.map(q => Math.hypot(q[0] - cx, q[1] - cy)));
+      segs = segs.map(s => ({ p: s.p, a: [C + (s.a[0] - cx) / ray * R_PISTES, C + (s.a[1] - cy) / ray * R_PISTES], b: [C + (s.b[0] - cx) / ray * R_PISTES, C + (s.b[1] - cy) / ray * R_PISTES] }));
+      // pistes sans position : centrées, d'après leur cap
+      ps.filter(p => !(p[2] != null && p[4] != null) && p[7] != null).forEach(p => {
+        const t = p[7] * Math.PI / 180, dx = Math.sin(t) * R_PISTES, dy = -Math.cos(t) * R_PISTES;
+        segs.push({ p, a: [C - dx, C - dy], b: [C + dx, C + dy] });
+      });
+      return segs;
+    }
+    function vent(brut) {
+      const toks = (brut || '').split(/\s+/), i = toks.findIndex(t => /^(\d{3}|VRB)\d{2,3}(G\d{2,3})?(KT|MPS)$/.test(t));
+      if (i < 0) return null;
+      const m = toks[i].match(/^(\d{3}|VRB)(\d{2,3})(?:G(\d{2,3}))?(KT|MPS)$/), f = m[4] === 'MPS' ? 1.944 : 1;
+      const v = (toks[i + 1] || '').match(/^(\d{3})V(\d{3})$/);
+      return { dir: m[1] === 'VRB' ? null : +m[1], vrb: m[1] === 'VRB', spd: Math.round(+m[2] * f), gst: m[3] ? Math.round(+m[3] * f) : 0, entre: v ? [+v[1], +v[2]] : null };
+    }
+    function fleche(d) {                                            // de l'extérieur vers les pistes, côté d'où vient le vent
+      const t = d * Math.PI / 180, ux = Math.sin(t), uy = -Math.cos(t);
+      const x0 = C + ux * 48, y0 = C + uy * 48, x1 = C + ux * 33, y1 = C + uy * 33;
+      const px = -uy, py = ux;
+      return `<line x1="${x0.toFixed(1)}" y1="${y0.toFixed(1)}" x2="${(x1 + ux * 3).toFixed(1)}" y2="${(y1 + uy * 3).toFixed(1)}"/>`
+        + `<path d="M${x1.toFixed(1)} ${y1.toFixed(1)}L${(x1 + ux * 7 + px * 4).toFixed(1)} ${(y1 + uy * 7 + py * 4).toFixed(1)}L${(x1 + ux * 7 - px * 4).toFixed(1)} ${(y1 + uy * 7 - py * 4).toFixed(1)}Z"/>`;
+    }
+    function dessiner(id) {
+      const box = document.querySelector(`.croquis[data-ad="${id}"]`);
+      if (!box || !geo) return;
+      const ps = geo[id];
+      box.parentNode.classList.toggle('cq', !!(ps && ps.length));
+      if (!ps || !ps.length) { box.hidden = true; return; }
+      box.hidden = false;
+      const brut = document.querySelector(`.checkwx-container[data-type="METAR"][data-station="${id}"] .checkwx-item[data-brut]`)?.dataset.brut;
+      const segs = segments(ps), w = vent(brut);
+      const pistes = segs.map(s => `<line x1="${s.a[0].toFixed(1)}" y1="${s.a[1].toFixed(1)}" x2="${s.b[0].toFixed(1)}" y2="${s.b[1].toFixed(1)}" stroke-width="${s.p[6] < 25 ? 2.4 : 3.6}"/>`).join('');
+      // numéros au-delà de chaque seuil, repoussés le long de la piste s'ils se chevauchent (pistes parallèles)
+      const places = [];
+      const nums = segs.flatMap(s => {
+        const dx = s.b[0] - s.a[0], dy = s.b[1] - s.a[1], n = Math.hypot(dx, dy) || 1, ux = dx / n, uy = dy / n;
+        return [[s.p[0], s.a, -1], [s.p[1], s.b, 1]].filter(x => x[0]).map(([q, pt, sg]) => {
+          let d = 9, x, y;
+          for (let k = 0; k < 4; k++, d += 8) {
+            x = pt[0] + sg * ux * d; y = pt[1] + sg * uy * d;
+            if (!places.some(p => Math.abs(p[0] - x) < 11 && Math.abs(p[1] - y) < 8)) break;
+          }
+          places.push([x, y]);
+          return `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}">${esc(q)}</text>`;
+        });
+      }).join('');
+      let fl = '', txt = '';
+      if (w) {
+        if (w.entre) fl = fleche(w.entre[0]) + fleche(w.entre[1]);
+        else if (w.dir != null && w.spd > 0) fl = fleche(w.dir);
+        txt = w.spd === 0 ? 'calme' : (w.vrb ? 'VRB ' : w.dir != null ? String(w.dir).padStart(3, '0') + '° ' : '') + w.spd + (w.gst ? 'G' + w.gst : '') + ' kt';
+      }
+      box.innerHTML = `<svg viewBox="0 0 100 100" role="img" aria-label="Pistes${w ? ', vent ' + esc(txt) : ''}"><circle class="cq-r" cx="50" cy="50" r="47"/><text class="cq-nord" x="50" y="8">N</text><g class="cq-p">${pistes}</g><g class="cq-n">${nums}</g><g class="cq-v">${fl}</g></svg>${txt ? `<span>${esc(txt)}</span>` : ''}`;
+    }
+    return { dessiner };
+  })();
+
   /* ---------- Créneau de vol (réglé dans Réglages) : début → fin, ou début + 2 h si la fin n'est pas donnée ---------- */
   const DUREE_VOL_H = 2;
   function fenetreVol() {
@@ -1055,7 +1141,7 @@ html.verrou #porte{display:grid}
     if (item.dataset.brut) return;                               // déjà traité
     item.dataset.lien = item.querySelector('a')?.href || '';
     item.dataset.brut = item.textContent.replace(/\s+/g, ' ').trim();
-    if (!item.closest('.taf')) { etatCouleur(item); decoder(item); }
+    if (!item.closest('.taf')) { etatCouleur(item); decoder(item); const st = item.closest('.checkwx-container')?.dataset.station; if (st) Croquis.dessiner(st); }
     rendre(item);
     clearTimeout(window._majFr); window._majFr = setTimeout(() => window.majFrance && majFrance(), 700);   // METAR et TAF des fiches : aussi sur la carte
   }
