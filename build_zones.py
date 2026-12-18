@@ -13,8 +13,39 @@ NUM = r"(\d+)\s*°\s*(\d+)\s*['’′]\s*(\d+(?:[.,]\d+)?)\s*['’\"″”′]{0
 RE_TOKEN = re.compile(
     r'(?P<circ>cercle de (?P<cr>[\d.,]+)\s*(?P<cu>NM|km|m)\s*(?:de rayon\s+)?centr[ée]e?\s+sur\s*:?\s*(?:le point\s*:?\s*)?(?:[A-Z]{4}\s*ARP\s*)?(?:PSN\s*:?\s*)?(?P<cc>' + NUM + r'))'
     r'|(?P<arc>arc\s+(?:de\s+cercle\s+)?(?:(?P<dir>anti[\s-]?horaire|horaire)\s+)?de\s+(?P<ar>[\d.,]+)\s*(?P<au>NM|km|m)\s*(?:de rayon\s+)?centr[ée]e?\s+sur\s*:?\s*(?:le point\s*:?\s*)?(?:[A-Z]{4}\s*ARP\s*)?(?:PSN\s*:?\s*)?(?P<ac>' + NUM + r'))'
+    r'|(?P<front>fronti[eè]re\b)'
     r'|(?P<v>' + NUM + r')', re.I)
 RE_V = re.compile(NUM)
+# Coordonnées compactes « 495834N, 0040854E » (certaines CBA) : réécrites au format 49°58'34"N 004°08'54"E
+RE_COMPACT = re.compile(r'(?<!\d)(\d{2})(\d{2})(\d{2}(?:[.,]\d+)?)\s*([NS])\s*[,\-–]?\s*(\d{3})(\d{2})(\d{2}(?:[.,]\d+)?)\s*([EWO])(?![A-Za-z])')
+
+
+def dms_texte(t):
+    return RE_COMPACT.sub(lambda m: '%s°%s\'%s"%s %s°%s\'%s"%s' % m.groups(), t)
+
+
+# Contour de la France métropolitaine (IGN, simplifié à ~150 m) pour suivre les tronçons « Frontière franco-... »
+FRONTIERE = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'frontiere.json')))
+
+
+def le_long_frontiere(p0, p1):
+    """Sommets de la frontière entre p0 et p1 (le plus court des deux sens), si les deux points en sont proches."""
+    k = math.cos(math.radians(p0[0]))
+    def d2(a, b): return ((a[0] - b[0]) * 60) ** 2 + ((a[1] - b[1]) * 60 * k) ** 2
+    i0 = min(range(len(FRONTIERE)), key=lambda i: d2(FRONTIERE[i], p0))
+    i1 = min(range(len(FRONTIERE)), key=lambda i: d2(FRONTIERE[i], p1))
+    if d2(FRONTIERE[i0], p0) > 9 or d2(FRONTIERE[i1], p1) > 9 or i0 == i1:   # plus de 3 NM : on garde le segment droit
+        return []
+    n = len(FRONTIERE)
+    av, ar = (i1 - i0) % n, (i0 - i1) % n
+    pas = 1 if av <= ar else -1
+    out, i = [], i0
+    while True:
+        i = (i + pas) % n
+        if i == i1:
+            break
+        out.append(tuple(FRONTIERE[i]))
+    return out
 
 
 def get(url, essais=4):
@@ -92,19 +123,23 @@ def cercle(c, r_nm):
 
 def polygones(geo):
     """Texte des limites latérales -> liste de polygones [(lat, lon), ...]."""
-    polys, pts, attente, tete = [], [], None, None
-    for m in RE_TOKEN.finditer(geo):
-        if m.group('circ'):
+    polys, pts, attente, tete, front = [], [], None, None, False
+    for m in RE_TOKEN.finditer(dms_texte(geo)):
+        if m.group('front'):
+            front = bool(pts)
+        elif m.group('circ'):
             polys.append(cercle(vertex(m.group('cc')), rayon_nm(m.group('cr'), m.group('cu'))))
         elif m.group('arc'):
             attente = (vertex(m.group('ac')), (m.group('dir').lower() == 'horaire') if m.group('dir') else None)
         else:
             v = vertex(m.group('v'))
-            if attente and pts:
+            if front:
+                pts += le_long_frontiere(pts[-1], v)
+            elif attente and pts:
                 pts += arc(pts[-1], v, attente[0], attente[1])
             elif attente:
                 tete = attente          # limites qui commencent par un arc : il ferme le contour (dernier sommet → premier)
-            attente = None
+            attente, front = None, False
             pts.append(v)
             if len(pts) >= 4 and abs(pts[0][0] - v[0]) < 1e-9 and abs(pts[0][1] - v[1]) < 1e-9:
                 polys.append(pts[:-1])
@@ -121,10 +156,14 @@ def texte(cell):
     return re.sub(r'\s+', ' ', html.unescape(t).replace('\xa0', ' ')).strip()
 
 
-RE_NOM_LF = re.compile(r'^LF[\s-]*([A-Z]{1,4})\s*(\d+(?:\.\d+)?)\s*([A-Z]\d?)?\b')
+RE_NOM_LF = re.compile(r'^(?:LF|EU)[\s-]*([A-Z]{1,4})\s*(\d+(?:\.\d+)?)\s*([A-Z]\d?)?\b')
+RE_NOM_EU = re.compile(r'^EU[\s-]*((?:CBA\s*)?[A-Z]?)\s*(\d+)\s*([A-Z]{1,4})?\b')
 
 
 def cle_et_type(nom):
+    m = RE_NOM_EU.match(nom)          # EU CBA 1 HZ → CBA1HZ, EU CBA C 25 FC → CBAC25FC, EU-C 25 SL → C25SL
+    if m:
+        return re.sub(r'\s', '', m.group(1) + m.group(2) + (m.group(3) or '')).upper(), 'CBA'
     m = RE_NOM_LF.match(nom)
     if m:
         return (m.group(1) + m.group(2) + (m.group(3) or '')).upper(), m.group(1).upper()
@@ -143,12 +182,15 @@ def lire_section(contenu, zones):
         if not cells:
             continue
         t = texte(cells[0])
-        iv = re.search(r'\d+\s*°\s*\d+\s*\'|cercle de', t)
+        iv = re.search(r'\d+\s*°\s*\d+\s*\'|cercle de|\d{6}(?:[.,]\d+)?\s*[NS]\s*,?\s*\d{7}', t)
         if not iv:
-            if len(t) < 90 and RE_NOM_LF.match(t):
+            if len(t) < 90 and (RE_NOM_LF.match(t) or RE_NOM_EU.match(t)):
                 courant = t
             continue
-        nom = t[:iv.start()].strip(' -') or courant
+        nom = re.sub(r'\s*\(\d\)\s*$', '', t[:iv.start()].strip(' -'))
+        if nom and (RE_NOM_LF.match(nom) or RE_NOM_EU.match(nom)):
+            courant = nom                 # une ligne suivante sans nom (2e partie) appartient à cette zone
+        nom = nom or courant
         if not nom or re.match(r'^(FIR|UIR)\b', nom):
             continue
         polys = polygones(t[iv.start():])
