@@ -142,8 +142,31 @@
   .webs summary svg{width:16px;height:16px;color:var(--sub);transition:transform .35s var(--spring)}
   .webs[open] summary svg{transform:rotate(90deg)}
   .webs .cams{margin-bottom:12px}
+  /* Pistes et minimas IFR */
+  .terr-c{margin-bottom:12px;font-size:14px}
+  .terr-sk{height:60px;border-radius:10px;background:linear-gradient(90deg,var(--fill) 0%,var(--card) 50%,var(--fill) 100%);background-size:200% 100%;animation:shimmer 1.3s ease-in-out infinite}
+  .terr-s{display:flex;align-items:center;gap:8px;font-weight:600;margin:4px 0 6px}
+  .terr-s small{font-weight:400;color:var(--sub);font-size:13px}
+  .terr-p{display:flex;align-items:baseline;gap:10px;padding:5px 0;border-top:.5px solid var(--sep)}
+  .terr-q{font-weight:700;min-width:62px}
+  .terr-dim small{display:block;color:var(--sub);font-size:12px}
+  .terr-d{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12px;color:var(--sub);padding:0 0 5px 72px}
+  .terr-d b{color:var(--ink);font-weight:600}
+  .terr-cat{margin-left:auto;display:flex;align-items:center;gap:4px;font-weight:500;font-size:12px;color:var(--sub)}
+  .terr-cat button{border:0;background:var(--fill);color:var(--ink);font:600 13px -apple-system,sans-serif;border-radius:7px;width:28px;height:26px;cursor:pointer}
+  .terr-cat button.on{background:var(--blue);color:#fff}
+  .terr-iac{border-top:.5px solid var(--sep);padding:6px 0}
+  .terr-t{display:flex;justify-content:space-between;align-items:baseline;font-weight:600;font-size:13px}
+  .terr-t a{color:var(--blue);text-decoration:none;font-weight:500}
+  .terr-iac table{width:100%;border-collapse:collapse;font-size:13px;margin-top:3px;font-variant-numeric:tabular-nums}
+  .terr-iac th{text-align:left;font-weight:500;color:var(--sub);padding:2px 8px 2px 0;width:38%}
+  .terr-iac td{padding:2px 6px 2px 0;white-space:nowrap}
+  .terr-iac td small{color:var(--sub);margin-left:6px;font-size:11px}
+  .terr-iac td.na{color:var(--sub);font-style:italic;white-space:normal}
+  .terr-c .vide{margin:4px 0;color:var(--sub);font-style:italic;font-size:13px}
+  .terr-src{margin:8px 0 0;color:var(--sub);font-size:11px;line-height:1.4}
   /* Aérodromes sur deux colonnes quand la place le permet */
-  @media (min-width:760px){#liste{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:stretch;margin-bottom:16px}#liste .ad{margin-bottom:0;display:flex;flex-direction:column}#liste .ad .webs{margin-top:auto}}
+  @media (min-width:760px){#liste{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:stretch;margin-bottom:16px}#liste .ad{margin-bottom:0;display:flex;flex-direction:column}#liste .ad .terr{margin-top:auto}}
 
   /* Webcams : carrousel horizontal façon App Store */
   .cams{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px 0 0;padding:2px 16px 6px 0;
@@ -784,20 +807,98 @@ html.verrou #porte{display:grid}
   document.getElementById('maj').onclick = e => { e.currentTarget.classList.add('spin'); setTimeout(() => location.reload(), 350); };
 
   let camsOuvertes = false; try { camsOuvertes = localStorage.getItem('cams_ouvertes') === '1'; } catch (e) {}
+  let terrOuvert = false; try { terrOuvert = localStorage.getItem('terr_ouvert') === '1'; } catch (e) {}
   // Une carte par aérodrome, apparition en cascade
   document.getElementById('liste').innerHTML = ids.map((id, i) => `
     <section class="ad" style="animation-delay:${i * 70}ms">
       <header><div class="titre"><h2 class="etat">${id}</h2><span class="motif"></span></div><a href="https://www.checkwx.com/weather/${id.toLowerCase()}" target="_blank" rel="noopener">Détails</a></header>
       <div class="row"><div class="lbl">METAR<span class="age" id="age-${id}"></span></div><div class="checkwx-container" data-type="METAR" data-station="${id}"></div></div>
       <div class="row"><div class="lbl">TAF</div><div class="checkwx-container taf" data-type="TAF" data-station="${id}"></div></div>
+      <details class="row webs terr"${terrOuvert ? ' open' : ''} data-ad="${id}"><summary><span class="lbl">Pistes et minimas IFR<span class="age" id="terr-n-${id}"></span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></summary><div class="terr-c" id="terr-${id}"><div class="terr-sk"></div></div></details>
       <details class="row webs"${camsOuvertes ? ' open' : ''}><summary><span class="lbl">Webcams à proximité</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></summary><div class="cams" id="cams-${id}"><div class="cam sk"></div><div class="cam sk"></div></div></details>
     </section>`).join('');
   // ouvrir / fermer les webcams d'un aérodrome les ouvre / ferme toutes, et le choix est mémorisé
   document.getElementById('liste').addEventListener('toggle', e => {
     const d = e.target; if (!d.classList || !d.classList.contains('webs')) return;
+    if (d.classList.contains('terr')) {                            // pistes et minimas : même geste pour toutes les fiches
+      try { localStorage.setItem('terr_ouvert', d.open ? '1' : '0'); } catch (x) {}
+      document.querySelectorAll('#liste .terr').forEach(o => { if (o.open !== d.open) o.open = d.open; });
+      if (d.open) Terrains.remplir();
+      return;
+    }
     try { localStorage.setItem('cams_ouvertes', d.open ? '1' : '0'); } catch (x) {}
-    document.querySelectorAll('#liste .webs').forEach(o => { if (o.open !== d.open) o.open = d.open; });
+    document.querySelectorAll('#liste .webs:not(.terr)').forEach(o => { if (o.open !== d.open) o.open = d.open; });
   }, true);
+
+  /* ---------- Pistes et minimas IFR : terrains.json (eAIP du SIA, refait à chaque cycle AIRAC par build_terrains.py) ---------- */
+  const Terrains = (() => {
+    let donnees = null, attente = null;
+    const charger = () => attente || (attente = fetch('terrains.json').then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(d => (donnees = d)).catch(e => { attente = null; throw e; }));
+    const catAvion = () => { try { return localStorage.getItem('cat_avion') || 'A'; } catch (e) { return 'A'; } };
+    const nb = v => typeof v === 'number' ? v.toLocaleString('fr-FR') : esc(v);
+    // pistes : une ligne par piste (10/28), puis les distances déclarées de chaque QFU
+    function pistes(ps) {
+      const vus = new Set(), lignes = [];
+      ps.forEach((p, i) => {
+        if (vus.has(i)) return;
+        const j = ps.findIndex((o, k) => k > i && !vus.has(k) && o.L === p.L && o.l === p.l && o.rev === p.rev);
+        const paire = j > 0 ? [p, ps[j]] : [p];
+        paire.forEach((_, k) => vus.add(k ? j : i));
+        const qfu = paire.map(o => esc(o.q)).join('/');
+        const dist = paire.filter(o => o.tora != null).map(o =>
+          `<div class="terr-d"><b>${esc(o.q)}</b>${o.mag ? `<span>QFU ${esc(o.mag)}°</span>` : ''}<span>TORA ${nb(o.tora)}</span>${o.toda !== o.tora ? `<span>TODA ${nb(o.toda)}</span>` : ''}${o.asda !== o.tora ? `<span>ASDA ${nb(o.asda)}</span>` : ''}<span>LDA ${nb(o.lda)}</span></div>`).join('');
+        lignes.push(`<div class="terr-p"><div class="terr-q">${qfu}</div><div class="terr-dim">${p.L ? nb(p.L) + ' × ' + nb(p.l) + ' m' : '—'}<small>${esc(p.rev || '')}${p.pcn ? ' · ' + esc(p.pcn) : ''}</small></div></div>${dist}`);
+      });
+      return lignes.join('');
+    }
+    function minimas(iac, base, cat) {
+      if (!iac || !iac.length) return '<p class="vide">Pas d\'approche aux instruments publiée.</p>';
+      return iac.map(c => {
+        const titre = esc(c.carte.replace(/^IAC /, '').replace(/^RWY(\w+) /, 'RWY $1 · ').replace(/FNA /, '').replace(/ · $/, ''));
+        const lien = `<a href="${esc(base + c.pdf)}" target="_blank" rel="noopener">PDF</a>`;
+        if (!c.app.length) return `<div class="terr-iac"><div class="terr-t"><span>${titre}</span>${lien}</div><p class="vide">Tableau non lu : voir la carte.</p></div>`;
+        const lignes = c.app.map(a => {
+          const v = a.cat[cat];
+          if (!v) return `<tr><th>${esc(a.type)}</th><td colspan="2" class="na">CAT ${esc(cat)} : non publiée</td></tr>`;
+          const da = v.DA ? 'DA ' + esc(v.DA) : v.MDA ? 'MDA ' + esc(v.MDA) : v.OCA ? 'OCA ' + esc(v.OCA) : '';
+          const vis = v.RVR ? 'RVR ' + esc(v.RVR) : v.VIS ? 'VIS ' + esc(v.VIS) : '';
+          return `<tr><th>${esc(a.type)}</th><td>${da}</td><td>${vis}${v.OCH ? `<small>OCH ${esc(v.OCH)}</small>` : ''}</td></tr>`;
+        }).join('');
+        return `<div class="terr-iac"><div class="terr-t"><span>${titre}</span>${lien}</div><table>${lignes}</table></div>`;
+      }).join('');
+    }
+    function fiche(id) {
+      const box = document.getElementById('terr-' + id); if (!box) return;
+      const t = donnees.ad[id], n = document.getElementById('terr-n-' + id);
+      if (!t) { box.innerHTML = '<p class="vide">Terrain absent de la base.</p>'; return; }
+      const cat = catAvion();
+      if (n) n.textContent = t.iac && t.iac.length ? t.iac.length + ' IAC' : '';
+      const cats = ['A', 'B', 'C', 'D'].map(c => `<button type="button" data-cat="${c}"${c === cat ? ' class="on"' : ''}>${c}</button>`).join('');
+      box.innerHTML = `<div class="terr-s">Pistes<small>longueurs en m</small>${t.alt != null ? `<small style="margin-left:auto">Altitude AD ${nb(t.alt)} ft</small>` : ''}</div>${pistes(t.pistes || [])}`
+        + (t.src === 'AIP'
+          ? `<div class="terr-s">Minimas<span class="terr-cat">CAT ${cats}</span></div>${minimas(t.iac, donnees.base, cat)}
+             <p class="terr-src">eAIP France, AIRAC ${esc(donnees.airac)}. Valeurs lues automatiquement sur les cartes IAC du SIA (altitudes et hauteurs en ft, RVR et VIS en m) : seule la carte officielle fait foi.</p>`
+          : '<p class="terr-src">Pas de fiche AD 2 dans l\'eAIP (terrain VFR) : pistes d\'après OurAirports, base libre non officielle. Voir la carte VAC.</p>');
+    }
+    async function remplir() {
+      const els = [...document.querySelectorAll('#liste .terr[open]')];
+      if (!els.length) return;
+      try { await charger(); } catch (e) {
+        els.forEach(d => { document.getElementById('terr-' + d.dataset.ad).innerHTML = `<p class="vide">Base des terrains indisponible (${esc(e.message)}).</p>`; });
+        return;
+      }
+      els.forEach(d => fiche(d.dataset.ad));
+    }
+    // choix de la catégorie d'avion : mémorisé, appliqué à toutes les fiches
+    document.getElementById('liste').addEventListener('click', e => {
+      const b = e.target.closest('.terr-cat button'); if (!b) return;
+      try { localStorage.setItem('cat_avion', b.dataset.cat); } catch (x) {}
+      remplir();
+    });
+    return { remplir };
+  })();
+  if (terrOuvert) Terrains.remplir();
 
   /* ---------- Créneau de vol (réglé dans Réglages) : début → fin, ou début + 2 h si la fin n'est pas donnée ---------- */
   const DUREE_VOL_H = 2;

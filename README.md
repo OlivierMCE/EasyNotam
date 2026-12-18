@@ -97,3 +97,18 @@ Le workflow `.github/workflows/cartes-meteo.yml` (lancé toutes les 30 minutes p
 | METAR/TAF (`meteo.json`), cartes des fronts (PNG allégées à 16 couleurs) | branche **`cartes`**, remplacée à chaque passage (sans historique) | ce sont eux qui changent le plus souvent et pèsent le plus ; sur `main`, chaque version restait à vie dans l'historique du dépôt |
 
 Adresse de la météo : `https://raw.githubusercontent.com/OlivierMCE/EasyNotam/cartes/cartes/meteo.json`.
+
+## Pistes et minimas IFR
+
+`build_terrains.py` construit `terrains.json`, lancé chaque matin par le workflow « Mise à jour des SUP AIP et des zones »,
+mais refait seulement quand le cycle AIRAC change (`python build_terrains.py --force` pour le refaire quand même) :
+
+- **pistes** des aérodromes qui ont une fiche AD 2 dans l'eAIP : QFU, longueur × largeur, revêtement, résistance (AD 2.12)
+  et distances déclarées TORA / TODA / ASDA / LDA (AD 2.13) ;
+- **minimas** de chaque carte IAC d'approche finale : DA ou MDA (H), RVR ou VIS et OCH par catégorie A à D,
+  pour chaque type d'approche de la carte (ILS, LOC, LPV, LNAV/VNAV, LNAV, VOR, NDB, MVL…). Le tableau « MNM AD » du PDF est
+  lu avec `pdftotext -bbox` (`minimas_iac.py`) ; les cases fusionnées valent pour toutes les catégories qu'elles couvrent ;
+- pour les terrains VFR sans fiche AD 2, pistes d'après la base libre OurAirports (non officielle).
+
+Dans l'appli, chaque fiche aérodrome de la page Météo a une rubrique repliable **Pistes et minimas IFR**, avec un choix
+de catégorie d'avion (A à D, mémorisé) et le lien vers le PDF officiel de chaque carte. Seule la carte du SIA fait foi.
