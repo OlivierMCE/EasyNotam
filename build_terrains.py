@@ -182,6 +182,14 @@ def main():
     autres = codes_connus() - set(ad)
     for code, p in pistes_ourairports(autres).items():
         ad[code] = {'src': 'OurAirports', 'pistes': p}
+    try:
+        t = open(os.path.join(ICI, 'adnames.js'), encoding='utf-8').read()
+        noms = json.loads(re.search(r'window\.TRI_AD=(\{.*?\});', t, re.S).group(1))
+    except Exception:
+        noms = {}
+    for code, e in ad.items():
+        if noms.get(code):
+            e['nom'] = noms[code]
     n_iac = sum(len(e.get('iac', [])) for e in ad.values())
     n_lues = sum(1 for e in ad.values() for c in e.get('iac', []) if c['app'])
     if n_iac and n_lues < n_iac * 0.7:

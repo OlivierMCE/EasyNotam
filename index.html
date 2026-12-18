@@ -142,10 +142,21 @@
   .webs summary svg{width:16px;height:16px;color:var(--sub);transition:transform .35s var(--spring)}
   .webs[open] summary svg{transform:rotate(90deg)}
   .webs .cams{margin-bottom:12px}
-  /* Pistes et minimas IFR */
-  .terr-c{margin-bottom:12px;font-size:14px}
-  .terr-sk{height:60px;border-radius:10px;background:linear-gradient(90deg,var(--fill) 0%,var(--card) 50%,var(--fill) 100%);background-size:200% 100%;animation:shimmer 1.3s ease-in-out infinite}
-  .terr-s{display:flex;align-items:center;gap:8px;font-weight:600;margin:4px 0 6px}
+  /* Pistes et minimas IFR : bouton ⓘ et fenêtre */
+  .info-ad{border:0;background:transparent;color:var(--blue);width:30px;height:30px;padding:3px;margin:0 -4px;cursor:pointer;border-radius:50%;-webkit-tap-highlight-color:transparent}
+  .info-ad svg{width:24px;height:24px;display:block}
+  .info-ad:active{background:var(--fill)}
+  .terr-dlg{border:0;padding:0;background:var(--card);color:var(--ink);width:min(560px,100%);max-width:100%;max-height:86vh;border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.35);overflow:hidden;display:none;flex-direction:column}
+  .terr-dlg[open]{display:flex;animation:in .45s var(--spring)}
+  .terr-dlg::backdrop{background:rgba(0,0,0,.35)}
+  @media (max-width:600px){.terr-dlg{margin:auto 0 0;border-radius:18px 18px 0 0;max-height:88vh;padding-bottom:env(safe-area-inset-bottom,0)}}
+  .terr-h{display:flex;align-items:baseline;gap:10px;padding:16px 16px 8px;border-bottom:.5px solid var(--sep)}
+  .terr-h h3{margin:0;font:700 22px -apple-system,BlinkMacSystemFont,sans-serif}
+  .terr-h span{flex:1;min-width:0;color:var(--sub);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .terr-x{border:0;background:var(--fill);color:var(--sub);width:30px;height:30px;border-radius:50%;font-size:14px;cursor:pointer;flex:none;align-self:center}
+  .terr-c{overflow-y:auto;padding:8px 16px 16px;font-size:14px;-webkit-overflow-scrolling:touch}
+  .terr-sk{height:120px;border-radius:10px;background:linear-gradient(90deg,var(--fill) 0%,var(--card) 50%,var(--fill) 100%);background-size:200% 100%;animation:shimmer 1.3s ease-in-out infinite}
+  .terr-s{display:flex;align-items:center;gap:8px;font-weight:600;margin:10px 0 6px}
   .terr-s small{font-weight:400;color:var(--sub);font-size:13px}
   .terr-p{display:flex;align-items:baseline;gap:10px;padding:5px 0;border-top:.5px solid var(--sep)}
   .terr-q{font-weight:700;min-width:62px}
@@ -153,20 +164,27 @@
   .terr-d{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12px;color:var(--sub);padding:0 0 5px 72px}
   .terr-d b{color:var(--ink);font-weight:600}
   .terr-cat{margin-left:auto;display:flex;align-items:center;gap:4px;font-weight:500;font-size:12px;color:var(--sub)}
-  .terr-cat button{border:0;background:var(--fill);color:var(--ink);font:600 13px -apple-system,sans-serif;border-radius:7px;width:28px;height:26px;cursor:pointer}
+  .terr-cat button{border:0;background:var(--fill);color:var(--ink);font:600 13px -apple-system,sans-serif;border-radius:7px;width:30px;height:28px;cursor:pointer}
   .terr-cat button.on{background:var(--blue);color:#fff}
+  .terr-wx{margin:0 0 6px;font-size:13px;color:var(--sub);line-height:1.4}
+  .terr-leg{display:flex;flex-wrap:wrap;gap:2px 14px;align-items:center;margin-top:3px;font-size:12px}
+  .terr-leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+  .terr-leg i.sous,.terr-iac tr.sous{background:rgba(255,59,48,.2)}
+  .terr-leg i.proche,.terr-iac tr.proche{background:rgba(255,204,0,.28)}
+  .terr-iac tr.sous th,.terr-iac tr.proche th{color:var(--ink);font-weight:600}
   .terr-iac{border-top:.5px solid var(--sep);padding:6px 0}
   .terr-t{display:flex;justify-content:space-between;align-items:baseline;font-weight:600;font-size:13px}
   .terr-t a{color:var(--blue);text-decoration:none;font-weight:500}
   .terr-iac table{width:100%;border-collapse:collapse;font-size:13px;margin-top:3px;font-variant-numeric:tabular-nums}
-  .terr-iac th{text-align:left;font-weight:500;color:var(--sub);padding:2px 8px 2px 0;width:38%}
-  .terr-iac td{padding:2px 6px 2px 0;white-space:nowrap}
+  .terr-iac th{text-align:left;font-weight:500;color:var(--sub);padding:3px 8px 3px 4px;width:38%;border-radius:6px 0 0 6px}
+  .terr-iac td{padding:3px 6px 3px 0;white-space:nowrap}
+  .terr-iac td:last-child{border-radius:0 6px 6px 0}
   .terr-iac td small{color:var(--sub);margin-left:6px;font-size:11px}
   .terr-iac td.na{color:var(--sub);font-style:italic;white-space:normal}
   .terr-c .vide{margin:4px 0;color:var(--sub);font-style:italic;font-size:13px}
-  .terr-src{margin:8px 0 0;color:var(--sub);font-size:11px;line-height:1.4}
+  .terr-src{margin:10px 0 0;color:var(--sub);font-size:11px;line-height:1.4}
   /* Aérodromes sur deux colonnes quand la place le permet */
-  @media (min-width:760px){#liste{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:stretch;margin-bottom:16px}#liste .ad{margin-bottom:0;display:flex;flex-direction:column}#liste .ad .terr{margin-top:auto}}
+  @media (min-width:760px){#liste{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:stretch;margin-bottom:16px}#liste .ad{margin-bottom:0;display:flex;flex-direction:column}#liste .ad .webs{margin-top:auto}}
 
   /* Webcams : carrousel horizontal façon App Store */
   .cams{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px 0 0;padding:2px 16px 6px 0;
@@ -807,36 +825,70 @@ html.verrou #porte{display:grid}
   document.getElementById('maj').onclick = e => { e.currentTarget.classList.add('spin'); setTimeout(() => location.reload(), 350); };
 
   let camsOuvertes = false; try { camsOuvertes = localStorage.getItem('cams_ouvertes') === '1'; } catch (e) {}
-  let terrOuvert = false; try { terrOuvert = localStorage.getItem('terr_ouvert') === '1'; } catch (e) {}
   // Une carte par aérodrome, apparition en cascade
   document.getElementById('liste').innerHTML = ids.map((id, i) => `
     <section class="ad" style="animation-delay:${i * 70}ms">
-      <header><div class="titre"><h2 class="etat">${id}</h2><span class="motif"></span></div><a href="https://www.checkwx.com/weather/${id.toLowerCase()}" target="_blank" rel="noopener">Détails</a></header>
+      <header><div class="titre"><h2 class="etat">${id}</h2><button type="button" class="info-ad" data-ad="${id}" aria-label="Pistes et minimas IFR de ${id}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6"/><circle cx="12" cy="7.6" r=".6" fill="currentColor"/></svg></button><span class="motif"></span></div><a href="https://www.checkwx.com/weather/${id.toLowerCase()}" target="_blank" rel="noopener">Détails</a></header>
       <div class="row"><div class="lbl">METAR<span class="age" id="age-${id}"></span></div><div class="checkwx-container" data-type="METAR" data-station="${id}"></div></div>
       <div class="row"><div class="lbl">TAF</div><div class="checkwx-container taf" data-type="TAF" data-station="${id}"></div></div>
-      <details class="row webs terr"${terrOuvert ? ' open' : ''} data-ad="${id}"><summary><span class="lbl">Pistes et minimas IFR<span class="age" id="terr-n-${id}"></span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></summary><div class="terr-c" id="terr-${id}"><div class="terr-sk"></div></div></details>
       <details class="row webs"${camsOuvertes ? ' open' : ''}><summary><span class="lbl">Webcams à proximité</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></summary><div class="cams" id="cams-${id}"><div class="cam sk"></div><div class="cam sk"></div></div></details>
     </section>`).join('');
   // ouvrir / fermer les webcams d'un aérodrome les ouvre / ferme toutes, et le choix est mémorisé
   document.getElementById('liste').addEventListener('toggle', e => {
     const d = e.target; if (!d.classList || !d.classList.contains('webs')) return;
-    if (d.classList.contains('terr')) {                            // pistes et minimas : même geste pour toutes les fiches
-      try { localStorage.setItem('terr_ouvert', d.open ? '1' : '0'); } catch (x) {}
-      document.querySelectorAll('#liste .terr').forEach(o => { if (o.open !== d.open) o.open = d.open; });
-      if (d.open) Terrains.remplir();
-      return;
-    }
     try { localStorage.setItem('cams_ouvertes', d.open ? '1' : '0'); } catch (x) {}
-    document.querySelectorAll('#liste .webs:not(.terr)').forEach(o => { if (o.open !== d.open) o.open = d.open; });
+    document.querySelectorAll('#liste .webs').forEach(o => { if (o.open !== d.open) o.open = d.open; });
   }, true);
 
-  /* ---------- Pistes et minimas IFR : terrains.json (eAIP du SIA, refait à chaque cycle AIRAC par build_terrains.py) ---------- */
+  /* ---------- Pistes et minimas IFR (bouton ⓘ à côté du code OACI) ----------
+     terrains.json : eAIP du SIA, refait à chaque cycle AIRAC par build_terrains.py.
+     Chaque approche est comparée à la météo : METAR en cours, ou TAF sur le créneau de vol s'il est réglé.
+     Rouge : couche SCT, BKN, OVC ou VV plus basse que la hauteur de décision (H), ou visibilité sous le minimum.
+     Jaune : moins de 200 ft de marge sur la couche, ou visibilité à moins de 1,5 fois le minimum. */
   const Terrains = (() => {
-    let donnees = null, attente = null;
+    let donnees = null, attente = null, ouvert = null;
+    const MARGE_FT = 200, MARGE_VIS = 1.5;
     const charger = () => attente || (attente = fetch('terrains.json').then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(d => (donnees = d)).catch(e => { attente = null; throw e; }));
     const catAvion = () => { try { return localStorage.getItem('cat_avion') || 'A'; } catch (e) { return 'A'; } };
     const nb = v => typeof v === 'number' ? v.toLocaleString('fr-FR') : esc(v);
+    const hm = d => d.toISOString().slice(11, 16);
+
+    // météo retenue : plus basse couche SCT / BKN / OVC / VV et plus faible visibilité
+    function meteo(id) {
+      const brut = t => document.querySelector(`.checkwx-container[data-type="${t}"][data-station="${id}"] .checkwx-item[data-brut]`)?.dataset.brut;
+      const couche = n => (n || []).filter(x => /^(SCT|BKN|OVC|VV)$/.test(x.c)).sort((a, b) => a.h - b.h)[0] || null;
+      const f = fenetreVol();
+      if (f) {
+        const raw = brut('TAF'), quand = `créneau ${hm(f.debut)}–${hm(f.fin)} UTC`;
+        if (!raw) return { manque: `Pas de TAF pour comparer au ${quand}.` };
+        const per = periodesTaf(raw.replace(/=\s*$/, '').trim().split(/\s+/)).filter(p => p.deb && p.fin && recouvre(p.deb, p.fin, f));
+        if (!per.length) return { manque: `Le TAF ne couvre pas le ${quand}.` };
+        let vis = null, c = null;
+        per.forEach(p => {                                          // toutes les périodes du créneau, TEMPO et PROB compris : pire cas
+          const r = lire(p.toks), k = couche(r.nuages);
+          if (r.vis != null) vis = vis == null ? r.vis : Math.min(vis, r.vis);
+          if (k && (!c || k.h < c.h)) c = k;
+        });
+        return { src: `TAF, pire cas du ${quand}`, vis, c };
+      }
+      const raw = brut('METAR');
+      if (!raw) return { manque: 'Pas de METAR pour comparer.' };
+      const toks = raw.replace(/=\s*$/, '').trim().split(/\s+/), cut = toks.findIndex(t => /^(TEMPO|BECMG|NOSIG)$/.test(t));
+      const r = lire(cut > 0 ? toks.slice(0, cut) : toks), m = raw.match(/\b\d\d(\d\d)(\d\d)Z\b/);
+      return { src: 'METAR' + (m ? ` de ${m[1]}:${m[2]} UTC` : ''), vis: r.vis ?? null, c: couche(r.nuages) };
+    }
+    // niveau d'une ligne de minimas : 2 rouge, 1 jaune, 0 rien
+    function niveau(v, w) {
+      if (!w || w.manque) return 0;
+      const h = (String(v.DA || v.MDA || v.OCA || '').match(/\((\d+)\)/) || [])[1];
+      const vm = parseInt(String(v.RVR || v.VIS || '').replace(/\D/g, ''), 10);
+      let n = 0;
+      if (h != null && w.c) n = Math.max(n, w.c.h < +h ? 2 : w.c.h < +h + MARGE_FT ? 1 : 0);
+      if (vm && w.vis != null) n = Math.max(n, w.vis < vm ? 2 : w.vis < vm * MARGE_VIS ? 1 : 0);
+      return n;
+    }
+
     // pistes : une ligne par piste (10/28), puis les distances déclarées de chaque QFU
     function pistes(ps) {
       const vus = new Set(), lignes = [];
@@ -844,61 +896,72 @@ html.verrou #porte{display:grid}
         if (vus.has(i)) return;
         const j = ps.findIndex((o, k) => k > i && !vus.has(k) && o.L === p.L && o.l === p.l && o.rev === p.rev);
         const paire = j > 0 ? [p, ps[j]] : [p];
-        paire.forEach((_, k) => vus.add(k ? j : i));
-        const qfu = paire.map(o => esc(o.q)).join('/');
+        vus.add(i); if (j > 0) vus.add(j);
         const dist = paire.filter(o => o.tora != null).map(o =>
           `<div class="terr-d"><b>${esc(o.q)}</b>${o.mag ? `<span>QFU ${esc(o.mag)}°</span>` : ''}<span>TORA ${nb(o.tora)}</span>${o.toda !== o.tora ? `<span>TODA ${nb(o.toda)}</span>` : ''}${o.asda !== o.tora ? `<span>ASDA ${nb(o.asda)}</span>` : ''}<span>LDA ${nb(o.lda)}</span></div>`).join('');
-        lignes.push(`<div class="terr-p"><div class="terr-q">${qfu}</div><div class="terr-dim">${p.L ? nb(p.L) + ' × ' + nb(p.l) + ' m' : '—'}<small>${esc(p.rev || '')}${p.pcn ? ' · ' + esc(p.pcn) : ''}</small></div></div>${dist}`);
+        lignes.push(`<div class="terr-p"><div class="terr-q">${paire.map(o => esc(o.q)).join('/')}</div><div class="terr-dim">${p.L ? nb(p.L) + ' × ' + nb(p.l) + ' m' : '—'}<small>${esc(p.rev || '')}${p.pcn ? ' · ' + esc(p.pcn) : ''}</small></div></div>${dist}`);
       });
-      return lignes.join('');
+      return lignes.join('') || '<p class="vide">Pistes non publiées.</p>';
     }
-    function minimas(iac, base, cat) {
+    function minimas(iac, base, cat, w) {
       if (!iac || !iac.length) return '<p class="vide">Pas d\'approche aux instruments publiée.</p>';
       return iac.map(c => {
-        const titre = esc(c.carte.replace(/^IAC /, '').replace(/^RWY(\w+) /, 'RWY $1 · ').replace(/FNA /, '').replace(/ · $/, ''));
-        const lien = `<a href="${esc(base + c.pdf)}" target="_blank" rel="noopener">PDF</a>`;
-        if (!c.app.length) return `<div class="terr-iac"><div class="terr-t"><span>${titre}</span>${lien}</div><p class="vide">Tableau non lu : voir la carte.</p></div>`;
+        const titre = esc(c.carte.replace(/^IAC /, '').replace(/^RWY(\w+) /, 'RWY $1 · ').replace(/FNA /, ''));
+        const tete = `<div class="terr-t"><span>${titre}</span><a href="${esc(base + c.pdf)}" target="_blank" rel="noopener">PDF</a></div>`;
+        if (!c.app.length) return `<div class="terr-iac">${tete}<p class="vide">Tableau non lu : voir la carte.</p></div>`;
         const lignes = c.app.map(a => {
           const v = a.cat[cat];
           if (!v) return `<tr><th>${esc(a.type)}</th><td colspan="2" class="na">CAT ${esc(cat)} : non publiée</td></tr>`;
           const da = v.DA ? 'DA ' + esc(v.DA) : v.MDA ? 'MDA ' + esc(v.MDA) : v.OCA ? 'OCA ' + esc(v.OCA) : '';
           const vis = v.RVR ? 'RVR ' + esc(v.RVR) : v.VIS ? 'VIS ' + esc(v.VIS) : '';
-          return `<tr><th>${esc(a.type)}</th><td>${da}</td><td>${vis}${v.OCH ? `<small>OCH ${esc(v.OCH)}</small>` : ''}</td></tr>`;
+          const n = niveau(v, w);
+          return `<tr${n ? ` class="${n === 2 ? 'sous' : 'proche'}"` : ''}><th>${esc(a.type)}</th><td>${da}</td><td>${vis}${v.OCH ? `<small>OCH ${esc(v.OCH)}</small>` : ''}</td></tr>`;
         }).join('');
-        return `<div class="terr-iac"><div class="terr-t"><span>${titre}</span>${lien}</div><table>${lignes}</table></div>`;
+        return `<div class="terr-iac">${tete}<table>${lignes}</table></div>`;
       }).join('');
     }
-    function fiche(id) {
-      const box = document.getElementById('terr-' + id); if (!box) return;
-      const t = donnees.ad[id], n = document.getElementById('terr-n-' + id);
-      if (!t) { box.innerHTML = '<p class="vide">Terrain absent de la base.</p>'; return; }
+    function contenu(id) {
+      const t = donnees.ad[id];
+      if (!t) return '<p class="vide">Terrain absent de la base.</p>';
       const cat = catAvion();
-      if (n) n.textContent = t.iac && t.iac.length ? t.iac.length + ' IAC' : '';
+      let html = `<div class="terr-s">Pistes<small>en m</small>${t.alt != null ? `<small style="margin-left:auto">Altitude AD ${nb(t.alt)} ft</small>` : ''}</div>${pistes(t.pistes || [])}`;
+      if (t.src !== 'AIP')
+        return html + '<p class="terr-src">Pas de fiche AD 2 dans l\'eAIP (terrain VFR) : pistes d\'après OurAirports, base libre non officielle. Voir la carte VAC.</p>';
+      const w = t.iac && t.iac.length ? meteo(id) : null;
       const cats = ['A', 'B', 'C', 'D'].map(c => `<button type="button" data-cat="${c}"${c === cat ? ' class="on"' : ''}>${c}</button>`).join('');
-      box.innerHTML = `<div class="terr-s">Pistes<small>longueurs en m</small>${t.alt != null ? `<small style="margin-left:auto">Altitude AD ${nb(t.alt)} ft</small>` : ''}</div>${pistes(t.pistes || [])}`
-        + (t.src === 'AIP'
-          ? `<div class="terr-s">Minimas<span class="terr-cat">CAT ${cats}</span></div>${minimas(t.iac, donnees.base, cat)}
-             <p class="terr-src">eAIP France, AIRAC ${esc(donnees.airac)}. Valeurs lues automatiquement sur les cartes IAC du SIA (altitudes et hauteurs en ft, RVR et VIS en m) : seule la carte officielle fait foi.</p>`
-          : '<p class="terr-src">Pas de fiche AD 2 dans l\'eAIP (terrain VFR) : pistes d\'après OurAirports, base libre non officielle. Voir la carte VAC.</p>');
+      const wx = !w ? '' : w.manque ? `<p class="terr-wx">${esc(w.manque)}</p>`
+        : `<p class="terr-wx">Comparé au ${esc(w.src)} : ${w.c ? `${esc(w.c.c)} ${nb(w.c.h)} ft` : 'pas de couche SCT, BKN ou OVC'}, visibilité ${w.vis == null ? 'non donnée' : w.vis >= 9999 ? '10 km ou plus' : nb(w.vis) + ' m'}.
+           <span class="terr-leg"><span><i class="sous"></i>sous les minimas</span><span><i class="proche"></i>proche (moins de ${MARGE_FT} ft ou ${Math.round((MARGE_VIS - 1) * 100)} % de marge)</span></span></p>`;
+      return html + `<div class="terr-s">Minimas<span class="terr-cat">CAT ${cats}</span></div>${wx}${minimas(t.iac, donnees.base, cat, w)}
+        <p class="terr-src">eAIP France, AIRAC ${esc(donnees.airac)}. Valeurs lues automatiquement sur les cartes IAC du SIA (hauteurs entre parenthèses, en ft ; RVR et VIS en m). La comparaison prend la hauteur (H) et la visibilité du METAR ou du TAF, pas la RVR mesurée : seule la carte officielle fait foi.</p>`;
     }
-    async function remplir() {
-      const els = [...document.querySelectorAll('#liste .terr[open]')];
-      if (!els.length) return;
-      try { await charger(); } catch (e) {
-        els.forEach(d => { document.getElementById('terr-' + d.dataset.ad).innerHTML = `<p class="vide">Base des terrains indisponible (${esc(e.message)}).</p>`; });
-        return;
-      }
-      els.forEach(d => fiche(d.dataset.ad));
-    }
-    // choix de la catégorie d'avion : mémorisé, appliqué à toutes les fiches
-    document.getElementById('liste').addEventListener('click', e => {
+    // fenêtre : feuille en bas sur iPhone, au centre sur ordinateur
+    const dlg = document.createElement('dialog');
+    dlg.className = 'terr-dlg';
+    dlg.innerHTML = '<div class="terr-h"><h3></h3><span></span><button type="button" class="terr-x" aria-label="Fermer">✕</button></div><div class="terr-c"></div>';
+    document.body.appendChild(dlg);
+    const corps = dlg.querySelector('.terr-c');
+    dlg.addEventListener('click', e => {
+      if (e.target === dlg || e.target.closest('.terr-x')) { dlg.close(); return; }
       const b = e.target.closest('.terr-cat button'); if (!b) return;
       try { localStorage.setItem('cat_avion', b.dataset.cat); } catch (x) {}
-      remplir();
+      if (ouvert && donnees) corps.innerHTML = contenu(ouvert);
     });
-    return { remplir };
+    dlg.addEventListener('close', () => { ouvert = null; });
+    async function ouvrir(id) {
+      ouvert = id;
+      dlg.querySelector('h3').textContent = id;
+      dlg.querySelector('.terr-h span').textContent = '';
+      corps.innerHTML = '<div class="terr-sk"></div>';
+      if (!dlg.open) dlg.showModal();
+      try { await charger(); } catch (e) { corps.innerHTML = `<p class="vide">Base des terrains indisponible (${esc(e.message)}).</p>`; return; }
+      if (ouvert === id) { dlg.querySelector('.terr-h span').textContent = donnees.ad[id]?.nom || ''; corps.innerHTML = contenu(id); corps.scrollTop = 0; }
+    }
+    document.getElementById('liste').addEventListener('click', e => {
+      const b = e.target.closest('.info-ad'); if (b) ouvrir(b.dataset.ad);
+    });
+    return { ouvrir };
   })();
-  if (terrOuvert) Terrains.remplir();
 
   /* ---------- Créneau de vol (réglé dans Réglages) : début → fin, ou début + 2 h si la fin n'est pas donnée ---------- */
   const DUREE_VOL_H = 2;

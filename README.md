@@ -110,5 +110,14 @@ mais refait seulement quand le cycle AIRAC change (`python build_terrains.py --f
   lu avec `pdftotext -bbox` (`minimas_iac.py`) ; les cases fusionnées valent pour toutes les catégories qu'elles couvrent ;
 - pour les terrains VFR sans fiche AD 2, pistes d'après la base libre OurAirports (non officielle).
 
-Dans l'appli, chaque fiche aérodrome de la page Météo a une rubrique repliable **Pistes et minimas IFR**, avec un choix
-de catégorie d'avion (A à D, mémorisé) et le lien vers le PDF officiel de chaque carte. Seule la carte du SIA fait foi.
+Dans l'appli, un bouton ⓘ à côté du code OACI de chaque fiche de la page Météo ouvre les pistes et les minimas du terrain,
+avec un choix de catégorie d'avion (A à D, mémorisé) et le lien vers le PDF officiel de chaque carte.
+Chaque approche est comparée à la météo : le METAR en cours, ou le TAF sur le créneau de vol s'il est réglé dans les Réglages
+(toutes les périodes du créneau, TEMPO et PROB compris, pire cas). On prend la plus basse couche SCT, BKN, OVC ou VV et la
+visibilité, face à la hauteur (H) et à la RVR ou VIS de l'approche :
+
+- **rouge** : couche sous la hauteur de décision, ou visibilité sous le minimum ;
+- **jaune** : moins de 200 ft de marge sur la couche, ou visibilité à moins de 1,5 fois le minimum ;
+- rien : au-dessus.
+
+Seule la carte du SIA fait foi.
