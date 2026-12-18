@@ -495,7 +495,7 @@ h1,.date,.search,.carte{animation:rise .8s var(--ease2) both}
 </style>
 <script src="auth-config.js"></script>
 <script src="couches.js" defer></script>
-<script>try{var c=window.EB_AUTH&&window.EB_AUTH.firebase;if(c&&c.apiKey)document.documentElement.classList.add('charge')}catch(e){}</script>
+<script>/* écran de chargement seulement si le compte n'a pas été vérifié sur cet appareil depuis moins de 48 h (sinon auth.js ouvre tout de suite et vérifie en arrière-plan) */try{var c=window.EB_AUTH&&window.EB_AUTH.firebase,o=JSON.parse(localStorage.getItem('eb_ok')||'null');if(c&&c.apiKey&&!(o&&Date.now()-o.t<1728e5))document.documentElement.classList.add('charge')}catch(e){document.documentElement.classList.add('charge')}</script>
 <script type="module" src="auth.js"></script>
 <script src="reglages.js" defer></script>
 <style id="porte-css">

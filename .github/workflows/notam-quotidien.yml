@@ -34,7 +34,7 @@ jobs:
           node-version: '22'
       - name: Installer le navigateur
         run: |
-          npm install --no-save playwright
+          npm install --no-save playwright pdfjs-dist@6.2.108
           npx playwright install --with-deps chromium
       - name: Reprendre les briefings déjà publiés (branche notam)
         run: |
