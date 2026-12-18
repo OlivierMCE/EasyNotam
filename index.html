@@ -33,7 +33,9 @@
   .wrap{max-width:720px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left))}
 
   /* Barre du haut façon iOS : floutée, petit titre qui apparaît au défilement */
-  .bar{position:sticky;top:0;z-index:10;padding-top:env(safe-area-inset-top);
+  /* marge de sécurité du haut + 12 px d'air sous la Dynamic Island / l'encoche (rien en plus sur ordinateur) */
+  :root{--haut:calc(env(safe-area-inset-top, 0px) + min(12px, env(safe-area-inset-top, 0px)))}
+  .bar{position:sticky;top:0;z-index:10;padding-top:var(--haut);
     background:transparent;transition:background .25s,border-color .25s;border-bottom:.5px solid transparent}
   .bar.on{background:var(--bar);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-color:var(--sep)}
   .bar .wrap{height:48px;display:flex;align-items:center;justify-content:space-between}
@@ -119,6 +121,36 @@
   #deco-x:hover{background:var(--fill)}
 
   .foot{color:var(--sub);font-size:13px;text-align:center;margin:8px 0 40px}
+
+  /* Menu des sections de la page Météo (dans la barre du haut, suit le défilement) */
+  .nav-m{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0 10px;-webkit-overflow-scrolling:touch}
+  .nav-m::-webkit-scrollbar{display:none}
+  .nav-m a{flex:none;padding:6px 13px;border-radius:980px;background:var(--pill);color:var(--ink);font:600 13px -apple-system,BlinkMacSystemFont,sans-serif;
+    text-decoration:none;white-space:nowrap;transition:background .25s,color .25s,transform .35s var(--spring);-webkit-tap-highlight-color:transparent}
+  .nav-m a:active{transform:scale(.94)}
+  .nav-m a.on{background:var(--blue);color:#fff}
+  .bar .wrap.nav-w{height:auto;display:block}
+  body.notam .bar .wrap.nav-w{display:none}
+  main [id^=s-]{scroll-margin-top:calc(var(--haut) + 104px)}
+  /* METAR décodé : pastilles lisibles au-dessus du message brut */
+  .dec{display:flex;flex-wrap:wrap;gap:6px;padding:6px 16px 10px}
+  .dec:empty{display:none}
+  .dc{display:inline-flex;align-items:baseline;gap:6px;padding:5px 10px;border-radius:11px;background:var(--pill);font-size:13.5px;font-weight:600;letter-spacing:-.01em;line-height:1.25}
+  .dc i{font-style:normal;font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--sub)}
+  .dc.alerte{background:rgba(255,59,48,.12);color:#d70015}
+  @media (prefers-color-scheme: dark){.dc.alerte{background:rgba(255,69,58,.2);color:#ff6961}}
+  .lbl .age{font-weight:500;text-transform:none;letter-spacing:0;margin-left:6px}
+  .lbl .age.vieux{color:var(--red,#ff3b30)}
+  /* Webcams : repliées par défaut, ouvertes d'un geste */
+  .ad .webs{padding:0 16px 0 0}
+  .webs summary{list-style:none;display:flex;align-items:center;gap:8px;padding:12px 0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .webs summary::-webkit-details-marker{display:none}
+  .webs summary .lbl{margin:0;flex:1}
+  .webs summary svg{width:16px;height:16px;color:var(--sub);transition:transform .35s var(--spring)}
+  .webs[open] summary svg{transform:rotate(90deg)}
+  .webs .cams{margin-bottom:12px}
+  /* Aérodromes sur deux colonnes quand la place le permet */
+  @media (min-width:760px){#liste{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}#liste .ad{margin-bottom:0}#liste{margin-bottom:16px}}
 
   /* Webcams : carrousel horizontal façon App Store */
   .cams{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px 0 0;padding:2px 16px 6px 0;
@@ -296,7 +328,7 @@
   body.notam .bar{background:var(--bar);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-color:var(--sep)}
   body.notam main.wrap{display:none}
   body.notam #maj{visibility:hidden}
-  #vue-notam{position:fixed;left:0;right:0;bottom:0;top:calc(48.5px + env(safe-area-inset-top));z-index:5;animation:vue .45s var(--ease) both}
+  #vue-notam{position:fixed;left:0;right:0;bottom:0;top:calc(48.5px + var(--haut));z-index:5;animation:vue .45s var(--ease) both}
   #vue-notam iframe{width:100%;height:100%;border:0;display:block;background:var(--bg)}
   body.carte-pleine #vue-notam{top:0;z-index:60}
   body:not(.notam) main.wrap{animation:vue .45s var(--ease) both}
@@ -619,7 +651,11 @@ html.verrou #porte{display:grid}
   <button class="icon" id="maj" aria-label="Actualiser">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg>
   </button>
-</div></div>
+</div>
+  <div class="wrap nav-w"><nav class="nav-m" id="nav-m" aria-label="Sections de la page Météo">
+    <a href="#s-ad" class="on">Aérodromes</a><a href="#s-fr">Carte de France</a><a href="#s-cartes">TEMSI · WINTEM</a><a href="#s-coupe">Coupe verticale</a><a href="#s-windy">Windy</a>
+  </nav></div>
+</div>
 
 <main class="wrap">
   <h1>Météo</h1>
@@ -640,9 +676,9 @@ html.verrou #porte{display:grid}
     <button type="button" id="deco-x" aria-label="Effacer l'heure">✕</button>
   </div>
 
-  <div id="liste"></div>
+  <div id="s-ad"><div id="liste"></div></div>
 
-  <h3 class="sect">Carte de France</h3>
+  <h3 class="sect" id="s-fr">Carte de France</h3>
   <section class="carte frc">
     <div class="fr-tete"><span class="fr-mode" id="fr-mode"><i></i>Chargement…</span><span class="fr-age" id="fr-age"></span></div>
     <div class="seg fr-seg" id="fr-couche" role="tablist"></div>
@@ -661,36 +697,7 @@ html.verrou #porte{display:grid}
     <div class="fr-leg" id="fr-leg"></div>
   </section>
 
-  <h3 class="sect">Carte Windy</h3>
-  <section class="carte">
-    <div class="seg" id="seg-ov" role="tablist"></div>
-    <div class="w-ligne">
-      <button type="button" class="sw" id="sw-mod" role="switch" aria-checked="false" aria-label="Modèle météo : ECMWF ou AROME">
-        <span class="sw-l">ECMWF</span><span class="sw-t"><i></i></span><span class="sw-r">AROME</span>
-      </button>
-      <span class="sw-aide" id="sw-aide"></span>
-    </div>
-    <div class="seg petit" id="seg-vue" role="tablist" hidden></div>
-    <p class="note-carte" id="note-carte"></p>
-    <div class="map"><iframe id="windy" title="Carte Windy" allowfullscreen></iframe><div id="w-pan" class="off" aria-hidden="true"></div>
-      <div class="map-zoom"><button type="button" id="z-plus" aria-label="Zoomer">+</button><button type="button" id="z-moins" aria-label="Dézoomer">−</button><button type="button" id="z-main" aria-label="Mode de la carte" title="Mode actuel : Windy gère la carte. Touchez pour que l'appli mémorise la position">👆</button></div>
-      <div class="alt" id="alt" aria-label="Altitude de la carte"><div class="alt-corps"><div class="gl vert" id="alt-gl"></div><div class="alt-lbl" id="alt-lbl"></div></div></div>
-      <div class="hslide" id="hslide">
-        <div class="hs-tete"><span class="hs-heure" id="hs-lbl">–</span><span class="hs-rel" id="hs-rel"></span><button type="button" class="hs-reset" id="hs-reset" hidden></button>
-          <button type="button" class="hs-duree" id="hs-duree" aria-label="Durée de l’animation" title="Durée de l’animation : touchez pour changer">2 h</button><button type="button" class="hs-play" id="hs-play" aria-label="Lancer l’animation" title="Animer à partir de l’heure choisie"><svg viewBox="0 0 24 24"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg><b>Lecture</b></button></div>
-        <div class="gl" id="hs-gl"></div>
-        <div class="hs-jours" id="hs-jours" aria-hidden="true"></div>
-      </div>
-    </div>
-  </section>
-
-  <h3 class="sect">Coupe verticale</h3>
-  <section class="carte meteo">
-    <div class="ligne"><div class="seg petit" id="seg-mg-ad" role="tablist"></div><div class="seg petit" id="seg-mg-pas" role="tablist"></div></div>
-    <div id="coupe"><div class="cp-svg-attente"></div></div>
-  </section>
-
-  <h3 class="sect">Cartes</h3>
+  <h3 class="sect" id="s-cartes">Cartes TEMSI, WINTEM et fronts</h3>
 <div class="cartes-bloc" aria-label="Cartes météo">
   <div class="bloc" id="bloc-temsi">
     <button type="button" class="tuile t-temsi" id="lien-temsi" aria-expanded="false" aria-controls="tm-choix">
@@ -719,6 +726,35 @@ html.verrou #porte{display:grid}
   </div>
 </div>
   <p class="foot" style="text-align:left;margin-top:-2px">TEMSI et WINTEM : cartes téléchargées automatiquement depuis SOFIA-Briefing (sans compte), seules celles disponibles sont proposées. Fronts : analyse de surface © Deutscher Wetterdienst (CC BY 4.0). Coupe verticale : AEROWEB, avec connexion.</p>
+
+  <h3 class="sect" id="s-coupe">Coupe verticale</h3>
+  <section class="carte meteo">
+    <div class="ligne"><div class="seg petit" id="seg-mg-ad" role="tablist"></div><div class="seg petit" id="seg-mg-pas" role="tablist"></div></div>
+    <div id="coupe"><div class="cp-svg-attente"></div></div>
+  </section>
+
+  <h3 class="sect" id="s-windy">Carte Windy</h3>
+  <section class="carte">
+    <div class="seg" id="seg-ov" role="tablist"></div>
+    <div class="w-ligne">
+      <button type="button" class="sw" id="sw-mod" role="switch" aria-checked="false" aria-label="Modèle météo : ECMWF ou AROME">
+        <span class="sw-l">ECMWF</span><span class="sw-t"><i></i></span><span class="sw-r">AROME</span>
+      </button>
+      <span class="sw-aide" id="sw-aide"></span>
+    </div>
+    <div class="seg petit" id="seg-vue" role="tablist" hidden></div>
+    <p class="note-carte" id="note-carte"></p>
+    <div class="map"><iframe id="windy" title="Carte Windy" allowfullscreen></iframe><div id="w-pan" class="off" aria-hidden="true"></div>
+      <div class="map-zoom"><button type="button" id="z-plus" aria-label="Zoomer">+</button><button type="button" id="z-moins" aria-label="Dézoomer">−</button><button type="button" id="z-main" aria-label="Mode de la carte" title="Mode actuel : Windy gère la carte. Touchez pour que l'appli mémorise la position">👆</button></div>
+      <div class="alt" id="alt" aria-label="Altitude de la carte"><div class="alt-corps"><div class="gl vert" id="alt-gl"></div><div class="alt-lbl" id="alt-lbl"></div></div></div>
+      <div class="hslide" id="hslide">
+        <div class="hs-tete"><span class="hs-heure" id="hs-lbl">–</span><span class="hs-rel" id="hs-rel"></span><button type="button" class="hs-reset" id="hs-reset" hidden></button>
+          <button type="button" class="hs-duree" id="hs-duree" aria-label="Durée de l’animation" title="Durée de l’animation : touchez pour changer">2 h</button><button type="button" class="hs-play" id="hs-play" aria-label="Lancer l’animation" title="Animer à partir de l’heure choisie"><svg viewBox="0 0 24 24"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg><b>Lecture</b></button></div>
+        <div class="gl" id="hs-gl"></div>
+        <div class="hs-jours" id="hs-jours" aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
 
   <p class="foot">Données CheckWX · actualisation automatique toutes les 10 min</p>
 </main>
@@ -752,14 +788,22 @@ html.verrou #porte{display:grid}
   };
   document.getElementById('maj').onclick = e => { e.currentTarget.classList.add('spin'); setTimeout(() => location.reload(), 350); };
 
+  let camsOuvertes = false; try { camsOuvertes = localStorage.getItem('cams_ouvertes') === '1'; } catch (e) {}
   // Une carte par aérodrome, apparition en cascade
   document.getElementById('liste').innerHTML = ids.map((id, i) => `
     <section class="ad" style="animation-delay:${i * 70}ms">
       <header><div class="titre"><h2 class="etat">${id}</h2><span class="motif"></span></div><a href="https://www.checkwx.com/weather/${id.toLowerCase()}" target="_blank" rel="noopener">Détails</a></header>
-      <div class="row"><div class="lbl">METAR</div><div class="checkwx-container" data-type="METAR" data-station="${id}"></div></div>
+      <div class="dec" id="dec-${id}" aria-label="METAR décodé"></div>
+      <div class="row"><div class="lbl">METAR<span class="age" id="age-${id}"></span></div><div class="checkwx-container" data-type="METAR" data-station="${id}"></div></div>
       <div class="row"><div class="lbl">TAF</div><div class="checkwx-container taf" data-type="TAF" data-station="${id}"></div></div>
-      <div class="row"><div class="lbl">Webcams à proximité</div><div class="cams" id="cams-${id}"><div class="cam sk"></div><div class="cam sk"></div></div></div>
+      <details class="row webs"${camsOuvertes ? ' open' : ''}><summary><span class="lbl">Webcams à proximité</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></summary><div class="cams" id="cams-${id}"><div class="cam sk"></div><div class="cam sk"></div></div></details>
     </section>`).join('');
+  // ouvrir / fermer les webcams d'un aérodrome les ouvre / ferme toutes, et le choix est mémorisé
+  document.getElementById('liste').addEventListener('toggle', e => {
+    const d = e.target; if (!d.classList || !d.classList.contains('webs')) return;
+    try { localStorage.setItem('cams_ouvertes', d.open ? '1' : '0'); } catch (x) {}
+    document.querySelectorAll('#liste .webs').forEach(o => { if (o.open !== d.open) o.open = d.open; });
+  }, true);
 
   /* ---------- Créneau de vol (réglé dans Réglages) : début → fin, ou début + 2 h si la fin n'est pas donnée ---------- */
   const DUREE_VOL_H = 2;
@@ -853,10 +897,98 @@ html.verrou #porte{display:grid}
     if (item.dataset.brut) return;                               // déjà traité
     item.dataset.lien = item.querySelector('a')?.href || '';
     item.dataset.brut = item.textContent.replace(/\s+/g, ' ').trim();
-    if (!item.closest('.taf')) etatCouleur(item);
+    if (!item.closest('.taf')) { etatCouleur(item); decoder(item); }
     rendre(item);
     if (!item.closest('.taf')) { clearTimeout(window._majFr); window._majFr = setTimeout(() => window.majFrance && majFrance(), 700); }
   }
+  /* ---------- METAR décodé en clair : vent, visibilité, temps, nuages, température, QNH ---------- */
+  const TEMPS_FR = { DZ:'bruine', RA:'pluie', SN:'neige', SG:'neige en grains', PL:'granules de glace', GR:'grêle', GS:'grésil', UP:'précipitations',
+    BR:'brume', FG:'brouillard', FU:'fumée', VA:'cendres', DU:'poussière', SA:'sable', HZ:'brume sèche', SQ:'grains', FC:'trombe', SS:'tempête de sable', DS:'tempête de poussière', PO:'tourbillons' };
+  function tempsFr(t) {
+    const m = t.match(/^(\+|-|VC)?(MI|BC|PR|DR|BL|SH|TS|FZ)?((?:DZ|RA|SN|SG|PL|GR|GS|UP|BR|FG|FU|VA|DU|SA|HZ|PO|SQ|FC|SS|DS)*)$/);
+    if (!m || (!m[2] && !m[3])) return null;
+    const ph = (m[3].match(/../g) || []).map(c => TEMPS_FR[c]).join(' et ');
+    let x = { SH: 'averses' + (ph ? ' de ' + ph : ''), TS: 'orage' + (ph ? ' avec ' + ph : ''), FZ: ph + ' givrant' + (/pluie|bruine/.test(ph) ? 'e' : ''),
+      MI: ph + ' mince', BC: 'bancs de ' + ph, PR: ph + ' partiel', DR: ph + ' chasse basse', BL: ph + ' chasse haute' }[m[2]] || ph;
+    if (m[1] === '-') x += ' faible'; else if (m[1] === '+') x += ' fort' + (/^(pluie|bruine|neige|grêle|averses)/.test(x) ? 'e' : '');
+    else if (m[1] === 'VC') x += ' au voisinage';
+    return x.charAt(0).toUpperCase() + x.slice(1);
+  }
+  function decoder(item) {
+    const st = item.closest('.checkwx-container')?.dataset.station, zone = st && document.getElementById('dec-' + st);
+    if (!zone) return;
+    const toks = (item.dataset.brut || '').replace(/=\s*$/, '').trim().split(/\s+/), out = [];
+    const pas = (lbl, val, alerte) => out.push(`<span class="dc${alerte ? ' alerte' : ''}"><i>${lbl}</i>${esc(val)}</span>`);
+    let vent = null, visi = null, nuages = [], temp = null, qnh = null, wx = [], cavok = false, obs = null;
+    for (const t of toks) {
+      if (/^(TEMPO|BECMG|NOSIG|RMK)$/.test(t)) break;                // tendance : seulement l'observation
+      let m;
+      if (m = t.match(/^(\d\d)(\d\d)(\d\d)Z$/)) obs = dateMsg(m[1], m[2], m[3]);
+      else if (m = t.match(/^(\d{3}|VRB)(\d{2,3})(?:G(\d{2,3}))?(KT|MPS)$/)) {
+        const u = m[4] === 'MPS' ? 1.944 : 1, f = Math.round(m[2] * u), g = m[3] && Math.round(m[3] * u);
+        vent = { txt: f === 0 ? 'Calme' : (m[1] === 'VRB' ? 'Variable' : m[1] + '°') + ' ' + f + ' kt', raf: g ? ' · rafales ' + g + ' kt' : '', fort: f >= 25 || g >= 30 };
+      }
+      else if (vent && (m = t.match(/^(\d{3})V(\d{3})$/))) vent.txt += ' (' + m[1] + '-' + m[2] + '°)';
+      else if (t === 'CAVOK') cavok = true;
+      else if (/^\d{4}$/.test(t) && visi === null) visi = +t;
+      else if (m = t.match(/^(\d+)SM$/)) visi = Math.round(m[1] * 1609);
+      else if (m = t.match(/^(FEW|SCT|BKN|OVC|VV)(\d{3})(CB|TCU)?$/)) nuages.push({ c: m[1], h: +m[2] * 100, t: m[3] || '' });
+      else if (/^(NSC|SKC|CLR|NCD)$/.test(t)) nuages = 'aucun';
+      else if (m = t.match(/^(M?\d\d)\/(M?\d\d)?$/)) { const n = v => v && +v.replace('M', '-'); temp = n(m[1]) + '°' + (m[2] ? ' / ' + n(m[2]) + '°' : ''); }
+      else if (m = t.match(/^Q(\d{4})$/)) qnh = +m[1] + ' hPa';
+      else if (m = t.match(/^A(\d{4})$/)) qnh = Math.round(m[1] / 100 * 33.8639) + ' hPa';
+      else if (t !== st && t.length >= 2 && !/^\d/.test(t)) { const w = tempsFr(t); if (w) wx.push({ w, fort: /^\+|TS|GR|FZ|SQ|FC/.test(t) }); }
+    }
+    if (vent) pas('Vent', vent.txt + vent.raf, vent.fort);
+    if (cavok) pas('Visi', 'CAVOK');
+    else if (visi !== null) pas('Visi', visi >= 9999 ? '≥ 10 km' : visi >= 5000 ? Math.round(visi / 1000) + ' km' : visi + ' m', visi < 1500);
+    wx.forEach(x => pas('Temps', x.w, x.fort));
+    if (nuages === 'aucun') pas('Nuages', 'Aucun');
+    else if (nuages.length) {
+      const pl = nuages.find(n => /BKN|OVC|VV/.test(n.c));
+      pas(pl ? 'Plafond' : 'Nuages', (pl || nuages[0]).c + ' ' + (pl || nuages[0]).h + ' ft' + (nuages.some(n => n.t === 'CB') ? ' · CB' : nuages.some(n => n.t === 'TCU') ? ' · TCU' : ''),
+        (pl && pl.h < 1000) || nuages.some(n => n.t === 'CB'));
+    }
+    if (temp) pas('Temp', temp);
+    if (qnh) pas('QNH', qnh);
+    zone.innerHTML = out.join('');
+    // âge de l'observation
+    const age = document.getElementById('age-' + st);
+    if (age) { item.dataset.obs = obs ? +obs : ''; majAge(age, obs); }
+  }
+  function majAge(el, obs) {
+    if (!obs) { el.textContent = ''; return; }
+    const min = Math.max(0, Math.round((Date.now() - obs) / 60000));
+    el.textContent = '· ' + obs.toISOString().slice(11, 16) + ' UTC, il y a ' + (min < 60 ? min + ' min' : Math.floor(min / 60) + ' h ' + String(min % 60).padStart(2, '0'));
+    el.classList.toggle('vieux', min > 90);
+  }
+  setInterval(() => document.querySelectorAll('.checkwx-container[data-type="METAR"] .checkwx-item[data-obs]').forEach(i => {
+    const st = i.closest('.checkwx-container').dataset.station, el = document.getElementById('age-' + st);
+    if (el && i.dataset.obs) majAge(el, new Date(+i.dataset.obs));
+  }), 60000);
+
+  /* ---------- Menu des sections : défilement doux et section en cours mise en avant ---------- */
+  {
+    const nav = document.getElementById('nav-m'), liens = [...nav.querySelectorAll('a')];
+    const cibles = liens.map(a => document.getElementById(a.hash.slice(1)));
+    const marquer = a => { liens.forEach(l => l.classList.toggle('on', l === a)); nav.scrollTo({ left: a.offsetLeft - nav.clientWidth / 2 + a.clientWidth / 2, behavior: 'smooth' }); };
+    let bloque = 0;
+    nav.addEventListener('click', e => {
+      const a = e.target.closest('a'); if (!a) return; e.preventDefault();
+      const c = document.getElementById(a.hash.slice(1)); if (!c) return;
+      marquer(a); bloque = Date.now() + 900;
+      c.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    let att = 0;
+    addEventListener('scroll', () => { if (att) return; att = requestAnimationFrame(() => { att = 0;
+      if (Date.now() < bloque || document.body.classList.contains('notam')) return;
+      const lim = nav.getBoundingClientRect().bottom + 40;
+      let i = 0; cibles.forEach((c, k) => { if (c && c.getBoundingClientRect().top <= lim) i = k; });
+      if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) i = cibles.length - 1;
+      if (!liens[i].classList.contains('on')) marquer(liens[i]);
+    }); }, { passive: true });
+  }
+
   const toutRendre = () => { document.querySelectorAll('.checkwx-item[data-brut]').forEach(rendre); window.majCouches && majCouches(); };
   /* ---------- Coupe verticale estimée (voir couches.js) ---------- */
   function tafObs(id, f) {
