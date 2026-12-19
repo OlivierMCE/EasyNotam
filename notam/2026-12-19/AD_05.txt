@@ -1,0 +1,374 @@
+    PIB Aérodromes
+      Date et Heure de production (UTC)  Date et heure de départ (UTC)       Durée
+      19-12-2026 03:32                   19-12-2026 00:00                    2400
+
+                                         Liste des Aérodromes
+                                         LFGX, LFGY, LFGZ, LFHA, LFHB,
+                                         LFHC, LFHD, LFHE, LFHF, LFHG,
+                                         LFHH, LFHI, LFHJ, LFHL, LFHM,
+      Règle de vol                       LFHN, LFHO, LFHP, LFHQ,
+      IFR, VFR                           LFHR, LFHS, LFHT, LFHU, LFHV,
+                                         LFHW, LFHX, LFHY, LFIB, LFID,
+                                         LFIF, LFIG, LFIH, LFIK, LFIL,
+                                         LFIM, LFIP, LFIR, LFIS, LFIT,
+                                         LFIV
+
+    AÉRODROMES SÉLECTIONNÉS
+
+    LFHD PIERRELATTE
+
+    INSTALLATIONS ET SERVICES
+
+           LFFA-D6458/26
+             DU: 01 11 2026 14:53 AU: 31 12 2026 16:11
+             A)LFHD
+             Q) LFMM / QFUAU / IV / NBO / A / 000/999 / 4424N00443E005
+             E) AVITAILLEMENT AVGAS 100LL INDISPONIBLE : STATION TOTAL HORS SERVICE.
+
+    RESTRICTIONS DE L'ESPACE AÉRIEN
+
+           LFFA-R3584/26
+             DU: 28 11 2026 08:00 AU: 31 12 2026 18:00
+             A)LFHD
+             Q) LFMM / QRRCD / IV / BO / AW / 000/007 / 4424N00443E001
+             E) LFR329 NON ACTIVE CAUSE RAI HORS SERVICE : ACTIVITE DRONE SUSPENDUE
+             F) SFC
+             G) 500FT AGL
+
+    LFHF RUOMS
+
+    AIRE DE MANŒUVRE
+
+           LFFA-D5744/26
+             DU: 28 09 2026 06:13 AU: 31 12 2026 23:59
+             A)LFHF
+             Q) LFMM / QMXLC / IV / BO / A / 000/999 / 4427N00420E005
+             E) TAXIWAY FERME A PROXIMITE DU SEUIL 36 SUR LES 50 DERNIERS METRES (ZONE BALISEE PAR DES CONES DE
+             LUBECK).
+
+    LFHM MEGEVE
+
+    PROCÉDURES
+
+           LFFA-D0406/26
+             DU: 22 01 2026 08:39 AU: PERM
+             A)LFHM
+             Q) LFMM / QPLLT / V / M / A / 000/999 / 4549N00639E005
+             E) AJOUT 'PROCEDURES ET CONSIGNES PARTICULIERES'
+             LIRE : FPL Z AVEC PASSAGE IFR DANS LE SIV LYON INTERDIT SAUF POUR LES
+             VOLS A DESTINATION D'UN AERODROME DU SIV LYON : CONTACT TELEPHONIQUE
+             OBLIGATOIRE AVEC LYON APP +33 4 82 90 93 70
+             ATTENTE POSSIBLE AVANT PENETRATION EN TMA LYON POUR LES VOLS VFR.
+             FPL Z AVEC PASSAGE IFR DANS LE SIV GENEVE : CONTACT TELEPHONIQUE
+             OBLIGATOIRE AVEC GENEVE DELTA (RTF CALLSIGN 'ALPS RADAR', +41 22 747
+             13 91)
+             REF: AD 2 LFHM TXT 01
+
+    OBSTACLES
+
+SIA France - SOFIA-Briefing                                                                                     1/6
+            LFFA-P4652/26
+              DU: 14 12 2026 14:40 AU: 30 06 2027 19:28
+              A)LFHM
+              Q) LFMM / QOBCE / IV / M / A / 000/999 / 4549N00639E005
+              E) OBSTACLES PERCANT SIGNIFICATIVEMENT LA TROUEE DE DECOLLAGE ET
+              D'ATTERRISSAGE, SITUES ENTRE 200 ET 500M DU SEUIL 15 :
+              - ARBRES ALTITUDE 4682FT PSN 454934N 0063849E RDL 330/0.1NM THR 15
+              - ARBRES ALTITUDE 4705FT PSN 454942N 0063847E RDL 340/0.3NM THR 15
+              - ARBRES ALTITUDE 4746FT PSN 454934N 0063853E RDL 350/0.1NM THR 15
+
+     LFHP LE PUY LOUDES
+
+     PROCÉDURES
+
+            LFFA-D1676/26
+              DU: 01 04 2026 00:00 AU: 31 12 2026 23:59
+              A)LFHP
+              Q) LFMM / QPICH / I / NBO / A / 000/999 / 4505N00346E005
+              E) MNM OPS RWY33 RNP:
+              LNAV/VNAV:
+              CAT   DA(H)  RVR OCH
+              A  3370 (640) 1500 540
+              B  3380 (660) 1500 552
+              C  3410 (680) 2400 578
+              OBSERVATION 1: MNM LNAV/VNAV PENTE API:
+              - 3 POUR CENT:
+              CAT  DA(H)   RVR  OCH
+              A  3260 (530) 1500 421
+              B  3270 (540) 1500 433
+              C  3300 (570) 2200 461
+              - 3.5 POUR CENT:
+              CAT  DA (H)  RVR OCH
+              A  3160 (430) 1500 322
+              B  3170 (440) 1500 333
+              C  3200 (470) 1800 363
+              LNAV:
+              LES MNM OPERATIONNELS MDA(H) OCH DOIVENT ETRE REHAUSSES DE 30FT.
+              REF AD 2 LFHP IAC RWY33 RNP
+              MNM OPS RWY15 RNP :
+              LPV:
+              CAT   DA(H)  RVR OCH
+              A  3140 (430) 1500 423
+              B  3240 (530) 1600 523
+              C  3340 (630) 2400 623
+              LNAV:
+              CAT   MDA(H)  RVR OCH
+              A  3710 (1000) 1500 995
+              B  3710 (1000) 1600 995
+              C  3710 (1000) 2400 995
+              MVL :
+              CAT  MDA(H)   VIS
+              A  3710 (1000) 1500
+              B  3840 (1130) 1600
+              C  4440 (1730) 2400
+              LNAV/VNAV: PROCEDURE INTERDITE REF AD 2 LFHP IAC RWY15 RNP
+
+            LFFA-D3910/26
+              DU: 29 06 2026 10:16 AU: 29 12 2026 23:59
+              A)LFHP
+              Q) LFMM / QPMCH / I / NBO / A / 000/999 / 4505N00346E005
+              E) MODIFICATION MINIMUM TKOF 15/33 :
+              RVR CAT A B C = 550M
+              HORS ATS : RVR CAT A B C = 800M
+
+     OBSTACLES
+
+SIA France - SOFIA-Briefing                                                                                            2/6
+            LFFA-P4433/26
+              DU: 27 11 2026 15:30 AU: 27 02 2027 23:59
+              A)LFHP
+              Q) LFMM / QOLAS / IV / M / AE / 000/043 / 4506N00341E001
+              E) BALISAGE OBSTACLE NR 43002 U/S :
+              - PSN : 450617.02N 0034035.28E
+              - RDL 292/4NM ARP
+              - ALT AU SOMMET : 4294FT
+              - HAUTEUR : 279FT.
+
+     LFHR BRIOUDE BEAUMONT
+
+     MÉTÉOROLOGIE ET ÉQUIPEMENTS
+
+            LFFA-D5031/26
+              DU: 27 08 2026 00:00 AU: PERM
+              A)LFHR
+              Q) LFMM / QFWCM / V / M / A / 000/999 / 4519N00322E005
+              E) MANCHE A AIR DEPLACEE AU SUD-OUEST.
+              REF : LFHR ATT
+
+     AVERTISSEMENTS
+
+            LFFA-W2666/26
+              DU: 09 12 2026 08:00 AU: 27 03 2027 16:00
+              A)LFHR
+              Q) LFMM / QWBLW / IV / M / AW / 025/060 / 4519N00322E001
+              D) 0800-1600
+              E) VOLTIGE SUR AD BRIOUDE BEAUMONT :
+              - PSN : 451913N 0032140E
+              - RAYON : 1NM
+              - INFO : CLERMONT INFO 119.375MHZ 122.230MHZ
+                  BRIOUDE A/A 123.500MHZ.
+              F) 2500FT AMSL
+              G) 6000FT AMSL
+
+     LFHS BOURG CEYZERIAT
+
+     AIRE DE MANŒUVRE
+
+            LFFA-D6101/26
+              DU: 19 10 2026 00:00 AU: 01 03 2027 08:00
+              A)LFHS
+              Q) LFMM / QMRLB / IV / NBO / A / 000/999 / 4612N00518E005
+              E) PISTE 18/36 NON REVETUE RESERVEE AUX AERONEFS BASES.
+
+     LFHU L'ALPE D'HUEZ
+
+     OBSTACLES
+
+            LFFA-P1568/26
+              DU: 05 05 2026 16:00 AU: 31 12 2026 17:00
+              A)LFHU
+              Q) LFMM / QOBCE / IV / M / AE / 000/048 / 4508N00605E001
+              E) ENSEMBLE DE GRUES ERIGEES A OZ RDL 352/2.69NM ALTIPORT L'ALPE D'HUEZ:
+              PSN: RAYON DE 100M CENTRE SUR 450755.05N 0060430.16E
+              HAUTEUR 194FT
+              ALTITUDE AU SOMMET 4735FT
+              BALISAGE JOUR NUIT
+
+     LFHV VILLEFRANCHE TARARE
+
+     INSTALLATIONS ET SERVICES
+
+            LFFA-D6046/26
+              DU: 12 10 2026 07:50 AU: PERM
+              A)LFHV
+              Q) LFMM / QFAXX / V / NBO / A / 000/999 / 4555N00438E005
+SIA France - SOFIA-Briefing                                                                                            3/6
+             E) MODIFICATION RELEVEMENT VOR ROA :
+             LIRE '110.4' (AU LIEU DE '110.25')
+             REF AIP FRANCE AD2 LFHV ATT 01
+
+    AIRE DE MANŒUVRE
+
+           LFFA-D7192/26
+             DU: 09 12 2026 14:35 AU: 04 01 2027 16:00
+             A)LFHV
+             Q) LFMM / QMRLT / IV / NBO / A / 000/999 / 4555N00438E005
+             E) PISTE 18L/36R NON REVETUE FERMEE SAUF HELICOPTERES BASES (PISTE DETREMPEE).
+
+    LFHW BELLEVILLE VILLIE MORGON
+
+    INSTALLATIONS ET SERVICES
+
+           LFFA-D3769/26
+             DU: 24 06 2026 08:56 AU: 24 12 2026 00:00
+             A)LFHW
+             Q) LFMM / QFALB / IV / NBO / A / 000/999 / 4608N00443E005
+             E) AERODROME RESERVE AUX ULM ET AERONEFS BASES AUTORISES PAR LA DSAC
+             CENTRE-EST.
+
+    AIRE DE MANŒUVRE
+
+           LFFA-D6345/26
+             DU: 26 10 2026 15:12 AU: 15 01 2027 23:59
+             A)LFHW
+             Q) LFMM / QMDCH / IV / NBO / A / 000/999 / 4608N00443E005
+             E) DISTANCES DECLAREES :
+             PISTE 16 TODA ASDA LDA 460M
+             PISTE 34 TODA ASDA LDA 460M
+
+    LFHX LAPALISSE PERIGNY
+
+    AIRE DE MANŒUVRE
+
+           LFFA-D6725/26
+             DU: 01 12 2026 00:00 AU: 28 02 2027 23:00
+             A)LFHX
+             Q) LFMM / QMDCH / IV / NBO / A / 000/999 / 4615N00335E005
+             E) DIMENSION PISTE 05/23 MODIFIEE :
+             -LARGEUR 30M
+             -LONGUEUR 1300M
+             PISTE 05:
+             -TODA 1300M
+             -LDA 971M
+             -ASDA 1250M
+             PISTE 23:
+             -TODA 1300M
+             -LDA 1250M
+             -ASDA 1300M
+             PISTE INTERDITE AUX AVIONS AVEC UNE DISTANCE DE REFERENCE SUPERIEURE
+             OU EGALE A 1200M.
+
+    LFHY MOULINS MONTBEUGNY
+
+    INSTALLATIONS ET SERVICES
+
+           LFFA-E4649/26
+             DU: 01 10 2026 07:00 AU: 31 12 2026 23:59
+             A)LFHY
+             Q) LFFF / QFULT / IV / NBO / A / 000/999 / 4632N00325E005
+             E) AVITAILLEMENT JET A1 UNIQUEMENT PAR CARTE TOTAL AUTOMATE H24.
+
+    ORGANISATION DE L'ESPACE AÉRIEN ET SERVICES DE LA CIRCULATION AÉRIENNE
+
+           LFFA-E5766/26
+SIA France - SOFIA-Briefing                                                                                     4/6
+              DU: 17 12 2026 11:00 AU: 06 01 2027 23:59
+              A)LFHY
+              Q) LFFF / QSFAU / IV / BO / A / 000/999 / 4632N00325E005
+              E) AFIS NON DISPONIBLE
+
+            LFFA-E5473/26
+              DU: 26 11 2026 00:00 AU: PERM
+              A)LFHY
+              Q) LFFF / QCACF / I / BO / A / 000/999 / 4632N00325E005
+              E) MODIFICATION FREQUENCE CLERMONT INFORMATION :
+              LIRE '120.680MHZ' (AU LIEU DE '120.675MHZ')
+              REF AIP FRANCE AD 2 LFHY IAC RWY26 RNP
+
+     LFIB BELVES SAINT PARDOUX
+
+     INSTALLATIONS ET SERVICES
+
+            LFFA-D7096/26
+              DU: 03 12 2026 12:57 AU: 31 12 2026 16:25
+              A)LFIB
+              Q) LFBB / QFALB / IV / NBO / A / 000/999 / 4447N00057E005
+              E) AERODROME RESERVE AUX AERONEFS BASES (PISTE DETREMPEE).
+
+     LFID CONDOM VALENCE SUR BAISE
+
+     AIRE DE MANŒUVRE
+
+            LFFA-D6447/26
+              DU: 01 11 2026 01:00 AU: 31 12 2026 23:00
+              A)LFID
+              Q) LFBB / QMRLB / IV / NBO / A / 000/999 / 4355N00023E005
+              E) PISTE 11/29 RESERVEE AUX AERONEFS BASES A CET AERODROME, CONTACT :0640404303
+
+     LFIF SAINT AFFRIQUE BELMONT
+
+     ORGANISATION DE L'ESPACE AÉRIEN ET SERVICES DE LA CIRCULATION AÉRIENNE
+
+            LFFA-D4576/26
+              DU: 30 07 2026 11:43 AU: PERM
+              A)LFIF
+              Q) LFBB / QCACF / IV / BO / A / 000/999 / 4349N00245E005
+              E) NOUVELLE FREQUENCE A/A : 119.510MHZ
+              REF AD2 LFIF APP 01
+
+     LFIK RIBERAC-TOURETTE
+
+     MÉTÉOROLOGIE ET ÉQUIPEMENTS
+
+            LFFA-D7004/26
+              DU: 29 11 2026 05:00 AU: 31 12 2027 05:00
+              A)LFIK
+              Q) LFBB / QFWCM / V / M / A / 000/999 / 4514N00016E005
+              E) MANCHE A AIR DEPLACEE SUD-OUEST INTERSECTION TWY B ET C :
+              NOUVELLE PSN : 451415.68N 0001551.57E (30M SUD-OUEST BORD PISTE 05).
+
+     OBSTACLES
+
+            LFFA-P3423/26
+              DU: 19 09 2026 01:00 AU: 31 12 2027 23:59
+              A)LFIK
+              Q) LFBB / QOBCE / IV / M / A / 000/999 / 4514N00016E005
+              E) PRESENCE D'ARBRES DANS LA TROUEEE DE DECOLLAGE PISTE 05 :
+              - ARBRES 1
+              . PSN : 451436.71N 0001617.63E
+              . ALT AU SOMMET : 367FT
+              . HAUTEUR : 29.52FT
+              - ARBRES 2
+              . PSN : 451437.51N 0001626.08E
+SIA France - SOFIA-Briefing                                                                                             5/6
+              . ALT AU SOMMET : 442FT
+              . HAUTEUR : 85.30FT
+
+     LFIT TOULOUSE BOURG SAINT BERNARD
+
+     OBSTACLES
+
+            LFFA-P4299/26
+              DU: 19 11 2026 11:02 AU: 18 11 2027 16:26
+              A)LFIT
+              Q) LFBB / QOBCE / IV / M / A / 000/999 / 4337N00143E005
+              E) PRESENCE D'ARBRES TROUANT LES TROUEES D' ENVOL DES PISTES 12R ET
+              12L, SITUES DANS UN RAYON DE 200M AUTOUR D'UN POINT SITUE DANS LE
+              288/0.03NM DE L'ARP.
+              HAUTEUR ESTIMEE A 20M DESSUS DU PLAN.
+
+     LFIV VENDAYS MONTALIVET
+
+     INSTALLATIONS ET SERVICES
+
+            LFFA-D5915/26
+              DU: 06 10 2026 11:54 AU: 12 05 2027 23:59
+              A)LFIV
+              Q) LFBB / QFATT / IV / BO / A / 000/999 / 4523N00107W005
+              E) NOTAM TRIGGER - SUP AIP 065/25.
+              VOLS D'AERONEFS SANS EQUIPAGE A BORD BASES A 'COGNAC' NECESSITANT LA CREATION DE 2 ZONES
+              REGLEMENTEES TEMPORAIRES 'ZRT EMS UAV' ET 'ZRT
+              260 LOW'.
+              CE SUP AIP EST DISPONIBLE SUR WWW.SIA.AVIATION-CIVILE.GOUV.FR
+
+SIA France - SOFIA-Briefing                                                                                             6/6

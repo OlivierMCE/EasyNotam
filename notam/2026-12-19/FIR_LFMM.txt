@@ -1,0 +1,1762 @@
+     PIB FIR
+      Date et Heure de production (UTC)    Date et heure de départ (UTC)        Durée
+      19-12-2026 03:31                     19-12-2026 00:00                     2400
+
+      Règle de vol                         Plancher (en FL)                     Plafond (en FL)
+      IFR, VFR                             000                                  999
+
+      Liste des FIR
+      LFMM
+
+     EN-ROUTE
+
+     ORGANISATION DE L'ESPACE AÉRIEN ET PROCÉDURES
+
+     LFFF FIR PARIS FIR - LFRR FIR BREST - LFEE FIR REIMS - LFMM FIR MARSEILLE - LFBB FIR
+     BORDEAUX
+
+           LFFA-F2605/26
+              DU: 15 12 2026 17:40 AU: 15 03 2027 17:00
+              A)LFFF LFRR LFEE LFMM LFBB
+              Q) LFXX / QAFXX / IV / NBO / E / 000/195 / 4412N00040E460
+              E) TENDANCE AUTO INDISPONIBLE DANS LES METAR.
+
+     LFMM FIR MARSEILLE
+
+           LFFA-F2474/26
+              DU: 26 11 2026 13:19 AU: 14 04 2027 23:59
+              A)LFMM
+              Q) LFMM / QANCH / I / NBO / E / 105/195 / 4623N00631E027
+              E) ROUTE Y56 SALEV-FRIBU MODIFIEE :
+              ENTRE SALEV ET FRIBU, CREATION D'UN POINT ROMOM : 464052.3N 0065813.9E.
+              REF AIP FRANCE ENR 3.2.1
+
+     LFBB FIR BORDEAUX - LFMM FIR MARSEILLE
+
+           LFFA-F1723/26
+              DU: 01 10 2026 00:00 AU: 14 04 2027 23:59
+              A)LFBB LFMM
+              Q) LFXX / QATTT / IV / BO / E / 065/115 / 4332N00231E025
+              E) NOTAM TRIGGER - SUP AIP AIRAC 180/26.
+              CREATION DE 2 TMA TEMPORAIRES DE CLASSE D (TMA 7 TOULOUSE TEMPORAIRE ET TMA 8 TOULOUSE
+              TEMPORAIRE).
+              CE SUP AIP EST DISPONIBLE SUR WWW.SIA.AVIATION-CIVILE.GOUV.FR
+
+     LFMO ORANGE CARITAT
+
+           LFFA-D1267/26
+              DU: 16 04 2026 00:00 AU: 14 04 2027 23:59
+              A)LFMO
+              Q) LFMM / QATTT / IV / BO / AE / 000/065 / 4410N00449E018
+              E) NOTAM TRIGGER - SUP AIP AIRAC 037/26
+              EXPERIMENTATION DE MODIFICATION DES ESPACES AERIENS D'ORANGE
+              NECESSITANT LA CREATION DE DEUX CTR TEMPORAIRES D'UNE TMA TEMPORAIRE
+              CE SUP AIP AIRAC EST DISPONIBLE SUR WWW.SIA.AVIATION-CIVILE.GOUV.FR
+
+     LFML MARSEILLE PROVENCE
+
+           LFFA-A7547/26
+              DU: 13 11 2026 16:46 AU: 12 02 2027 06:12
+              A)LFML
+              Q) LFMM / QATXX / V / NBO / AE / 000/045 / 4326N00517E003
+SIA France - SOFIA-Briefing                                                                                          1/28
+              D) SS PLUS30-SR MINUS30
+              E) TRANSIT NB-EB A 3000FT AMSL MINIMUM CAUSE BALISAGE D'OBSTACLE HORS
+              SERVICE.
+
+     LFMC LE LUC LE CANNET
+
+           LFFA-D5693/26
+              DU: 02 11 2026 00:00 AU: 12 04 2028 23:59
+              A)LFMC
+              Q) LFMM / QATTT / IV / BO / AE / 000/065 / 4328N00612E023
+              E) NOTAM TRIGGER - SUP AIP AIRAC 215/26.
+              EXPERIMENTATION DE MODIFICATION DES ESPACES AERIENS DU LUC LE CANNET (LFMC) :
+              CREATION D'UNE CTR TEMPORAIRE, DE 4 TMA TEMPORAIRES ET D'UNE ZONE
+              REGLEMENTEE TEMPORAIRE ('ZRT').
+              CE SUP AIP EST DISPONIBLE SUR WWW.SIA.AVIATION-CIVILE.GOUV.FR
+
+     LFMY SALON DE PROVENCE
+
+           LFFA-D7338/26
+              DU: 18 12 2026 15:00 AU: 04 01 2027 06:00
+              A)LFMY
+              Q) LFMM / QATCD / IV / NBO / AE / 000/075 / 4346N00514E016
+              E) CTR ET CTA 'SALON' DESACTIVEES : CONTROLE AD NON ASSURE.
+
+     LFKC CALVI SAINTE CATHERINE
+
+           LFFA-B0986/26
+              DU: 12 03 2026 14:37 AU: PERM
+              A)LFKC
+              Q) LFMM / QACCH / V / NBO / AE / 000/023 / 4234N00847E008
+              E) ITINERAIRE TRANSIT E - EA SUPPRIME :
+              REF VAC AD2 LFKC APP 01
+
+     LFMU BEZIERS VIAS
+
+           LFFA-B1383/26
+              DU: 01 04 2026 06:55 AU: PERM
+              A)LFMU
+              Q) LFMM / QACAH / IV / BO / AE / 000/015 / 4321N00323E010
+              E) HORAIRES ATS :
+              -ETE :
+              LUN-DIM : 0600-1800
+              -HIVER :
+              LUN-VEN : 0700-1800
+              SAM-DIM : 0700-1730
+              EXTENSIONS D'HORAIRES CONNUES SUR ATIS BEZIERS.
+              MODIFICATIONS POSSIBLES PAR NOTAM.
+              REF AIP FRANCE AD-2.3, AD 2 VAC LFMU TXT03
+
+     LFML MARSEILLE PROVENCE
+
+           LFFA-A7563/26
+              DU: 13 11 2026 16:47 AU: 12 02 2027 06:12
+              A)LFML
+              Q) LFMM / QACXX / V / NBO / AE / 000/025 / 4325N00514E013
+              D) SS PLUS30-SR MINUS30
+              E) TRANSITS VFR DE NUIT DANS LA CTR MARSEILLE SELON LES TRAJECTOIRES
+              PUBLIEES CAUSE PANNE FEUX D'OBST
+
+     LFMD CANNES MANDELIEU
+
+           LFFA-C4401/26
+SIA France - SOFIA-Briefing                                                                                           2/28
+              DU: 28 10 2026 15:44 AU: 14 03 2027 19:00
+              A)LFMD
+              Q) LFMM / QACAH / IV / BO / AE / 000/025 / 4331N00658E009
+              E) HORAIRES ATS 'CANNES' : 0700-1900.
+
+     LFTH HYERES LE PALYVESTRE
+
+            LFFA-B5614/26
+              DU: 20 11 2026 07:36 AU: 24 01 2027 19:40
+              A)LFTH
+              Q) LFMM / QACAH / IV / BO / AE / 000/036 / 4302N00609E012
+              E) HORAIRE ATS:
+              LUNDI-MARDI 0630-1800
+              MERCREDI 0630-2045
+              JEUDI 0540-2045
+              VENDREDI 0540-1945
+              SAMEDI 0800-1800
+              DIMANCHE 0930-1940
+              SERVICE ATS ASSURES UNIQUEMENT POUR L'ACTIVITE PROGRAMEE PENDANT LES
+              HORAIRES ATS HORS DEROGATION,
+              STATUT DES ZONES DE CONTROLE CONNU DE MARSEILLE ACC ET CONSULTABLE SUR RAIZ 118.825MHZ.
+
+     LFLP ANNECY MEYTHET
+
+            LFFA-C5165/26
+              DU: 19 12 2026 00:00 AU: 19 12 2026 23:59
+              A)LFLP
+              Q) LFMM / QACAH / IV / BO / AE / 000/040 / 4556N00606E008
+              E) HORAIRES ATS 'ANNECY' :
+              - 0700-1800
+              - EN DEHORS DE CES HORAIRES : CTR 'ANNECY' DESACTIVEE.
+
+     LFMA AIX LES MILLES
+
+            LFFA-D7271/26
+              DU: 19 12 2026 00:00 AU: 24 12 2026 23:59
+              A)LFMA
+              Q) LFMM / QACAH / IV / BO / AE / 000/025 / 4331N00523E005
+              E) HORAIRES ATS 'AIX' :
+              0700-SS PLUS30, SAUF 19 DEC : 0800-0930 1030-1200 1300-SS PLUS30
+                        20 DEC : 0700-0930 1030-1200 1300-SS PLUS30.
+
+     LFLG GRENOBLE LE VERSOUD
+
+            LFFA-D6205/26
+              DU: 29 10 2026 00:00 AU: PERM
+              A)LFLG
+              Q) LFMM / QAZCH / IV / NBO / AE / 000/027 / 4513N00550E004
+              E) MODIFICATION FREQUENCES TWR ET A/A :
+              LIRE '121.005MHZ' (AU LIEU DE '121.000MHZ')
+              REF AIP FRANCE AD2 LFLG.AD 2.18, AD2 LFLG APP 01
+
+     LFMM FIR MARSEILLE
+
+            LFFA-F2086/26
+              DU: 29 10 2026 00:00 AU: PERM
+              A)LFMM
+              Q) LFMM / QAPCH / I / BO / E / 195/660 / 4213N00400E001
+              E) ESPACE FREE ROUTE FRANCE - CELLULE SUD EST (LFFRASE) -
+              AJOUT DE FONCTION FRA SUR UN POINT SIGNIFICATIF.
+              LIRE :
+              MAMES : FRA(A) : LFFRASE, LEGE, FL195 - FL660
+
+SIA France - SOFIA-Briefing                                                                                           3/28
+                 FRA(X) : LFFRASE, FL195 - FL660
+             REFERENCE AIP ENR 4.4
+
+           LFFA-F2402/26
+             DU: 26 11 2026 00:00 AU: PERM
+             A)LFMM
+             Q) LFMM / QAPCH / I / BO / E / 195/999 / 4230N00521E001
+             E) POINT SIGNIFICATIF MEBEL MODIFIE :
+             - AJOUT DE FONCTION 'FREE ROUTE AIRSPACE' FRANCE - CELLULE SUD EST (LFFRASE)
+             - LIRE MEBEL : FRA(IA) : LFFRASE, LFMA, LFMC, LFMI, LFML, LFMO, LFMQ,
+             LFMT, LFMV, LFMY, LFNG, LFTF, LFTW, LFTH, FL195-660
+             REF AIP ENR 4.4
+
+    LFML MARSEILLE PROVENCE
+
+           LFFA-A6594/26
+             DU: 29 10 2026 00:00 AU: PERM
+             A)LFML
+             Q) LFMM / QAACH / I / BO / AE / 000/051 / 4326N00513E025
+             E) SECTEURS MSA CENTRES SUR VOR/DME MTG - LIRE :
+             EN L'ABSENCE D'INFORMATION DE DISTANCE : ALT MINIMUM 5100 ENTRE QDM 194 DEGRES ET 293 DEGRES
+             REF : AD 2 LFML IAC RWY13R FNA ILS Z LOC Z, AD 2 LFML IAC RWY13L FNA
+             ILS Z LOC Z
+
+    LFLG GRENOBLE LE VERSOUD
+
+           LFFA-D1538/26
+             DU: 19 03 2026 12:13 AU: PERM
+             A)LFLG
+             Q) LFMM / QPLCH / V / M / AE / 000/115 / 4535N00500E062
+             E) LIRE 'FPL Z AVEC PASSAGE IFR DANS LE SIV LYON INTERDIT SAUF POUR
+             LES VOLS A DESTINATION D'UN AERODROME DU SIV LYON : CONTACT
+             TELEPHONIQUE OBLIGATOIRE AVEC LYON APP +33 4 82 90 93 70. HLDG
+             POSSIBLE AVANT PENETRATION EN TMA LYON POUR LES VOLS VFR.'
+             (AU LIEU DE 'FPL Z AVEC PASSAGE IFR DANS LE SIV LYON INTERDIT. HLDG
+             POSSIBLE AVANT PENETRATION EN TMA LYON POUR LES VOLS VFR.')
+             REF: AD 2 LFLG TXT 01
+
+    SERVICES DE LA CIRCULATION AÉRIENNE ET VOLMET
+
+    LFBB FIR BORDEAUX - LFMM FIR MARSEILLE
+
+           LFFA-F1698/26
+             DU: 14 08 2026 14:24 AU: 31 12 2026 16:58
+             A)LFBB LFMM
+             Q) LFXX / QSELT / IV / NBO / E / 000/115 / 4327N00122E074
+             D) SR MINUS30-SS PLUS30
+             E) SERVICE D'INFORMATION DE VOL SUR TOULOUSE INFO 121.250MHZ POTENTIELLEMENT INDISPONIBLE :
+             - UN REPONDEUR AUTOMATIQUE D'INFORMATION EST ACTIF SUR CETTE
+             FREQUENCE
+             - VFR : LA PENETRATION DES ESPACES AERIENS CONTROLES RESTE SOUMISE A
+             AUTORISATION. SE REFERER AUX NOTAM ET L'INFORMATION AERONAUTIQUE POUR
+             LES ACTIVITES PARTICULIERES ET ZONES DONT L'ACTIVITE EST ANNONCEE PAR
+             NOTAM OU AIP. POUR LES AUTRES ACTIVITES PARTICULIERES ET ZONES,
+             CONSIDEREZ TOUTE ACTIVITE ET ZONE COMME ACTIVE.
+             - EN CAS DE NECESSITE OU SI VOUS DEVEZ ENTRER IMPERATIVEMENT EN
+             ESPACE AERIEN CONTROLE, CONTACTEZ TOULOUSE APP 129.305MHZ.
+
+    INSTALLATIONS DE COMMUNICATION ET DE SURVEILLANCE
+
+    LFMM FIR MARSEILLE
+
+SIA France - SOFIA-Briefing                                                                                     4/28
+            LFFA-F2543/26
+              DU: 04 12 2026 15:12 AU: 01 03 2027 23:59
+              A)LFMM
+              Q) LFMM / QCAXX / IV / NBO / E / 000/375 / 4047N00629E096
+              E) FREQUENCE MARSEILLE ACC 124.305MHZ :
+              - LIRE SECTEURS 'D1/D2' AU LIEU DE 'D1/D2/D3'
+              - REMARQUE 'FREQUENCE SUR INSTRUCTION ATC POUR D2/D3' SUPPRIMEE
+              - REFERENCE AIP FRANCE GEN 3.4.7 MOYENS DE RADIOCOMMUNICATION DES
+              ACC/UAC
+
+            LFFA-F2500/26
+              DU: 01 12 2026 10:04 AU: 01 03 2027 23:59
+              A)LFMM
+              Q) LFMM / QCAXX / I / BO / E / 335/999 / 4047N00629E096
+              E) FREQUENCE MARSEILLE UAC 132.865MHZ :
+              - LIRE SECTEURS 'D3/D4' AU LIEU DE 'D2/D3/D4'.
+              - REMARQUE 'FREQUENCE SUR INSTRUCTION ATC POUR D2/D3' SUPPRIMEE.
+              - REFERENCE AIP FRANCE GEN 3.4.7 MOYENS DE RADIOCOMMUNICATION DES
+              ACC/UAC
+
+     LFML MARSEILLE PROVENCE
+
+            LFFA-A5595/26
+              DU: 31 08 2026 13:26 AU: PERM
+              A)LFML
+              Q) LFMM / QCACF / V / BO / AE / 000/115 / 4421N00422E021
+              E) FREQ INFO SIV PROVENCE 5, LIRE : '126.260MHZ'
+              REF : CARTE AERONAUTIQUE OACI 1:1000 000
+
+     LFMN NICE COTE D'AZUR
+
+            LFFA-A6944/26
+              DU: 20 10 2026 07:13 AU: PERM
+              A)LFMN
+              Q) LFMM / QCACF / IV / BO / AE / 000/115 / 4326N00715E058
+              E) FREQ NICE INFO SUPPLTIVE MODIFIEE (PASSAGE 8.33):
+              LIRE 125.580MHZ (AU LIEU DE 125.575MHZ)
+              REF AIP ENR 2.2
+
+     LFKB BASTIA PORETTA
+
+            LFFA-A8122/26
+              DU: 09 12 2026 00:00 AU: PERM
+              A)LFKB
+              Q) LFMM / QCACF / IV / BO / AE / 000/015 / 4233N00929E010
+              E) FREQUENCE BASTIA TWR MODIFIEE (8.33) :
+              LIRE BASTIA TWR 118.005MHZ (AU LIEU DE 118.000MHZ)
+              REF AIP AD2 LFKB 2.18
+
+     LFBB FIR BORDEAUX - LFEE FIR REIMS - LFMM FIR MARSEILLE - LFRR FIR BREST - LFFF FIR PARIS
+     FIR
+
+            LFFA-F1665/25
+              DU: 19 11 2025 09:49 AU: PERM
+              A)LFBB LFEE LFMM LFRR LFFF
+              Q) LFXX / QCDCS / I / BO / E / 195/999 / 4412N00040E460
+              E) MISE EN SERVICE DE LA FONCTONNALITE LOGON LIST D'EUROCONTROL POUR
+              LES CENTRES EN-ROUTE DE BORDEAUX ACC, BREST ACC, MARSEILLE ACC, PARIS ACC ET REIMS ACC.
+              SEULS LES AERONEFS VALIDES PAR EUROCONTROL DANS LA LOGON
+              LIST PEUVENT SE CONNECTER AUX SERVICES CPDLC DE CES ACC.
+
+SIA France - SOFIA-Briefing                                                                                            5/28
+     LFMY SALON DE PROVENCE
+
+           LFFA-D7200/26
+              DU: 10 12 2026 07:30 AU: 09 03 2027 16:00
+              A)LFMY
+              Q) LFMM / QCTAS / I / BO / AE / 000/075 / 4346N00514E016
+              E) SERVICE RADAR NON ASSURE DANS CTR ET CTA SALON DE PROVENCE CAUSE
+              RADAR HORS SERVICE.
+
+     GNSS - INSTALLATIONS DE RADIONAVIGATION
+
+     LFMT MONTPELLIER MEDITERRANEE
+
+           LFFA-A8293/26
+              DU: 17 12 2026 00:00 AU: 17 03 2027 23:59
+              A)LFMT
+              Q) LFMM / QNXAS / V / BO / AE / 000/195 / 4335N00358E025
+              E) VDF 130.855MHZ HORS SERVICE.
+
+     LFMU BEZIERS VIAS
+
+           LFFA-B6048/26
+              DU: 17 12 2026 00:00 AU: 17 03 2027 23:59
+              A)LFMU
+              Q) LFMM / QNXAS / V / BO / AE / 000/195 / 4319N00321E025
+              E) VDF 120.180MHZ HORS SERVICE
+
+     LFKJ AJACCIO NAPOLEON BONAPARTE
+
+           LFFA-B5859/26
+              DU: 02 12 2026 07:49 AU: 01 03 2027 09:00
+              A)LFKJ
+              Q) LFMM / QNXAS / V / BO / AE / 000/195 / 4155N00848E025
+              E) VDF U/S.
+
+     LFMP PERPIGNAN RIVESALTES
+
+           LFFA-B6012/26
+              DU: 15 12 2026 00:00 AU: 15 03 2027 23:59
+              A)LFMP
+              Q) LFMM / QNXAS / V / BO / AE / 000/195 / 4244N00252E025
+              E) VDF 118.305MHZ HORS SERVICE
+
+     RESTRICTIONS DE L'ESPACE AÉRIEN
+
+     LFMM FIR MARSEILLE
+
+           LFFA-R1109/26
+              DU: 28 04 2026 00:00 AU: 14 04 2027 23:59
+              A)LFMM
+              Q) LFMM / QROLP / IV / NBO / W / 000/051 / 4343N00627E011
+              E) ZONE INTERDITE TEMPORAIRE (ZIT) 'CANJUERS' - LUTTE ANTI DRONE :
+              1. LIMITES LATERALES :
+              IDENTIQUES A LA LF-R138 CANJUERS PUBLIEE A L AIP ENR 5.1.
+              2. STATUT :
+              ZONE INTERDITE TEMPORAIRE QUI COEXISTE AVEC LES PORTIONS DES ESPACES
+              AERIENS AVEC LESQUELLES ELLE INTERFERE.
+              3. CONDITIONS DE PENETRATION :
+              - PENETRATION INTERDITE A TOUT AERONEF SANS EQUIPAGE A BORD,
+              A L EXCEPTION DES AERONEFS SANS EQUIPAGE A BORD EFFECTUANT DES
+SIA France - SOFIA-Briefing                                                                                         6/28
+             ACTIVITES MILITAIRES, DE DOUANE, DE POLICE, DE RECHERCHE ET
+             SAUVETAGE, DE LUTTE CONTRE L INCENDIE, DU TRANSPORT MEDICAL AYANT A
+             INTERVENIR DANS LE CADRE DE L EXECUTION DE LEURS MISSIONS ET LORSQUE
+             CELLES-CI NE PERMETTENT PAS LE CONTOURNEMENT DE LA ZONE.
+             - DEROGATION SOUMISE A L'ACCORD DE L'AUTORITE GESTIONNAIRE AVEC
+             UN PREAVIS DE 5 JOURS.
+             4. SERVICES RENDUS :
+             LES SERVICES RENDUS SONT CONFORMES A LA CLASSE DES PORTIONS DES
+             ESPACES AERIENS AVEC LESQUELLES LA ZIT COEXISTE.
+             5. ORGANISME A CONTACTER :
+             - 1ER REGIMENT DE CHASSEUR D'AFRIQUE / OFFICIER DE PERMANENCE
+             - TEL : 04.94.39.23.21
+             F) SFC
+             G) 500FT AGL
+
+           LFFA-R0999/26
+             DU: 16 04 2026 00:00 AU: 24 11 2027 23:59
+             A)LFMM
+             Q) LFMM / QROTT / IV / BO / W / 000/006 / 4229N00618E162
+             E) NOTAM TRIGGER - SUP AIP 052/26 :
+             CREATION DE 16 ZONES INTERDITES TEMPORAIRES AUX AERONEFS SANS
+             EQUIPAGE A BORD SUR LA COTE MEDITERRANEENNE.
+             CE SUP AIP EST DISPONIBLE SUR WWW.SIA.AVIATION-CIVILE.GOUV.FR
+             F) SFC
+             G) 500FT AGL
+
+     LFMO ORANGE CARITAT
+
+           LFFA-R0275/26
+             DU: 12 02 2026 00:00 AU: 14 04 2027 23:59
+             A)LFMO
+             Q) LFMM / QROTT / IV / BO / AW / 000/055 / 4408N00452E004
+             E) NOTAM TRIGGER SUP AIP 013/26.
+             CREATION D'UNE ZONE INTERDITE TEMPORAIRE 'ZIT ORANGE'.
+             CE SUP AIP EST DISPONIBLE SUR WWW.SIA.AVIATION-CIVILE.GOUV.FR
+             F) SFC
+             G) FL055
+
+     LFMM FIR MARSEILLE
+
+           LFFA-R3150/25
+             DU: 05 01 2026 07:00 AU: PERM
+             A)LFMM
+             Q) LFMM / QRRCH / IV / BO / W / 000/075 / 4517N00509E003
+             E) LF-R220A 'CHAMBARAN' MODIFIEE.
+             MODIFICATION DES HORAIRES D'ACTIVATION :
+             -DU SECOND LUNDI D'AVRIL AU SECOND VENDREDI DE DECEMBRE : ACTIVABLE H24
+             -EN DEHORS DE CETTE PERIODE :
+              -LUN AU VEN : ACTIVABLE H24
+              -DIM : 1100-2359 (HIV+1)
+             REF ENR5.1
+             F) SFC
+             G) FL075
+
+           LFFA-R3151/25
+             DU: 05 01 2026 07:00 AU: PERM
+             A)LFMM
+             Q) LFMM / QRRCH / IV / BO / W / 075/095 / 4517N00509E003
+             E) LF-R220B 'CHAMBARAN' MODIFIEE
+             MODIFICATION DES HORAIRES D'ACTIVATION :
+             -DU SECOND LUNDI D'AVRIL AU SECOND VENDREDI DE DECEMBRE : ACTIVABLE H24
+             -EN DEHORS DE CETTE PERIODE :
+              -LUN AU VEN : ACTIVABLE H24
+              -DIM : 1100-2359 (HIV+1)
+SIA France - SOFIA-Briefing                                                                                        7/28
+              REF ENR5.1
+              F) FL075
+              G) FL095
+
+     LFMY SALON DE PROVENCE
+
+           LFFA-M4005/26
+              DU: 17 11 2026 08:11 AU: 16 02 2027 16:00
+              A)LFMY
+              Q) LFMM / QRRCH / IV / BO / AW / 030/195 / 4402N00528E032
+              E) RESTRICTION UTILISATION ZONES LFR71 A B C D E SALON POUR MIL
+              OPS : ENTRAINEMENT TRAVAIL EN ZONE ET VSV SOUMIS A AUTORISATION
+              DU CHEF DE QUART.
+              F) 3000FT AMSL
+              G) FL195
+
+     LFKS SOLENZARA
+
+           LFFA-M3619/26
+              DU: 15 10 2026 14:18 AU: 15 01 2027 06:00
+              A)LFKS
+              Q) LFMM / QRRCH / IV / BO / AW / 000/450 / 4150N00932E041
+              E) VOLS D'ENTRAINEMENT DANS LES ZONES DE SOLENZARA LF-R65-R66 ET D67
+              SOUMIS A AUTORISATION OBLIGATOIRE DU CHEF DE QUART: 04.95.56.85.96
+              (CAPACITE DE CONTROLE LIMITEE)
+              F) GND
+              G) FL450
+
+     LFNR BERRE LA FARE
+
+           LFFA-R3126/26
+              DU: 26 10 2026 00:00 AU: PERM
+              A)LFNR
+              Q) LFMM / QRRCH / IV / BO / AW / 000/013 / 4332N00511E003
+              E) LF-R88 BERRE-LA FARE, MODIFICATION DES CONDITIONS DE PENETRATION
+              POUR LES AERONEFS TELEPILOTES SANS EQUIPAGE A BORD :
+              AERONEFS TELEPILOTES SANS EQUIPAGE A BORD : PENETRATION ET EVOLUTION
+              AUTORISEES DANS LE RESPECT DES CONDITIONS FIXEES EN ANNEXE I DE
+              L'ARRETE DU 3 DECEMBRE 2020 RELATIF A L'UTILISATION DE L'ESPACE
+              AERIEN PAR LES AERONEFS SANS EQUIPAGE A BORD, OU A DEFAUT, SELON
+              PROTOCOLE ETABLI AVEC L'EXPLOITANT DE L'AERODROME DE BERRE LA FARE.
+              REF AIP ENR 5.1
+              F) GND
+              G) 1300FT AMSL
+
+     LFHD PIERRELATTE
+
+           LFFA-R3584/26
+              DU: 28 11 2026 08:00 AU: 31 12 2026 18:00
+              A)LFHD
+              Q) LFMM / QRRCD / IV / BO / AW / 000/007 / 4424N00443E001
+              E) LFR329 NON ACTIVE CAUSE RAI HORS SERVICE : ACTIVITE DRONE SUSPENDUE
+              F) SFC
+              G) 500FT AGL
+
+     LFFF FIR PARIS FIR - LFEE FIR REIMS - LFMM FIR MARSEILLE
+
+           LFFA-R2817/26
+              DU: 24 09 2026 09:11 AU: 13 01 2027 23:59
+              A)LFFF LFEE LFMM
+              Q) LFXX / QRTTT / I / BO / W / 490/550 / 4658N00556E304
+              E) NOTAM TRIGGER - SUP AIP 233/24 MODIFIE :
+
+SIA France - SOFIA-Briefing                                                                                         8/28
+              TRANSIT D'UN DRONE EN UIR FRANCE NECESSITANT LA CREATION D'UNE ZONE
+              DANGEREUSE TEMPORAIRE ET DE ZONES REGLEMENTEES TEMPORAIRES.
+              CES ZONES SONT ACTIVABLES PAR NOTAM 48HR AVANT (JOURS OUVRES).
+              ----------------------------------------------------------------
+              CORRIGER POUR LIRE :
+              ORGANISME A CONTACTER
+              CDC LYON MONT VERDUN (RAMBERT) : 04 87 65 61 99
+              ---------------------------------------------------------------
+              CE SUP AIP EST DISPONIBLE SUR WWW.SIA.AVIATION-CIVILE.GOUV.FR
+              F) FL490
+              G) FL550
+
+     LFBB FIR BORDEAUX - LFMM FIR MARSEILLE
+
+            LFFA-R3275/26
+              DU: 04 11 2026 14:18 AU: 12 04 2028 23:59
+              A)LFBB LFMM
+              Q) LFXX / QRTTT / IV / BO / W / 095/245 / 4312N00409E269
+              E) NOTAM TRIGGER - SUP AIP 055/26 MODIFIE :
+              CREATION DE 99 ZONES TEMPORAIRES (ZRT/ZDT) POUR LES TRANSITS ET LES
+              EVOLUTIONS D'AERONEFS D'ETAT SANS EQUIPAGE A BORD DANS LE SUD DE LA FRANCE.
+              ACTIVATION ANNONCEE PAR NOTAM AVEC UN PREAVIS DE 06 HEURES LORSQUE
+              LES ZRT SONT ACTIVEES POUR DES RAISONS DE SURETE ET A J-1 OUVRE AVANT 1100 (ETE -1HR) DANS LE CADRE
+              D'UN EXERCICE OU D'UN
+              ENTRAINEMENT.
+              ---------------------------------------------------------------------
+              FREQ BIARRITZ INFO : LIRE '119.180MHZ' (AU LIEU DE '119.175MHZ').
+              FREQ AQUITAINE APP : LIRE '129.880MHZ' (AU LIEU DE '129.875MHZ').
+              FREQ PYRENEES INFO : LIRE '126.530MHZ' (AU LIEU DE '126.525MHZ').
+              FREQ CLERMONT INFO : LIRE '122.230MHZ' / '120.680MHZ'(AU LIEU DE
+              '122.225MHZ' / '120.675MHZ').
+              ---------------------------------------------------------------------
+              CE SUP AIP EST DISPONIBLE SUR WWW.SIA.AVIATION-CIVILE.GOUV.FR
+              F) FL095
+              G) FL245
+
+     LFMM FIR MARSEILLE
+
+            LFFA-R0353/26
+              DU: 19 02 2026 17:42 AU: 16 01 2027 06:34
+              A)LFMM
+              Q) LFMM / QRTTT / IV / BO / W / 000/135 / 4315N00608E016
+              E) NOTAM TRIGGER - SUP AIP 017/26 :
+              PROLONGATION D'UNE ZONE REGLEMENTEE TEMPORAIRE ('ZRT PARA CUERS')
+              POUR DU PARACHUTAGE DE NUIT, ACTIVABLE PAR NOTAM.
+              CE SUP AIP EST DISPONIBLE SUR WWW.SIA.AVIATION-CIVILE.GOUV.FR
+              F) SFC
+              G) FL135
+
+            LFFA-R0830/26
+              DU: 30 03 2026 04:00 AU: 01 04 2027 21:00
+              A)LFMM
+              Q) LFMM / QRTTT / IV / BO / W / 000/035 / 4331N00631E003
+              E) NOTAM TRIGGER - SUP AIP 045/26 :
+              CREATION DE 4 ZONES REGLEMENTEES TEMPORAIRES DANS LA REGION DE
+              DRAGUIGNAN POUR DES VOLS DE DRONES.
+              CE SUP AIP EST DISPONIBLE SUR WWW.SIA.AVIATION-CIVILE.GOUV.FR
+              F) SFC
+              G) 2500FT AGL
+
+            LFFA-R1001/26
+              DU: 16 04 2026 00:00 AU: 14 04 2027 23:59
+              A)LFMM
+              Q) LFMM / QRTTT / IV / BO / W / 000/010 / 4354N00424E004
+SIA France - SOFIA-Briefing                                                                                           9/28
+              E) NOTAM TRIGGER - SUP AIP 054/26 :
+              CREATION D'UNE ZONE REGLEMENTEE TEMPORAIRE ('ZRT GARRIGUES') DANS LA REGION DE 'NIMES'.
+              CE SUP AIP EST DISPONIBLE SUR WWW.SIA.AVIATION-CIVILE.GOUV.FR
+              F) SFC
+              G) 1000FT AMSL
+
+            LFFA-R1166/26
+              DU: 01 05 2026 00:00 AU: 30 04 2027 23:59
+              A)LFMM
+              Q) LFMM / QRTTT / IV / BO / W / 000/042 / 4600N00315E003
+              E) NOTAM TRIGGER - SUP AIP 074/26.
+              CREATION DE 2 ZONES REGLEMENTEES TEMPORAIRES ('ZRT AUBIAT-SARDON 1'
+              ET 'ZRT AUBIAT-SARDON 2') POUR VOLS HORS VUE ET EN VUE D'AERONEFS
+              TELEPILOTES SANS EQUIPAGE A BORD DANS LE SECTEUR D'AIGUEPERSE.
+              LA 'ZRT AUBIAT-SARDON 2' EST ACTIVABLE PAR NOTAM.
+              CE SUP AIP EST DISPONIBLE SUR WWW.SIA.AVIATION-CIVILE.GOUV.FR
+              F) SFC
+              G) 4200FT AMSL
+
+            LFFA-R1545/26
+              DU: 08 06 2026 06:30 AU: 31 12 2026 17:30
+              A)LFMM
+              Q) LFMM / QRTTT / IV / BO / W / 000/023 / 4521N00414E002
+              E) NOTAM TRIGGER - SUP AIP 111/26.
+              CREATION D'UNE ZONE REGLEMENTEE TEMPORAIRE ('ZRT FIRMINY') AU PROFIT DE VOLS D'AERONEFS SANS
+              EQUIPAGE A BORD, HORS VUE DE JOUR ET DE NUIT DANS LA REGION DE 'SAINT-ETIENNE'.
+              CE SUP AIP EST DISPONIBLE SUR WWW.SIA.AVIATION-CIVILE.GOUV.FR
+              F) SFC
+              G) 2300FT AMSL
+
+            LFFA-R1548/26
+              DU: 04 06 2026 11:00 AU: 31 12 2027 15:00
+              A)LFMM
+              Q) LFMM / QRTTT / IV / BO / W / 000/150 / 4503N00623E002
+              E) NOTAM TRIGGER - SUP AIP 115/26 :
+              CREATION D'UNE ZONE REGLEMENTEE TEMPORAIRE 'ZRT COL DU LAUTARET' AU
+              PROFIT DU CNRS.
+              CE SUP AIP EST DISPONIBLE SUR WWW.SIA.AVIATION-CIVILE.GOUV.FR
+              F) SFC
+              G) 1300FT AGL
+
+            LFFA-R2344/26
+              DU: 14 08 2026 00:00 AU: 31 12 2026 23:59
+              A)LFMM
+              Q) LFMM / QRTTT / IV / BO / W / 000/025 / 4605N00438E006
+              E) NOTAM TRIGGER - SUP AIP 173/26
+              CREATION D'UNE ZONE REGLEMENTEE TEMPORAIRE ('ZRT') POUR VOLS
+              HORS-VUE D'UN AERONEF TELE-PILOTE SANS EQUIPAGE A BORD ENTRE LES
+              CENTRES HOSPITALIERS DE 'VILLEFRANCHE SUR SAONE' ET DE 'BEAUJEU.
+              CE SUP AIP EST DISPONIBLE SUR WWW.SIA.AVIATION-CIVILE.GOUV.FR
+              F) SFC
+              G) 330FT AGL
+
+            LFFA-R2672/26
+              DU: 28 09 2026 00:00 AU: 28 03 2027 23:59
+              A)LFMM
+              Q) LFMM / QRTTT / IV / BO / W / 000/025 / 4334N00305E002
+              E) NOTAM TRIGGER - SUP AIP 204/26.
+              CREATION D'UNE ZONE REGLEMENTEE TEMPORAIRE (ZRT) 'LES AIRES' POUR LA SURVEILLANCE D'UNE CARRIERE.
+              CE SUP AIP EST DISPONIBLE SUR WWW.SIA.AVIATION-CIVILE.GOUV.FR
+              F) SFC
+              G) 180FT AGL
+
+            LFFA-R3031/26
+              DU: 03 11 2026 07:00 AU: 23 02 2027 23:59
+SIA France - SOFIA-Briefing                                                                                           10/28
+              A)LFMM
+              Q) LFMM / QRTTT / IV / BO / W / 020/105 / 4351N00625E014
+              E) NOTAM TRIGGER - SUP AIP 227/26.
+              CREATION DE 2 ZONES REGLEMENTEES TEMPORAIRES EXPERIMENTALES ('ZRT')
+              DANS LE HAUT VAR POUR L'EXPLOITATION DE DRONES.
+              CE SUP AIP EST DISPONIBLE SUR WWW.SIA.AVIATION-CIVILE.GOUV.FR
+              F) 2000FT AGL
+              G) FL105
+
+           LFFA-R3105/26
+              DU: 02 11 2026 06:00 AU: 30 10 2027 18:00
+              A)LFMM
+              Q) LFMM / QRTTT / IV / BO / W / 000/037 / 4438N00424E003
+              E) NOTAM TRIGGER - SUP AIP 230/26.
+              CREATION D'UNE ZRT AU PROFIT DE VOLS D'UN AERONEF SANS EQUIPAGE A
+              BORD, HORS VUE DE JOUR, A AUBENAS.
+              L'ACTIVATION DE LA ZONE SERA ANNONCEE PAR NOTAM AVEC UN PREAVIS DE
+              72HR.
+              CE SUP AIP EST DISPONIBLE SUR WWW.SIA.AVIATION-CIVILE.GOUV.FR
+              F) SFC
+              G) 400FT AGL
+
+     LFKF FIGARI SUD CORSE
+
+           LFFA-R3572/24
+              DU: 16 01 2025 00:00 AU: 15 04 2027 23:59
+              A)LFKF
+              Q) LFMM / QRTTT / IV / BO / AW / 000/100 / 4127N00910E002
+              E) NOTAM TRIGGER - SUP AIP 237/24 :
+              TIRS SOL/SOL ET EVOLUTIONS D'AERONEFS D'ETAT TELEPILOTES SANS
+              EQUIPAGE A BORD DANS LA REGION DE 'FIGARI' NECESSITANT LA CREATION
+              DE 2 ZONES REGLEMENTEES TEMPORAIRES ('ZRT FRASSELLI A' ET 'ZRT
+              FRASSELLI B').
+              ACTIVATION DES 'ZRT' ANNONCEES PAR NOTAM A J-2 OUVRES.
+              CE SUP AIP EST DISPONIBLE SUR WWW.SIA.AVIATION-CIVILE.GOUV.FR
+              F) SFC
+              G) FL100
+
+     AVERTISSEMENTS
+
+     LFMM FIR MARSEILLE
+
+           LFFA-W1276/26
+              DU: 24 06 2026 14:00 AU: PERM
+              A)LFMM
+              Q) LFMM / QWULW / IV / BO / W / 000/022 / 4320N00600E005
+              E) MODIFICATION AEROMODELISME 9723 LA ROQUEBRUSSANNE
+              PSN : 431945N 0055949E
+              HORAIRES :
+              ETE : 0700-1000 1200-1800
+              HIV : 0800-1100 1300-SS
+              REF AIP FRANCE ENR 5.5
+              F) SFC
+              G) 500FT AGL
+
+           LFFA-W1282/26
+              DU: 25 06 2026 07:44 AU: PERM
+              A)LFMM
+              Q) LFMM / QWULW / IV / BO / W / 000/022 / 4314N00540E005
+              E) MODIFICATION ACT AEROMODELISME 9516 LA CIOTAT
+              PSN : 431400N 0054025E
+              HORAIRES : SR-30 SS+30
+              REF AIP FRANCE ENR 5.5
+SIA France - SOFIA-Briefing                                                                                         11/28
+              F) SFC
+              G) 500FT AGL
+
+     LFNF VINON
+
+           LFFA-W2401/26
+              DU: 01 11 2026 06:12 AU: 31 12 2026 16:09
+              A)LFNF
+              Q) LFMM / QWULW / IV / BO / AW / 000/017 / 4348N00545E005
+              D) SR-SS
+              E) ACTIVITE AEROMODELISME PROXIMITE MANOSQUE RDL336/4.4NM LFNF :
+              - PSN : 434811N 0054436E.
+              F) SFC
+              G) 500FT AGL
+
+     LFMQ LE CASTELLET
+
+           LFFA-W2607/26
+              DU: 30 11 2026 15:48 AU: PERM
+              A)LFMQ
+              Q) LFMM / QWULW / IV / BO / AW / 000/015 / 4315N00546E001
+              E) ACTIVITE DRONE SUD OUEST AD :
+              RAYON : 100M AUTOUR DE PSN
+              PSN : 431512N 0054620E
+              HAUTEUR : 100FT AGL
+              ACTIVITE REELLE CONNUE : CASTELLET INFO 119.005MHZ
+              REF AIP FRANCE ENR5.5
+              F) SFC
+              G) 100FT AGL
+
+     LFMM FIR MARSEILLE
+
+           LFFA-W1646/26
+              DU: 05 08 2026 11:00 AU: PERM
+              A)LFMM
+              Q) LFMM / QWBLW / IV / M / W / 065/095 / 4549N00622E003
+              E) ACTIVITE DE VOLTIGE NR 6815 'SERRAVAL (74)' MODIFIEE :
+              LIRE :
+              -PSN :454857N 0062152E, RDL 006/11.5NM ARP LFKA
+              -ORIENTATION : 005/185DEG
+              -LONGUEUR : 3200M
+              -HORAIRES : LUN-SAM 0700-1100 1300-1600, DIM 0900-1000 (ETE-1HR)
+              REF AIP FRANCE ENR5.5
+              F) 6500FT AMSL
+              G) FL095
+
+     LFMY SALON DE PROVENCE
+
+           LFFA-W2157/26
+              DU: 03 10 2026 05:39 AU: 31 03 2027 18:05
+              A)LFMY
+              Q) LFMM / QWBLW / IV / M / AW / 003/025 / 4337N00507E001
+              D) SR-SS
+              E) VOLTIGE SUR AD MILITAIRE DE SALON DE PROVENCE :
+              - PPR 5 JOURS OUVRES A OBTENIR PAR LES PARTICIPANTS A L'ACTIVITE AUPRES DU BUREAU OPERATIONS
+              BASE/DIRECTEUR DES VOLS BA701 :
+              TEL : 06 82 26 43 95
+              OU EMAIL : BA701-OPS.OFF-VOLS.FCT(A)INTRADEF.GOUV.FR
+              - PSN : 433632N 0050657E
+              - AXE : RWY 16R/34L
+              - LONGUEUR : 1000M
+              - LARGEUR : 500M DE PART ET D'AUTRE DE L'AXE
+              - INFO : PROVENCE INFO 124.355MHZ
+SIA France - SOFIA-Briefing                                                                                          12/28
+              F) 300FT AGL
+              G) 2300FT AGL
+
+     LFHR BRIOUDE BEAUMONT
+
+           LFFA-W2666/26
+              DU: 09 12 2026 08:00 AU: 27 03 2027 16:00
+              A)LFHR
+              Q) LFMM / QWBLW / IV / M / AW / 025/060 / 4519N00322E001
+              D) 0800-1600
+              E) VOLTIGE SUR AD BRIOUDE BEAUMONT :
+              - PSN : 451913N 0032140E
+              - RAYON : 1NM
+              - INFO : CLERMONT INFO 119.375MHZ 122.230MHZ
+                  BRIOUDE A/A 123.500MHZ.
+              F) 2500FT AMSL
+              G) 6000FT AMSL
+
+     LFMM FIR MARSEILLE - LFBB FIR BORDEAUX
+
+           LFFA-W2728/26
+              DU: 18 12 2026 06:54 AU: 20 12 2026 16:36
+              A)LFMM LFBB
+              Q) LFXX / QWPLW / IV / M / W / 000/120 / 4547N00258E004
+              D) SR MINUS30-0900 1330-SS PLUS30
+              E) ACTIVITE DE PARACHUTAGE CLASSIQUE ET WINGSUIT VERS COMMUNE
+              LASCHAMPS (63) :
+              RAYON DE 2.7NM AUTOUR DE PSN : 454719N-0025815E
+              271/8NM ARP LFLC
+              CLERMONT INFO 122.230MHZ
+              F) SFC
+              G) FL120
+
+     LFMM FIR MARSEILLE
+
+           LFFA-W2317/26
+              DU: 25 10 2026 07:00 AU: 27 03 2027 16:00
+              A)LFMM
+              Q) LFMM / QWPLW / IV / M / W / 000/135 / 4611N00642E003
+              D) 0700-1600
+              E) LARGAGES PARACHUTISTES ET WINGSUITS SECTEUR MORZINE :
+              - PSN: 461043N 0064212E
+              - LIMITE LATERALE : CERCLE DE RAYON 03NM CENTRE SUR PSN
+              - RDL049/10.1NM HRP 'SAVOIE HELICOPTERES' (HLP)
+              - RDL091/18.2NM ARP ANNEMASSE (LFLI)
+              - INFO :
+              . GENEVE INFO 126.3500MHZ
+              - ACTIVITE REELLE CONNUE JUSQU A 2 JOURS AVANT EN APPELANT LIGNE TEL
+              TEMPORAIRE : +33(0)6.18.90.22.65 OU +33(0)6.11.18.18.74
+              F) SFC
+              G) FL135
+
+           LFFA-W2585/26
+              DU: 19 12 2026 14:00 AU: 19 12 2026 16:00
+              A)LFMM
+              Q) LFMM / QWPLW / IV / M / W / 000/075 / 4347N00538E005
+              D) 1400-1600
+              E) ACTIVITE PARACHUTAGE A PROXIMITE DE LA BASTIDE DES JOURDANS
+              -RDL292/7.5NM ARP LFNF
+              PSN: 434709N 0053806E
+              INFO:MARSEILLE INFO 120.550MHZ
+              F) SFC
+              G) FL075
+
+SIA France - SOFIA-Briefing                                                                                          13/28
+     LFMU BEZIERS VIAS
+
+            LFFA-W2725/26
+              DU: 19 12 2026 12:50 AU: 19 12 2026 14:30
+              A)LFMU
+              Q) LFMM / QWPLW / IV / M / AW / 000/050 / 4317N00327E005
+              E) PARACHUTAGE SUR LA PLAGE DU GRAU D'AGDE, RDL120/4.77NM LFMU
+              PSN: 431658N 0032647E
+              INFO : MONTPELLIER APP : 130.855 MHZ
+              F) SFC
+              G) FL050
+
+     LFLJ COURCHEVEL
+
+            LFFA-W2489/26
+              DU: 06 12 2026 08:00 AU: 27 03 2027 16:00
+              A)LFLJ
+              Q) LFMM / QWPLW / IV / M / AW / 000/190 / 4526N00637E001
+              D) 0800-1600
+              E) ACTIVITE PARACHUTAGE COURCHEVEL LE PRAZ NR 439 ACTIVE :
+              -PSN : 452559N 0063658E
+              -RAYON 1500M CENTRE SUR PSN
+              -INFO : COURCHEVEL INFO 120.080MHZ ET MARSEILLE INFO 124.500MHZ.
+              F) SFC
+              G) FL190
+
+            LFFA-W2731/26
+              DU: 16 12 2026 07:07 AU: 30 04 2027 18:39
+              A)LFLJ
+              Q) LFMM / QWPLW / IV / M / AW / 000/230 / 4526N00637E005
+              D) SR-SS
+              E) ACTIVITE PARACHUTAGE COURCHEVEL LE PRAZ NR 439 MODIFIEE: PLAFOND REHAUSSE AU FL230
+              PSN : 452559N 0063658E
+              ACTIVABLE SR-SS
+              ACTIVITE REELLE CONNUE DE : COURCHEVEL INFO 120.080MHZ, MARSEILLE
+              INFO 124.500MHZ.
+              F) SFC
+              G) FL230
+
+     LFMM FIR MARSEILLE
+
+            LFFA-W2203/26
+              DU: 07 10 2026 05:39 AU: 07 04 2027 18:09
+              A)LFMM
+              Q) LFMM / QWGLW / IV / M / W / 000/041 / 4431N00622E005
+              D) SR-SS
+              E) ACTIVITE DE TREUILLAGE 995 'LAC DE SERRE-PONCON':
+              HORAIRE MODIFIE SR-SS.
+              F) SFC
+              G) 1500FT AGL
+
+            LFFA-W2485/26
+              DU: 20 11 2026 16:00 AU: 07 01 2027 21:00
+              A)LFMM
+              Q) LFMM / QWOLW / IV / M / W / 000/050 / 4529N00403E002
+              D) 1600-2100
+              E) PROJECTEURS DE TYPE LYRE SUR LE CLOCHER DE L'EGLISE A MAROLS :
+              - PSN 452841.71N 0040241.76E
+              - PORTEE MAXIMALE HORIZONTALE 2KM ( 1.08NM ) ET VERTICALE 600M ( 2000FT )
+              F) SFC
+              G) 5000FT AMSL
+
+SIA France - SOFIA-Briefing                                                                                           14/28
+            LFFA-W2490/26
+              DU: 20 11 2026 16:00 AU: 07 01 2027 21:00
+              A)LFMM
+              Q) LFMM / QWOLW / IV / M / W / 000/050 / 4529N00403E002
+              D) 1600-2100
+              E) PROJECTEURS DE TYPE LYRE SUR LE CLOCHER DE L'EGLISE A MAROLS :
+              - PSN : 452841.71N 0040241.76E
+              - LIMITE LATERALE : CERCLE DE RAYON 1.08NM CENTRE SUR PSN
+              - LIMITE VERTICALE : 2000FT
+              F) SFC
+              G) 5000FT AMSL
+
+     OBSTACLES
+
+     LFMT MONTPELLIER MEDITERRANEE
+
+            LFFA-P0394/26
+              DU: 10 02 2026 06:00 AU: 29 01 2027 17:00
+              A)LFMT
+              Q) LFMM / QOBCE / IV / M / AE / 000/003 / 4336N00354E001
+              E) GRUE FIXE A MONTPELLIER RDL 286/2.58NM ARP LFMT :
+              - PSN : 433542.57N 0035415.90E
+              - HAUTEUR : 164FT
+              - ALT AU SOMMET : 204FT
+              - BALISAGE : JOUR ET NUIT
+
+            LFFA-P2495/26
+              DU: 03 07 2026 08:16 AU: 31 12 2026 17:00
+              A)LFMT
+              Q) LFMM / QOBCE / IV / M / AE / 000/003 / 4336N00355E001
+              E) 3 GRUES MOBILES ERIGEES A 'MONTPELLIER' RDL300/1.99NM ARP LFMT :
+              -PSN : 433558.93N 0035517.7E RAYON 100M
+              -HAUTEUR : 233FT
+              -ALTITUDE : 285FT
+              -BALISAGE : JOUR/NUIT.
+
+            LFFA-P2598/26
+              DU: 10 07 2026 13:48 AU: 19 04 2027 23:59
+              A)LFMT
+              Q) LFMM / QOBCE / IV / M / AE / 000/003 / 4336N00354E001
+              E) GRUE FIXE A MONTPELLIER - RDL 290/2.55NM ARP LFMT :
+              - PSN : 433552N 0035422E
+              - HAUTEUR : 233FT
+              - ALTITUDE : 260FT
+              - BALISAGE : JOUR ET NUIT.
+
+            LFFA-P2600/26
+              DU: 10 07 2026 13:58 AU: 10 07 2027 23:59
+              A)LFMT
+              Q) LFMM / QOBCE / IV / M / AE / 000/003 / 4336N00354E001
+              E) GRUE MOBILE A MONTPELLIER - RDL290/2.55NM ARP LFMT MONTPELLIER-MEDITERRANEE :
+              - PSN : 433551.73N 0035422.61E
+              - HAUTEUR : 250FT
+              - ALT SOMMET : 285FT
+              - BALISAGE : JOUR ET NUIT
+
+            LFFA-P2848/26
+              DU: 31 07 2026 07:11 AU: 30 07 2027 23:59
+              A)LFMT
+              Q) LFMM / QOBCE / IV / M / AE / 000/003 / 4336N00354E005
+              E) GRUE FIXE A MONTPELLIER
+              PSN: 433552.73N 0035427.86E
+              RDL: 291DEG/2.49NM ARP LFMT MONTPELLIER-MEDITERRANEE
+
+SIA France - SOFIA-Briefing                                                                                            15/28
+              HAUTEUR: 180 FT
+              ALT SOMMET: 220 FT
+              BALISAGE: JOUR ET NUIT
+
+            LFFA-P3963/26
+              DU: 27 10 2026 08:40 AU: 31 10 2027 19:00
+              A)LFMT
+              Q) LFMM / QOBCE / IV / M / AE / 000/003 / 4336N00353E001
+              E) GRUE FIXE A MONTPELLIER - RDL286/3.85NM LFMT ARP:
+              PSN : 433604.72N 0035234.97E
+              HAUTEUR : 170FT
+              ALT SOMMET : 265FT
+              BALISAGE : NIL
+
+            LFFA-P4577/26
+              DU: 14 12 2026 05:00 AU: 30 12 2026 17:00
+              A)LFMT
+              Q) LFMM / QOBCE / IV / M / AE / 000/005 / 4337N00350E001
+              D) 0500-1700
+              E) GRUE MOBILE TELESCOPIQUE ERIGEE A MONTPELLIER - RDL290/6.17NM ARP AD
+              - PSN = 433705.1N 0034939.9E
+              - HAUTEUR = 224FT
+              - ALTITUDE = 431FT
+              - BALISAGE = JOUR ET NUIT
+
+            LFFA-P4578/26
+              DU: 14 12 2026 15:00 AU: 14 12 2027 12:00
+              A)LFMT
+              Q) LFMM / QOBCE / IV / M / AE / 000/004 / 4337N00350E001
+              E) GRUE A TOUR A MONTPELLIER - RDL290/6.17NM ARP LFMT :
+              -PSN : 433705.0N 0034939.9E
+              -HAUTEUR : 203FT
+              -ALT AU SOMMET : 398FT
+              -BALISAGE : JOUR ET NUIT.
+
+     LFLB CHAMBERY AIX LES BAINS
+
+            LFFA-P0504/26
+              DU: 11 02 2026 13:30 AU: 01 02 2027 17:00
+              A)LFLB
+              Q) LFMM / QOBCE / IV / M / AE / 000/010 / 4539N00552E001
+              E) GRUE A TOUR AU BOURGET DU LAC - RDL 309/1.05NM ARP LFLB :
+              - PSN : 453901N 0055138E
+              - HAUTEUR : 197FT
+              - ALTITUDE : 960FT
+              - BALISAGE : JOUR ET NUIT.
+
+     LFMM FIR MARSEILLE
+
+            LFFA-P0541/26
+              DU: 24 02 2026 06:00 AU: 31 12 2026 15:30
+              A)LFMM
+              Q) LFMM / QOBCE / IV / M / E / 000/017 / 4616N00606E001
+              E) GRUE A TOUR A ORNEX RDL 303/8.40NM ARP LFLI :
+              - PSN : 461603N 0060601E
+              - ALT AU SOMMET : 1620FT
+              - HAUTEUR : 120FT
+              - BALISAGE : JOUR ET NUIT
+
+            LFFA-P1670/26
+              DU: 30 04 2026 14:36 AU: 31 12 2026 17:00
+              A)LFMM
+              Q) LFMM / QOBCE / IV / M / E / 000/038 / 4513N00642E001
+              E) GRUE FIXE SUR LA COMMUNE DE MODANE (73) :
+SIA France - SOFIA-Briefing                                                                                            16/28
+              RDL 057/0.82NM HELISTATION MODANE GENDARMERIE
+              PSN : 451239.35N 0064154.31E
+              HAUTEUR : 165FT
+              ALT. AU SOMMET : 3724FT
+              BALISAGE : JOUR ET NUIT.
+
+            LFFA-P1801/26
+              DU: 13 05 2026 05:00 AU: 10 05 2027 16:00
+              A)LFMM
+              Q) LFMM / QOBCE / IV / M / E / 000/004 / 4430N00442E001
+              E) GRUE FIXE SUR L'ECLUSE DE CHATEAUNEUF DU RHONE
+              RDL/D : 196DEG / 5.03NM ARP LFLQ MONTELIMAR ANCONE
+              PSN : 442958.700N / 0044224.902E
+              HAUTEUR : 171FT
+              ALT. AU SOMMET : 385FT
+              BALISAGE : JOUR ET NUIT
+
+            LFFA-P2294/26
+              DU: 03 07 2026 18:00 AU: 30 04 2027 18:00
+              A)LFMM
+              Q) LFMM / QOBCE / IV / M / E / 000/038 / 4513N00642E001
+              E) GRUE FIXE A VILLARODIN BOURGET (73)
+              RDL 239/5.03NM ARP LFKD SOLLIERES-SARDIERE
+              PSN : 451238.838N 0064156.666E
+              HAUTEUR : 165FT
+              ALT. AU SOMMET : 3726FT
+              BALISAGE : JOUR ET NUIT.
+
+            LFFA-P3435/26
+              DU: 18 09 2026 13:19 AU: 18 09 2027 16:00
+              A)LFMM
+              Q) LFMM / QOBCE / IV / M / E / 000/038 / 4513N00641E001
+              E) GRUE FIXE SUR LA COMMUNE DE MODANE :
+              - RDL 047/0.43NM FATO GENDARMERIE MODANE
+              - PSN : 451230.347N 0064122.742E
+              - HAUTEUR : 165FT
+              - ALT AU SOMMET : 3701FT
+              - BALISAGE : JOUR ET NUIT
+
+            LFFA-P3460/26
+              DU: 12 10 2026 06:00 AU: 10 02 2027 16:00
+              A)LFMM
+              Q) LFMM / QOBCE / IV / M / E / 000/018 / 4616N00603E001
+              E) GRUE A TOUR ERIGEE A PREVESSIN-MOENS
+              PSN : 461533N 0060328E
+              RDL 299/2.5NM LSGG GENEVE
+              ALT AU SOMMET : 1706FT
+              HAUT : 102FT
+              BALISAGE : JOUR ET NUIT
+
+            LFFA-P3715/26
+              DU: 09 10 2026 13:05 AU: 31 12 2027 16:00
+              A)LFMM
+              Q) LFMM / QOBCE / IV / M / E / 000/007 / 4619N00626E001
+              E) GRUE FIXE A TOUR ERIGEE A PERRIGNIER - RDL213/3.54NM HRP THONON-LES-BAINS CH - RDL43/9.9NM ARP LFLI
+              :
+              - PSN : 461836.16N 0062605.98E
+              - HAUT : 223FT
+              - ALT AU SOMMET : 622FT
+              - BALISAGE : JOUR ET NUIT
+
+            LFFA-P3948/26
+              DU: 26 10 2026 10:37 AU: 30 09 2027 18:00
+              A)LFMM
+              Q) LFMM / QOBCE / IV / M / E / 000/017 / 4614N00603E001
+SIA France - SOFIA-Briefing                                                                                            17/28
+              E) DEUX GRUES ERIGEES A PREVESSIN MOENS RDL 285/9.6 LFLI ET RDL270/2.57NM LSGG GENEVE:
+              GRUE 1: PSN: 461418.864N 0060251.444E
+              HAUTEUR 151FT
+              ALTITUDE AU SOMMET 1635FT
+              BALISAGE JOUR NUIT
+              GRUE 2: PSN: 461417.43N 0060251.214E
+              HAUTEUR 109FT
+              ALTITUDE AU SOMMET 1594FT
+              BALISAGE JOUR NUIT
+
+            LFFA-P4089/26
+              DU: 16 11 2026 07:00 AU: PERM
+              A)LFMM
+              Q) LFMM / QOBCE / IV / M / E / 000/050 / 4436N00350E001
+              E) MAT A 'CHEYLARD L'EVEQUE', RDL 199/6.78NM ARP LFHL
+              PSN : 443554.63N 0035012.47E
+              HAUT : 345FT
+              ALT AU SOMMET : 4987FT
+              BALISAGE : JOUR ET NUIT
+              REF AIP FRANCE DATASET ENR 5.4
+
+            LFFA-P4392/26
+              DU: 25 11 2026 12:07 AU: PERM
+              A)LFMM
+              Q) LFMM / QOBCE / IV / M / E / 000/051 / 4439N00336E001
+              E) CONSTRUCTION PARC EOLIEN DE 6 EOLIENNES A 'ARZENC DE RANDON',
+              RDL 030/9.03NM HRP MENDE CENTRE HOSPITALIER
+              -EOLIENNE 1 :
+              PSN : 443916.999N 0033515.999E
+              HAUT : 411FT
+              ALT AU SOMMET : 5083FT
+              BALISAGE : JOUR ET NUIT
+              -EOLIENNE 2 :
+              PSN : 443914N 0033524.999E
+              HAUT : 411FT
+              ALT AU SOMMET : 5083FT
+              BALISAGE : JOUR ET NUIT
+              -EOLIENNE 3 :
+              PSN : 443910.999N 0033535.999E
+              HAUT : 411FT
+              ALT AU SOMMET : 5073FT
+              BALISAGE : JOUR ET NUIT
+              -EOLIENNE 4 :
+              PSN : 443906N 0033552E
+              HAUT : 411FT
+              ALT AU SOMMET : 5073FT
+              BALISAGE : JOUR ET NUIT
+              -EOLIENNE 5 :
+              PSN : 443903N 0033603E
+              HAUT : 411FT
+              ALT AU SOMMET : 5096FT
+              BALISAGE : JOUR ET NUIT
+              -EOLIENNE 6 :
+              PSN : 443858.999N 0033611E
+              HAUT : 411FT
+              ALT AU SOMMET : 5092FT
+              BALISAGE : JOUR ET NUIT
+              REF AIP FRANCE DATASET ENR 5.4
+
+            LFFA-P4576/26
+              DU: 09 12 2026 10:20 AU: 08 08 2027 17:00
+              A)LFMM
+              Q) LFMM / QOBCE / IV / M / E / 000/017 / 4615N00605E001
+              E) GRUES FIXES ERIGEES A 'PREVESSIN MOENS' - RDL 310/1.53NM ARP LSGG 'GENEVE' :
+              - PSN : 461517.016N 0060451.79E
+SIA France - SOFIA-Briefing                                                                                            18/28
+              - HAUTEUR : 138FT
+              - ALTITUDE AU SOMMET : 1647FT
+              - BALISAGE : JOUR ET NUIT.
+
+     LFXX AD OU HEL SANS CODE OACI
+
+            LFFA-P1059/26
+              DU: 31 03 2026 00:00 AU: 01 03 2027 00:00
+              A)LFXX
+              Q) LFMM / QOBCE / IV / M / AE / 000/011 / 4547N00447E001
+              E) HELISTATION 'LYON LA SAUVEGARDE '
+              GRUE FIXE A PROXIMITE DE LA CLINIQUE DE LA SAUVEGARDE
+              - RDL 070/0.12NM FATO HELISTATION
+              - PSN : 454722.128N 0044722.412E
+              - HAUTEUR : 181FT
+              - ALT AU SOMMET : 1004FT
+              - BALISAGE : JOUR ET NUIT
+
+            LFFA-P1159/26
+              DU: 01 04 2026 15:00 AU: 28 02 2027 15:00
+              A)LFXX
+              Q) LFMM / QOBCE / IV / M / AE / 000/010 / 4509N00543E001
+              E) HELISTATION ECHIROLLES CLINIQUE DES CEDRES
+              GRUE FIXE A PROXIMITE HELISTATION RDL 339/0.39NM ARP HLP :
+              - PSN : 450914.341N 0054312.582E
+              - HAUTEUR : 197FT
+              - ALT AU SOMMET : 932FT
+              - BALISAGE : JOUR ET NUIT
+
+            LFFA-P1209/26
+              DU: 31 03 2026 12:49 AU: 04 08 2027 17:00
+              A)LFXX
+              Q) LFMM / QOBCE / IV / M / AE / 000/004 / 4323N00525E001
+              E) HELISTATION MARSEILLE HOPITAL DE LA TIMONE :
+              GRUE A TOUR ERIGEE PROCHE HELISTATION :
+              - PSN : 432234N 0052445E
+              - HAUTEUR : 200FT
+              - ALTITUDE AU SOMMET : 321FT
+              - BALISAGE : JOUR ET NUIT.
+
+            LFFA-P1320/26
+              DU: 13 04 2026 05:00 AU: 29 09 2027 18:00
+              A)LFXX
+              Q) LFMM / QOBCE / IV / M / AE / 000/017 / 4529N00422E001
+              E) SAINT ETIENNE HOPITAL NORD :
+              GRUE A TOUR ERIGEE A PROXIMITE DE L'HELISTATION: RDL 122/192M HLP ARP
+              - PSN : 452852.644N 0042155.271E
+              - HAUTEUR : 170.04FT
+              - ALTITUDE AU SOMMET : 1603.80FT
+              - BALISAGE : JOUR ET NUIT
+
+            LFFA-P2302/26
+              DU: 10 07 2026 16:00 AU: 09 07 2027 16:00
+              A)LFXX
+              Q) LFMM / QOBCE / IV / M / AE / 000/011 / 4535N00555E001
+              E) GRUE FIXE A HELISTATION CHAMBERY CENTRE HOSPITALIER
+              RDL001/ 0.94NM FATO LF052 CHAMBERY C.H.
+              PSN : 453443.280N 0055444.470E
+              HAUTEUR : 205FT
+              ALT. AU SOMMET : 1071FT
+              BALISAGE : JOUR ET NUIT
+
+            LFFA-P2632/26
+              DU: 21 07 2026 16:00 AU: 30 06 2027 16:00
+
+SIA France - SOFIA-Briefing                                                                                            19/28
+              A)LFXX
+              Q) LFMM / QOBCE / IV / M / AE / 000/110 / 4557N00658E001
+              E) GRUE FIXE A CHAMONIX - RDL 078/2.74NM HELISTATION LF056 :
+              PSN : 455653N 0065737E
+              HAUTEUR : 287FT
+              ALT AU SOMMET : 10984FT
+              BALISAGE : JOUR ET NUIT.
+
+            LFFA-P2845/26
+              DU: 05 08 2026 05:00 AU: 24 06 2027 17:00
+              A)LFXX
+              Q) LFMM / QOBCE / IV / M / AE / 000/004 / 4349N00419E001
+              E) NIMES CAREMEAU CENTRE HOSPITALIER
+              PRESENCE D'UNE GRUE A PROXIMITE DE L'HELISTATION DU CENTRE
+              HOSPITALIER DE NIMES CAREMEAU
+              PSN: 434917,180N - 0041919,680E
+              HAUTEUR: 251FT
+              ALTITUDE AU SOMMET: 334FT
+              BALISAGE: JOUR
+
+            LFFA-P3409/26
+              DU: 25 09 2026 18:00 AU: 20 09 2027 18:00
+              A)LFXX
+              Q) LFMM / QOBCE / IV / M / AE / 000/006 / 4320N00526E001
+              E) MARSEILLE LAVERAN HOPITAL MILITAIRE
+              OBST : GRUE FIXE A TOUR ERIGEE A PROXIMITE HOPITAL MARSEILLE LAVERAN - RDL53/0.65NM ARP LF039 :
+              - PSN : 432003.3N 0052538.8E
+              - HAUTEUR : 190FT AGL
+              - ALTITUDE AU SOMMET : 513FT AMSL
+              - BALISAGE : JOUR ET NUIT.
+
+            LFFA-P3545/26
+              DU: 28 09 2026 08:16 AU: 02 01 2027 17:00
+              A)LFXX
+              Q) LFMM / QOBCE / IV / M / AE / 000/009 / 4323N00522E001
+              E) MARSEILLE HOPITAL NORD
+              GRUE FIXE A TOUR A PROXIMITE SUD SUD-OUEST DE L'HELISTATION :
+              - PSN : 432243N 0052145E
+              - HAUTEUR : 216FT
+              - FLECHE : 45M
+              - ALT AU SOMMET : 820FT
+              - BALISAGE : JOUR ET NUIT
+
+            LFFA-P3830/26
+              DU: 25 10 2026 04:00 AU: 31 12 2027 16:00
+              A)LFXX
+              Q) LFMM / QOBCE / IV / M / AE / 000/003 / 4310N00300E001
+              D) 0400-1600
+              E) HELISTATION 'NARBONNE SAINT CRESCENT CENTRE HOSPITALIER' :
+              GRUE MOBILE A 'NARBONNE' :
+              - PSN : 431027.09N 0025937.95E
+              - RDL 341/0.09NM HELISTATION
+              - HAUTEUR : 217FT
+              - ALT AU SOMMET : 240FT
+              - BALISAGE : JOUR ET NUIT.
+
+            LFFA-P3882/26
+              DU: 21 10 2026 14:44 AU: 15 09 2027 17:00
+              A)LFXX
+              Q) LFMM / QOBCE / IV / M / AE / 000/008 / 4323N00522E001
+              E) MARSEILLE HOPITAL NORD
+              PRESENCE D'UNE GRUE FIXE A TOUR A PROXIMITE NORD OUEST DE
+              L'HELISTATION
+              PSN : 432253.439N 0052152.431E
+              HAUTEUR : 175.66FT
+SIA France - SOFIA-Briefing                                                                                            20/28
+             FLECHE : 56M
+             ALTITUDE AU SOMMET : 761.45FT
+             BALISAGE : JOUR ET NUIT.
+
+           LFFA-P4444/26
+             DU: 15 12 2026 07:00 AU: 30 06 2027 16:00
+             A)LFXX
+             Q) LFMM / QOBCE / IV / M / AE / 000/014 / 4547N00306E001
+             E) GRUE FIXE A PROXIMITE DU CENTRE HOSPITALIER CLERMONT FERRAND D'
+             ESTAING
+             -RDL247/0.49NM CLERMONT FERRAND ESTAING CENTRE HOSPILTALIER HLP
+             PSN: 454656N 0030556E
+             HAUTEUR : 181FT
+             ALT. AU SOMMET: 1350FT
+             BALISAGE: JOUR ET NUIT
+
+           LFFA-P4587/26
+             DU: 10 12 2026 12:38 AU: 22 12 2026 20:00
+             A)LFXX
+             Q) LFMM / QOBCE / IV / M / AE / 000/009 / 4542N00448E001
+             E) GRUE ERIGEE A PROXIMITE DE L'HELISTATION 'LYON CENTRE HOSPITALIER SUD':
+             - PSN: 454211N 0044824E
+             - ALTITUDE AU SOMMET: 827FT
+             - HAUTEUR: 178FT
+             - BALISAGE: JOUR ET NUIT.
+
+     LFHU L'ALPE D'HUEZ
+
+           LFFA-P1568/26
+             DU: 05 05 2026 16:00 AU: 31 12 2026 17:00
+             A)LFHU
+             Q) LFMM / QOBCE / IV / M / AE / 000/048 / 4508N00605E001
+             E) ENSEMBLE DE GRUES ERIGEES A OZ RDL 352/2.69NM ALTIPORT L'ALPE D'HUEZ:
+             PSN: RAYON DE 100M CENTRE SUR 450755.05N 0060430.16E
+             HAUTEUR 194FT
+             ALTITUDE AU SOMMET 4735FT
+             BALISAGE JOUR NUIT
+
+     LFLE CHAMBERY CHALLES LES EAUX
+
+           LFFA-P2032/26
+             DU: 05 06 2026 16:00 AU: 30 01 2027 17:00
+             A)LFLE
+             Q) LFMM / QOBCE / IV / M / AE / 000/013 / 4535N00557E001
+             E) GRUE FIXE A ST ALBAN LEYSSE (73)
+             RDL: 322/2.08NM ARP LFLE CHAMBERY - CHALLES-LES-EAUX
+             PSN : 453516.950N 0055644.440E
+             HAUTEUR : 197FT
+             ALT. AU SOMMET : 1300FT
+             BALISAGE : JOUR ET NUIT
+
+     LFLY LYON BRON
+
+           LFFA-P2489/26
+             DU: 10 07 2026 16:00 AU: 02 07 2027 16:00
+             A)LFLY
+             Q) LFMM / QOBCE / IV / M / AE / 000/009 / 4544N00456E001
+             E) 2 GRUES A TOUR A BRON RDL248/0.50NM ARP AD :
+             PSN : 454335N 0045540E
+             ALT : 865FT
+             HAUTEUR : 202FT
+             BALISAGE: JOUR ET NUIT
+
+SIA France - SOFIA-Briefing                                                                                        21/28
+     LFML MARSEILLE PROVENCE
+
+            LFFA-P4199/26
+              DU: 12 11 2026 16:42 AU: 12 02 2027 23:59
+              A)LFML
+              Q) LFMM / QOBCE / IV / M / AE / 000/005 / 4324N00515E002
+              E) PRESENCE OBSTACLE 'CRETE NOTRE DAME DE PITIE' - RDL145/2.2NM ARP
+              LFML :
+              - PSN 1 ET 2 : 432421N 0051430E
+              - PSN 3 : 432422N 0051505E
+              - HAUTEUR : 164FT
+              - ALT AU SOMMET : 436FT
+              - BALISAGE : NIL
+
+     LFLB CHAMBERY AIX LES BAINS
+
+            LFFA-P3811/26
+              DU: 19 10 2026 07:58 AU: 31 12 2026 23:59
+              A)LFLB
+              Q) LFMM / QOLAS / IV / M / AE / 000/052 / 4540N00549E001
+              E) BALISAGE OBST 73001 HORS SERVICE - RDL300/2.9NM LFLB :
+              PSN : 453935.59N 0054916.30E
+
+     LFMM FIR MARSEILLE
+
+            LFFA-P3743/26
+              DU: 12 10 2026 09:29 AU: 12 01 2027 23:59
+              A)LFMM
+              Q) LFMM / QOLAS / IV / M / E / 000/047 / 4448N00408E002
+              E) BALISAGE EOLIENNES E0701-1 E0701-3 E0701-9 E0701-12 HORS SERVICE :
+              - RDL058/12NM LFHL ARP
+              - PSN MOYENNE : 444843N 0040757E
+              - HAUTEUR : 279FT
+              - ALT MAX : 4619FT
+
+            LFFA-P4607/26
+              DU: 11 12 2026 08:16 AU: 09 03 2027 23:59
+              A)LFMM
+              Q) LFMM / QOLAS / IV / M / E / 000/011 / 4255N00256E001
+              E) BALISAGE EOLIENNE NR 1101-12 (1 EOLIENNE SUR 16) HORS SERVICE :
+              - RDL 014/10.5NM ARP LFMP
+              - PSN : 425450.1N 0025545.2E
+              - HAUTEUR : 262FT
+              - ALT AU SOMMET : 1013FT
+
+            LFFA-P4640/26
+              DU: 14 12 2026 09:03 AU: 14 03 2027 23:59
+              A)LFMM
+              Q) LFMM / QOLAS / IV / M / E / 000/049 / 4456N00346E001
+              E) BALISAGE OBSTACLE NR 43003 HORS SERVICE - RDL 179/8.4NM ARP LFHP :
+              - PSN : 445625N 0034555E
+              - ALTITUDE AU SOMMET : 4844FT
+              - HAUTEUR : 187FT.
+
+            LFFA-P4661/26
+              DU: 15 12 2026 13:52 AU: 26 01 2027 23:00
+              A)LFMM
+              Q) LFMM / QOLAS / IV / M / E / 000/004 / 4337N00446E001
+              E) BALISAGE SUR TOUT LE PARC EOLIEN OBST NR E1303 HORS SERVICE -
+              RDL311/9NM LFMI :
+              -RAYON 500M AUTOUR PSN MOYENNE : 433723N 0044558E
+              -ALTITUDE AU SOMMET : 319FT
+              -HAUTEUR : 240FT.
+
+SIA France - SOFIA-Briefing                                                                                            22/28
+    LFHP LE PUY LOUDES
+
+           LFFA-P4433/26
+             DU: 27 11 2026 15:30 AU: 27 02 2027 23:59
+             A)LFHP
+             Q) LFMM / QOLAS / IV / M / AE / 000/043 / 4506N00341E001
+             E) BALISAGE OBSTACLE NR 43002 U/S :
+             - PSN : 450617.02N 0034035.28E
+             - RDL 292/4NM ARP
+             - ALT AU SOMMET : 4294FT
+             - HAUTEUR : 279FT.
+
+    AUTRES INFORMATIONS
+
+    LFMM FIR MARSEILLE - LFFF FIR PARIS FIR - LFRR FIR BREST - LFEE FIR REIMS - LFBB FIR
+    BORDEAUX
+
+           LFFA-F2313/26
+             DU: 06 11 2026 08:14 AU: 23 02 2027 23:59
+             A)LFMM LFFF LFRR LFEE LFBB
+             Q) LFXX / QXXCH / I / NBO / E / 000/999 / 4412N00042E455
+             E) RESTRICTIONS RUSSIE ET BIELORUSSIE :
+             1- IL EST INTERDIT A TOUT AERONEF EXPLOITE PAR DES TRANSPORTEURS AERIENS RUSSES, Y COMPRIS EN
+             TANT QUE TRANSPORTEUR CONTRACTUEL DANS LE CADRE D'ACCORDS DE PARTAGE DE CODES OU DE
+             RESERVATION DE CAPACITE, A TOUT AERONEF IMMATRICULE EN RUSSIE, A TOUT AERONEF NON IMMATRICULE
+             EN RUSSIE QUI EST DETENU, AFFRETE OU CONTROLE D'UNE AUTRE MANIERE PAR UNE PERSONNE PHYSIQUE OU
+             MORALE, UNE ENTITE OU UN ORGANISME RUSSE, D'ENTRER, DE QUITTER OU DE SURVOLER L'ESPACE AERIEN
+             SOUVERAIN FRANCAIS, SAUF EN CAS D'ATTERRISAGE OU DE SURVOL D'URGENCE ET SAUF POUR LES VOLS
+             TITULAIRES D'UNE AUTORISATION DEROGATOIRE DELIVREE PAR LES AUTORITEES FRANCAISES CONFORMEMENT
+             AUX DISPOSITIONS EUROPENNES APPLICABLES
+             2- IL EST INTERDIT A TOUT AERONEF EXPLOITE PAR DES TRANSPORTEURS AERIENS BIELORUSSES, Y COMPRIS
+             EN TANT QUE TRANSPORTEUR CONTRACTUEL DANS LE CADRE D'ACCORDS DE PARTAGE DE CODES OU DE
+             RESERVATION DE CAPACITE, D'ENTRER, DE QUITTER OU DE SURVOLER L'ESPACE AERIEN SOUVERAIN FRANCAIS
+             SAUF EN CAS D'URGENCE ET SAUF POUR LES VOLS TITULAIRES D'UNE AUTORISATION DEROGATOIRE DELIVREE
+             PAR LES AUTORITES FRANCAISES CONFORMEMENT AUX DISPOSITIONS EUROPENNES APPLICABLES
+             3- IL EST INTERDIT DE PARTICIPER SCIEMMENT ET VOLONTAIREMENT A DES ACTIVITES AYANT POUR OBJET OU
+             POUR EFFET DE CONTOURNER LES PRESENTES INTERDICTIONS.
+
+    LFBB FIR BORDEAUX - LFFF FIR PARIS FIR - LFRR FIR BREST - LFMM FIR MARSEILLE - LFEE FIR
+    REIMS
+
+           LFFA-F2461/26
+             DU: 25 11 2026 09:25 AU: 23 02 2027 23:59
+             A)LFBB LFFF LFRR LFMM LFEE
+             Q) LFXX / QXXCH / I / BO / E / 000/999 / 4412N00040E460
+             E) IL EST DEMANDE AUX TRANSPORTEURS AERIENS FRANCAIS ET AUX COMMANDANTS
+             DE BORD DES AERONEFS EFFECTUANT DES SERVICES AERIENS EXPLOITES PAR
+             LES TRANSPORTEURS TITULAIRES D'UNE LICENCE D'EXPLOITATION DELIVREE
+             PAR LA FRANCE, QU'ILS SOIENT TRANSPORTEUR CONTRACTUEL ET/OU
+             TRANSPORTEUR DE FAIT OU EFFECTUANT DES SERVICES AERIENS AU TRAVERS
+             D'UN ACCORD COMMERCIAL D'AFFRETEMENT OU DE PARTAGE DE CODE AINSI QUE
+             POUR TOUT VOL EFFECTUE AVEC UN AERONEF IMMATRICULE EN FRANCE DE NE
+             PAS FAIRE PENETRER LEURS AERONEFS DANS L'ESPACE AERIEN DU LIBAN (FIR
+             BEYROUTH (OLBB)) A L'EXCEPTION DE LA DESSERTE DE L'AEROPORT DE
+             BEYROUTH (OLBA) ET SELON LES CONDITIONS SUIVANTES :
+             - APPROCHE ET DEPART PAR LA MER,
+             - COORDINATION TOTALE AVEC LES AUTORITES LOCALES ET LE CONTROLE AERIEN,
+             - REALISATION PREALABLE D'UNE ANALYSE DU RISQUE ROBUSTE.
+
+    LFBB FIR BORDEAUX - LFFF FIR PARIS FIR - LFRR FIR BREST - LFEE FIR REIMS - LFMM FIR
+
+SIA France - SOFIA-Briefing                                                                                   23/28
+    MARSEILLE
+
+           LFFA-F2462/26
+             DU: 25 11 2026 09:27 AU: 20 01 2027 23:59
+             A)LFBB LFFF LFRR LFEE LFMM
+             Q) LFXX / QXXCH / I / BO / E / 000/999 / 4412N00040E460
+             E) EN RAISON DE LA SITUATION SECURITAIRE AU MALI, IL EST DEMANDE AUX
+             TRANSPORTEURS AERIENS FRANCAIS ET AUX COMMANDANTS DE BORD DES AERONEFS EFFECTUANT DES
+             SERVICES AERIENS EXPLOITES PAR LES TRANSPORTEURS TITULAIRES D'UNE LICENCE D'EXPLOITATION DELIVRE
+             PAR LA FRANCE, QU'ILS SOIENT TRANSPORTEUR CONTRACTUEL ET/OU TRANSPORTEUR DE FAIT OU EFFECTUANT
+             DES SERVICES AERIENS AU TRAVERS D'UN ACCORD COMMERCIAL D'AFFRETEMENT OU DE PARTAGE DE CODE
+             AINSI QUE POUR TOUT VOL EFFECTUE AVEC UN AERONEF IMMATRICULE EN FRANCE DE MAINTENIR EN
+             PERMANENCE UN NIVEAU DE VOL SUPERIEUR OU EGAL AU FL320 DANS LES PARTIES DES FIR DAKAR (GOOO) ET
+             FIR NIAMEY (DRRR) SITUES AU-DESSUS DU TERRITOIRE MALIEN ET DE NE PAS DESSERVIR NI IDENTIFIER EN
+             DEROUTEMENT L'AERODROME MODIBO - KEITA DE BAMAKO (GABS).
+             CE NOTAM REMPLACE LES RESTRICTIONS CONCERNANT L'ESPACE AERIEN MALIEN
+             PUBLIE DANS LE PARAGRAPHE 3.11 MALI DE L'AIC NR A19/26 ACTUELLEMENT EN VIGUEUR.
+
+           LFFA-F2568/26
+             DU: 09 12 2026 09:39 AU: 13 01 2027 23:59
+             A)LFBB LFFF LFRR LFEE LFMM
+             Q) LFXX / QXXCH / I / BO / E / 000/999 / 4412N00040E460
+             E) IL EST DEMANDE AUX TRANSPORTEURS AERIENS FRANCAIS ET AUX
+             COMMANDANTS DE BORD DES AERONEFS EFFECTUANT DES SERVICES AERIENS
+             EXPLOITES PAR LES TRANSPORTEURS TITULAIRES D'UNE LICENCE
+             D'EXPLOITATION DELIVREE PAR LA FRANCE, QU'ILS SOIENT TRANSPORTEUR
+             CONTRACTUEL ET/OU TRANSPORTEUR DE FAIT OU EFFECTUANT DES SERVICES
+             AERIENS AU TRAVERS D'UN ACCORD COMMERCIAL D'AFFRETEMENT OU DE PARTAGE
+             DE CODE AINSI QUE POUR TOUT VOL EFFECTUE AVEC UN AERONEF IMMATRICULE
+             EN FRANCE D'EXERCER UNE VIGILANCE ACCRUE LORS DU SURVOL DE L'ESPACE
+             AERIEN DE OMAN (FIR MUSCAT (OOMM)).
+             L'OPERATEUR AERIEN DOIT REALISER UNE ANALYSE DU RISQUE ROBUSTE PERMETTANT DE GARANTIR LA
+             REALISATION DU VOL DANS DES CONDITIONS DE SECURITE ET DE SURETE SATISFAISANTS AVANT TOUTE
+             PENETRATION DANS L'ESPACE AERIEN DE OMAN.
+
+           LFFA-F2569/26
+             DU: 09 12 2026 09:40 AU: 13 01 2027 23:59
+             A)LFBB LFFF LFRR LFEE LFMM
+             Q) LFXX / QXXCH / I / BO / E / 000/999 / 4412N00040E460
+             E) IL EST DEMANDE AUX TRANSPORTEURS AERIENS FRANCAIS ET AUX COMMANDANTS
+             DE BORD DES AERONEFS EFFECTUANT DES SERVICES AERIENS EXPLOITES PAR LES TRANSPORTEURS
+             TITULAIRES D'UNE LICENCE D'EXPLOITATION DELIVREE PAR LA FRANCE, QU'ILS SOIENT TRANSPORTEUR
+             CONTRACTUEL ET/OU TRANSPORTEUR DE FAIT OU EFFECTUANT DES SERVICES AERIENS AU TRAVERS D'UN
+             ACCORD COMMERCIAL D'AFFRETEMENT OU DE PARTAGE DE CODE AINSI QUE POUR TOUT VOL EFFECTUE AVEC
+             UN AERONEF IMMATRICULE EN FRANCE D'EXERCER UNE VIGILANCE ACCRUE LORS DU SURVOL DE L'ESPACE
+             AERIEN DES EMIRATS ARABES UNIS (FIR EMIRATES (OMAE)).
+             L'OPERATEUR AERIEN DOIT REALISER UNE ANALYSE DU RISQUE ROBUSTE
+             PERMETTANT DE GARANTIR LA REALISATION DU VOL DANS DES CONDITIONS DE
+             SECURITE ET DE SURETE SATISFAISANTS AVANT TOUTE PENETRATION DANS L'ESPACE AERIEN DES EMIRATS
+             ARABES UNIS.
+
+           LFFA-F2571/26
+             DU: 09 12 2026 09:44 AU: 13 01 2027 23:59
+             A)LFBB LFFF LFRR LFEE LFMM
+             Q) LFXX / QXXCH / I / BO / E / 000/999 / 4412N00040E460
+             E) IL EST DEMANDE AUX TRANSPORTEURS AERIENS FRANCAIS ET AUX
+             COMMANDANTS DE BORD DES AERONEFS EFFECTUANT DES SERVICES AERIENS
+             EXPLOITES PAR LES TRANSPORTEURS TITULAIRES D'UNE LICENCE
+             D'EXPLOITATION DELIVREE PAR LA FRANCE, QU'ILS SOIENT TRANSPORTEUR
+             CONTRACTUEL ET/OU TRANSPORTEUR DE FAIT OU EFFECTUANT DES SERVICES
+             AERIENS AU TRAVERS D'UN ACCORD COMMERCIAL D'AFFRETEMENT OU DE PARTAGE
+             DE CODE AINSI QUE POUR TOUT VOL EFFECTUE AVEC UN AERONEF IMMATRICULE
+             EN FRANCE D'EXERCER UNE VIGILANCE ACCRUE LORS DU SURVOL DE L'ESPACE
+             AERIEN DU KOWEIT (FIR KOWEIT (OKAC)).
+
+SIA France - SOFIA-Briefing                                                                                  24/28
+             L'OPERATEUR AERIEN DOIT REALISER UNE ANALYSE DU RISQUE ROBUSTE
+             PERMETTANT DE GARANTIR LA REALISATION DU VOL DANS DES CONDITIONS DE
+             SECURITE ET DE SURETE SATISFAISANTS AVANT TOUTE PENETRATION DANS
+             L'ESPACE AERIEN DU KOWEIT (FIR KOWEIT (OKAC)).
+
+    LFBB FIR BORDEAUX - LFEE FIR REIMS - LFFF FIR PARIS FIR - LFMM FIR MARSEILLE - LFRR FIR
+    BREST
+
+           LFFA-F2566/26
+             DU: 09 12 2026 09:35 AU: 13 01 2027 23:59
+             A)LFBB LFEE LFFF LFMM LFRR
+             Q) LFXX / QXXCH / I / BO / E / 000/999 / 4412N00040E460
+             E) IL EST DEMANDE AUX TRANSPORTEURS AERIENS FRANCAIS ET AUX COMMANDANTS DE BORD DES AERONEFS
+             EFFECTUANT DES SERVICES AERIENS EXPLOITES PAR LES TRANSPORTEURS TITULAIRES D'UNE LICENCE
+             D'EXPLOITATION DELIVREE PAR LA FRANCE, QU'ILS SOIENT TRANSPORTEUR CONTRACTUEL ET/OU
+             TRANSPORTEUR DE FAIT OU EFFECTUANT DES SERVICES AERIENS AU TRAVERS D'UN ACCORD COMMERCIAL
+             D'AFFRETEMENT OU DE PARTAGE DE CODE AINSI QUE POUR TOUT VOL EFFECTUE AVEC UN AERONEF
+             IMMATRICULE EN FRANCE DE NE PAS PENETRER DANS LA TOTALITE DE L'ESPACE AERIEN
+             IRANIEN (FIR TEHERAN (OIIX)).
+             CE NOTAM REMPLACE LES RESTRICTIONS CONCERNANT L'ESPACE AERIEN IRANIEN
+             (FIR TEHERAN (OIIX)) EMISES DANS LE PARAGRAPHE 3.14. IRAN DE L'AIC
+             A019/26 ACTUELLEMENT EN VIGUEUR.
+
+           LFFA-F2567/26
+             DU: 09 12 2026 09:38 AU: 13 01 2027 23:59
+             A)LFBB LFEE LFFF LFMM LFRR
+             Q) LFXX / QXXCH / I / BO / E / 000/999 / 4412N00040E460
+             E) IL EST DEMANDE AUX TRANSPORTEURS AERIENS FRANCAIS ET AUX
+             COMMANDANTS DE BORD DES AERONEFS EFFECTUANT DES SERVICES AERIENS
+             EXPLOITES PAR LES TRANSPORTEURS TITULAIRES D'UNE LICENCE
+             D'EXPLOITATION DELIVREE PAR LA FRANCE, QU'ILS SOIENT TRANSPORTEUR
+             CONTRACTUEL ET/OU TRANSPORTEUR DE FAIT OU EFFECTUANT DES SERVICES
+             AERIENS AU TRAVERS D'UN ACCORD COMMERCIAL D'AFFRETEMENT OU DE PARTAGE
+             DE CODE AINSI QUE POUR TOUT VOL EFFECTUE AVEC UN AERONEF IMMATRICULE
+             EN FRANCE DE NE PAS PENETRER DANS LA TOTALITE DE L'ESPACE AERIEN D'IRAK (FIR BAGDAD (ORBB)).
+             CE NOTAM REMPLACE LES RESTRICTIONS CONCERNANT L'ESPACE AERIEN IRAKIEN
+             (FIR BAGDAD (ORBB)) EMISES DANS LE PARAGRAPHE 3.2. IRAK DE L'AIC
+             A019/26 ACTUELLEMENT EN VIGUEUR.
+
+    LFBB FIR BORDEAUX - LFEE FIR REIMS - LFMM FIR MARSEILLE - LFFF FIR PARIS FIR - LFRR FIR
+    BREST
+
+           LFFA-F2570/26
+             DU: 09 12 2026 09:43 AU: 13 01 2027 23:59
+             A)LFBB LFEE LFMM LFFF LFRR
+             Q) LFXX / QXXCH / I / BO / E / 000/999 / 4412N00040E460
+             E) IL EST DEMANDE AUX TRANSPORTEURS AERIENS FRANCAIS ET AUX COMMANDANTS DE BORD DES AERONEFS
+             EFFECTUANT DES SERVICES AERIENS EXPLOITES PAR LES TRANSPORTEURS TITULAIRES D'UNE LICENCE
+             D'EXPLOITATION DELIVREE PAR LA FRANCE, QU'ILS SOIENT TRANSPORTEUR CONTRACTUEL ET/OU
+             TRANSPORTEUR DE FAIT OU EFFECTUANT DES SERVICES AERIENS AU TRAVERS D'UN ACCORD COMMERCIAL
+             D'AFFRETEMENT OU DE PARTAGE DE CODE AINSI QUE POUR TOUT VOL EFFECTUE AVEC UN AERONEF
+             IMMATRICULE EN FRANCE D'EXERCER UNE VIGILANCE ACCRUE LORS DU SURVOL DE L'ESPACE AERIEN DU QATAR
+             (FIR DOHA (OTDF)).
+             L'OPERATEUR AERIEN DOIT REALISER UNE ANALYSE DU RISQUE ROBUSTE PERMETTANT DE GARANTIR LA
+             REALISATION DU VOL DANS DES CONDITIONS DE
+             SECURITE ET DE SURETE SATISFAISANTS AVANT TOUTE PENETRATION DANS
+             L'ESPACE AERIEN DU QATAR (FIR DOHA (OTDF)).
+
+    LFBB FIR BORDEAUX - LFFF FIR PARIS FIR - LFMM FIR MARSEILLE - LFEE FIR REIMS - LFRR FIR
+    BREST
+
+           LFFA-F2572/26
+
+SIA France - SOFIA-Briefing                                                                                  25/28
+             DU: 09 12 2026 09:45 AU: 13 01 2027 23:59
+             A)LFBB LFFF LFMM LFEE LFRR
+             Q) LFXX / QXXCH / I / BO / E / 000/999 / 4412N00040E460
+             E) IL EST DEMANDE AUX TRANSPORTEURS AERIENS FRANCAIS ET AUX
+             COMMANDANTS DE BORD DES AERONEFS EFFECTUANT DES SERVICES AERIENS
+             EXPLOITES PAR LES TRANSPORTEURS TITULAIRES D'UNE LICENCE
+             D'EXPLOITATION DELIVREE PAR LA FRANCE, QU'ILS SOIENT TRANSPORTEUR
+             CONTRACTUEL ET/OU TRANSPORTEUR DE FAIT OU EFFECTUANT DES SERVICES
+             AERIENS AU TRAVERS D'UN ACCORD COMMERCIAL D'AFFRETEMENT OU DE PARTAGE
+             DE CODE AINSI QUE POUR TOUT VOL EFFECTUE AVEC UN AERONEF IMMATRICULE
+             EN FRANCE D'EXERCER UNE VIGILANCE ACCRUE LORS DU SURVOL DE L'ESPACE
+             AERIEN DU BAHREIN (FIR BAHREIN (OBBB)).
+             L'OPERATEUR AERIEN DOIT REALISER UNE ANALYSE DU RISQUE ROBUSTE
+             PERMETTANT DE GARANTIR LA REALISATION DU VOL DANS DES CONDITIONS DE
+             SECURITE ET DE SURETE SATISFAISANTS AVANT TOUTE PENETRATION DANS
+             L'ESPACE AERIEN DU BAHREIN (FIR BAHREIN (OBBB)).
+
+    LFFF FIR PARIS FIR - LFBB FIR BORDEAUX - LFMM FIR MARSEILLE - LFEE FIR REIMS - LFRR FIR
+    BREST
+
+           LFFA-F2573/26
+             DU: 09 12 2026 09:46 AU: 13 01 2027 23:59
+             A)LFFF LFBB LFMM LFEE LFRR
+             Q) LFXX / QXXCH / I / BO / E / 000/999 / 4412N00040E460
+             E) IL EST DEMANDE AUX TRANSPORTEURS AERIENS FRANCAIS ET AUX COMMANDANTS
+             DE BORD DES AERONEFS EFFECTUANT DES SERVICES AERIENS EXPLOITES PAR
+             LES TRANSPORTEURS TITULAIRES D'UNE LICENCE D'EXPLOITATION DELIVREE
+             PAR LA FRANCE, QU'ILS SOIENT TRANSPORTEUR CONTRACTUEL ET/OU
+             TRANSPORTEUR DE FAIT OU EFFECTUANT DES SERVICES AERIENS AU TRAVERS
+             D'UN ACCORD COMMERCIAL D'AFFRETEMENT OU DE PARTAGE DE CODE AINSI QUE
+             POUR TOUT VOL EFFECTUE AVEC UN AERONEF IMMATRICULE EN FRANCE D'EXERCER UNE VIGILANCE ACCRUE
+             LORS DU SURVOL DE L'ESPACE AERIEN DE JORDANIE (FIR AMMAN (OJAC)).
+             L'OPERATEUR AERIEN DOIT REALISER UNE ANALYSE DU RISQUE ROBUSTE
+             PERMETTANT DE GARANTIR LA REALISATION DU VOL DANS DES CONDITIONS DE
+             SECURITE ET DE SURETE SATISFAISANTS AVANT TOUTE PENETRATION DANS
+             L'ESPACE AERIEN DE JORDANIE (FIR AMMAN (OJAC)).
+
+    LFFF FIR PARIS FIR - LFBB FIR BORDEAUX - LFEE FIR REIMS - LFRR FIR BREST - LFMM FIR
+    MARSEILLE
+
+           LFFA-F2574/26
+             DU: 09 12 2026 09:52 AU: 13 01 2027 23:59
+             A)LFFF LFBB LFEE LFRR LFMM
+             Q) LFXX / QXXCH / I / BO / E / 000/999 / 4412N00040E460
+             E) IL EST DEMANDE AUX TRANSPORTEURS AERIENS FRANCAIS ET AUX
+             COMMANDANTS DE BORD DES AERONEFS EFFECTUANT DES SERVICES AERIENS
+             EXPLOITES PAR LES TRANSPORTEURS TITULAIRES D'UNE LICENCE
+             D'EXPLOITATION DELIVREE PAR LA FRANCE, QU'ILS SOIENT TRANSPORTEUR
+             CONTRACTUEL ET/OU TRANSPORTEUR DE FAIT OU EFFECTUANT DES SERVICES
+             AERIENS AU TRAVERS D'UN ACCORD COMMERCIAL D'AFFRETEMENT OU DE PARTAGE
+             DE CODE AINSI QUE POUR TOUT VOL EFFECTUE AVEC UN AERONEF IMMATRICULE
+             EN FRANCE DE NE PAS FAIRE PENETRER LEURS AERONEFS DANS L'ESPACE AERIEN D'ARABIE SAOUDITE (FIR
+             JEDDAH OEJD),
+             A L'EXCEPTION DES ROUTES SITUEES AU NORD DE LA LIGNE MATERIALISEE PAR
+             LES POINTS (AERODROMES) WEJH (OEWJ) - HALAIFA - GASSIM(OEGS) - MAGALA
+             DAMMAM (OEDF) - LADNA QUI POURRONT ETRE UTILISEES EN MAINTENANT EN
+             PERMANENCE UN NIVEAU DE VOL SUPERIEUR OU EGAL AU FL320,
+             A L'EXCEPTION DES ROUTES SITUEES SUR LA MER ROUGE A L'OUEST DES ROUTES M999 ET L677 INCLUSES QUI
+             POURRONT ETRE UTILISEES EN MAINTENANT EN PERMANENCE UN NIVEAU DE VOL SUPERIEUR OU EGAL AU FL320
+             ET POUR LA DESSERTE DE L'AERODROME DE JEDDAH (OEJN).
+             CE NOTAM REMPLACE LES RESTRICTIONS CONCERNANT L'ESPACE AERIEN
+             SAOUDIEN (FIR JEDDAH (OEJD)) EMISES DANS LE PARAGRAPHE 3.13 ARABIE
+             SAOUDITE DE L'AIC A019/26 ACTUELLEMENT EN VIGUEUR.
+
+SIA France - SOFIA-Briefing                                                                                  26/28
+     LFMM FIR MARSEILLE
+
+           LFFA-H0192/26
+             DU: 11 05 2026 06:00 AU: 03 05 2027 00:00
+             A)LFMM
+             Q) LFMM / QXXCS / V / NBO / E / 000/016 / 4622N00629E001
+             E) OUVERTURE HELISTATION CENTRE HOSPITALIER GEORGES PIANTA A THONON
+             LES BAINS
+             HELISTATION PREFECTORALE DESTINEE AU TRANSPORT PUBLIC A LA DEMANDE
+             RESERVEE AUX OPERATIONS DE SERVICE MEDICAL D'URGENCE.
+             PSN : 462135N 0062852E
+             ALT : 1540FT
+             EN TERRASSE
+             UTILISATION : JOUR ET NUIT
+             IFR : NON
+             FATO : 21 X 21 M
+             AIRE SECURITE : 28 X 28 M
+             MASSE MAXIMALE ADMISSIBLE : 5T
+             AVITAILLEMENT : NIL
+             EXPLOITANT : HOPITAUX DU LEMAN
+             MOYENS RFFS : UN POSTE INCENDIE ADDITIVE (PIA) - 1 EXTINCTEUR POUDRE
+             BC 50KG - UN EXTINCTEUR CO2 20KG
+             TROUEES (ORIENTATION NORD GEOGRAPHIQUE) :
+             - AU SUD-OUEST : RECTILIGNE ORIENTEE 229 DEG POUR DECOLLAGES ET 049
+             DEG POUR ATTERRISSAGES
+             - AU NORD-EST : RECTILIGNE ORIENTEE 049 DEG POUR DECOLLAGES ET 229
+             DEG POUR ATTERRISSAGES
+             - AU NORD : COURBE SANS PORTION DE DROITE RAYON DE VIRAGE 575M.
+             DECOLLAGES EN VIRAGE VERS LE 018 DEG. ATTERRISSAGES APPROCHE AU 198
+             DEG.
+              OBSTACLES SIGNIFICATIFS :
+             - ARBRES DANS LES TROUEES NORD ET NORD-EST : ALT MAX 1597FT
+             - ACROTERE BATIMENT PRINCIPAL: ALT 1567FT 240/0.06NM CENTRE FATO
+             BALISAGE NUIT
+             - ANTENNE : ALT 1585FT 272/0.03NM CENTRE FATO BALISAGE NUIT
+
+           LFFA-H0194/26
+             DU: 06 05 2026 09:11 AU: 30 04 2027 00:00
+             A)LFMM
+             Q) LFMM / QXXCS / V / NBO / E / 000/014 / 4619N00319E005
+             E) CREATION HELISTATION SDIS A ST POURCAIN SUR SIOULE :
+             -DESTINEE AU TRANSPORT PUBLIC A LA DEMANDE : RESERVEE AUX OPERATIONS DE SERVICE MEDICAL
+             D'URGENCE
+             -PSN : 461904.60N 0031904E
+             -ALTITUDE AU SOL : 780FT
+             -EN SURFACE
+             -UTILISATION : JOUR ET NUIT
+             -IFR : NON
+             -FATO : DIAMETRE 20M
+             -AIRE SECURITE : 28 X 28M
+             -TROUEES (ORIENTATION NORD GEOGRAPHIQUE) :
+              .AU NORD : RECTILIGNE ORIENTEE 006 POUR DECOLLAGES ET 186 POUR
+             ATTERRISSAGES
+              .AU SUD : COURBE ORIENTEE 186 POUR DECOLLAGES ET 006 POUR
+             ATTERRISSAGES COMPRENANT UNE PORTION DE DROITE DE 334M ORIENTEE AU
+             006/186, UNE PORTION COURBE DE 552M RAYON 800M, UNE PORTION
+             RECTILIGNE DE 2492M ORIENTEE 046/226
+             -OBSTACLES SIGNIFICATIFS :
+              .FAITAGE MAISON : ALTITUDE 817FT - RDL023/0.07NM CENTRE FATO - NON BALISE
+              .ANTENNE SDIS : ALTITUDE 869FT - RDL306/0.07NM CENTRE FATO - NON BALISE
+              .BATIMENT VUITTON : ALTITUDE 822FT - RDL175/0.09NM CENTRE FATO - NIGHT LIGHTED
+              .CANDELABRE : ALTITUDE 817FT - RDL195/0.06NM CENTRE FATO NON BALISE
+              .LIGNE ELECTRIQUE A L'EST DES INSTALLATIONS ORIENTEE 029/209
+
+SIA France - SOFIA-Briefing                                                                                       27/28
+              -EXPLOITANT : SDIS 03
+              -AVITAILLEMENT : OUI RESERVE A L'HELICOPTERE HELISMUR 03.
+
+            LFFA-H0446/26
+              DU: 05 10 2026 10:07 AU: PERM
+              A)LFMM
+              Q) LFMM / QXXCS / V / BO / E / 000/008 / 4511N00546E005
+              E) OUVERTURE HELISTATION BELLEDONNE CLINIQUE :
+              - PSN : 451111N 0054539E
+              - ALT : 781FT
+              EN TERRASSE
+              - HAUTEUR : 81FT
+              - UTILISATION : JOUR ET NUIT
+              - TRAFIC : VFR
+              - FATO=TLOF : DIAMETRE 16.6M
+              - AIRE SECURITE : DIAMETRE 28M
+              - REVETEMENT : ALUMINIUM, RESISTANCE : 6.5T
+              - EXPLOITANT : CLINIQUE DE BELLEDONNE - TEL : 04 38 38 02 02
+              - MOYENS RFFS : 2 EXTINCTEURS POUDRE 50KG, 2 EXTINCTEURS CO2 25KG
+              - TROUEES :
+              . AU NORD-OUEST : RECTILIGNE ORIENTEE 287 DEG POUR DECOLLAGES ET 107
+              DEG POUR ATTERRISSAGES.
+              . AU SUD-EST : RECTILIGNE ORIENTEE 107 DEG POUR DECOLLAGES ET 287 DEG
+              POUR ATTERRISSAGES.
+
+SIA France - SOFIA-Briefing                                                                                           28/28

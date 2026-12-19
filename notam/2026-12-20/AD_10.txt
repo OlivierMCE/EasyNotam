@@ -1,0 +1,2371 @@
+     PIB Aérodromes
+      Date et Heure de production (UTC)   Date et heure de départ (UTC)        Durée
+      19-12-2026 14:02                    20-12-2026 00:00                     2400
+
+                                          Liste des Aérodromes
+                                          LFQM, LFQN, LFQO, LFQP,
+                                          LFQQ, LFQT, LFQU, LFQV,
+                                          LFQW, LFQX, LFQY, LFQZ,
+      Règle de vol                        LFRB, LFRC, LFRD, LFRE, LFRF,
+      IFR, VFR                            LFRG, LFRH, LFRI, LFRJ, LFRK,
+                                          LFRL, LFRM, LFRN, LFRO,
+                                          LFRP, LFRQ, LFRS, LFRT, LFRU,
+                                          LFRV, LFRW, LFRZ, LFSA, LFSB,
+                                          LFSD, LFSE, LFSG, LFSH
+
+     AÉRODROMES SÉLECTIONNÉS
+
+     LFQM BESANCON LA VEZE
+
+     INSTALLATIONS ET SERVICES
+
+           LFFA-D7196/26
+             DU: 09 12 2026 15:47 AU: 09 02 2027 18:00
+             A)LFQM
+             Q) LFEE / QFFCG / IV / NBO / A / 000/999 / 4712N00605E005
+             E) RFFS DECLASSE NIVEAU 1 : PPR NIVEAU 2 POSSIBLE AVEC UN PREAVIS 01HR
+
+     AIRE DE MANŒUVRE
+
+           LFFA-D6301/26
+             DU: 25 10 2026 21:00 AU: 21 01 2027 06:43
+             A)LFQM
+             Q) LFEE / QMRLT / IV / NBO / A / 000/999 / 4712N00605E005
+             D) 2100-SR MINUS30
+             E) DECOLLAGES ET ATTERRISSAGES INTERDITS SAUF VOLS COMMERCIAUX, MEDEVAC ET AERONEFS D'ETATS
+
+           LFFA-D6430/26
+             DU: 30 10 2026 09:08 AU: 29 01 2027 20:00
+             A)LFQM
+             Q) LFEE / QMRLT / IV / NBO / A / 000/999 / 4712N00605E005
+             E) ATTERRISSAGE EN PISTE 05 : UTILISATION DU PAPI OBLIGATOIRE.
+
+           LFFA-D6431/26
+             DU: 30 10 2026 09:22 AU: 29 01 2027 20:00
+             A)LFQM
+             Q) LFEE / QMDCH / V / NBO / A / 000/999 / 4712N00605E005
+             E) DISTANCES DECLAREES PISTE 05/23 MODIFIEES POUR LES VFR (CAUSE
+             ARBRES DANS LES TROUEES NORD ET SUD) :
+             -PISTE 23 :
+              . TODA = 1090 ASDA = 1400 LDA = 1330
+              . DEBUT DE LDA SITUE A 70M APRES LE DEBUT PHYSIQUE DE LA PISTE
+              . FIN DE TODA SITUEE A 310M AVANT L'EXTREMITE PHYSIQUE DE LA PISTE
+             -PISTE 05 :
+              . TODA = 1210 ASDA = 1400 LDA = 1090
+              . FIN DE TODA SITUEE A 190M AVANT L'EXTREMITE PHYSIQUE DE LA PISTE.
+
+     RESTRICTIONS DE L'ESPACE AÉRIEN
+
+           LFFA-R3205/26
+             DU: 17 11 2026 07:00 AU: 29 06 2027 21:59
+             A)LFQM
+             Q) LFEE / QRTTT / IV / BO / AW / 000/050 / 4720N00629E012
+             E) NOTAM TRIGGER - SUP AIP 238/26.
+             CREATION D'UNE ZONE REGLEMENTEE TEMPORAIRE (ZRT CONYNE) POUR
+             L'EVOLUTION D'AERONEFS D'ETAT SANS EQUIPAGE A BORD DANS LE CADRE DE
+             LA CAMPAGNE DE VOL CONYNE DANS LA REGION DE BELFORT - MONTBELIARD.
+
+SIA France - SOFIA-Briefing                                                                                        1/36
+              L'ACTIVATION DES ZONES SERA ANNONCEE PAR NOTAM AVEC UN PREAVIS DE
+              48HR.
+              CE SUP AIP EST DISPONIBLE SUR WWW.SIA.AVIATION-CIVILE.GOUV.FR
+              F) SFC
+              G) 5000FT AMSL
+
+     OBSTACLES
+
+           LFFA-P4032/26
+              DU: 30 10 2026 09:11 AU: 29 01 2027 20:00
+              A)LFQM
+              Q) LFEE / QOBCE / IV / M / A / 000/999 / 4712N00605E005
+              E) ARBRES TROUEE D'ATTERRISSAGE PISTE 23 ET TROUEE DE DECOLLAGE PISTE
+              05
+              OBST: ARBRES (RDL047/0.85NM ARP)
+              . PSN : 471252N 0060545E
+              . HAUTEUR: 71FT
+              . ALT AU SOMMET: 1341FT
+              . BALISAGE : NIL.
+
+           LFFA-P4033/26
+              DU: 30 10 2026 09:16 AU: 29 01 2027 20:00
+              A)LFQM
+              Q) LFEE / QOBCE / IV / M / A / 000/999 / 4712N00605E005
+              E) ARBRES DANS TROUEE D'ATTERRISSAGE PISTE 05 ET TROUEE DE DECOLLAGE PISTE 23 :
+              - OBST 1 : ARBRES - RDL 235/0.36NM ARP LFQM :
+               . PSN : 471206N 0060424E
+               . HAUTEUR : 60FT
+               . ALTITUDE AU SOMMET : 1330FT
+               . BALISAGE : NIL
+              - OBST 2 : ARBRE - RDL 241/0.45NM ARP LFQM :
+               . PSN : 471206N 0060416E
+               . HAUTEUR : 70FT
+               . ALTITUDE AU SOMMET : 1360FT
+               . BALISAGE : NIL
+              - OBST 3 : ARBRES - RDL 230/0.51NM ARP LFQM :
+               . PSN : 471159N 0060416E
+               . HAUTEUR : 85FT
+               . ALTITUDE AU SOMMET : 1370FT
+               . BALISAGE : NIL.
+
+     LFQN SAINT OMER WIZERNES
+
+     OBSTACLES
+
+           LFFA-P3750/26
+              DU: 13 10 2026 07:32 AU: PERM
+              A)LFQN
+              Q) LFFF / QOBCE / IV / M / AE / 000/007 / 5039N00215E001
+              E) OBST: MAT A SAINT AUGUSTIN
+              RDL 175/4.69NM ARP LFQN SAINT-OMER-WIZERNES
+              PSN: 503905.64N 0021448.04E
+              HAUT: 411FT
+              ALT AU SOMMET: 699FT
+              BALISAGE: JOUR ET NUIT
+              REF AIP FRANCE DATASET ENR 5.4
+
+     LFQP PHALSBOURG BOURSCHEID
+
+     INSTALLATIONS ET SERVICES
+
+           LFFA-M4408/26
+              DU: 19 12 2026 00:00 AU: 03 01 2027 23:00
+              A)LFQP
+              Q) LFEE / QFFAS / IV / NBO / A / 000/999 / 4846N00712E005
+              E) FERMETURE DES SERVICES RFFS.
+
+SIA France - SOFIA-Briefing                                                                                          2/36
+     ORGANISATION DE L'ESPACE AÉRIEN ET SERVICES DE LA CIRCULATION AÉRIENNE
+
+            LFFA-D7295/26
+              DU: 19 12 2026 00:00 AU: 03 01 2027 23:00
+              A)LFQP
+              Q) LFEE / QATCD / IV / NBO / AE / 000/115 / 4853N00717E027
+              E) ATS FERMES
+
+            LFFA-M4407/26
+              DU: 19 12 2026 00:00 AU: 03 01 2027 23:00
+              A)LFQP
+              Q) LFEE / QSBLC / IV / BO / A / 000/999 / 4846N00712E005
+              E) FERMETURE DU BUREAU D'INFORMATION AERONAUTIQUE ET DU BUREAU DE
+              PISTE.
+
+     MÉTÉOROLOGIE ET ÉQUIPEMENTS
+
+            LFFA-M4409/26
+              DU: 19 12 2026 00:00 AU: 03 01 2027 23:00
+              A)LFQP
+              Q) LFEE / QFMLC / IV / BO / A / 000/999 / 4846N00712E005
+              E) FERMETURE DES SERVICES METEO.
+
+     LFQQ LILLE LESQUIN
+
+     AIRE DE MANŒUVRE
+
+            LFFA-A7790/26
+              DU: 20 11 2026 11:30 AU: 22 01 2027 17:00
+              A)LFQQ
+              Q) LFFF / QMXLC / IV / BO / A / 000/999 / 5034N00305E005
+              E) TWY T3 FERME
+
+     AIRE DE TRAFIC
+
+            LFFA-A8361/26
+              DU: 14 12 2026 11:34 AU: 05 01 2027 18:00
+              A)LFQQ
+              Q) LFFF / QMPLC / IV / BO / A / 000/999 / 5034N00305E005
+              E) POSTE B01 FERME.
+
+            LFFA-A2905/26
+              DU: 14 05 2026 00:00 AU: PERM
+              A)LFQQ
+              Q) LFFF / QMOXX / IV / BO / A / 000/999 / 5034N00305E005
+              E) LIRE : BARRES D'ARRET EN SERVICE PAR RVR INFERIEURE A 550M
+              AU LIEU DE 500M
+              REF : AD 2 LFQQ.AD 2.9.3
+
+     BALISAGE
+
+            LFFA-A6351/26
+              DU: 10 10 2026 00:00 AU: PERM
+              A)LFQQ
+              Q) LFFF / QLRAS / IV / NBO / A / 000/999 / 5034N00305E005
+              E) FEUX DE BALISAGE BORD DE PISTE 08/26 - SEUILS DE PISTE 08/26 - FIN
+              26 : FEUX LED
+              REF AIP FRANCE AD 2 LFQQ.AD 2.14
+
+     AIDES À L'ATTERRISSAGE, INSTALLATIONS RADIONAVIGATION ET GNSS
+
+            LFFA-A7694/26
+              DU: 18 11 2026 08:50 AU: PERM
+              A)LFQQ
+              Q) LFFF / QNXAW / V / BO / AE / 000/195 / 5034N00305E025
+              E) ENSEMBLE DES SERVICES VDF DEFINITIVEMENT ARRETE.
+
+SIA France - SOFIA-Briefing                                                                                           3/36
+              REF AD 2 LFQQ.AD 2.18
+
+     LFQT MERVILLE CALONNE
+
+     INSTALLATIONS ET SERVICES
+
+            LFFA-E5679/26
+              DU: 09 12 2026 13:01 AU: PERM
+              A)LFQT
+              Q) LFFF / QFALT / I / NBO / A / 000/999 / 5037N00238E005
+              E) IFR RESERVE AUX ACFT BASES OU SUR AUTORISATION EXPLOITANT AVEC PPR
+              72 HR EN-DEHORS DES HORAIRES ATS
+              REFE AIP FRANCE
+              AD 2 LFQT AD2.23
+              AD 2 LFQT TXT 01
+
+     BALISAGE
+
+            LFFA-E4655/26
+              DU: 01 10 2026 00:00 AU: 31 12 2026 23:59
+              A)LFQT
+              Q) LFFF / QLPAS / IV / BO / A / 000/999 / 5037N00238E005
+              E) PAPI RWY 22 HORS SERVICE
+
+     PROCÉDURES
+
+            LFFA-E4537/26
+              DU: 25 09 2026 07:21 AU: 31 12 2026 23:59
+              A)LFQT
+              Q) LFFF / QPICH / I / NBO / A / 000/999 / 5037N00238E005
+              E) PROC APCH IFR MINIMA OPS MODIFIES CAUSE GRUE :
+              - LOC RWY22
+              MDA(H) CAT A ET B : 510(450)
+              RVR CAT A ET B : 1500M
+              - LNAV RWY22
+              MDA(H) CAT A ET B : 510(450)
+              RVR CAT A ET B : 1500M
+              - VPT RWY04 CAT A
+              MDA(H) : 570(500)
+              VIS : 1600M
+
+     ORGANISATION DE L'ESPACE AÉRIEN ET SERVICES DE LA CIRCULATION AÉRIENNE
+
+            LFFA-E5485/26
+              DU: 30 11 2026 00:00 AU: 31 12 2026 23:59
+              A)LFQT
+              Q) LFFF / QACAH / IV / BO / AE / 000/020 / 5038N00236E011
+              E) HORAIRES ATS MERVILLE:
+              - LUN-VEN 0900-1630
+               SAUF 14 15 17 DEC 0730-1800
+               SAUF 04 11 18 24 25 DEC NON ASSURE
+              - SAM DIM NON ASSURE
+
+     OBSTACLES
+
+            LFFA-P3575/26
+              DU: 29 09 2026 11:10 AU: 31 12 2026 18:00
+              A)LFQT
+              Q) LFFF / QOBCE / IV / M / AE / 000/003 / 5038N00241E001
+              E) GRUE A TOUR A PROXIMITE AERODROME MERVILLE CALONNE
+              RDL 047/1.88NM LFQT ARP
+              PSN : 503817N/0024034E
+              HAUTEUR : 172FT
+              ALTITUDE : 228FT
+              BALISAGE : JOUR ET NUIT.
+
+     LFQW VESOUL FROTEY
+
+SIA France - SOFIA-Briefing                                                                                            4/36
+     INSTALLATIONS ET SERVICES
+
+            LFFA-D1020/26
+              DU: 19 02 2026 09:19 AU: PERM
+              A)LFQW
+              Q) LFEE / QFAXX / IV / NBO / A / 000/999 / 4738N00612E005
+              E) COORDONNEES GEO THR 26 : 473822.04N 0061249.00E
+              ALTITUDES THR 08/26 :
+              THR 08 : 1181FT
+              THR 26 : 1248FT
+              REF AIP : AD 1.3-1 INDEX DES AERODROMES
+              AD2 LFQW ATT 01
+
+            LFFA-D7379/26
+              DU: 19 12 2026 12:29 AU: 28 02 2027 23:59
+              A)LFQW
+              Q) LFEE / QFUAU / IV / NBO / A / 000/999 / 4738N00612E005
+              E) AVGAS 100LL ET JET A1 INDISPONIBLES.
+
+     LFQZ DIEUZE GUEBLANGE
+
+     AIRE DE MANŒUVRE
+
+            LFFA-D5714/26
+              DU: 25 09 2026 07:00 AU: 25 12 2026 00:00
+              A)LFQZ
+              Q) LFEE / QMRXX / IV / NBO / A / 000/999 / 4846N00643E005
+              E) PISTE 05/23 : LIRE 04/22.
+
+     LFRB BREST BRETAGNE
+
+     INSTALLATIONS ET SERVICES
+
+            LFFA-B5020/26
+              DU: 25 10 2026 22:30 AU: 25 01 2027 04:30
+              A)LFRB
+              Q) LFRR / QFALT / IV / NBO / A / 000/999 / 4827N00425W005
+              D) 2230-0430
+              E) AEROPORT NE PEUT PAS ETRE PRIS EN TERRAIN DE DEGAGEMENT OU DEROUTEMENT SAUF SITUATIONS
+              D'URGENCES DECLAREES (ABSENCE SERVICE
+              ASSISTANCE).
+
+            LFFA-B5199/26
+              DU: 02 11 2026 04:15 AU: 27 03 2027 22:15
+              A)LFRB
+              Q) LFRR / QFFAH / IV / BO / A / 000/999 / 4827N00425W005
+              E) NIVEAU RFFS ET HORAIRES :
+              - NIVEAU 8 :
+              SUR PPR 48HR
+              - NIVEAU 7 :
+              0415-2215 VOLS COMMERCIAUX PROGRAMMES (NIVEAU MAINTENU JUSQU' AU
+              DERNIER MOUVEMENT PROGRAMME)
+              - NIVEAU 5 :
+              2215-0415
+
+     AIRE DE MANŒUVRE
+
+            LFFA-B5258/26
+              DU: 02 11 2026 17:23 AU: 18 02 2027 23:00
+              A)LFRB
+              Q) LFRR / QMXLC / IV / BO / A / 000/999 / 4827N00425W005
+              E) TWY E INTERDIT EN LVP.
+
+     AIRE DE TRAFIC
+
+            LFFA-B3782/26
+
+SIA France - SOFIA-Briefing                                                                                            5/36
+              DU: 01 10 2026 00:00 AU: 02 09 2027 23:59
+              A)LFRB
+              Q) LFRR / QMNTT / IV / BO / A / 000/999 / 4827N00425W005
+              E) NOTAM TRIGGER - SUP AIP AIRAC 193/26.
+              MODIFICATION AIP FRANCE AD 2 LFRB : REAMENAGEMENT DE L'AIRE DE
+              TRAFIC.
+              CERTAINES PRECISIONS SERONT ANNONCEES PAR NOTAM.
+              CE SUP AIP EST DISPONIBLE SUR WWW.SIA.AVIATION-CIVILE.GOUV.FR
+
+           LFFA-B5449/26
+              DU: 12 11 2026 13:38 AU: 18 02 2027 23:00
+              A)LFRB
+              Q) LFRR / QMKLT / I / M / A / 000/999 / 4827N00425W005
+              E) CIRCULATION SUR AIRE DE TRAFIC AVIATION GENERALE INTERDIT EN LVP.
+
+           LFFA-B5198/26
+              DU: 29 10 2026 18:21 AU: 31 12 2026 20:00
+              A)LFRB
+              Q) LFRR / QMPLC / IV / BO / A / 000/999 / 4827N00425W005
+              E) POSTES DE STATIONNEMENT '3N' '3S' FERMES.
+
+     AIDES À L'ATTERRISSAGE, INSTALLATIONS RADIONAVIGATION ET GNSS
+
+           LFFA-F0735/26
+              DU: 17 04 2026 10:00 AU: PERM
+              A)LFRB
+              Q) LFRR / QNMCS / V / BO / AE / 000/195 / 4827N00427W025
+              E) VOR/DME BZH MANQUANT SUR LA CARTE AU MILLION :
+              FREQ : 110.650MHZ/CH43Y
+              PSN : 482631.4N 0042639.1W.
+
+     PROCÉDURES
+
+           LFFA-B5817/26
+              DU: 30 11 2026 09:52 AU: 28 02 2027 23:59
+              A)LFRB
+              Q) LFRR / QPDCH / I / NBO / A / 000/999 / 4827N00425W005
+              E) SID RNAV 25L ET DEPARTS OMNIDIRECTIONNELS 25L, PENTE DE MONTEE
+              MODIFIEE CAUSE OBST :
+              - SID RNAV : PENTE OBSTACLE 5.7 POUR CENT JUSQU'A RB003.
+              - SID ROSPO6W ET QPR6W : UNE PENTE ATS DE 10.6 POUR CENT EST
+              NECESSAIRE POUR RESTER EN ESPACE AERIEN CONTROLE.
+              EN CAS D'IMPOSSIBILITE PREVENIR LE CONTROLE DES LE PREMIER CONTACT.
+              - DEPARTS OMNIDIRECTIONNELS : PENTE OBSTACLE 5.7 POUR CENT JUSQU'A
+              1000FT (AERONEFS CAT A CAT B) ET 3000FT (AERONEFS CAT C CAT D)
+              REF AD2 LFRB SID RWY25L RNAV
+                AD2 LFRB SID RWY25L RNAV INSTR 01.
+
+           LFFA-B4524/26
+              DU: 01 10 2026 10:24 AU: PERM
+              A)LFRB
+              Q) LFRR / QPICH / I / NBO / A / 000/999 / 4827N00425W005
+              E) MODIFICATION DES CRITERES DE MISE EN PLACE ET DE FIN DE LVP :
+              A L'ARRIVEE ET AU DEPART, LES LVP SONT MISES EN OEUVRE QUAND LA RVR
+              EST INFERIEURE OU EGALE A 550M, OU LE PLAFOND (DH) INFERIEUR A 200FT.
+              LES OPERATIONS AERIENNES SONT SUSPENDUES PAR RVR INFERIEURE A 350M.
+              LES PROCEDURES LVP SONT SUSPENDUES EN DEHORS DES HORAIRES DE PRESENCE
+              DU GESTIONNAIRE D'AD (VOIR AD 2.3-1).
+              REF AD 2 LFRB.AD 2.22.5.2
+
+     MÉTÉOROLOGIE ET ÉQUIPEMENTS
+
+           LFFA-B5166/26
+              DU: 28 10 2026 17:19 AU: 31 01 2027 22:00
+              A)LFRB
+              Q) LFRR / QFWCS / V / M / A / 000/999 / 4827N00425W005
+SIA France - SOFIA-Briefing                                                                                         6/36
+              E) MANCHE A AIR SUPPLEMENTAIRE IMPLANTEE A 600M DU SEUIL 25L ET A
+              150M AU SUD DE L'AXE DE PISTE (BALISEE/ECLAIREE).
+
+            LFFA-B5197/26
+              DU: 29 10 2026 17:00 AU: 31 01 2027 22:00
+              A)LFRB
+              Q) LFRR / QFWCS / V / M / A / 000/999 / 4827N00425W005
+              E) MANCHE A AIR SUPPLEMENTAIRE IMPLANTEE A 450 M DU SEUIL 07R ET A
+              150 M AU NORD DE L'AXE DE PISTE (BALISEE/ECLAIREE).
+
+     OBSTACLES
+
+            LFFA-P4456/26
+              DU: 30 11 2026 16:29 AU: 28 02 2027 23:59
+              A)LFRB
+              Q) LFRR / QOBCE / IV / M / A / 000/999 / 4827N00425W005
+              E) OBSTACLE : PYLONE - RDL285/2.27NM ARP LFRB :
+              -PSN : 482726N 0042838W
+              -HAUTEUR : 42FT
+              -ALTITUDE AU SOMMET : 96FT
+              -BALISAGE : NIL.
+
+     LFRC CHERBOURG MANCHE
+
+     INSTALLATIONS ET SERVICES
+
+            LFFA-C5196/26
+              DU: 15 12 2026 11:00 AU: 31 12 2026 17:00
+              A)LFRC
+              Q) LFRR / QFFCG / IV / NBO / A / 000/999 / 4939N00129W005
+              E) RFFS DECLASSE NIVEAU 5.
+
+     AIRE DE MANŒUVRE
+
+            LFFA-C5272/26
+              DU: 18 12 2026 16:33 AU: 31 12 2026 17:00
+              A)LFRC
+              Q) LFRR / QMRXX / IV / NBO / A / 000/999 / 4939N00129W005
+              E) WIG-WAG 'B' HORS SERVICE.
+
+     AIRE DE TRAFIC
+
+            LFFA-C4989/26
+              DU: 01 12 2026 13:00 AU: 31 12 2026 17:00
+              A)LFRC
+              Q) LFRR / QMNLT / IV / NBO / A / 000/999 / 4939N00129W005
+              E) BALISAGE AIRE DE TRAFIC HORS SERVICE
+
+     PROCÉDURES
+
+            LFFA-C0973/26
+              DU: 12 03 2026 00:00 AU: PERM
+              A)LFRC
+              Q) LFRR / QPICH / I / NBO / A / 000/999 / 4939N00129W005
+              E) PROC APCH IFR MINIMA OPS LPV ET LNAV-VNAV MODIFIES
+              RNP RWY 28
+              - LPV :
+              CAT DA(H) RVR
+              A 740(310) 700
+              B 750(320) 700
+              C 760(330) 800
+              D 770(340) 800
+              - LNAV/VNAV :
+              CAT DA(H)  RVR
+              A 840(410) 1200
+              B 850(420) 1200
+              C 860(430) 1300
+SIA France - SOFIA-Briefing                                                                                            7/36
+              D 870(440) 1400
+              REF AIP FRANCE AD2 LFRC IAC RWY28 RNP
+
+            LFFA-C0477/26
+              DU: 06 02 2026 09:14 AU: PERM
+              A)LFRC
+              Q) LFRR / QPMCH / I / NBO / A / 000/999 / 4939N00129W005
+              E) MINIMUM TKOF RWY 10/28 MODIFIES :
+              - CAT A B C D : RVR=550M
+              - ABSENCE ATS : RVR=800M
+              REF AIP : AD 2 LFRC ADC 01.
+
+     MÉTÉOROLOGIE ET ÉQUIPEMENTS
+
+            LFFA-C4988/26
+              DU: 01 12 2026 13:00 AU: 31 12 2026 17:00
+              A)LFRC
+              Q) LFRR / QFWAS / V / M / A / 000/999 / 4939N00129W005
+              E) MANCHE A AIR HORS SERVICE
+
+     OBSTACLES
+
+            LFFA-P4203/26
+              DU: 20 11 2026 07:00 AU: 15 05 2027 15:00
+              A)LFRC
+              Q) LFRR / QOBCE / IV / M / A / 000/999 / 4939N00129W005
+              E) GRUE A TOUR A CHERBOURG EN COTENTIN RDL261/5.1NM ARP LFRC :
+              PSN : 493816.73N 0013617.62W
+              - HAUTEUR : 99FT
+              - ALT AU SOMMET : 114FT
+              - BALISAGE : JOUR ET NUIT.
+
+     LFRD DINARD PLEURTUIT SAINT MALO
+
+     INSTALLATIONS ET SERVICES
+
+            LFFA-B5133/26
+              DU: 27 10 2026 07:11 AU: 26 01 2027 23:59
+              A)LFRD
+              Q) LFRR / QFUAH / IV / BO / A / 000/999 / 4835N00205W005
+              E) HORAIRES AVITAILLEMENT JET A1:
+              LUN-VEN 0500-1100 1230-2000, EN DEHORS DE CES HORAIRES, SUR PPR 2HR.
+              SAM, DIM ET 11 NOV, 25 DEC, 01 JAN : SUR PPR 1HR.
+              TEL : 02 99 82 73 48
+
+     PROCÉDURES
+
+            LFFA-B2400/26
+              DU: 11 06 2026 00:00 AU: PERM
+              A)LFRD
+              Q) LFRR / QPDCH / I / NBO / A / 000/999 / 4835N00205W005
+              E) MODIFICATION TABLEAUX CODAGE SID RNAV :
+              -SID BUGAV 2S REMPLACE PAR SID EKRAS 2S
+              -SID BUGAV 2N REMPLACE PAR SID EKRAS 2N
+              WAYPOINT BUGAV REMPLACE PAR EKRAS
+              EKRAS : VOIR ENR4.4
+              REF AD 2 LFRD DATA SID RWY17 RNAV CODE 01
+                AD 2 LFRD DATA SID RWY35 RNAV CODE 01
+
+            LFFA-B2398/26
+              DU: 11 06 2026 00:00 AU: PERM
+              A)LFRD
+              Q) LFRR / QPICH / I / NBO / A / 000/999 / 4835N00205W005
+              E) PROC APCH IFR MINIMA OPS LPV ET LNAV-VNAV MODIFIES :
+              -RNP RWY 17
+              LPV
+
+SIA France - SOFIA-Briefing                                                                                           8/36
+             CAT  DA(H) RVR   OCH
+             A  450(250) 1300 249
+             B  460(270) 1300 264
+             C  470(280) 1300 274
+             D  480(290) 1400 286
+             LNAV-VNAV
+             CAT  DA(H) RVR   OCH
+             A  570(370) 1500 265
+             B  580(380) 1500 280
+             C  580(390) 1800 301
+             D  580(390) 1800 331
+             -RNP RWY 35
+             LPV
+             CAT  DA(H) RVR
+             A  460(260) 800
+             B  470(270) 900
+             C  480(280) 900
+             D  490(290) 900
+             LNAV-VNAV
+             CAT  DA(H) RVR
+             A  590(390) 1400
+             B  600(400) 1400
+             C  610(410) 1500
+             D  620(420) 1500
+             REF
+             AIP FRANCE AD2 LFRD IAC RWY17 RNP
+             AIP FRANCE AD2 LFRD IAC RWY35 RNP
+
+    RESTRICTIONS DE L'ESPACE AÉRIEN
+
+           LFFA-R0915/26
+             DU: 20 03 2026 13:15 AU: 14 03 2027 23:59
+             A)LFRD
+             Q) LFRR / QRTCA / IV / BO / AW / 000/002 / 4837N00201W002
+             E) ZONE REGLEMENTEE TEMPORAIRE (ZRT) 'BARRAGE DE LA RANCE' RDL 052/3NM ARP POUR VOLS D'AERONEFS
+             SANS EQUIPAGE A BORD HORS VUE:
+             1- LIMITES LATERALES:
+             483737N 0020212W
+             483752N 0020102W
+             483645N 0020023W
+             483627N 0020130W
+             483737N 0020212W
+             2 - STATUT:
+             ZRT QUI SE SUBSTITUE AUX PORTIONS D'ESPACE AERIEN AVEC LESQUELLES
+             ELLE INTERFERE.
+             3 - SERVICES RENDUS :
+             INFO DE VOL ET ALERTE RENDUS PAR DINARD TWR ET RENNES INFO.
+             4 - CONDITIONS DE PENETRATION CAG/CAM:
+             CONTOURNEMENT OBLIGATOIRE SAUF POUR:
+             - LES AERONEFS SANS EQUIPAGE A BORD EVOLUANT HORS VUE EFFECTUANT LES
+             MISSIONS DE SURVEILLANCE ET DE PREVENTION,
+             - LES AERONEFS SANS EQUIPAGE A BORD EVOLUANT EN VUE APRES CONTACT
+             PREALABLE AVEC LE GESTIONNAIRE DE LA ZRT.
+             - LES AERONEFS EFFECTUANT DES ACTIVITES MILITAIRES, DE DOUANE, DE
+             POLICE, DE RECHERCHE ET SAUVETAGE, DE LUTTE CONTRE LES INCENDIES, DU
+             TRANSPORT MEDICAL AYANT A INTERVENIR DANS LE CADRE DE L'EXECUTION DE
+             LEURS MISSIONS ET LORSQUE CELLES-CI NE PERMETTENT PAS LE CONTOURNEMENT DE LA ZONE, APRES
+             CONTACT PREALABLE AVEC LE
+             GESTIONNAIRE DE LA ZRT.
+             5 - GESTIONNAIRE: EDF/INSTADRONE TEL 02 99 16 37 38
+             6 - ACTIVITE REELLE CONNUE DU GESTIONNAIRE
+             F) SFC
+             G) 200FT AMSL
+
+    LFRE LA BAULE ESCOUBLAC
+
+SIA France - SOFIA-Briefing                                                                                      9/36
+     OBSTACLES
+
+            LFFA-P3111/26
+              DU: 01 09 2026 06:00 AU: 01 03 2027 16:00
+              A)LFRE
+              Q) LFRR / QOBCE / IV / M / A / 000/999 / 4717N00221W005
+              E) OBST : GRUE A TOUR ERIGEE A LA BAULE ESCOUBLAC
+              - RDL319/0.29NM ARP LFRE LA BAULE ESCOUBLAC
+              - PSN : 471731N 0022106W
+              - HAUTEUR : 105FT
+              - ALT AU SOMMET : 213FT
+              - BALISAGE : JOUR ET NUIT
+
+            LFFA-P3527/26
+              DU: 01 10 2026 05:00 AU: 01 10 2027 16:00
+              A)LFRE
+              Q) LFRR / QOBCE / IV / M / A / 000/999 / 4717N00221W005
+              E) GRUE ERIGEE A LA BAULE ESCOUBLAC RDL326/0.32NM ARP:
+              PSN: 471734N 0022105W
+              HAUTEUR 141FT
+              ALTITUDE AU SOMMET 243FT
+              BALISAGE JOUR NUIT
+
+            LFFA-P3928/26
+              DU: 02 11 2026 06:00 AU: 01 11 2027 17:00
+              A)LFRE
+              Q) LFRR / QOBCE / IV / M / AE / 000/003 / 4718N00221W001
+              E) OBST : GRUE A TOUR ERIGEE A LA BAULE ESCOUBLAC
+              RDL330/0.28NM ARP LFRE LA BAULE ESCOUBLAC
+              PSN: 471733N 0022101W
+              HAUTEUR : 166FT
+              ALT AU SOMMET : 274FT
+              BALISAGE : JOUR ET NUIT.
+
+     LFRF GRANVILLE-MONT SAINT MICHEL
+
+     AIRE DE MANŒUVRE
+
+            LFFA-E5147/26
+              DU: 30 10 2026 14:17 AU: 31 12 2026 06:00
+              A)LFRF
+              Q) LFRR / QMXLC / IV / BO / A / 000/999 / 4853N00134W005
+              E) TAXIWAYS B, C ET Z FERMES.
+
+     LFRG DEAUVILLE NORMANDIE
+
+     INSTALLATIONS ET SERVICES
+
+            LFFA-B6196/26
+              DU: 18 12 2026 14:01 AU: 01 01 2027 23:59
+              A)LFRG
+              Q) LFFF / QFAXX / IV / NBO / A / 000/999 / 4922N00010E005
+              E) HORAIRES ASSISTANCE : 0800-1700
+              . SAUF 24 ET 25 DEC : HANDLING NON ASSURE
+              . SAUF 01 JAN : SUR DEMANDE PPR 48HR
+
+            LFFA-B6197/26
+              DU: 18 12 2026 14:04 AU: 01 01 2027 19:00
+              A)LFRG
+              Q) LFFF / QFFAH / IV / BO / A / 000/999 / 4922N00010E005
+              E) HORAIRES RFFS: 0800-1700
+              SAUF 24 ET 31 DEC: 0800-1500
+              SAUF 25 DEC ET 01 JAN: SUR PPR 48HR
+
+            LFFA-B6198/26
+              DU: 18 12 2026 14:06 AU: 01 01 2027 23:59
+SIA France - SOFIA-Briefing                                                                                           10/36
+              A)LFRG
+              Q) LFFF / QFUAH / IV / BO / A / 000/999 / 4922N00010E005
+              E) HORAIRES AVITAILLEMENT: 0830-1630
+              SAUF LES 24 ET 31 DEC: 0830-1430
+              SAUF LES 25 DEC ET 01 JAN: SUR PPR 48HR
+
+     AIRE DE MANŒUVRE
+
+            LFFA-B6199/26
+              DU: 18 12 2026 14:11 AU: 01 01 2027 19:00
+              A)LFRG
+              Q) LFFF / QMAXX / IV / NBO / A / 000/999 / 4922N00010E005
+              E) HORAIRES GRF: 0800-1700,
+              SAUF LES 24 ET 31 DEC: 0800-1500
+              SAUF LES 25 DEC ET 01 JAN: SUR PPR 48HR
+
+            LFFA-B6065/26
+              DU: 15 12 2026 00:00 AU: 01 03 2027 23:59
+              A)LFRG
+              Q) LFFF / QMDCH / IV / NBO / A / 000/999 / 4922N00010E005
+              E) DISTANCES DECLAREES MODIFIEES :
+              RWY 12 TORA 2550M TODA 2550M ASDA 2550M LDA 2100M
+              RWY 30 TORA 2550M TODA 2550M ASDA 2550M LDA 2130M.
+
+     AIRE DE TRAFIC
+
+            LFFA-B4850/26
+              DU: 20 10 2026 06:00 AU: 31 03 2027 06:00
+              A)LFRG
+              Q) LFFF / QMKLC / IV / BO / A / 000/999 / 4922N00010E005
+              E) PARKING NON REVETU FERME
+
+     PROCÉDURES
+
+            LFFA-B5441/26
+              DU: 12 11 2026 09:51 AU: PERM
+              A)LFRG
+              Q) LFFF / QPIXX / I / NBO / A / 000/999 / 4922N00010E005
+              E) ENTRAINEMENT AUX APPROCHES IFR :
+              TOUT VOLS D'ENTRAINEMENT IFR DOIT FAIRE L'OBJET D'UN DEPOT DE PLANS
+              DE VOL IFR AVEC DES INDICATIFS DIFFERENTS POUR CHAQUE PROCEDURE D'APPROCHE AUX INSTRUMENTS
+              VOLEE. LA MENTION 'RMK/TRAINING' EN CASE
+              18 EST OBLIGATOIRE POUR CHACUN DE CES PLANS DE VOL.
+              REF AD 2 LFRG.20.4
+
+     ORGANISATION DE L'ESPACE AÉRIEN ET SERVICES DE LA CIRCULATION AÉRIENNE
+
+            LFFA-B6054/26
+              DU: 10 12 2026 15:28 AU: 10 01 2027 23:59
+              A)LFRG
+              Q) LFFF / QACAH / IV / BO / AE / 000/025 / 4922N00009E010
+              E) HORAIRES ATS DEAUVILLE :
+              0830-1100 1300-1630
+               SAUF 11 13 25 DEC ET 01 JAN : NON ASSURES
+               SAUF 24 31 DEC : 0830-1100 1300-1500
+              SAUF SAM : 1000-1100 1300-1800
+               SAUF 12 DEC : 1130-1430 1600-1730
+              - ATS SUSCEPTIBLE D'ETRE MAINTENU ACTIF SANS NOTAM DANS L'HEURE QUI
+              SUIT LA FIN DES HORAIRES PROGRAMMES,
+              - EN DEHORS DE CES HORAIRES, CTR DEAUVILLE DECLASSEE EN G.
+
+     OBSTACLES
+
+            LFFA-P4553/26
+              DU: 08 12 2026 09:17 AU: 01 03 2027 23:59
+              A)LFRG
+
+SIA France - SOFIA-Briefing                                                                                           11/36
+              Q) LFFF / QOBCE / IV / M / A / 000/999 / 4922N00010E005
+              E) PRESENCE D'ARBRES DANS LES TROUEES DE DECOLLAGE RWY 30 A 432M
+              APRES LES PROLONGEMENTS DEGAGES
+              PSN 492223N 0000751E
+              HAUTEUR 66FT AGL
+              ALTITUDE AU SOMMET 564FT AMSL
+              BALISAGE NIL
+
+     LFRH LORIENT LANN BIHOUE
+
+     INSTALLATIONS ET SERVICES
+
+           LFFA-B6190/26
+              DU: 19 12 2026 07:00 AU: 04 01 2027 07:00
+              A)LFRH
+              Q) LFRR / QFFCG / IV / NBO / A / 000/999 / 4746N00326W005
+              E) RFFS DECLASSE NIVEAU 5. NIVEAU 6 SUR DEMANDE.
+
+           LFFA-B4609/26
+              DU: 05 10 2026 07:27 AU: 05 01 2027 07:00
+              A)LFRH
+              Q) LFRR / QFULT / IV / NBO / A / 000/999 / 4746N00326W005
+              E) RESTRICTIONS AVITAILLEMENT :
+              - AVITAILLEMENT ROTOR TOURNANT DISPONIBLE DE JOUR AVEC 01HR DE
+              PREAVIS
+              - AVITAILLEMENT ROTOR TOURNANT DE NUIT NON DISPONIBLE.
+
+     AIRE DE MANŒUVRE
+
+           LFFA-B4567/26
+              DU: 03 10 2026 04:52 AU: 02 01 2027 04:50
+              A)LFRH
+              Q) LFRR / QMRLC / IV / NBO / A / 000/999 / 4746N00326W005
+              E) PISTE REVETUE 02/20 FERMEE LORS DE L'ACTIVATION DE LA ZRT 'PLOEMEUR' -REF SUP AIP 035/26
+
+           LFFA-B5395/26
+              DU: 09 11 2026 08:41 AU: 09 02 2027 07:00
+              A)LFRH
+              Q) LFRR / QMRLT / V / NBO / A / 000/999 / 4746N00326W005
+              D) SS PLUS30 - SR MINUS30
+              E) MOUVEMENTS CAG VFR DE NUIT INTERDIT PISTE 02/20.
+
+     PROCÉDURES
+
+           LFFA-B4568/26
+              DU: 03 10 2026 04:55 AU: 02 01 2027 05:00
+              A)LFRH
+              Q) LFRR / QPDAU / I / NBO / A / 000/999 / 4746N00326W005
+              E) DEPARTS STANDARDS AUX INSTRUMENTS SUSPENDUS LORSQUE LA ZRT 'PLOEMEUR' ACTIVE (REF SUP AIP
+              035/26).
+
+           LFFA-B4797/26
+              DU: 13 10 2026 11:03 AU: 13 01 2027 00:00
+              A)LFRH
+              Q) LFRR / QPICH / I / NBO / A / 000/999 / 4746N00326W005
+              E) MODIFICATION DES MINIMAS DE LA PROCEDURE SUIVANTE :
+              - AD 2 LFRH IAC RWY25 RNP
+              CAT C DA(H) 400 RVR 800 OCH 258.
+
+           LFFA-M3572/26
+              DU: 12 10 2026 08:54 AU: 11 01 2027 00:00
+              A)LFRH
+              Q) LFRR / QPICH / I / NBO / A / 000/999 / 4746N00326W005
+              E) MODIFICATION DES MINIMAS DE PROCEDURES SUIVANTES :
+              - MIAC 2 RNP 25 LNAV-VNAV, LIRE :
+              CAT C DA(H) 400 RVR 600 OCH 258.
+
+SIA France - SOFIA-Briefing                                                                                          12/36
+           LFFA-B5898/26
+              DU: 05 12 2026 17:01 AU: 05 03 2027 17:00
+              A)LFRH
+              Q) LFRR / QPMCH / I / NBO / A / 000/999 / 4746N00326W005
+              E) RVR AU DECOLLAGE PISTE 02/20 : SUPERIEURE OU EGALE A 550M.
+
+     RESTRICTIONS DE L'ESPACE AÉRIEN
+
+           LFFA-R0053/26
+              DU: 27 01 2026 00:00 AU: 27 01 2027 23:59
+              A)LFRH
+              Q) LFRR / QRTTT / IV / BO / AW / 000/040 / 4736N00314W009
+              E) NOTAM TRIGGER - SUP AIP 005/26.
+              EVOLUTIONS D'AERONEFS SANS EQUIPAGE A BORD HORS VUE A PROXIMITE DE
+              L'AD DE LORIENT LANN BIHOUE NECESSITANT LA CREATION D'UNE ZONE
+              REGLEMENTEE TEMPORAIRE ('ZRT PLOUHARNEL').
+              LA ZRT SERA ACTIVEE PAR NOTAM AVEC UN PREAVIS DE 24HR.
+              CE SUP AIP EST DISPONIBLE SUR WWW.SIA.AVIATION-CIVILE.GOUV.FR
+              F) SFC
+              G) 4000FT AMSL
+
+           LFFA-R0661/26
+              DU: 19 03 2026 00:00 AU: 14 04 2027 23:59
+              A)LFRH
+              Q) LFRR / QRTTT / IV / BO / AW / 000/040 / 4746N00326W005
+              E) NOTAM TRIGGER - SUP AIP 035/26 :
+              CREATION DE 2 ZONES REGLEMENTEES TEMPORAIRES (ZRT) SUR L'AERODROME
+              LORIENT LANN BIHOUE.
+              CE SUP AIP EST DISPONIBLE SUR WWW.SIA.AVIATION-CIVILE.GOUV.FR
+              F) SFC
+              G) 4000FT AMSL
+
+     AVERTISSEMENTS
+
+           LFFA-W2105/26
+              DU: 28 09 2026 00:00 AU: 28 12 2026 00:00
+              A)LFRH
+              Q) LFRR / QWBXX / IV / M / AW / 017/050 / 4750N00329W005
+              E) ACTIVITE VOLTIGE NR 6367 'LORIENT LANN-BIHOUE OUEST' SUSPENDUE.
+              PSN : 475014N 0032921W
+              F) 1700FT AMSL
+              G) 5000FT AMSL
+
+           LFFA-W2173/26
+              DU: 03 10 2026 06:16 AU: 02 01 2027 16:33
+              A)LFRH
+              Q) LFRR / QWBLW / IV / M / AW / 017/050 / 4750N00332W005
+              D) SR-SS
+              E) VOLTIGE QUIMPERLE SUD RDL307/6.9NM LFRH:
+              AXE 020/200 CENTRE SUR 474957N 0033320W
+              LONGUEUR 3200M
+              INFO: LORIENT TOUR 122.700MHZ
+                LORIENT APP 123.000MHZ
+                IROISE INFO 135.830MHZ
+              F) 1700FT AMSL
+              G) 5000FT AMSL
+
+     OBSTACLES
+
+           LFFA-P0720/26
+              DU: 27 02 2026 07:19 AU: 27 02 2027 23:59
+              A)LFRH
+              Q) LFRR / QOBCE / IV / M / A / 000/999 / 4746N00326W005
+              E) GRUE ERIGEE AUX ABORDS DE L'AERODROME 'LORIENT LANN BIHOUE' :
+              - PSN : 474441N 0032010W
+SIA France - SOFIA-Briefing                                                                                        13/36
+              - HAUTEUR : 110FT
+              - ALTITUDE AU SOMMET : 150FT
+              - BALISAGE : JOUR ET NUIT.
+
+            LFFA-P3686/26
+              DU: 08 10 2026 05:00 AU: 31 12 2026 23:59
+              A)LFRH
+              Q) LFRR / QOBCE / IV / M / A / 000/999 / 4746N00326W005
+              E) GRUE ERIGEE AUX ABORDS DE L'AERODROME 'LORIENT LANN BIHOUE' :
+              - PSN: 474500N 0032500W
+              - HAUTEUR : 132FT
+              - ALTITUDE AU SOMMET : 260FT
+              - BALISAGE : JOUR/NUIT
+
+            LFFA-P4679/26
+              DU: 17 12 2026 08:29 AU: 17 03 2027 12:00
+              A)LFRH
+              Q) LFRR / QOBCE / IV / M / A / 000/999 / 4746N00326W005
+              E) OBSTACLES PERCANT LES TROUEES D'ATTERRISSAGE ET DE DECOLLAGE :
+              - TROUEE D'ATTERISSAGE RWY 20 :
+              . ARBRE :
+              PSN : 474641N 0032549W
+              HAUTEUR : 71.07FT
+              ALT AU SOMMET : 238.39FT
+              . ARBRE :
+              PSN : 474645N 0032557W
+              HAUTEUR : 64.29FT
+              ALT AU SOMMET : 238.17FT
+              - TROUEE D'ATTERRISAGE RWY 07 :
+              . ARBRE :
+              PSN : 474510N 0032801W
+              HAUTEUR : 55.194FT
+              ALT AU SOMMET : 173.304FT
+              - TROUEE DE DECOLLAGE RWY 20 :
+              . ARBRE :
+              PSN : 474501N 0032645W
+              HAUTEUR : 59.19FT
+              ALT AU SOMMET : 187.14FT
+              . ARBRE :
+              PSN : 474500N 0032641W
+              HAUTEUR : 64.526FT
+              ALT AU SOMMET : 215.446FT
+              . ARBRE :
+              PSN : 474507N 0032632W
+              HAUTEUR : 57.345FT
+              ALT AU SOMMET : 195.145FT
+              - SURFACES LATERALES PISTE 07/25 :
+              . ARBRE :
+              PSN : 474518N 0032715W
+              HAUTEUR : 61.32FT
+              ALT AU SOMMET : 189.27FT
+
+     LFRI LA ROCHE SUR YON LES AJONCS
+
+     INSTALLATIONS ET SERVICES
+
+            LFFA-E5071/26
+              DU: 26 10 2026 07:47 AU: 31 12 2026 23:00
+              A)LFRI
+              Q) LFRR / QFALT / IV / NBO / A / 000/999 / 4642N00123W005
+              E) ALIMENTATION ELECTRIQUE NON SECOURUE :
+              CET AERODROME NE PEUT ETRE CHOISI COMME AERODROME DE DEGAGEMENT.
+
+            LFFA-E5080/26
+              DU: 26 10 2026 17:30 AU: 31 12 2026 07:20
+
+SIA France - SOFIA-Briefing                                                                                           14/36
+              A)LFRI
+              Q) LFRR / QFALT / IV / NBO / A / 000/999 / 4642N00123W005
+              D) SS PLUS30-SR MINUS30
+              E) VFR DE NUIT RESERVE AUX PILOTES AUTORISES CAUSE ALIMENTATION ELECTRIQUE NON SECOURUE
+
+            LFFA-E5310/26
+              DU: 12 11 2026 07:38 AU: 31 12 2026 23:00
+              A)LFRI
+              Q) LFRR / QFUAU / IV / NBO / A / 000/999 / 4642N00123W005
+              E) AVGAS INDISPONIBLE
+
+     AIRE DE MANŒUVRE
+
+            LFFA-E0499/26
+              DU: 29 01 2026 15:57 AU: PERM
+              A)LFRI
+              Q) LFRR / QMXLT / I / M / A / 000/999 / 4642N00123W005
+              E) PAR RVR INFERIEURE A 800M ET DE NUIT, SEUL LE TWY A EST UTILISABLE.
+              REF AD 2 LFRI.AD2.20.1.1 ROULAGE
+
+     PROCÉDURES
+
+            LFFA-E0481/26
+              DU: 28 01 2026 15:33 AU: PERM
+              A)LFRI
+              Q) LFRR / QPICH / I / NBO / A / 000/999 / 4642N00123W005
+              E) PROC APCH IFR RNP RWY 28, MINIMA OPS LPV MODIFIES :
+              DA(H) CAT A B C : 540 (250)
+              RVR CAT A B C : 1300
+              REF AD 2 LFRI IAC RWY28 RNP
+
+            LFFA-E3699/26
+              DU: 24 07 2026 09:00 AU: 31 12 2026 23:59
+              A)LFRI
+              Q) LFRR / QPICH / I / NBO / A / 000/999 / 4642N00123W005
+              E) PROC APCH RNP 10, MINIMA OPS LNAV MODIFIEES
+              RVR CAT A ET B : 1600M
+
+            LFFA-E3700/26
+              DU: 24 07 2026 09:01 AU: 31 12 2026 23:59
+              A)LFRI
+              Q) LFRR / QPICH / I / NBO / A / 000/999 / 4642N00123W005
+              E) PROC APCH RNP RWY 10, MINIMA OPS LNAV-VNAV MODIFIEES
+              DA(H) CAT A ET B : 640(350)
+              DA(H) CAT C : 650(360)
+              RVR CAT A, B, C : 1600M
+
+     LFRJ LANDIVISIAU
+
+     INSTALLATIONS ET SERVICES
+
+            LFFA-M4256/26
+              DU: 18 12 2026 15:00 AU: 04 01 2027 07:00
+              A)LFRJ
+              Q) LFRR / QFALC / IV / NBO / A / 000/999 / 4832N00409W005
+              E) AERODROME FERME CAUSE TRAVAUX SUR PISTE
+
+     PROCÉDURES
+
+            LFFA-M3465/26
+              DU: 05 10 2026 11:37 AU: 05 01 2027 11:00
+              A)LFRJ
+              Q) LFRR / QPICH / I / NBO / A / 000/999 / 4832N00409W005
+              E) MODIFICATION DES MINIMAS DES PROCEDURES SUIVANTES :
+              -MIAC2 MVL CAT A RWY07
+              LIRE CAT A 840 (520) RVR 1500
+
+SIA France - SOFIA-Briefing                                                                                              15/36
+              -MIAC2 MVL CAT A RWY25
+              LIRE CAT A 840 (510) RVR 1500.
+
+            LFFA-M4384/26
+              DU: 14 12 2026 09:41 AU: 11 03 2027 11:00
+              A)LFRJ
+              Q) LFRR / QPICH / I / NBO / A / 000/999 / 4832N00409W005
+              E) MODIFICATION DES MINIMA DES PROCEDURES SUIVANTES :
+              - MIAC2 RNP 07 LNAV-VNAV RWY07
+              LIRE CAT D 610 (280) RVR 1300.
+
+     OBSTACLES
+
+            LFFA-P3738/26
+              DU: 18 11 2026 07:00 AU: 31 03 2027 22:00
+              A)LFRJ
+              Q) LFRR / QOBCE / IV / M / A / 000/999 / 4832N00409W005
+              E) PRESENCE D'UNE GRUE PROCHE AD RDL 102/0.72NM THR25:
+              PSN : 483117N 0040807W
+              ALTITUDE : 381FT
+              HAUTEUR : 79FT
+
+            LFFA-P4428/26
+              DU: 27 11 2026 13:17 AU: 05 01 2027 09:00
+              A)LFRJ
+              Q) LFRR / QOBCE / IV / M / AE / 000/004 / 4832N00409W001
+              E) PRESENCE D'UNE GRUE RDL 231/0.72NM THR 25 :
+              - PSN :483133N 0040851W
+              - ALTITUDE AU SOMMET : 357FT
+              - HAUTEUR : 184FT
+              - BALISAGE : JOUR ET NUIT
+
+     LFRK CAEN CARPIQUET
+
+     INSTALLATIONS ET SERVICES
+
+            LFFA-C5193/26
+              DU: 15 12 2026 09:15 AU: 20 12 2026 23:59
+              A)LFRK
+              Q) LFRR / QFFAH / IV / BO / A / 000/999 / 4910N00027W005
+              E) NIVEAUX ET HORAIRES RFFS (NORMES UE) :
+              - 15 : NIVEAU 1 : 1300-1530
+                  NIVEAU 5 : 0600-1300 1530-2000
+              - 16 : NIVEAU 5 : 0600-2000
+              - 17 : NIVEAU 5 : 0700-1300
+                  NIVEAU 6 : 1300-2000
+              - 18 : NIVEAU 5 : 0500-0630 1230-1700 1930-2000
+                  NIVEAU 6 : 0630-1230 1700-1930
+              - 19 : NIVEAU 5 : 0600-1000 1300-1900
+                  NIVEAU 6 : 1000-1300
+              - 20 : NIVEAU 5 : 0500-0545 1200-2000
+                  NIVEAU 6 : 0545-1200.
+
+            LFFA-C2238/26
+              DU: 11 06 2026 00:00 AU: PERM
+              A)LFRK
+              Q) LFRR / QFZAH / V / BO / A / 000/999 / 4910N00027W005
+              E) HORAIRES DOUANES (UTC HIV, HOR ETE : -1HR) :
+              PN OBLIGATOIRE POUR LES VOLS EXTRA-SCHENGEN :
+              - LUN-VEN : 0530-2100 AVEC PN 24HR
+              - SAM : 0630-1900 AVEC PN 72HR
+              - DIM ET JF : 0700-2100 AVEC PN 72HR
+              - EN DEHORS DE CES HOR, PPR PN 72HR
+              - TOUTE DEMANDE NE RESPECTANT PAS LES PN SERA REFUSEE
+              - TOUTE ANNULATION OU MODIFICATION DOIT ETRE COMMUNIQUEE A
+              L'EXPLOITANT.
+SIA France - SOFIA-Briefing                                                                                             16/36
+              REF AD 2 VAC LFRK TXT 03
+
+     AIRE DE MANŒUVRE
+
+            LFFA-C3819/26
+              DU: 28 09 2026 04:00 AU: 28 12 2026 23:59
+              A)LFRK
+              Q) LFRR / QMRXX / IV / NBO / A / 000/999 / 4910N00027W005
+              E) POINT D'ATTENTE H3 FERME.
+
+            LFFA-C4524/26
+              DU: 04 11 2026 18:27 AU: 31 03 2027 23:59
+              A)LFRK
+              Q) LFRR / QMRXX / IV / NBO / A / 000/999 / 4910N00027W005
+              E) PANNEAU POINT D'ATTENTE A1 RWY 12/30 : IGNORER MARQUAGE '13-31'
+
+            LFFA-C5192/26
+              DU: 15 12 2026 09:02 AU: 15 01 2027 08:00
+              A)LFRK
+              Q) LFRR / QMRXX / IV / NBO / A / 000/999 / 4910N00027W005
+              E) POINT D'ATTENTE H2 FERME
+
+     PROCÉDURES
+
+            LFFA-C3554/26
+              DU: 10 09 2026 00:00 AU: PERM
+              A)LFRK
+              Q) LFRR / QPACH / I / NBO / A / 000/999 / 4910N00027W005
+              E) CARTE STAR CONV RWY ALL, VOR-DME HLDG CAN :
+              LIRE 144 DEGREES RIGHT
+              AU LIEU DE 144 DEGREES LEFT
+              REF AD 2 LFRK STAR RWY ALL CONV
+
+            LFFA-C2513/26
+              DU: 26 06 2026 10:11 AU: PERM
+              A)LFRK
+              Q) LFRR / QPAAW / I / BO / A / 000/999 / 4910N00027W005
+              E) STAR RWY ALL RNAV ET CONV :
+              -STAR RNAV BERNO 1E SUPPRIMEE
+              -STAR CONV LUSIT 4C, LGL 4C, BERNO 4C, NEVIL 4C SUPPRIMEES.
+              REF AD 2 LFRK DATA STAR RWY ALL RNAV CODE 01
+                AD 2 LFRK STAR RWY ALL RNAV
+                AD 2 LFRK STAR RWY ALL CONV
+
+            LFFA-C2237/26
+              DU: 11 06 2026 00:00 AU: PERM
+              A)LFRK
+              Q) LFRR / QPICH / I / NBO / A / 000/999 / 4910N00027W005
+              E) PROC APCH IFR RNP RWY30, MINIMA OPS MODIFIES :
+              - LPV
+              CAT DA(H) RVR
+              A 440(200) 750
+              B 440(210) 750
+              C 450(220) 800
+              D 460(230) 800
+              -LNAV-VNAV
+              CAT DA(H) RVR
+              A 590(350) 1200
+              B 590(350) 1200
+              C 600(360) 1200
+              D 600(360) 1200
+              REF AIP FRANCE AD2 LFRK IAC RWY30 RNP
+
+            LFFA-C4763/26
+              DU: 22 11 2026 00:00 AU: 21 02 2027 23:59
+
+SIA France - SOFIA-Briefing                                                                                           17/36
+              A)LFRK
+              Q) LFRR / QPICH / I / NBO / A / 000/999 / 4910N00027W005
+              E) MODIFICATION AD2 LFRK IAC RWY30 RNP :
+              MOCA SEGMENT FAF FRK30-SDF DE LA RNP RWY30 : LIRE 1330 (1098) AU LIEU
+              DE 930 (698).
+
+            LFFA-C2511/26
+              DU: 26 06 2026 10:03 AU: PERM
+              A)LFRK
+              Q) LFRR / QPIAW / I / BO / A / 000/999 / 4910N00027W005
+              E) PROCEDURE VPT RWY 12 SUPPRIMEE :
+              REF AD 2 LFRK RWY 12 VPT
+
+     ORGANISATION DE L'ESPACE AÉRIEN ET SERVICES DE LA CIRCULATION AÉRIENNE
+
+            LFFA-C4804/26
+              DU: 30 11 2026 00:00 AU: 20 12 2026 23:59
+              A)LFRK
+              Q) LFRR / QACAH / IV / BO / AE / 000/025 / 4909N00029W011
+              E) HORAIRES ACTIVATION CTR CAEN-CARPIQUET :
+              LUN-VEN: 0600-2000
+              SAM: 0600-1900
+              DIM: 0600-2000
+              EN DEHORS DE CES HORAIRES, CTR DECLASSEE EN CLASSE G ET CTL
+              D'AERODROME NON ASSURE, LES SERVICES ATS SONT SUSCEPTIBLES D'ETRE
+              OUVERTS AVANT OU APRES CES HORAIRES.
+
+     OBSTACLES
+
+            LFFA-P2465/26
+              DU: 06 07 2026 07:00 AU: 29 01 2027 16:00
+              A)LFRK
+              Q) LFRR / QOBCE / IV / M / A / 000/999 / 4910N00027W005
+              E) GRUE A TOUR ERIGEE A BRETTEVILLE SUR ODON - RDL094/0.65NM ARP LFRK :
+              - PSN : 491021N 0002600W
+              - HAUTEUR : 89FT
+              - ALT AU SOMMET : 285FT
+              - BALISAGE : JOUR ET NUIT
+
+            LFFA-P2969/26
+              DU: 31 08 2026 05:00 AU: 31 12 2026 17:00
+              A)LFRK
+              Q) LFRR / QOBCE / IV / M / A / 000/999 / 4910N00027W005
+              E) GRUE A TOUR ET MOBILE A BRETTEVILLE SUR ODON RDL 104/0.86NM ARP LFRK:
+              - GRUE A TOUR 1 :
+              . PSN : 491011.46N 0002543.28W
+              . HAUTEUR : 109FT
+              . ALT AU SOMMET : 299FT
+              . BALISAGE : JOUR ET NUIT
+              - GRUE MOBILE 2 :
+              . PSN : 491011.34N 0002542.60W
+              . HAUTEUR : 138FT
+              . ALT AU SOMMET : 327FT
+              . BALISAGE : JOUR ET NUIT
+
+     LFRL LANVEOC POULMIC
+
+     BALISAGE
+
+            LFFA-M4394/26
+              DU: 15 12 2026 07:00 AU: 15 03 2027 07:00
+              A)LFRL
+              Q) LFRR / QLPXX / IV / BO / A / 000/999 / 4817N00427W005
+              E) RESTRICTIONS D'UTILISATION DES PAPI QFU23. RESERVES UNIQUEMENT AUX
+              PILOTES BASES.
+
+SIA France - SOFIA-Briefing                                                                                            18/36
+     PROCÉDURES
+
+           LFFA-M4399/26
+             DU: 15 12 2026 07:00 AU: 15 03 2027 07:00
+             A)LFRL
+             Q) LFRR / QPDCH / I / NBO / A / 000/999 / 4817N00427W005
+             E) MODIFICATION DES MINIMAS PROCEDURE SUIVANTE :
+             MIAC2 DEPART OMNIDIRECTIONNEL RWY05
+             LIRE :
+             RWY05 : MONTER RM052 A 4,5 POURCENT JUSQU'A 400FT (113), PUIS
+             MONTER A 1300FT (1013), PUIS ROUTE DIRECTE EN MONTEE JUSQU'A L'ALTITUDEMINIMALE DE SECURITE EN
+             ROUTE. NE PAS TOURNER AVANT LA DER.
+             AU LIEU DE :
+             RWY05 : MONTER RM052 JUSQU'A 1300FT (1013), PUIS ROUTE DIRECTE EN
+             MONTEE JUSQU'A L'ALTITUDE DE SECURITE EN ROUTE. NE PAS TOURNER AVANT
+             LA DER
+
+     OBSTACLES
+
+           LFFA-P3324/26
+             DU: 14 09 2026 06:00 AU: 31 03 2027 18:00
+             A)LFRL
+             Q) LFRR / QOBCE / IV / M / AE / 000/004 / 4820N00434W001
+             E) GRUE MOBILE A ROSCANVEL - RDL302/5.59NM ARP LFRL :
+             -PSN : 481957N 0043342W
+             -HAUTEUR : 230FT
+             -ALT AU SOMMET : 394FT
+             -BALISAGE : NIL.
+
+     LFRM LE MANS ARNAGE
+
+     INSTALLATIONS ET SERVICES
+
+           LFFA-C5150/26
+             DU: 11 12 2026 11:16 AU: 31 01 2027 23:59
+             A)LFRM
+             Q) LFFF / QFALT / IV / NBO / A / 000/999 / 4757N00012E005
+             E) AD LIMITE AUX AERONEFS DONT LA DISTANCE DE DECOLLAGE A LA MASSE
+             MAXIMALE CERTIFIEE EST INFERIEURE OU EGALE A 1200M.
+             TOUT EXPLOITANT D'UN AERONEF NE CORRESPONDANT PAS AU CRITERE ENONCE
+             CI-DESSUS REALISERA UNE ETUDE OPERATIONNELLE QU'IL TRANSMETTRA A
+             L'EXPLOITANT AEROPORTUAIRE POUR OBTENIR SON ACCORD PREALABLE.
+
+     PROCÉDURES
+
+           LFFA-C1094/26
+             DU: 18 03 2026 08:29 AU: PERM
+             A)LFRM
+             Q) LFFF / QPDCH / I / NBO / A / 000/999 / 4757N00012E005
+             E) LES DEPARTS OMNIDIRECTIONNELS SONT MODIFIES COMME SUIT:
+             RWY 02:
+             MONTER A 7.5 POUR CENT RM 020 DEGRES JUSQU'A 700FT(506), (1) PUIS
+             ROUTE DIRECTE VERS L'ALTITUDE DE SECURITE EN ROUTE
+             (1) OBSTACLE LE PLUS PENALISANT : VEGETATION DE 343FT (149FT)
+             SITUEE A 615M DE LA DER.
+             CETTE PENTE FAIT ABSTRACTION DE CERTAINS LAMPADAIRES ET BATIMENTS DE
+             MOINS DE 260FT (66FT) SITUES A MOINS DE 200M DE LA DER A DROITE DE
+             L'AXE DE PISTE.
+             RWY 20:
+             MONTER A 4.7 POUR CENT RM 200 DEGRES JUSQU'A 700FT(506) (2), PUIS ROUTE DIRECTE VERS L'ALTITUDE DE
+             SECURITE EN ROUTE.
+             (2) OBSTACLE LE PLUS PENALISANT : VEGETATION DE 236FT (42FT) SITUEE
+             A 470M DE LA DER.
+             CETTE PENTE FAIT ABSTRACTION D'UN ARBRE DE 232FT (38FT) SITUE A
+             150M DE LA DER A GAUCHE DE LA PISTE.
+             REF AD2 LFRM AD2.22.4.1 CONSIGNES RECOMMANDEES POUR UN DEPART IFR.
+
+SIA France - SOFIA-Briefing                                                                                        19/36
+            LFFA-C0974/26
+              DU: 12 03 2026 00:00 AU: PERM
+              A)LFRM
+              Q) LFFF / QPICH / I / NBO / A / 000/999 / 4757N00012E005
+              E) PROC APCH IFR MINIMA OPS LNAV-VNAV MODIFIES
+              - RNP RWY 02
+              CAT DA(H) RVR
+              A 530(370) 1500
+              B 550(390) 1500
+              C 550(390) 1800
+              REF AIP FRANCE AD2 LFRM IAC RWY02 RNP
+
+     MÉTÉOROLOGIE ET ÉQUIPEMENTS
+
+            LFFA-C3826/26
+              DU: 01 10 2026 00:00 AU: 30 04 2027 23:00
+              A)LFRM
+              Q) LFFF / QFMAU / IV / BO / A / 000/999 / 4757N00012E005
+              E) TAF INDISPONIBLES
+
+            LFFA-C3827/26
+              DU: 01 10 2026 00:00 AU: 30 04 2027 23:00
+              A)LFRM
+              Q) LFFF / QFMLT / IV / BO / A / 000/999 / 4757N00012E005
+              E) DIFFUSION DES METAR UNIQUEMENT ENTRE 0600 ET 2100.
+
+     LFRN RENNES SAINT JACQUES
+
+     INSTALLATIONS ET SERVICES
+
+            LFFA-A6928/26
+              DU: 25 10 2026 00:00 AU: 27 03 2027 23:00
+              A)LFRN
+              Q) LFRR / QFAAH / IV / BO / A / 000/999 / 4804N00144W005
+              E) HORAIRES GESTIONNAIRE ET HANDLING HORS VOLS COMMERCIAUX PROGRAMMES
+              :
+              - LUN MAR MER JEU 0700-2000
+              -VEN: 0700-2030
+              - SAM 0730-1730
+              - DIM 0730-2000
+
+            LFFA-A6904/26
+              DU: 24 10 2026 22:20 AU: 27 03 2027 22:59
+              A)LFRN
+              Q) LFRR / QFUAH / IV / BO / A / 000/999 / 4804N00144W005
+              E) HOR AVT :
+              - AVGAS 100LL : STATION AUTOMATE : LUN-DIM 0700-1900
+              - JET A1 :
+               . LUN-VEN 0400-1900
+                  SAUF 11 NOV, 25 DEC, 01 JAN : 0600-1900
+               . SAM 0600-1800
+               . DIM 0600-1900
+              - EN DEHORS DE CES HORAIRES, AVITAILLEMENTS ASSURES POUR LES VOLS
+              REGULIERS COMMERCIAUX PROGRAMMES
+              - POUR LES AUTRES VOLS : ASTREINTE AU 06.13.39.26.71.
+
+     PROCÉDURES
+
+            LFFA-A1462/26
+              DU: 12 03 2026 00:00 AU: PERM
+              A)LFRN
+              Q) LFRR / QPICH / I / NBO / A / 000/999 / 4804N00144W005
+              E) MNM OPS LNAV-VNAV: REF AD2 LFRN IAC RWY10 RNP-AD2 LFRN IAC RWY28 RNP
+              -RNP RWY 10
+              CAT DA(H) RVR
+
+SIA France - SOFIA-Briefing                                                                                            20/36
+              A 510 (430) 1500
+              B 510 (430) 1500
+              C 510 (430) 2000
+              D 510 (430) 2000
+              -RNP RWY 28
+              DA(H) CAT A B C ET D 520(400)
+              RVR CAT A B C D 1100
+
+            LFFA-A1465/26
+              DU: 12 03 2026 00:00 AU: PERM
+              A)LFRN
+              Q) LFRR / QPIXX / I / NBO / A / 000/999 / 4804N00144W005
+              E) ENTRAINEMENT AUX APPROCHES IFR :
+              TOUT VOLS D'ENTRAINEMENT IFR DOIT FAIRE L'OBJET D'UN DEPOT DE PLANS
+              DE VOL IFR AVEC DES INDICATIFS DIFFERENTS POUR CHAQUE PROCEDURE
+              D'APPROCHE AUX INSTRUMENTS VOLEE. LA MENTION 'RMK/TRAINING' EN CASE
+              18 EST OBLIGATOIRE POUR CHACUN DE CES PLANS DE VOL.
+              REF AD 2 LFRN.20.4
+
+            LFFA-A8038/26
+              DU: 30 11 2026 11:56 AU: 28 02 2027 23:59
+              A)LFRN
+              Q) LFRR / QPOCH / I / NBO / A / 000/999 / 4804N00144W005
+              E) MOCA DU SEGMENT FAF-SDF PROC RNP RWY 10 MODIFIEE (CAUSE OBST) :
+              - RNP RWY 10 : MOCA(H) 570(489)
+              REF AIP FRANCE AD 2 LFRN IAC RWY10 RNP.
+
+            LFFA-A8040/26
+              DU: 30 11 2026 11:58 AU: 28 02 2027 23:59
+              A)LFRN
+              Q) LFRR / QPOCH / I / NBO / A / 000/999 / 4804N00144W005
+              E) MOCA DU SEGMENT FAF-DISTANCE 3NM DU DME 'REN' DE LA PROC VOR
+              RWY 28 MODIFIEE (CAUSE OBST) :
+              - MOCA(H) 630(506)
+              REF AD2 LFRN IAC RWY28 FNA VOR.
+
+     OBSTACLES
+
+            LFFA-P2173/26
+              DU: 11 06 2026 05:00 AU: 30 04 2027 16:00
+              A)LFRN
+              Q) LFRR / QOBCE / IV / M / A / 000/999 / 4804N00144W005
+              E) OBST 2 GRUES A TOUR ET MOBILE ERIGEES A NOYAL CHATILLON SUR SEICHE :
+              - RDL087/2.76NM ARP LFRN RENNES SAINT JACQUES
+              - PSN : 480429N 0013949W
+              - HAUTEUR : 148FT
+              - ALT AU SOMMET : 270FT
+              - BALISAGE : JOUR ET NUIT.
+
+            LFFA-P2547/26
+              DU: 08 07 2026 00:00 AU: 26 02 2027 23:59
+              A)LFRN
+              Q) LFRR / QOBCE / IV / M / AE / 000/005 / 4805N00141W001
+              E) OBST : GRUE A TOUR ET MOBILE ERIGEES A RENNES
+              RDL061/2.24NM ARP LFRN
+              PSN : 480523N 0014100W
+              HAUTEUR : 276FT
+              ALT AU SOMMET : 410FT
+              BALISAGE : JOUR NUIT
+
+            LFFA-P3929/26
+              DU: 02 11 2026 06:00 AU: 31 12 2026 18:00
+              A)LFRN
+              Q) LFRR / QOBCE / IV / M / A / 000/999 / 4804N00144W005
+              E) OBST : GRUE MOBILE A CHARTRES DE BRETAGNE (35)
+
+SIA France - SOFIA-Briefing                                                                                            21/36
+              RDL136/0.91NM ARP LFRN RENNES - SAINT-JACQUES
+              PSN : 480340.12N 0014259.16W
+              - HAUTEUR : 148FT
+              - ALT AU SOMMET : 266FT
+              - BALISAGE : JOUR ET NUIT.
+
+           LFFA-P4140/26
+              DU: 12 11 2026 05:00 AU: 18 11 2027 17:00
+              A)LFRN
+              Q) LFRR / QOBCE / IV / M / AE / 000/004 / 4809N00146W001
+              E) OBST : GRUE A TOUR A PACE
+              -RDL341/4.83NM ARP LFRN RENNES - SAINT-JACQUES
+              PSN : 480853N 0014613W
+              HAUT: 192FT
+              ALT AU SOMMET: 358FT
+              BALISAGE: JOUR ET NUIT
+
+           LFFA-P4522/26
+              DU: 16 12 2026 05:00 AU: 15 01 2027 18:00
+              A)LFRN
+              Q) LFRR / QOBCE / IV / M / A / 000/999 / 4804N00144W005
+              E) GRUE MOBILE A CHARTRES DE BRETAGNE - RDL131/1.45NM ARP LFRN :
+              -PSN : 480321.611N 0014218.391W
+              -HAUTEUR : 138FT
+              -ALT AU SOMMET : 270FT
+              -BALISAGE : JOUR ET NUIT.
+
+     LFRO LANNION
+
+     INSTALLATIONS ET SERVICES
+
+           LFFA-E5225/26
+              DU: 06 11 2026 12:00 AU: 05 02 2027 12:00
+              A)LFRO
+              Q) LFRR / QFULT / IV / NBO / A / 000/999 / 4845N00328W005
+              E) VEHICULE AVITAILLEUR RETIRE DU SERVICE, JET-A1 DISPONIBLE H24
+              AUTOMATE (DISPOSITIF DE COUPLING SUR STATION)
+
+     AIRE DE MANŒUVRE
+
+           LFFA-E4609/26
+              DU: 29 09 2026 07:33 AU: 29 12 2026 07:37
+              A)LFRO
+              Q) LFRR / QMRLT / IV / NBO / A / 000/999 / 4845N00328W005
+              D) SS PLUS30-SR MINUS30
+              E) PISTE 29 LIMITEE :
+              CAUSE OBSTACLES NON BALISE DE NUIT DANS LE SEGMENT A VUE (VSS)
+              ATTERRISSAGE VFR ET IFR DE NUIT INTERDIT.
+
+     AIRE DE TRAFIC
+
+           LFFA-E5593/26
+              DU: 04 12 2026 08:59 AU: 26 02 2027 16:00
+              A)LFRO
+              Q) LFRR / QMKLC / IV / BO / A / 000/999 / 4845N00328W005
+              E) AIRES DE STATIONNEMENT L1 ET L2 FERMEES.
+
+     BALISAGE
+
+           LFFA-E5730/26
+              DU: 14 12 2026 08:02 AU: 05 02 2027 23:00
+              A)LFRO
+              Q) LFRR / QLFAS / I / BO / A / 000/999 / 4845N00328W005
+              E) FEUX A ECLATS HORS SERVICE.
+
+     PROCÉDURES
+
+SIA France - SOFIA-Briefing                                                                                         22/36
+            LFFA-E4610/26
+              DU: 29 09 2026 07:34 AU: 28 12 2026 23:59
+              A)LFRO
+              Q) LFRR / QPICH / I / NBO / A / 000/999 / 4845N00328W005
+              E) MINIMAS OPERATIONNELS DE LA PROCEDURE RNP RWY 29 MODIFIES :
+              CAT     MDA(H)    VIS
+               A     850(560)  1500
+               B     850(560)  1600
+               C     980(700)  2400.
+
+     ORGANISATION DE L'ESPACE AÉRIEN ET SERVICES DE LA CIRCULATION AÉRIENNE
+
+            LFFA-E3533/26
+              DU: 15 07 2026 15:44 AU: PERM
+              A)LFRO
+              Q) LFRR / QAZAH / IV / BO / AE / 000/025 / 4845N00327W004
+              E) HORAIRES AFIS (RMZ 'LANNION') :
+              - LUN-VEN : 0730-1100 1200-1600 (UTC HIV, ETE : -1HR)
+              - EN DEHORS DE CES HORAIRES : A/A OU SUR PPR 48HR PAR EMAIL A :
+              AFIS(A)LANNION.AEROPORT.FR
+              REF AD2 LFRO AD2.3 ET AD2 VAC LFRO TXT02
+
+     RESTRICTIONS DE L'ESPACE AÉRIEN
+
+            LFFA-R2744/26
+              DU: 01 10 2026 00:00 AU: 30 09 2027 23:59
+              A)LFRO
+              Q) LFRR / QRTTT / IV / BO / AW / 000/025 / 4847N00336W006
+              E) NOTAM TRIGGER - SUP AIP 209/26.
+              CREATION DE 4 ZONES REGLEMENTEES TEMPORAIRES ('ZRT') AU PROFIT DE
+              VOLS EN VUE ET HORS VUE D'AERONEFS SANS EQUIPAGE EN BAIE DE LANNION.
+              LES 'ZRT' SERONT ACTIVEES PAR NOTAM AVEC 48HR DE PREAVIS.
+              CE SUP AIP EST DISPONIBLE SUR WWW.SIA.AVIATION-CIVILE.GOUV.FR
+              F) SFC
+              G) 2500FT AMSL
+
+     LFRQ QUIMPER PLUGUFFAN
+
+     INSTALLATIONS ET SERVICES
+
+            LFFA-C4357/26
+              DU: 27 10 2026 09:38 AU: 31 01 2027 17:00
+              A)LFRQ
+              Q) LFRR / QFALT / IV / NBO / A / 000/999 / 4758N00410W005
+              E) RESTRICTIONS UTILISATION AD :
+              - AD LIMITE AUX AERONEFS DONT LA DISTANCE DE DECOLLAGE A LA
+              MASSE MAXIMALE CERTIFIEE EST INFERIEURE OU EGALE A 1200M
+              - TOUT EXPLOITANT D'UN AERONEF NE CORRESPONDANT PAS AU CRITERE ENONCE
+              CI-DESSUS REALISERA UNE ETUDE OPERATIONNELLE QU'IL TRANSMETTRA A
+              L'EXPLOITANT AEROPORTUAIRE POUR OBTENIR SON ACCORD PREALABLE.
+
+     AIRE DE MANŒUVRE
+
+            LFFA-C4358/26
+              DU: 27 10 2026 09:38 AU: 31 12 2026 17:00
+              A)LFRQ
+              Q) LFRR / QMRXX / IV / NBO / A / 000/999 / 4758N00410W005
+              E) PISTE REVETUE 09/27 : PRESENCE DE CERVIDES.
+
+            LFFA-C4359/26
+              DU: 27 10 2026 09:38 AU: 31 01 2027 17:00
+              A)LFRQ
+              Q) LFRR / QMRXX / IV / NBO / A / 000/999 / 4758N00410W005
+              E) RESTRICTIONS UTILISATION PISTE 09/27 :
+              -DECOLLAGE OBLIGATOIRE DEPUIS LES SEUILS DE PISTE, SAUF POUR LES
+              AERONEFS BASES DE MTOM INFERIEURE A 2T CODE 1A ET LES HELICOPTERES
+
+SIA France - SOFIA-Briefing                                                                                           23/36
+              -DECOLLAGES AUTORISES DEPUIS LES INTERSECTIONS DE LA PISTE ET DES
+              TAXIWAYS B ET C.
+
+            LFFA-C4874/26
+              DU: 25 11 2026 08:27 AU: 31 01 2027 16:30
+              A)LFRQ
+              Q) LFRR / QMRHX / IV / NBO / A / 000/999 / 4758N00410W005
+              E) PRESENCE D'OISEAUX (VANNEAUX ET MOUETTES) AUX ABORDS ET SUR LA PISTE 09/27.
+
+            LFFA-C5182/26
+              DU: 20 12 2026 07:00 AU: 20 12 2026 17:00
+              A)LFRQ
+              Q) LFRR / QMRLC / IV / NBO / A / 000/999 / 4758N00410W005
+              E) PISTE 09/27 FERMEE SAUF SECURITE CIVILE
+
+     BALISAGE
+
+            LFFA-C4355/26
+              DU: 27 10 2026 09:15 AU: 31 01 2027 17:00
+              A)LFRQ
+              Q) LFRR / QLPXX / IV / BO / A / 000/999 / 4758N00410W005
+              E) PAPI 09 MODIFIE :
+              - ANGLE : 3.3DEG (5.77 POUR CENT)
+              - MEHT : 65FT.
+
+     PROCÉDURES
+
+            LFFA-C5221/26
+              DU: 16 12 2026 14:28 AU: 16 03 2027 12:00
+              A)LFRQ
+              Q) LFRR / QPDAW / I / BO / A / 000/999 / 4758N00410W005
+              E) SUSPENSION DES SID RNAV SUIVANTS :
+              RWY 09 : SID DEGEX 1E, SID IDRIK 1E, SID ERCOZ 1E, SID KORER 1E
+              SUSPENDUS
+              RWY 27 : SID DEGEX 1W, SID IDRIK 1W, SID ERCOZ 1W, SID KORER 1W
+              SUSPENDUS.
+
+            LFFA-C4356/26
+              DU: 27 10 2026 09:37 AU: 31 01 2027 17:00
+              A)LFRQ
+              Q) LFRR / QPIXX / I / NBO / A / 000/999 / 4758N00410W005
+              E) PENTE PAPI 09 ET PENTE PROCEDURES APCH RWY 09 DIFFERENTES.
+
+     OBSTACLES
+
+            LFFA-P3843/26
+              DU: 20 10 2026 13:15 AU: 01 09 2027 23:59
+              A)LFRQ
+              Q) LFRR / QOBCE / IV / M / AE / 000/005 / 4800N00408W001
+              E) OBSTACLE (PYLONE TELECOM)
+              RDL 047/1.9NM LFRQ ARP
+              PSN 475948 0040800W
+              HAUTEUR 180FT AGL
+              ALTITUDE 443FT AMSL
+              BALISAGE : NIL
+
+     LFRS NANTES ATLANTIQUE
+
+     AIRE DE TRAFIC
+
+            LFFA-A4757/26
+              DU: 16 07 2026 11:02 AU: PERM
+              A)LFRS
+              Q) LFRR / QMPXX / IV / M / A / 000/999 / 4709N00136W005
+              E) POSTE 20 EN SORTIE AUTONOME :
+              AVION CRITIQUE : ACFT - 36M
+
+SIA France - SOFIA-Briefing                                                                                           24/36
+              OBSERVATIONS : SI POSTE 19 OCCUPE, SORTIE AUTONOME POSSIBLE POUR TOUT
+              ACFT D'ENVERGURE INFERIEURE A 18 M. SI POSTE 19 LIBRE, SORTIE
+              AUTONOME POSSIBLE TOUT ACFT D'ENVERGURE INFERIEURE A 36 M.
+              REF AD 2 LFRS MIA TEXT 02
+
+     BALISAGE
+
+           LFFA-A7276/26
+              DU: 08 11 2026 00:00 AU: 07 02 2027 23:59
+              A)LFRS
+              Q) LFRR / QLPXX / I / BO / A / 000/999 / 4709N00136W005
+              E) UTILISATION OBLIGATOIRE DU PAPI 03 EN IFR DE JOUR ET DE NUIT
+
+     PROCÉDURES
+
+           LFFA-A4595/26
+              DU: 09 07 2026 00:00 AU: PERM
+              A)LFRS
+              Q) LFRR / QPDCH / I / NBO / A / 000/999 / 4709N00136W005
+              E) POUR TOUS LES SID RNAV, MODIFCATION DES EXIGENCES PBN :
+              PBN BOX : RNAV 1, GNSS OU DME/DME/IRU
+              DME CRITIQUE : ANG
+              REF AD 2 LFRS DATA SID RWY03 RNAV CODE 01
+              AD 2 LFRS DATA SID RWY21 RNAV CODE 01
+              AD 2 LFRS SID RWY03 RNAV
+              AD 2 LFRS SID RWY03 RNAV INSTR 01
+              AD 2 LFRS SID RWY03 RNAV INSTR 02
+              AD 2 LFRS SID RWY03 RNAV INI
+              AD 2 LFRS SID RWY21 RNAV
+              AD 2 LFRS SID RWY21 RNAV INSTR 01
+              AD 2 LFRS SID RWY21 RNAV INI
+
+           LFFA-A4596/26
+              DU: 09 07 2026 00:00 AU: PERM
+              A)LFRS
+              Q) LFRR / QPDCH / I / NBO / A / 000/999 / 4709N00136W005
+              E) SID ERIGA 4S, AJOUT D'UNE CONTRAINTE D'ALTITUDE SUR NAZIR :
+              ALTITUDE MINIMUM 5000FT
+              ITINERAIRE : MONTER VERS LULID SUR LA ROUTE 208 DEGRES MAG. PASSE
+              LULID, A 800FT MINIMUM, VIRER A DROITE DIRECT VERS NAZIR (5000FT
+              MNM), KEMUR, PUIS VERS ERIGA.
+              REF
+              AD 2 LFRS DATA SID RWY21 RNAV CODE 01
+              AD 2 LFRS SID RWY21 RNAV
+              AD 2 LFRS SID RWY21 RNAV INSTR 01
+              AD 2 LFRS SID RWY21 RNAV INI
+
+           LFFA-A6970/26
+              DU: 21 10 2026 07:33 AU: PERM
+              A)LFRS
+              Q) LFRR / QPUCH / I / BO / A / 000/999 / 4709N00136W005
+              E) FNA RNP Y RWY21 AVERTISSEMENT :
+              EN CAS D'ATTERRISSAGE INTERROMPU (INITIE SOUS LES MINIMA), MONTER
+              DANS L'AXE DE PISTE VERS 4000FT ET SUIVRE INSTRUCTIONS DU CONTROLE.
+              EN CAS DE PANNE RADIO, MONTER DANS L'AXE DE PISTE VERS 4000 FT PUIS
+              REJOINDRE NORMI A 4000FT.
+              REF : AD2 LFRS IAC RWY21 FNA RNP Y
+
+     OBSTACLES
+
+           LFFA-P4302/26
+              DU: 19 11 2026 14:19 AU: 06 12 2027 18:00
+              A)LFRS
+              Q) LFRR / QOBCE / IV / M / AE / 000/003 / 4713N00130W001
+              E) OBST : GRUE A TOUR ERIGEE A NANTES
+              -RDL046/5.75NM ARP LFRS
+SIA France - SOFIA-Briefing                                                                                        25/36
+              PSN: 471325N 0013024W
+              HAUTEUR : 216FT
+              ALT AU SOMMET : 246FT
+              BALISAGE : NIL
+
+     LFRT SAINT BRIEUC ARMOR
+
+     INSTALLATIONS ET SERVICES
+
+            LFFA-C5216/26
+              DU: 18 12 2026 16:00 AU: 21 12 2026 08:00
+              A)LFRT
+              Q) LFRR / QFULT / IV / NBO / A / 000/999 / 4832N00251W005
+              E) JET A1 DISPONIBLE UNIQUEMENT POUR LES VOLS AYANT DEMANDES UNE
+              ASSISTANCE TECHNIQUE.
+
+     AIRE DE MANŒUVRE
+
+            LFFA-C4099/26
+              DU: 12 10 2026 08:45 AU: 12 01 2027 23:59
+              A)LFRT
+              Q) LFRR / QMBCH / IV / BO / A / 000/999 / 4832N00251W005
+              E) RESISTANCE DE LA PISTE ET DES TWY:
+              PISTE 06/24: 28 F/B/W/T
+              TWY A: 28 F/B/W/T
+              TWY B: 22 F/B/W/T
+              TWY C: 20 F/B/W/T
+
+     OBSTACLES
+
+            LFFA-P4042/26
+              DU: 30 10 2026 15:30 AU: 05 01 2027 23:59
+              A)LFRT
+              Q) LFRR / QOBCE / IV / M / A / 000/999 / 4832N00251W005
+              E) ARBRES PERCANT LES SERVITUDES AERONAUTIQUES :
+              - OBSTACLES NR 1 : LIGNE D'ARBRES
+              . PSN : 483226N 0025113W
+              . HAUTEUR : 16M
+              . ALT AU SOMMET : 159M (522FT)
+              - OBSTACLE NR 2 : 4 ARBRES ISOLES
+              . PSN : 483211N 0025156W
+              . HAUTEUR : 15M
+              . ALT AU SOMMET : 158M (519FT)
+
+            LFFA-P4043/26
+              DU: 30 10 2026 15:35 AU: 05 01 2027 23:59
+              A)LFRT
+              Q) LFRR / QOBCE / IV / M / A / 000/999 / 4832N00251W005
+              E) OBSTACLE POTEAU 'EDF' - RDL330/0.1NM ARP LFRT :
+              - PSN : 483220N 0025128W
+              - HAUTEUR : 32FT
+              - ALT AU SOMMET : 475FT
+              - BALISAGE : NIL.
+
+     LFRU MORLAIX PLOUJEAN
+
+     INSTALLATIONS ET SERVICES
+
+            LFFA-E5455/26
+              DU: 24 11 2026 13:57 AU: PERM
+              A)LFRU
+              Q) LFRR / QFUXX / IV / BO / A / 000/999 / 4836N00349W005
+              E) AVITAILLEMENT JET A1 ET AVGAS H24 SUR AUTOMATE AVEC CARTE TOTAL
+              UNIQUEMENT.
+              HORS AUTOMATE : PAIEMENT CB OU ESPECES AVEC APPOINT AVEC AGENT.
+              AVITAILLEUR PENDANT HORAIRES ATS.
+              HORS HORAIRES ATS ET JOURS FERIES : SUR PREAVIS LA VEILLE OU DERNIER
+SIA France - SOFIA-Briefing                                                                                           26/36
+              JOUR OUVRABLE PAR TEL (PENDANT HORAIRES ATS) OU PAR EMAIL.
+              REF AIP FRANCE : AD2 LFRU TXT 03
+
+     AIRE DE MANŒUVRE
+
+            LFFA-E5545/26
+              DU: 01 12 2026 13:18 AU: 29 01 2027 16:00
+              A)LFRU
+              Q) LFRR / QMRHX / IV / NBO / A / 000/999 / 4836N00349W005
+              E) PRESENCE DE NOMBREUX OISEAUX AUX ABORDS DES PISTES.
+
+     PROCÉDURES
+
+            LFFA-E1228/26
+              DU: 09 03 2026 16:06 AU: PERM
+              A)LFRU
+              Q) LFRR / QPICH / I / NBO / A / 000/999 / 4836N00349W005
+              E) MODIFICATIONS MINIMAS RNP 22
+              LPV, LNAV-VNAV :
+              CAT A : DA (H) : 660 (400) RVR : 1500
+              CAT B : DA (H) : 760 (500) RVR : 1600
+              CAT C : DA (H) : 860 (600) RVR : 2400
+              LNAV :
+              CAT A : MDA (H) : 660 (400) RVR : 1500
+              CAT B : MDA (H) : 760 (500) RVR : 1600
+              CAT C : MDA (H) : 860 (600) RVR : 2400
+              REF AD 2 LFRU IAC RWY22 RNP
+
+            LFFA-E3789/25
+              DU: 13 08 2025 12:54 AU: PERM
+              A)LFRU
+              Q) LFRR / QPMCH / I / NBO / A / 000/999 / 4836N00349W005
+              E) MINIMUM DECOLLAGE PISTE 04/22 MODIFIE :
+              - PENDANT LES HORAIRES AFIS :  RVR 550M
+              - EN DEHORS DES HORAIRES AFIS : RVR 800M.
+
+     OBSTACLES
+
+            LFFA-P3320/26
+              DU: 17 09 2026 05:00 AU: 31 07 2027 16:00
+              A)LFRU
+              Q) LFRR / QOBCE / IV / M / A / 000/999 / 4836N00349W005
+              E) GRUE A TOUR ERIGEE A 'MORLAIX' - RDL 197/1.99NM ARP LFRU :
+              - PSN : 483409N 0034953W
+              - HAUTEUR : 125FT
+              - ALTITUDE AU SOMMET : 384FT
+              - BALISAGE : JOUR ET NUIT.
+
+            LFFA-P3322/26
+              DU: 17 09 2026 05:00 AU: 31 07 2027 16:00
+              A)LFRU
+              Q) LFRR / QOBCE / IV / M / A / 000/999 / 4836N00349W005
+              E) OBST : GRUE A TOUR ERIGEE A MORLAIX - RDL196/2NM ARP LFRU MORLAIX PLOUJEAN :
+              - PSN : 483408N 0034950W
+              - HAUTEUR : 150FT
+              - ALTITUDE AU SOMMET : 419FT
+              - BALISAGE : JOUR ET NUIT.
+
+     LFRV VANNES GOLFE DU MORBIHAN
+
+     INSTALLATIONS ET SERVICES
+
+            LFFA-E4943/26
+              DU: 16 10 2026 12:43 AU: 31 12 2026 23:59
+              A)LFRV
+              Q) LFRR / QFULT / IV / NBO / A / 000/999 / 4743N00243W005
+
+SIA France - SOFIA-Briefing                                                                                            27/36
+              E) AVITAILLEMENT : STATION TOTAL EN SERVICE EN REMPLACEMENT DE LA
+              STATION WFS.
+
+     AIRE DE MANŒUVRE
+
+            LFFA-E5740/26
+              DU: 14 12 2026 13:10 AU: 14 03 2027 23:59
+              A)LFRV
+              Q) LFRR / QMRLC / IV / NBO / A / 000/999 / 4743N00243W005
+              E) PISTE NON REVETUE 08/26 FERMEE.
+
+     BALISAGE
+
+            LFFA-E5709/26
+              DU: 10 12 2026 16:16 AU: 31 12 2026 07:00
+              A)LFRV
+              Q) LFRR / QLGLT / IV / BO / A / 000/999 / 4743N00243W005
+              E) ACTIVATION PCL INDISPONIBLE SAUF DEMANDE PREALABLE A L'EXPLOITANT.
+
+     PROCÉDURES
+
+            LFFA-E5158/26
+              DU: 31 10 2026 14:42 AU: 31 12 2026 23:59
+              A)LFRV
+              Q) LFRR / QPICH / I / NBO / A / 000/999 / 4743N00243W005
+              E) PROC APCH IFR RNP MINIMA OPS LNAV-VNAV MODIFIES :
+              - RNP RWY04
+              CAT DA(H) RVR
+              A 780 (350) 1500
+              B 780 (350) 1500
+              C 780 (350) 1600
+              - RNP RWY22
+              CAT DA(H) RVR
+              A 800 (370) 1500
+              B 810 (380) 1500
+              C 810 (380) 1700
+
+     ORGANISATION DE L'ESPACE AÉRIEN ET SERVICES DE LA CIRCULATION AÉRIENNE
+
+            LFFA-E5661/26
+              DU: 08 12 2026 11:26 AU: 31 12 2026 17:00
+              A)LFRV
+              Q) LFRR / QSFAH / IV / BO / A / 000/999 / 4743N00243W005
+              E) HORAIRES AFIS : 0800-1130 1300-1700
+              SAUF 10 : 1300-1700.
+
+            LFFA-E5707/26
+              DU: 11 12 2026 08:00 AU: 27 12 2026 17:00
+              A)LFRV
+              Q) LFRR / QSFLT / IV / BO / A / 000/999 / 4743N00243W005
+              D) 14 18 0800-1130, 15 1300-1700, 11 20 22 24 26 27 0800-1700
+              E) AFIS EN FRANCAIS SEULEMENT.
+
+     LFRW AVRANCHES LE VAL SAINT PERE
+
+     INSTALLATIONS ET SERVICES
+
+            LFFA-E5295/26
+              DU: 11 11 2026 00:00 AU: 11 02 2027 23:59
+              A)LFRW
+              Q) LFRR / QFAXX / V / NBO / A / 000/999 / 4840N00124W005
+              E) -REF AD2 LFRW ATT 01 :
+              NE PAS TENIR COMPTE DES CROIX DE LA PARTIE EST DE LA PORTION REVETUE
+              -REF AD2 LFRW TXT 01 :
+              CONDITIONS D'UTILISATION DE L'AD :
+              SUPPRESSION DE : 'PORTION DE PISTE 03/21 NON UTILISABLE'
+              PROCEDURES ET CONSIGNES PARTICULIERES :
+SIA France - SOFIA-Briefing                                                                                            28/36
+              LIRE : 'PORTION REVETUE INCLUSE DANS LA PISTE EN HERBE' AU LIEU DE : 'MINI PISTE REVETUE INCLUSE DANS
+              LA PISTE EN HERBE'
+              AJOUTER : 'PRESENCE POSSIBLE DE MOUTONS SUR L'AIRE DE MANOEUVRE'
+
+     OBSTACLES
+
+           LFFA-P4521/26
+              DU: 15 12 2026 05:00 AU: 15 04 2027 18:00
+              A)LFRW
+              Q) LFRR / QOBCE / IV / M / A / 000/999 / 4840N00124W005
+              E) GRUE A TOUR A AVRANCHES - RDL048/2.85NM ARP LFRW :
+              -PSN : 484134.232N 0012109.459W
+              -HAUTEUR : 121FT
+              -ALT AU SOMMET : 160FT
+              -BALISAGE : JOUR ET NUIT.
+
+     LFRZ SAINT NAZAIRE MONTOIR
+
+     BALISAGE
+
+           LFFA-C3915/26
+              DU: 03 10 2026 18:15 AU: 03 01 2027 07:26
+              A)LFRZ
+              Q) LFRR / QLPXX / IV / BO / A / 000/999 / 4719N00209W005
+              D) SS PLUS30-SR MINUS30
+              E) UTILISATION DU PAPI 07 OBLIGATOIRE DE NUIT.
+
+     PROCÉDURES
+
+           LFFA-C5186/26
+              DU: 17 12 2026 00:00 AU: 30 01 2027 23:59
+              A)LFRZ
+              Q) LFRR / QPDCH / I / NBO / A / 000/999 / 4719N00209W005
+              E) SID RWY 25 RIMON 1W BALNI 1W ANG 1W MODIFIES :
+              -PENTE THEORIQUE DE MONTEE 4.2 POUR CENT JUSQU'A 500FT, PUIS LA PENTE
+              MINIMALE REGLEMENTAIRE DE 3.3 POUR CENT S'APPLIQUE
+              -RIMON 1W : MONTER RM 254. A 500FT MINIMUM, TOURNER A DROITE DIRECT VERS RIMON. NE PAS TOURNER
+              AVANT LA DER
+              -BALNI 1W : MONTER RM 254. A 500FT MINIMUM, TOURNER A DROITE DIRECT VERS RZ802 PUIS VERS BALNI. NE
+              PAS TOURNER AVANT LA DER
+              -ANG 1W : MONTER RM 254. A 500FT MINIMUM, TOURNER A DROITE DIRECT VERS RZ802 PUIS VERS ANG. NE PAS
+              TOURNER AVANT LA DER
+              -REF : AD 2 LFRZ SID RWY25 RNAV
+                 AD 2 LFRZ SID RWY25 RNAV INSTR 01
+
+           LFFA-C4226/26
+              DU: 25 10 2026 05:00 AU: 24 01 2027 16:00
+              A)LFRZ
+              Q) LFRR / QPECH / V / NBO / A / 000/999 / 4719N00209W005
+              D) 0500-1600
+              E) PROCEDURE DECOLLAGE VFR PISTE 25 : MAINTENIR L'AXE JUSQU'A 300FT
+              AGL MINIMUM AVANT VIRAGE.
+
+           LFFA-C5184/26
+              DU: 17 12 2026 00:00 AU: 30 01 2027 23:59
+              A)LFRZ
+              Q) LFRR / QPICH / I / NBO / A / 000/999 / 4719N00209W005
+              E) MINIMA RNP RWY25 MODIFIES
+              LPV 25 :
+              CAT DA(H)   OCH RVR
+              A   220(200) 191 550
+              B   220(210) 203 550
+              C   230(220) 211 550
+              D   240(230) 221 550
+              REF AD2 LFRZ IAC RWY25 RNP
+
+SIA France - SOFIA-Briefing                                                                                         29/36
+            LFFA-C5185/26
+              DU: 17 12 2026 00:00 AU: 30 01 2027 23:59
+              A)LFRZ
+              Q) LFRR / QPICH / I / NBO / A / 000/999 / 4719N00209W005
+              E) MINIMA OPERATIONNELS DE LA PROCEDURE 'RNP AR RWY 07' MODIFIES :
+              CAT  DA(H)  RVR   OCH
+               A 380(370) 1500 363
+               B 390(380) 1500 372
+               C 400(390) 1800 382
+               D 410(400) 1800 392
+              REF : AD 2 LFRZ IAC RWY07 RNP AR.
+
+     OBSTACLES
+
+            LFFA-P4425/26
+              DU: 30 11 2026 16:00 AU: 30 04 2027 18:00
+              A)LFRZ
+              Q) LFRR / QOBCE / IV / M / A / 000/999 / 4719N00209W005
+              E) OBST : GRUE MOBILE A 'MONTOIR DE BRETAGNE' (44) :
+              - RDL 278/0.51NM ARP LFRZ 'SAINT NAZAIRE MONTOIR'
+              - PSN : 471842.23N 0021008.92W
+              - HAUTEUR : 119FT
+              - ALT AU SOMMET : 129FT
+              - BALISAGE : JOUR ET NUIT.
+
+            LFFA-P4523/26
+              DU: 17 12 2026 06:00 AU: 04 02 2027 18:00
+              A)LFRZ
+              Q) LFRR / QOBCE / IV / M / A / 000/999 / 4719N00209W005
+              E) OBST : GRUE MOBILE A MONTOIR DE BRETAGNE - RDL 006/0.59NM ARP LFRZ :
+              - PSN : 471913N 0020918W
+              - HAUTEUR : 148FT
+              - ALTITUDE : 162FT
+              - BALISAGE : JOUR ET NUIT.
+
+            LFFA-P4653/26
+              DU: 17 12 2026 06:00 AU: 30 01 2027 16:00
+              A)LFRZ
+              Q) LFRR / QOBCE / IV / M / AE / 000/003 / 4719N00210W001
+              D) 0600-1600
+              E) GRUE MOBILE ERIGEE A 'MONTOIR DE BRETAGNE' - RDL 281/0.55NM ARP LFRZ :
+              - PSN : 471844.107N 0021011.391W
+              - HAUTEUR : 230FT
+              - ALTITUDE AU SOMMET : 243FT
+              - BALISAGE : JOUR ET NUIT.
+
+            LFFA-P4681/26
+              DU: 17 12 2026 10:58 AU: 17 03 2027 23:59
+              A)LFRZ
+              Q) LFRR / QOLAS / IV / M / AE / 000/003 / 4719N00204W001
+              E) BALISAGE CLOCHER EGLISE DE DONGES HORS SERVICE :
+              - RDL082/3.4NM LFRZ
+              - PSN : 471907N 0020424W
+              - HAUTEUR : 214FT
+              - ALT AU SOMMET : 250FT
+
+     LFSB BALE-MULHOUSE
+
+     INSTALLATIONS ET SERVICES
+
+            LFFA-A8198/26
+              DU: 07 12 2026 07:45 AU: 07 03 2027 23:00
+              A)LFSB
+              Q) LFEE / QFALT / IV / NBO / A / 000/999 / 4735N00732E005
+              E) AD INTERDIT AUX HELICOPTERES BI-ROTORS EN TANDEM (TYPE H46 ET H47)
+
+SIA France - SOFIA-Briefing                                                                                            30/36
+     AIRE DE MANŒUVRE
+
+            LFFA-A7468/26
+              DU: 09 11 2026 13:34 AU: 31 12 2026 23:59
+              A)LFSB
+              Q) LFEE / QMRLT / IV / NBO / A / 000/999 / 4735N00732E005
+              E) PISTE 07 FERMEE, ROULAGE AUTORISE
+
+            LFFA-A8218/26
+              DU: 14 12 2026 00:00 AU: 13 03 2027 23:59
+              A)LFSB
+              Q) LFEE / QMXLT / IV / M / A / 000/999 / 4735N00732E005
+              E) UTILISATION DES BRETELLES E, F, G, H LIMITEE AUX AERONEFS D'ENVERGURE INFERIEURE A 36M.
+
+     AIDES À L'ATTERRISSAGE, INSTALLATIONS RADIONAVIGATION ET GNSS
+
+            LFFA-A7194/26
+              DU: 28 10 2026 16:00 AU: 30 04 2027 15:00
+              A)LFSB
+              Q) LFEE / QICXX / I / NBO / A / 000/999 / 4735N00732E005
+              E) ILS 'MH' PISTE 15 HORS SERVICE SI VISIBILITE SUPERIEURE A 1500M ET PLAFOND SUPERIEUR A 400FT.
+
+            LFFA-F1779/26
+              DU: 01 09 2026 06:00 AU: 30 04 2027 15:00
+              A)LFSB
+              Q) LFEE / QNMAS / IV / BO / AE / 000/999 / 4738N00730E025
+              E) VOR/DME BLM 117.450MHZ/121Y HORS SERVICE. NE PAS UTILISER FAUSSES INDICATIONS POSSIBLES
+
+     PROCÉDURES
+
+            LFFA-A5511/26
+              DU: 01 09 2026 06:00 AU: 30 04 2027 15:00
+              A)LFSB
+              Q) LFEE / QPALT / I / NBO / A / 000/999 / 4735N00732E005
+              E) CIRCUIT D'ATTENTE ARPUS INUTILISABLE :
+              REF AD2 LFSB STAR RWY ALL CONV
+
+            LFFA-A6927/25
+              DU: 22 01 2026 00:00 AU: 21 01 2027 23:59
+              A)LFSB
+              Q) LFEE / QPDTT / I / BO / A / 000/999 / 4735N00732E005
+              E) NOTAM TRIGGER - SUP AIP AIRAC 208/25.
+              EXPERIMENTATION DE MODIFICATION DES PROCEDURES DE DEPART RNAV EN
+              PISTE 15.
+              CE SUP AIP EST DISPONIBLE SUR WWW.SIA.AVIATION-CIVILE.GOUV.FR
+
+            LFFA-A6350/26
+              DU: 30 09 2026 07:15 AU: 07 07 2027 23:59
+              A)LFSB
+              Q) LFEE / QPDTT / I / BO / A / 000/999 / 4735N00732E005
+              E) NOTAM TRIGGER - SUP AIP 143/26 MODIFIE.
+              EVALUATION DE DEUX SID RNP ET D'UN DEPART PINS DE BALE-MULHOUSE VERS
+              LE LFN JURA SUISSE. PROCEDURES EXCLUSIVEMENT RESERVEES AUX
+              HELICOPTERES DE LA GARDE AERIENNE SUISSE ('REGA').
+              ----------------------------------------------------------------
+              NOUVELLES DATES DE VALIDITE : DU 29 OCT 2026 0000 AU 07 JUL 2027 2359.
+              ---------------------------------------------------------------
+              CE SUP AIP EST DISPONIBLE SUR WWW.SIA.AVIATION-CIVILE.GOUV.FR
+
+            LFFA-A5507/26
+              DU: 01 09 2026 06:00 AU: 30 04 2027 15:00
+              A)LFSB
+              Q) LFEE / QPIAU / I / NBO / A / 000/999 / 4735N00732E005
+              E) PROCEDURES ILS Y ET LOC Y RWY 33 INUTILISABLES. REF AD2 LFSB IAC RWY 33 FNA ILS Y CAT 1 LOC Y
+
+            LFFA-A5512/26
+SIA France - SOFIA-Briefing                                                                                            31/36
+              DU: 01 09 2026 06:00 AU: 30 04 2027 15:00
+              A)LFSB
+              Q) LFEE / QPIAU / I / NBO / A / 000/999 / 4735N00732E005
+              E) PROCEDURES D'APPROCHE AUX INSTRUMENTS ILS X ET LOC X RWY 33 INUTILISABLES :
+              REF : AD2 LFSB IAC RWY 33 ILS X CAT 1.
+
+            LFFA-A5521/26
+              DU: 01 09 2026 06:00 AU: 30 04 2027 15:00
+              A)LFSB
+              Q) LFEE / QPIAU / I / NBO / A / 000/999 / 4735N00732E005
+              E) PROCEDURES D'APPROCHE AUX INSTRUMENTS VPT RWY 33 SUIVANTES SONT SUSPENDUES :
+              INA VPT A RWY 33
+              FNA VPT A RWY 33
+              VPT B RWY 33
+              REF AD2 LFSB IAC RWY 33 INA VPT A
+              REF AD2 LFSB IAC RWY 33 FNA VPT A
+              REF AD2 LFSB IAC RWY 33 VPT B
+
+            LFFA-A7197/26
+              DU: 28 10 2026 16:00 AU: 30 04 2027 15:00
+              A)LFSB
+              Q) LFEE / QPIAU / I / NBO / A / 000/999 / 4735N00732E005
+              E) PROCEDURES ILS Z ET LOC Z RWY 33 INUTILISABLES
+              REF AIP : AD2 LFSB IAC RWY 33 FNA ILS Z CAT 1 LOC Z
+
+            LFFA-A6206/26
+              DU: 29 10 2026 00:00 AU: 29 10 2027 23:59
+              A)LFSB
+              Q) LFEE / QPITT / I / BO / A / 000/999 / 4735N00732E005
+              E) NOTAM TRIGGER - SUP AIP AIRAC 218/26.
+              EVALUATION IAF OPTIONNEL 'ZONPE' RWY 15
+              CE SUP AIP EST DISPONIBLE SUR WWW.SIA.AVIATION-CIVILE.GOUV.FR
+
+            LFFA-A6156/26
+              DU: 22 09 2026 12:03 AU: 30 04 2027 15:00
+              A)LFSB
+              Q) LFEE / QPUCH / I / BO / A / 000/999 / 4735N00732E005
+              E) PROCEDURE API VPT B RWY 25 MODIFIEE:
+              AU MAPT MONTER RM254, A 4000 (3136) TOURNER A DROITE DIRECT ALTIK (NE
+              PAS TOURNER AVANT L'EXTREMITE DE PISTE) EN MONTEE VERS 5500 MAX(4636) ET SUIVRE LES INSTRUCTIONS
+              DU CONTROLE.
+              REF AD2 LFSB IAC RWY25 VPT B
+
+            LFFA-A6575/26
+              DU: 08 10 2026 07:12 AU: 30 04 2027 15:00
+              A)LFSB
+              Q) LFEE / QPUCH / I / BO / A / 000/999 / 4735N00732E005
+              E) PROCEDURE API PISTE 15 MODIFIEE :
+              MONTER DANS L'AXE VERS 4000 (3136) MAX A 2.3NM APRES MH TOURNER A
+              DROITE DIRECT VERS ALTIK (MAX IAS 200KT) EN MONTANT VERS 5500 (4636)
+              MAX ET SUIVRE LES INSTRUCTIONS DU CONTROLE.
+              REF AD 2 LFSB IAC RWY 15 ILS Y CAT123 LOC Y VOR Y MINIMA
+                AD 2 LFSB IAC RWY 15 ILS Y CAT123 LOC Y VOR Y
+                AD 2 LFSB IAC RWY 15 FNA ILS Z CAT123 LOC Z VOR Z MINIMA
+                AD 2 LFSB IAC RWY 15 FNA ILS Z CAT123 LOC Z VOR Z.
+
+     ORGANISATION DE L'ESPACE AÉRIEN ET SERVICES DE LA CIRCULATION AÉRIENNE
+
+            LFFA-A3195/26
+              DU: 20 05 2026 13:46 AU: PERM
+              A)LFSB
+              Q) LFEE / QATCH / IV / NBO / AE / 018/145 / 4732N00619E069
+              E) CARTE OACI 1/500 000 - TMA BALE CLASSES D'ESPACE ET LIMITES VERTICALES :
+              - TMA BALE AZ2 :
+              LIRE CLASSE D DE 5500 A FL100 ET CLASSE C DE FL100 A FL105
+
+SIA France - SOFIA-Briefing                                                                                           32/36
+              (AU LIEU DE CLASSE E DE 5500 A FL100 ET CLASSE D DE FL100 A FL105)
+              - TMA BALE AZ3S :
+              LIRE CLASSE E DE 2000 A 6500 ET CLASSE C DE 6500 A FL105
+              (AU LIEU DE CLASSE E DE 2000 A 6000 ET CLASSE D DE 6000 A FL105)
+              - TMA BALE SW2 :
+              LIRE CLASSE E DE 1000 ASFC A 4500, CLASSE D DE 4500 A FL100, ET CLASSE C DE FL100 A FL115
+              (AU LIEU DE CLASSE E DE 4500 A FL100 ET CLASSE D DE FL100 A FL115)
+
+            LFFA-A4422/26
+              DU: 01 07 2026 08:33 AU: 31 12 2026 23:59
+              A)LFSB
+              Q) LFEE / QCAAS / IV / BO / A / 000/999 / 4735N00732E005
+              E) LES CONSIGNES 'RADIOCOMMUNICATIONS' AU DEPART ET A L'ARRIVEE, CONCERNANT LES AERONEFS NON
+              EQUIPES EN 8.33KHZ, SONT SUPPRIMEES.
+              REF AIP FRANCE AD 2 LFSB.23.5
+
+     OBSTACLES
+
+            LFFA-P1011/26
+              DU: 20 03 2026 18:00 AU: 19 03 2027 18:00
+              A)LFSB
+              Q) LFEE / QOBCE / IV / M / AE / 000/011 / 4735N00734E001
+              E) GRUE FIXE A ST LOUIS (68) A PROXIMITE DE L'AD BALE MULHOUSE
+              RDL 102 1.63NM ARP LFSB BALE MULHOUSE
+              PSN : 473503.189 0073406.152E
+              HAUTEUR : 214FT
+              ALT. AU SOMMET : 1033FT
+              BALISAGE : JOUR ET NUIT.
+
+            LFFA-P2131/26
+              DU: 01 07 2026 00:00 AU: 31 12 2026 22:00
+              A)LFSB
+              Q) LFEE / QOBCE / IV / M / A / 000/999 / 4735N00732E005
+              E) OBSTACLE: FOREUSE - RDL054/0.21NM ARP LFSB :
+              PSN:473531N 0073159E
+              HAUTEUR:52FT
+              ALT AU SOMMET:938FT
+              BALISAGE:JOUR ET NUIT
+
+            LFFA-P2280/26
+              DU: 22 06 2026 06:00 AU: 31 12 2026 17:00
+              A)LFSB
+              Q) LFEE / QOBCE / IV / M / A / 000/999 / 4735N00732E005
+              E) FOREUSE SUR LE SITE JET AVIATION SUR AD LFSB - RDL054/0.2NM ARP LFSB :
+              - PSN : 473531.104N 0073159.492E
+              - HAUTEUR : 20FT
+              - ALT AU SOMMET : 906FT
+              - BALISAGE : JOUR ET NUIT
+
+            LFFA-P3303/26
+              DU: 09 09 2026 07:39 AU: 31 12 2026 23:00
+              A)LFSB
+              Q) LFEE / QOBCE / IV / M / A / 000/999 / 4735N00732E005
+              E) OBST : 6 GRUES MOBILES (RDL047/0.28NM ARP LFSB)
+              PSN MOY : 473535.44N 0073203.57E
+              HAUTEUR MAX : 138FT
+              ALT AU SOMMET MAX : 1020FT
+              BALISAGE : DIURNE ET NOCTURNE.
+
+            LFFA-P4300/26
+              DU: 23 11 2026 06:30 AU: 02 05 2027 15:30
+              A)LFSB
+              Q) LFEE / QOBCE / IV / M / A / 000/999 / 4735N00732E005
+              E) OBSTACLE: GRUE
+              - RDL354/0.92NM ARP LFSB
+
+SIA France - SOFIA-Briefing                                                                                            33/36
+              PSN: 473619N 0073141E
+              HAUTEUR: 141FT
+              ALT AU SOMMET: 1001FT
+              BALISAGE: JOUR ET NUIT
+
+            LFFA-P4469/26
+              DU: 07 12 2026 07:00 AU: 31 01 2027 16:00
+              A)LFSB
+              Q) LFEE / QOBCE / IV / M / AE / 000/011 / 4735N00732E001
+              D) 0700-1600
+              E) OBST : GRUE MOBILE TELESCOPIQUE - RDL120/0.45NM ARP LFSB :
+              - PSN : 473510.73N 0073219.64E
+              - HAUTEUR : 171FT
+              - ALT AU SOMMET : 1033FT
+              - BALISAGE : JOUR ET NUIT
+
+     LFSD DIJON-LONGVIC
+
+     INSTALLATIONS ET SERVICES
+
+            LFFA-C4722/26
+              DU: 16 11 2026 15:50 AU: 26 12 2026 08:00
+              A)LFSD
+              Q) LFEE / QFIAU / IV / NBO / A / 000/999 / 4716N00506E005
+              E) DEGIVRAGE INDISPONIBLE
+
+     PROCÉDURES
+
+            LFFA-C1690/26
+              DU: 09 05 2026 05:00 AU: 25 04 2027 19:00
+              A)LFSD
+              Q) LFEE / QPICH / I / NBO / A / 000/999 / 4716N00506E005
+              E) PROC APCH RWY 17/35, MINIMAS MVL CATEGORIE C REHAUSSES CAUSE GRUE
+              FIXE :
+              CAT       MDA(H)
+              C       1440 FT (730 FT)
+              REF AIP :
+              AD 2 LFSD IAC RWY 17 VOR
+              AD 2 LFSD IAC RWY 35 VOR
+              AD 2 LFSD IAC RWY 35 RNP
+
+     OBSTACLES
+
+            LFFA-P1680/26
+              DU: 12 05 2026 06:00 AU: 01 03 2027 16:00
+              A)LFSD
+              Q) LFEE / QOBCE / IV / M / A / 000/999 / 4716N00506E005
+              E) OBST : GRUE FIXE A TOUR (RDL 340/3.4NM ARP LFSD) :
+              - PSN : 471907.4N 0050400.0E
+              - HAUTEUR : 107FT
+              - ALT AU SOMMET : 996FT
+              - BALISAGE : JOUR ET NUIT.
+
+            LFFA-P3632/26
+              DU: 25 10 2026 08:00 AU: 28 02 2027 17:00
+              A)LFSD
+              Q) LFEE / QOBCE / IV / M / A / 000/999 / 4716N00506E005
+              D) 0800-1700
+              E) OBST : 5 GRUES MOBILES TELESCOPIQUES(RDL320/1.2NM ARP LFSD):
+              PSN MOY : 471652.38N 0050433.36E
+              HAUTEUR MAX: 148FT
+              ALT AU SOMMET MAX: 883FT
+              BALISAGE : JOUR ET NUIT
+
+            LFFA-P4431/26
+              DU: 30 11 2026 00:00 AU: 28 01 2027 16:00
+
+SIA France - SOFIA-Briefing                                                                                            34/36
+              A)LFSD
+              Q) LFEE / QOBCE / IV / M / A / 000/999 / 4716N00506E005
+              E) GRUE FIXE A DIJON :
+              RDL345/3.31NM ARP
+              PSN : 471909.58N 0050428.01E
+              HAUT : 109FT
+              ALT AU SOMMET : 954FT
+              BALISAGE : NIL
+
+     LFSE EPINAL DOGNEVILLE
+
+     INSTALLATIONS ET SERVICES
+
+            LFFA-D7174/25
+              DU: 25 12 2025 00:00 AU: PERM
+              A)LFSE
+              Q) LFEE / QFAXX / IV / NBO / A / 000/999 / 4813N00627E005
+              E) LIRE QFU 197 AU LIEU DE 107
+              REF : AD2 LFSE ATT 01
+
+     LFSG EPINAL MIRECOURT
+
+     INSTALLATIONS ET SERVICES
+
+            LFFA-C3442/26
+              DU: 03 09 2026 09:52 AU: 31 12 2026 23:59
+              A)LFSG
+              Q) LFEE / QFALT / IV / NBO / A / 000/999 / 4820N00604E005
+              E) ALIMENTATION ELECTRIQUE NON SECOURUE :
+              CET AD NE PEUT ETRE CHOISI COMME AERODROME DE DEGAGEMENT EN IFR ET/OU VFR DE NUIT.
+
+            LFFA-C1224/26
+              DU: 26 03 2026 15:38 AU: PERM
+              A)LFSG
+              Q) LFEE / QFFLT / IV / NBO / A / 000/999 / 4820N00604E005
+              E) RFFS : PAS DE NIVEAU 6 POSSIBLE
+              REF AIP : AD 2 LFSG.6 SERVICES DE SAUVETAGE ET DE LUTTE CONTRE
+              L'INCENDIE
+              AD 2 LFSG TXT 03
+
+     AIRE DE MANŒUVRE
+
+            LFFA-C4235/26
+              DU: 25 10 2026 22:01 AU: 25 01 2027 23:59
+              A)LFSG
+              Q) LFEE / QMXLC / IV / BO / A / 000/999 / 4820N00604E005
+              E) TAXIWAY T3 FERME.
+
+            LFFA-C4233/26
+              DU: 20 10 2026 13:11 AU: 20 01 2027 23:59
+              A)LFSG
+              Q) LFEE / QMXLT / IV / M / A / 000/999 / 4820N00604E005
+              E) TAXIWAYS T1 ET T2 INTERDITS AUX AERONEFS MTOW SUPERIEURE 3 T
+
+     BALISAGE
+
+            LFFA-C3440/26
+              DU: 03 09 2026 09:49 AU: 31 12 2026 23:59
+              A)LFSG
+              Q) LFEE / QLFAS / I / BO / A / 000/999 / 4820N00604E005
+              E) FEUX A ECLATS SEUIL 08 HORS SERVICE.
+
+     PROCÉDURES
+
+            LFFA-C3443/26
+              DU: 03 09 2026 11:31 AU: 31 12 2026 23:59
+              A)LFSG
+
+SIA France - SOFIA-Briefing                                                                                           35/36
+               Q) LFEE / QPMCH / I / NBO / A / 000/999 / 4820N00604E005
+               E) MINIMA RVR ATTERRISSAGE ET DECOLLAGE MODIFIES :
+               - CAT A B C D : 800M
+               (ALIMENTATION ELECTRIQUE NON SECOURUE)
+
+SIA France - SOFIA-Briefing                                                                                                      36/36

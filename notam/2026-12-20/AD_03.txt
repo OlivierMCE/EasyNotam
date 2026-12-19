@@ -1,0 +1,659 @@
+    PIB Aérodromes
+      Date et Heure de production (UTC)   Date et heure de départ (UTC)       Durée
+      19-12-2026 14:02                    20-12-2026 00:00                    2400
+
+                                          Liste des Aérodromes
+                                          LFDL, LFDM, LFDN, LFDP,
+                                          LFDQ, LFDR, LFDS, LFDT, LFDU,
+                                          LFDV, LFDW, LFDX, LFDY,
+      Règle de vol                        LFEA, LFEB, LFEC, LFED, LFEF,
+      IFR, VFR                            LFEG, LFEH, LFEI, LFEJ, LFEK,
+                                          LFEL, LFEM, LFEN, LFEP, LFEQ,
+                                          LFER, LFES, LFET, LFEU, LFEV,
+                                          LFEW, LFEX, LFEY, LFEZ, LFFB,
+                                          LFFC, LFFD
+
+    AÉRODROMES SÉLECTIONNÉS
+
+    LFDN ROCHEFORT CHARENTE MARITIME
+
+    AIRE DE MANŒUVRE
+
+           LFFA-D7115/26
+             DU: 04 12 2026 16:50 AU: 05 03 2027 06:06
+             A)LFDN
+             Q) LFBB / QMRLN / IV / NBO / A / 000/999 / 4553N00059W005
+             D) SS PLUS30-SR MINUS30
+             E) PISTE REVETUE 12/30 FERMEE DE NUIT (CAUSE BALISAGE TAXIWAY HORS SERVICE).
+
+    AIRE DE TRAFIC
+
+           LFFA-D6809/26
+             DU: 20 11 2026 16:00 AU: 20 02 2027 08:00
+             A)LFDN
+             Q) LFBB / QMKLC / IV / BO / A / 000/999 / 4553N00059W005
+             E) AIRE DE STATIONNEMENT NON REVETUE S2 FERMEE.
+
+    ORGANISATION DE L'ESPACE AÉRIEN ET SERVICES DE LA CIRCULATION AÉRIENNE
+
+           LFFA-D7330/26
+             DU: 17 12 2026 16:00 AU: 21 12 2026 08:00
+             A)LFDN
+             Q) LFBB / QAZCD / IV / NBO / AE / 000/020 / 4553N00059W005
+             E) AFIS INDISPONIBLE (RMZ 'ROCHEFORT').
+
+    OBSTACLES
+
+           LFFA-P4019/26
+             DU: 01 11 2026 00:00 AU: 31 10 2027 23:59
+             A)LFDN
+             Q) LFBB / QOBCE / IV / M / A / 000/999 / 4553N00059W005
+             E) GRUE FIXE A SOUBISE, RDL321/0.57 NM ARP LFDN ROCHEFORT-CHARENTE-MARITIME
+             PSN : 455348.49N 0005927.96W
+             HAUTEUR : 92 FT
+             ALT SOMMET : 141 FT
+             BALISAGE : DIURNE ET NOCTURNE
+
+           LFFA-P4508/26
+             DU: 04 12 2026 13:45 AU: 04 03 2027 23:59
+             A)LFDN
+             Q) LFBB / QOBCE / IV / M / A / 000/999 / 4553N00059W005
+             E) OBSTACLE : ARBRE : RDL 299/0.95NM LFDN ARP :
+             PSN : 455350.35N 0010006.54W
+             HAUTEUR : 38FT
+             ALT AU SOMMET : 99FT
+             BALISAGE : NIL
+
+           LFFA-P4509/26
+SIA France - SOFIA-Briefing                                                                                      1/10
+              DU: 04 12 2026 13:48 AU: 04 03 2027 23:59
+              A)LFDN
+              Q) LFBB / QOBCE / IV / M / A / 000/999 / 4553N00059W005
+              E) OBSTACLE : ARBRE : RDL 310/0.87NM LFDN ARP :
+              PSN : 455356.02N 0005952.48W
+              HAUTEUR : 51FT
+              ALT AU SOMMET : 105FT
+              BALISAGE : NIL
+
+            LFFA-P4511/26
+              DU: 04 12 2026 13:51 AU: 04 03 2027 23:59
+              A)LFDN
+              Q) LFBB / QOBCE / IV / M / A / 000/999 / 4553N00059W005
+              E) OBSTACLE : ARBRE : RDL 295/0.87NM LFDN ARP :
+              PSN : 455344.80N 0010003.04W
+              HAUTEUR : 49FT
+              ALT AU SOMMET : 101FT
+              BALISAGE : NIL
+
+            LFFA-P4512/26
+              DU: 04 12 2026 13:52 AU: 04 03 2027 23:59
+              A)LFDN
+              Q) LFBB / QOBCE / IV / M / A / 000/999 / 4553N00059W005
+              E) ARBRE - RDL296/1.05NM ARP LFDN :
+              -PSN : 455350.57N 0010016.04W
+              -HAUTEUR : 49FT
+              -ALT AU SOMMET : 100FT
+              -BALISAGE : NIL.
+
+     LFDP SAINT PIERRE D'OLERON
+
+     AIRE DE MANŒUVRE
+
+            LFFA-D6842/26
+              DU: 20 11 2026 10:18 AU: 31 03 2027 23:59
+              A)LFDP
+              Q) LFBB / QMRLB / IV / NBO / A / 000/999 / 4557N00119W005
+              E) PISTE 10/28 RESERVEE AUX AERONEFS BASES.
+
+            LFFA-D6843/26
+              DU: 20 11 2026 10:28 AU: 20 02 2027 23:59
+              A)LFDP
+              Q) LFBB / QMXLC / IV / BO / A / 000/999 / 4557N00119W005
+              E) TAXIWAY EN HERBE PARALLELE A LA PISTE 10/28 FERME.
+
+     LFDQ CASTELNAU MAGNOAC
+
+     INSTALLATIONS ET SERVICES
+
+            LFFA-D5702/26
+              DU: 01 10 2026 00:01 AU: 31 12 2026 23:59
+              A)LFDQ
+              Q) LFBB / QFAAR / IV / NBO / A / 000/999 / 4317N00031E005
+              E) POUR AERONEFS NON BASES ET NON BASES SUR LES AERODROMES VOISINS
+              MENTIONNES DANS LA VAC, DEMANDE D'UTILISATION PAR EMAIL A :
+              DSACSUD-PLATEFORME(A)AVIATION-CIVILE.GOUV.FR
+
+     LFDR LA REOLE FLOUDES
+
+     RESTRICTIONS DE L'ESPACE AÉRIEN
+
+            LFFA-R0929/26
+              DU: 23 03 2026 10:33 AU: 14 04 2027 23:59
+              A)LFDR
+              Q) LFBB / QRTTT / IV / BO / AW / 030/050 / 4432N00027W018
+              E) NOTAM TRIGGER - SUP AIP 234/24 MODIFIE :
+              MODIFICATION DES ZONES LF-R204 NECESSITANT LA CREATION DE DEUX ZONES REGLEMENTEES TEMPORAIRES
+SIA France - SOFIA-Briefing                                                                                           2/10
+              ('ZRT 204 L4 NEW' ET 'ZRT 204 T2 NEW').
+              CHANGEMENT : LES DISPOSITIONS CONTENUES DANS CE SUP AIP SONT PROROGEES JUSQU'AU 14 AVRIL 2027.
+              CE SUP AIP EST DISPONIBLE SUR WWW.SIA.AVIATION-CIVILE.GOUV.FR
+              F) 3000FT AMSL
+              G) 5000FT AMSL
+
+     LFDS SARLAT DOMME
+
+     AIRE DE MANŒUVRE
+
+           LFFA-D6680/26
+              DU: 13 11 2026 07:00 AU: 28 02 2027 23:59
+              A)LFDS
+              Q) LFBB / QMRLC / IV / NBO / A / 000/999 / 4448N00115E005
+              E) BANDE ULM INUTILISABLE
+
+           LFFA-D7225/26
+              DU: 15 12 2026 07:00 AU: 28 02 2027 23:59
+              A)LFDS
+              Q) LFBB / QMXLC / IV / BO / A / 000/999 / 4448N00115E005
+              E) TWY 'A' SUCEPTIBLE D'ETRE FERME TEMPORAIREMENT :
+              - FERMETURE EFFECTIVE MATERIALISEE PAR BALISAGE
+              - INFO SUR SARLAT A/A 118.155MHZ
+
+     LFDW CHAUVIGNY
+
+     INSTALLATIONS ET SERVICES
+
+           LFFA-D6868/26
+              DU: 21 11 2026 13:53 AU: 21 02 2027 17:31
+              A)LFDW
+              Q) LFBB / QFALB / IV / NBO / A / 000/999 / 4635N00039E005
+              E) AERODROME RESERVE AUX AERONEFS BASES OU AUTORISES PAR LE GESTIONNAIRE
+
+     LFDY BORDEAUX YVRAC
+
+     OBSTACLES
+
+           LFFA-P3875/26
+              DU: 25 10 2026 05:00 AU: 02 03 2027 20:00
+              A)LFDY
+              Q) LFBB / QOBCE / IV / M / AE / 000/003 / 4450N00033W001
+              D) 0500-2000
+              E) GRUE FIXE A FLOIRAC - RDL228/3.71NM ARP LFDY :
+              -PSN : 445008.78N 0003237.78W
+              -HAUTEUR : 185FT
+              -ALTITUDE AU SOMMET : 200FT
+              -BALISAGE : NIL.
+
+     LFEA BELLE ILE
+
+     INSTALLATIONS ET SERVICES
+
+           LFFA-E1858/26
+              DU: 01 05 2026 00:00 AU: 30 04 2027 23:59
+              A)LFEA
+              Q) LFRR / QFATT / IV / BO / A / 000/999 / 4720N00312W005
+              E) NOTAM TRIGGER - SUP AIP 077/26.
+              CREATION DE 7 ZONES REGLEMENTEES TEMPORAIRES ('ZRT') AU PROFIT
+              D'ACTIVITES SPECIFIQUES DEFENSE, MISE EN SOMMEIL DES ZONES LF-D18A1
+              ET A2 ET MODIFICATION DES ZONES LF-D18A3 ET A5 EN FIR BREST ET
+              BORDEAUX.
+              LE CONTOURNEMENT OBLIGATOIRE, DANS UNE OU PLUSIEURS 'ZRT', POUR LES
+              VOLS CAG VFR SERA ANNONCE PAR NOTAM A J-2.
+              CE SUP AIP EST DISPONIBLE SUR WWW.SIA.AVIATION-CIVILE.GOUV.FR
+
+           LFFA-E4756/26
+
+SIA France - SOFIA-Briefing                                                                                         3/10
+              DU: 06 10 2026 12:13 AU: 21 01 2027 23:59
+              A)LFEA
+              Q) LFRR / QFATT / IV / BO / A / 000/999 / 4720N00312W005
+              E) NOTAM TRIGGER - SUP AIP AIRAC 207/25 MODIFIE :
+              TIRS DE MISSILE EN ATLANTIQUE NECESSITANT LA CREATION DE 6 ZONES
+              REGLEMENTEES TEMPORAIRES ('ZRT'), DE 16 ZONES DANGEREUSES
+              TEMPORAIRES ('ZDT') ET FBZ ASSOCIEES.
+              CES 'ZRT/ZDT' SONT ACTIVEES PAR NOTAM A J-7.
+              -----------------------------------------------------------------
+              MODIFICATIONS :
+              - PAGE 8 : REMPLACER LES COORDONNES DE LA ZONE LFDB21Z PAR :
+              455421N 0013949W - 455643N 0013942W - 455237N 0011542W -
+              455136N 0011253W - 454929N 0011048W - 453516N 0010344W -
+              453127N 0010358W - 452845N 0011022W - 452848N 0014111W -
+              453113N 0014103W - 453110N 0015559W - 453117N 0015703W -
+              453136N 0015801W - 453207N 0015848W - 453246N 0015919W -
+              453330N 0015933W - 453415N 0015928W - 453848N 0015754W -
+              453930N 0020815W - 454128N 0025012W - 454139N 0025119W -
+              454203N 0025217W - 454239N 0025301W - 454323N 0025327W -
+              454410N 0025333W - 454714N 0025311W - 454756N 0025257W -
+              454833N 0025227W - 455904N 0024055W - 455942N 0023954W -
+              460001N 0023837W - 460136N 0022359W - 460134N 0022236W -
+              455421N 0013949W.
+              - A COMPTER DU 23/06/2026, FREQ LA ROCHELLE INFO : LIRE '124.205MHZ' (AU LIEU DE '124.200MHZ').
+              ------------------------------------------------------------------
+              CE SUP AIP EST DISPONIBLE SUR WWW.SIA.AVIATION-CIVILE.GOUV.FR
+
+     LFEB DINAN TRELIVAN
+
+     INSTALLATIONS ET SERVICES
+
+            LFFA-E4665/26
+              DU: 01 10 2026 09:45 AU: 31 12 2026 23:59
+              A)LFEB
+              Q) LFRR / QFALT / IV / NBO / A / 000/999 / 4827N00206W005
+              E) RESTRICTIONS CONDITIONS EXPLOITATION AERODROME DE DINAN :
+              - AERODROME LIMITE AUX SEULS AERONEFS BASES A L'EXCEPTION DES VOLS DE
+              CONVOYAGE POUR RAISON DE MAINTENANCE, SANS PASSAGER A BORD ET
+              PREALABLEMENT AUTORISES PAR L'EXPLOITANT D'AERODROME (PPR).
+              - AERODROME INTERDIT AUX VOLS D'ELEVES SEULS A BORD (VOLS SOLO).
+
+     OBSTACLES
+
+            LFFA-P3498/26
+              DU: 29 09 2026 05:00 AU: PERM
+              A)LFEB
+              Q) LFRR / QOBCE / IV / M / AE / 000/008 / 4822N00208W001
+              E) MAT A 'YVIGNAC LA TOUR', RDL 198/4.93NM ARP LFEB
+              PSN : 482154.39N 0020827.48W
+              HAUT : 406FT
+              ALT AU SOMMET : 740FT
+              BALISAGE : JOUR ET NUIT
+              REF AIP FRANCE DATASET ENR 5.4
+
+     LFEC OUESSANT
+
+     INSTALLATIONS ET SERVICES
+
+            LFFA-E1857/26
+              DU: 01 05 2026 00:00 AU: 30 04 2027 23:59
+              A)LFEC
+              Q) LFRR / QFATT / IV / BO / A / 000/999 / 4828N00504W005
+              E) NOTAM TRIGGER - SUP AIP 077/26.
+              CREATION DE 7 ZONES REGLEMENTEES TEMPORAIRES ('ZRT') AU PROFIT
+              D'ACTIVITES SPECIFIQUES DEFENSE, MISE EN SOMMEIL DES ZONES LF-D18A1
+              ET A2 ET MODIFICATION DES ZONES LF-D18A3 ET A5 EN FIR BREST ET
+
+SIA France - SOFIA-Briefing                                                                                            4/10
+              BORDEAUX.
+              LE CONTOURNEMENT OBLIGATOIRE, DANS UNE OU PLUSIEURS 'ZRT', POUR LES
+              VOLS CAG VFR SERA ANNONCE PAR NOTAM A J-2.
+              CE SUP AIP EST DISPONIBLE SUR WWW.SIA.AVIATION-CIVILE.GOUV.FR
+
+     LFED PONTIVY
+
+     OBSTACLES
+
+           LFFA-P3742/26
+              DU: 12 10 2026 07:54 AU: PERM
+              A)LFED
+              Q) LFRR / QOBCE / IV / M / AE / 000/011 / 4805N00249W001
+              E) PARC DE 2 EOLIENNES A 'GUELTAS' ET 'NOYAL PONTIVY', RDL 071/4.63NM ARP LFED
+              -EOLIENNE 1 :
+              PSN : 480448.132N 0024910.3W
+              HAUT : 542FT
+              ALT AU SOMMET : 990FT
+              BALISAGE : JOUR ET NUIT
+              -EOLIENNE 2 :
+              PSN : 480459.392N 0024830.3W
+              HAUT : 542FT
+              ALT AU SOMMET : 1006FT
+              BALISAGE : JOUR ET NUIT
+              REF AIP FRANCE DATASET ENR 5.4
+
+           LFFA-P3839/26
+              DU: 20 10 2026 08:50 AU: 19 01 2027 23:59
+              A)LFED
+              Q) LFRR / QOLAS / IV / M / AE / 000/009 / 4805N00249W001
+              E) BALISAGE AU SOMMET DE L OBSTACLE NR E5601-6 U/S (UNE EOLIENNE SUR
+              SIX)
+              RDL 069/4.83NM LFED ARP
+              PSN: 480506N 0024840W
+              HAUTEUR : 382FT AGL
+              ALTITUDE AU SOMMET: 891FT AMSL.
+
+     LFEF AMBOISE DIERRE
+
+     AIRE DE MANŒUVRE
+
+           LFFA-E5492/26
+              DU: 26 11 2026 15:49 AU: 31 12 2026 23:00
+              A)LFEF
+              Q) LFFF / QMRLB / IV / NBO / A / 000/999 / 4720N00056E005
+              E) PISTE NON REVETUE 10L/28R RESERVEE AUX AERONEFS BASES
+
+           LFFA-E5491/26
+              DU: 26 11 2026 15:46 AU: 31 12 2026 23:00
+              A)LFEF
+              Q) LFFF / QMXLC / IV / BO / A / 000/999 / 4720N00056E005
+              E) TWY NON REVETU FERME.
+
+           LFFA-E0407/26
+              DU: 23 01 2026 09:22 AU: PERM
+              A)LFEF
+              Q) LFFF / QMXLT / IV / M / A / 000/999 / 4720N00056E005
+              E) ACCES/SORTIE PAR TWY B AU SEUIL 28 PISTE REVETUE MODIFIE :
+              SUIVRE NOUVEAU MARQUAGE TWY B.
+              REF AD 2 LFEF ATT 01
+
+     AIRE DE TRAFIC
+
+           LFFA-E5490/26
+              DU: 26 11 2026 15:41 AU: 31 12 2026 23:00
+              A)LFEF
+
+SIA France - SOFIA-Briefing                                                                                          5/10
+             Q) LFFF / QMKLC / IV / BO / A / 000/999 / 4720N00056E005
+             E) AIRE DE STATIONNEMENT NON REVETUE FERMEE
+
+     LFEG ARGENTON SUR CREUSE
+
+     OBSTACLES
+
+           LFFA-P4678/26
+             DU: 17 12 2026 07:03 AU: 15 03 2027 23:59
+             A)LFEG
+             Q) LFBB / QOLAS / IV / M / AE / 000/016 / 4635N00138E001
+             E) BALISAGE OBSTACLE 36003 HORS SERVICE :
+             - RDL 133/1.5 NM LFEG ARP
+             - PSN 463444.39N 0013736.52E
+             - HAUTEUR : 666FT
+             - ALT AU SOMMET : 1535FT
+
+     LFEK ISSOUDUN LE FAY
+
+     INSTALLATIONS ET SERVICES
+
+           LFFA-E2366/26
+             DU: 01 06 2026 00:00 AU: 31 05 2027 23:59
+             A)LFEK
+             Q) LFBB / QFATT / IV / BO / A / 000/999 / 4653N00202E005
+             E) NOTAM TRIGGER - SUP AIP 109/26.
+             CREATION DE 2 ZONES REGLEMENTEES TEMPORAIRES ('ZRT') DANS LE CADRE
+             DES PRESENTATIONS AERIENNES ET DES REPETITIONS ASSOCIEES SUR LA BASE AERIENNE D'AVORD.
+             LES ZRT SONT ACTIVABLES PAR NOTAM AVEC 24HR DE PREAVIS.
+             CE SUP AIP EST DISPONIBLE SUR WWW.SIA.AVIATION-CIVILE.GOUV.FR
+
+     OBSTACLES
+
+           LFFA-P3961/26
+             DU: 26 10 2026 17:01 AU: 26 01 2027 23:59
+             A)LFEK
+             Q) LFBB / QOLAS / IV / M / AE / 000/010 / 4654N00210E001
+             E) BALISAGE AU SOMMET EOLIENNE E1801-2-5 HORS SERVICE RDL 080/4.7NM ARP:
+             PSN: 465358N 0020935E
+             HAUTEUR 492FT
+             ALTITUDE AU SOMMET 1000FT
+
+     LFEL LE BLANC
+
+     RESTRICTIONS DE L'ESPACE AÉRIEN
+
+           LFFA-R2504/26
+             DU: 10 09 2026 06:00 AU: 01 06 2027 22:00
+             A)LFEL
+             Q) LFBB / QRTTT / IV / BO / AW / 000/175 / 4643N00106E016
+             E) NOTAM TRIGGER - SUP AIP 191/26.
+             CREATION DE TROIS ZONES REGLEMENTEES TEMPORAIRES (ZRT) DANS LE CADRE D'ACTIVITES D'INFILTRATION
+             SOUS VOILE DANS LA REGION DE LE BLANC.
+             L'ACTIVATION DES ZONES SERA ANNONCEE PAR NOTAM AVEC UN PREAVIS DE
+             72HR.
+             CE SUP AIP EST DISPONIBLE SUR WWW.SIA.AVIATION-CIVILE.GOUV.FR
+             F) SFC
+             G) FL175
+
+     LFEM MONTARGIS VIMORY
+
+     INSTALLATIONS ET SERVICES
+
+           LFFA-E4633/26
+             DU: 01 10 2026 00:00 AU: 31 12 2026 23:59
+             A)LFEM
+             Q) LFFF / QFUAP / IV / NBO / A / 000/999 / 4758N00241E005
+             E) RESTRICTION AVITAILLEMENT :
+SIA France - SOFIA-Briefing                                                                                        6/10
+             AUTORISATION PREALABLE REQUISE POUR AVITAILLEMENT DELAI MINIMUM 48HR PAR MAIL : CONTACT(A)AC-
+             GATINAIS.COM
+             LA NON REPONSE A LA DEMANDE VAUT REFUS.
+
+    LFEN TOURS SORIGNY
+
+    INSTALLATIONS ET SERVICES
+
+           LFFA-E4986/26
+             DU: 19 10 2026 14:48 AU: 18 01 2027 06:00
+             A)LFEN
+             Q) LFFF / QFALT / IV / NBO / A / 000/999 / 4716N00042E005
+             E) RESTRICTIONS CONDITIONS EXPLOITATION AERODROME :
+             - AERODROME LIMITE AUX SEULS AERONEFS BASES A L'EXCEPTION DES VOLS DE
+             CONVOYAGE POUR RAISON DE MAINTENANCE, SANS PASSAGER A BORD ET
+             PREALABLEMENT AUTORISES PAR L'EXPLOITANT D'AERODROME (PPR 48HR).
+             - AERODROME INTERDIT AUX VOLS D'ELEVES SEULS A BORD (VOLS SOLO).
+
+    LFEQ QUIBERON
+
+    INSTALLATIONS ET SERVICES
+
+           LFFA-E1856/26
+             DU: 01 05 2026 00:00 AU: 30 04 2027 23:59
+             A)LFEQ
+             Q) LFRR / QFATT / IV / BO / A / 000/999 / 4729N00306W005
+             E) NOTAM TRIGGER - SUP AIP 077/26.
+             CREATION DE 7 ZONES REGLEMENTEES TEMPORAIRES ('ZRT') AU PROFIT
+             D'ACTIVITES SPECIFIQUES DEFENSE, MISE EN SOMMEIL DES ZONES LF-D18A1
+             ET A2 ET MODIFICATION DES ZONES LF-D18A3 ET A5 EN FIR BREST ET
+             BORDEAUX.
+             LE CONTOURNEMENT OBLIGATOIRE, DANS UNE OU PLUSIEURS 'ZRT', POUR LES
+             VOLS CAG VFR SERA ANNONCE PAR NOTAM A J-2.
+             CE SUP AIP EST DISPONIBLE SUR WWW.SIA.AVIATION-CIVILE.GOUV.FR
+
+    OBSTACLES
+
+           LFFA-P3109/26
+             DU: 03 09 2026 05:45 AU: 30 04 2027 15:30
+             A)LFEQ
+             Q) LFRR / QOBCE / IV / M / A / 000/999 / 4729N00306W005
+             E) GRUE ERIGEE A QUIBERON RDL287/0.98NM ARP:
+             PSN: 472910N 0030729W
+             HAUTEUR 154FT
+             ALTITUDE AU SOMMET 194FT
+             BALISAGE JOUR NUIT
+
+    LFES GUISCRIFF SCAER
+
+    AIRE DE MANŒUVRE
+
+           LFFA-E5670/26
+             DU: 08 12 2026 15:39 AU: 15 03 2027 08:00
+             A)LFES
+             Q) LFRR / QMRLC / IV / NBO / A / 000/999 / 4803N00340W005
+             E) PISTE EN HERBE FERMEE
+
+    LFET TIL CHATEL
+
+    AIRE DE MANŒUVRE
+
+           LFFA-D6528/26
+             DU: 05 11 2026 08:00 AU: 31 12 2026 17:00
+             A)LFET
+             Q) LFEE / QMRLC / IV / NBO / A / 000/999 / 4733N00513E005
+             E) PISTE 11/29 FERMEE
+
+           LFFA-D1882/26
+SIA France - SOFIA-Briefing                                                                                    7/10
+              DU: 04 04 2026 08:00 AU: 31 12 2026 18:00
+              A)LFET
+              Q) LFEE / QMDCH / IV / NBO / A / 000/999 / 4733N00513E005
+              E) NOUVELLES DISTANCES DECLAREES PISTE 01/19 CAUSE NOUVEAU SEUIL DECALE QFU19 :
+              RWY01 : TODA 1020 - ASDA 1050 - LDA 1050
+              RWY19 : TODA 1050 - ASDA 1050 - LDA 1020
+
+     LFEU BAR LE DUC LES HAUTS DE CHEE
+
+     INSTALLATIONS ET SERVICES
+
+           LFFA-D5916/26
+              DU: 06 10 2026 11:58 AU: 15 04 2027 23:59
+              A)LFEU
+              Q) LFEE / QFATT / IV / BO / A / 000/999 / 4852N00511E005
+              E) NOTAM TRIGGER - SUP AIP 159/25.
+              ENTRAINEMENT D'AVIONS D'ARMES NECESSITANT LA CREATION A TITRE EXPERIMENTAL DE 3 ZONES
+              REGLEMENTEES TEMPORAIRES DANS LA REGION DE SAINT-DIZIER.
+              CE SUP AIP EST DISPONIBLE SUR WWW.SIA.AVIATION-CIVILE.GOUV.FR
+
+     LFEV GRAY SAINT ADRIEN
+
+     PROCÉDURES
+
+           LFFA-D5004/26
+              DU: 24 08 2026 15:13 AU: 28 02 2027 23:59
+              A)LFEV
+              Q) LFEE / QPIAU / I / NBO / A / 000/999 / 4726N00537E005
+              E) PROCEDURES IFR SUSPENDUES.
+
+     LFEX NANCY AZELOT
+
+     INSTALLATIONS ET SERVICES
+
+           LFFA-D5921/26
+              DU: 06 10 2026 12:39 AU: 31 12 2026 15:50
+              A)LFEX
+              Q) LFEE / QFATT / IV / BO / A / 000/999 / 4836N00614E005
+              E) NOTAM TRIGGER - SUP AIP 167/25.
+              ARRIVEES, DEPARTS ET ENTRAINEMENTS PLATEFORME NECESSITANT LA CREATION D'UNE ZONE REGLEMENTEE
+              TEMPORAIRE SUR AD NANCY OCHEY.
+              CE SUP AIP EST DISPONIBLE SUR WWW.SIA.AVIATION-CIVILE.GOUV.FR
+
+     LFEY ILE D'YEU
+
+     INSTALLATIONS ET SERVICES
+
+           LFFA-E4758/26
+              DU: 06 10 2026 12:15 AU: 21 01 2027 23:59
+              A)LFEY
+              Q) LFRR / QFATT / IV / BO / A / 000/999 / 4643N00224W005
+              E) NOTAM TRIGGER - SUP AIP AIRAC 207/25 MODIFIE :
+              TIRS DE MISSILE EN ATLANTIQUE NECESSITANT LA CREATION DE 6 ZONES
+              REGLEMENTEES TEMPORAIRES ('ZRT'), DE 16 ZONES DANGEREUSES
+              TEMPORAIRES ('ZDT') ET FBZ ASSOCIEES.
+              CES 'ZRT/ZDT' SONT ACTIVEES PAR NOTAM A J-7.
+              -----------------------------------------------------------------
+              MODIFICATIONS :
+              - PAGE 8 : REMPLACER LES COORDONNES DE LA ZONE LFDB21Z PAR :
+              455421N 0013949W - 455643N 0013942W - 455237N 0011542W -
+              455136N 0011253W - 454929N 0011048W - 453516N 0010344W -
+              453127N 0010358W - 452845N 0011022W - 452848N 0014111W -
+              453113N 0014103W - 453110N 0015559W - 453117N 0015703W -
+              453136N 0015801W - 453207N 0015848W - 453246N 0015919W -
+              453330N 0015933W - 453415N 0015928W - 453848N 0015754W -
+              453930N 0020815W - 454128N 0025012W - 454139N 0025119W -
+              454203N 0025217W - 454239N 0025301W - 454323N 0025327W -
+
+SIA France - SOFIA-Briefing                                                                                         8/10
+              454410N 0025333W - 454714N 0025311W - 454756N 0025257W -
+              454833N 0025227W - 455904N 0024055W - 455942N 0023954W -
+              460001N 0023837W - 460136N 0022359W - 460134N 0022236W -
+              455421N 0013949W.
+              - A COMPTER DU 23/06/2026, FREQ LA ROCHELLE INFO : LIRE '124.205MHZ' (AU LIEU DE '124.200MHZ').
+              ------------------------------------------------------------------
+              CE SUP AIP EST DISPONIBLE SUR WWW.SIA.AVIATION-CIVILE.GOUV.FR
+
+            LFFA-E3447/26
+              DU: 10 07 2026 05:34 AU: PERM
+              A)LFEY
+              Q) LFRR / QFFCG / IV / NBO / A / 000/999 / 4643N00224W005
+              E) RFFS DEGRADE NIVEAU 1
+              REF AD 2 LFEY.AD 2.6
+              AD 2 VAC LFEY TXT 02
+
+     PROCÉDURES
+
+            LFFA-E2735/26
+              DU: 11 06 2026 00:00 AU: PERM
+              A)LFEY
+              Q) LFRR / QPICH / I / NBO / A / 000/999 / 4643N00224W005
+              E) PROC APCH IFR RNP RWY 14, TABLEAU PRECODING RNP MODIFIE :
+              DANS LE SEGMENT APCH, NE PAS TENIR COMPTE DE LA LIGNE DU WAYPOINT EY610.
+              REF AD 2 LFEY DATA RWY14 RNP CODE
+
+            LFFA-E2736/26
+              DU: 11 06 2026 00:00 AU: PERM
+              A)LFEY
+              Q) LFRR / QPICH / I / NBO / A / 000/999 / 4643N00224W005
+              E) PROC APCH IFR RNP RWY 32, TABLEAU PRECODING RNP MODIFIE :
+              DANS LE SEGMENT APCH, NE PAS TENIR COMPTE LA LIGNE DU WAYPOINT EY410.
+              REF AD 2 LFEY DATA RWY32 RNP CODE
+
+            LFFA-E3463/26
+              DU: 10 07 2026 15:22 AU: 31 12 2026 23:59
+              A)LFEY
+              Q) LFRR / QPMCH / I / NBO / A / 000/999 / 4643N00224W005
+              E) MODIFICATION MINIMUM TKOF :
+              - DE JOUR : RVR 550M
+              - DE NUIT : RVR 800M
+              - ABSENCE ATS : RVR 800M
+              REF AIP : AD 2 LFEY ADC 01
+
+     ORGANISATION DE L'ESPACE AÉRIEN ET SERVICES DE LA CIRCULATION AÉRIENNE
+
+            LFFA-E5576/26
+              DU: 03 12 2026 10:06 AU: 31 12 2026 23:59
+              A)LFEY
+              Q) LFRR / QSFAU / IV / BO / A / 000/999 / 4643N00224W005
+              E) AFIS NON DISPONIBLE.
+
+     LFEZ NANCY MALZEVILLE
+
+     INSTALLATIONS ET SERVICES
+
+            LFFA-D1152/26
+              DU: 26 02 2026 15:30 AU: PERM
+              A)LFEZ
+              Q) LFEE / QFALT / V / NBO / A / 000/999 / 4843N00612E005
+              E) AD RESERVE AUX ACFT MUNIS DE RADIO
+              REF AIP : AD2 LFEZ TXT 01
+
+            LFFA-D5922/26
+              DU: 06 10 2026 12:40 AU: 31 12 2026 15:50
+              A)LFEZ
+
+SIA France - SOFIA-Briefing                                                                                            9/10
+              Q) LFEE / QFATT / IV / BO / A / 000/999 / 4843N00612E005
+              E) NOTAM TRIGGER - SUP AIP 167/25.
+              ARRIVEES, DEPARTS ET ENTRAINEMENTS PLATEFORME NECESSITANT LA CREATION D'UNE ZONE REGLEMENTEE
+              TEMPORAIRE SUR AD NANCY OCHEY.
+              CE SUP AIP EST DISPONIBLE SUR WWW.SIA.AVIATION-CIVILE.GOUV.FR
+
+     AIRE DE MANŒUVRE
+
+           LFFA-D5253/26
+              DU: 07 09 2026 08:50 AU: 31 12 2026 23:59
+              A)LFEZ
+              Q) LFEE / QMDCH / IV / NBO / A / 000/999 / 4843N00612E005
+              E) DISTANCES DECLAREES PISTES NON REVETUES 14 ET 08 MODIFIEES :
+              - PISTE 14 : TORA TODA ASDA
+                      800 800 800
+              - PISTE 08 : TORA TODA ASDA
+                      760 760 760
+
+     LFFB BUNO BONNEVAUX
+
+     AIRE DE MANŒUVRE
+
+           LFFA-E4056/25
+              DU: 05 09 2025 10:59 AU: PERM
+              A)LFFB
+              Q) LFFF / QMRXX / IV / NBO / A / 000/999 / 4821N00225E005
+              E) DECOLLAGE POSSIBLE DE PLANEUR DEPUIS COULOIR ACCELERATION EN AMONT
+              DU SEUIL 28.
+              REF AD2 LFFB ATT 01
+
+     LFFC MANTES CHERENCE
+
+     AIRE DE MANŒUVRE
+
+           LFFA-E0816/25
+              DU: 20 02 2025 14:27 AU: PERM
+              A)LFFC
+              Q) LFFF / QMRLT / IV / NBO / A / 000/999 / 4905N00141E005
+              E) PISTE 12/30 INTERDITE SI LA COMPOSANTE DE VENT TRAVERSIER EST
+              SUPERIEURE A 15KT.
+              REF AD2 LFFC TXT 01
+
+SIA France - SOFIA-Briefing                                                                                         10/10
