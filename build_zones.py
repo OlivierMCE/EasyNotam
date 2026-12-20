@@ -5,6 +5,7 @@ import html, json, math, os, re, sys, time, urllib.request
 
 SITE = 'https://www.sia.aviation-civile.gouv.fr'
 SORTIE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'zones.js')
+SORTIE_INFO = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'zinfo.json')   # classe, limites, contact, fréquences (carte Navigation)
 SECTIONS = ['FR-ENR-5.1-fr-FR.html', 'FR-ENR-5.2-fr-FR.html', 'FR-ENR-2.1-fr-FR.html']
 MOIS = {'JAN': 1, 'FEB': 2, 'MAR': 3, 'APR': 4, 'MAY': 5, 'JUN': 6, 'JUL': 7, 'AUG': 8, 'SEP': 9, 'OCT': 10, 'NOV': 11, 'DEC': 12}
 UA = {'User-Agent': 'Mozilla/5.0 (compatible; TriNotam-maj/1.0)'}
@@ -201,18 +202,77 @@ def lire_section(contenu, zones):
         vert = re.sub(r'\s*-{3,}\s*', ' / ', vert)
         z = zones.setdefault(cle, {'k': cle, 'n': nom, 't': typ, 'b': base(nom), 'v': vert, 'p': []})
         z['p'] += [[[round(a, 4), round(b, 4)] for a, b in p] for p in polys]
+        if cle not in INFOS:
+            INFOS[cle] = infos_zone([texte(c) for c in cells], 'ENR-2.1' in SECTION_EN_COURS[0])
+
+
+INFOS = {}
+SECTION_EN_COURS = ['']
+RE_UNITE = re.compile(r'^([A-Z]{4})\s+(.*?)\s+(APP|ACC|TWR|CTL|FIS|AFIS|INFO)\s+(.*)$')
+
+
+def court(t, n=260):
+    return t if len(t) <= n else t[:n - 3].rsplit(' ', 1)[0] + '…'
+
+
+def infos_zone(c, enr21):
+    """Colonnes d'une ligne de l'eAIP → classe, plafond, plancher, contact, horaires, nature, observations."""
+    if enr21 and len(c) >= 5:            # ENR 2.1 : limites latérales | classe | limites verticales | organisme et indicatif | observations
+        sup, _, inf = re.sub(r'\s*-{3,}\s*', '|', c[2]).partition('|')
+        m = RE_UNITE.match(c[3])
+        d = {'cl': c[1], 'sup': sup.strip(), 'inf': inf.strip(), 'org': court(c[3]), 'obs': court(c[4])}
+        if m:
+            d['ad'] = m.group(1)
+            d['ind'] = re.sub(r'\s*\((FR|EN)\).*$', '', m.group(4)).strip()
+        return d
+    sup, _, inf = re.sub(r'\s*-{3,}\s*', '|', c[1] if len(c) > 1 else '').partition('|')   # ENR 5.x : limites | horaires | nature | organisme
+    return {'sup': sup.strip(), 'inf': inf.strip(), 'hor': court(c[2], 200) if len(c) > 2 else '',
+            'nat': court(c[3]) if len(c) > 3 else '', 'org': court(c[4]) if len(c) > 4 else ''}
+
+
+def frequences(base_url):
+    """Fréquences des zones contrôlées (AD 2.18 du terrain de l'organisme) et fréquences citées dans le texte des autres zones."""
+    pages = {}
+    for ad in sorted({d['ad'] for d in INFOS.values() if d.get('ad')}):
+        try:
+            s = get(base_url + 'FR-AD-2.%s-fr-FR.html' % ad).decode('utf-8', 'replace')
+        except Exception as e:
+            print('  AD 2.18 %s illisible (%s)' % (ad, e))
+            continue
+        i = s.find('AD 2.18'); j = s.find('AD 2.19', i + 10)
+        lignes = []
+        for tr in re.findall(r'<tr\b[^>]*>(.*?)</tr>', s[i:j if j > 0 else i + 60000], re.S | re.I):
+            c = [texte(x) for x in re.findall(r'<td\b[^>]*>(.*?)</td>', tr, re.S | re.I)]
+            if len(c) >= 3 and 'MHz' in c[2]:
+                lignes.append(c)
+        pages[ad] = lignes
+    for d in INFOS.values():
+        ind = (d.get('ind') or '').upper()
+        if ind and d.get('ad') in pages:
+            fr = [{'f': c[2].replace(' MHz', ''), 'o': re.split(r'\.\s', c[4] if len(c) > 4 else '')[0][:90]}
+                  for c in pages[d['ad']] if re.sub(r'\s*\((FR|EN)\).*$', '', c[1]).upper() == ind]
+            if fr:
+                d['fr'] = fr
+                continue
+        t = ' '.join(d.get(k, '') for k in ('org', 'obs', 'nat'))
+        fs = re.findall(r'([A-Z][A-Za-zÉé ]{2,40}?)\s*(?::|sur)?\s*(1[1-3]\d[.,]\d{2,3})\s*MHz', t)
+        if fs:
+            d['fr'] = [{'f': f.replace(',', '.'), 'o': o.strip()} for o, f in fs[:3]]
+    for d in INFOS.values():
+        d.pop('ad', None)
 
 
 def main():
     nom, airac = dossier_airac()
     if os.path.exists(SORTIE):
-        if ('"airac":"%s"' % airac) in open(SORTIE, encoding='utf-8').read(400):
+        if ('"airac":"%s"' % airac) in open(SORTIE, encoding='utf-8').read(400) and os.path.exists(SORTIE_INFO):
             print('zones.js est déjà à jour (AIRAC %s).' % airac)
             return
     zones = {}
     for f in SECTIONS:
         url = '%s/media/dvd/%s/FRANCE/AIRAC-%s/html/eAIP/%s' % (SITE, nom, airac, f)
         print('Lecture de', f)
+        SECTION_EN_COURS[0] = f
         lire_section(get(url).decode('utf-8', 'replace'), zones)
     if len(zones) < 300:
         sys.exit('Résultat suspect (%d zones seulement) : zones.js n\'est pas modifié.' % len(zones))
@@ -220,6 +280,11 @@ def main():
     with open(SORTIE, 'w', encoding='utf-8') as f:
         f.write('window.TRI_ZONES=' + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + ';\n')
     print('%d zones enregistrées (AIRAC %s).' % (len(zones), airac))
+    print('Fréquences (AD 2.18)')
+    frequences('%s/media/dvd/%s/FRANCE/AIRAC-%s/html/eAIP/' % (SITE, nom, airac))
+    with open(SORTIE_INFO, 'w', encoding='utf-8') as f:
+        json.dump({k: INFOS[k] for k in zones if k in INFOS}, f, ensure_ascii=False, separators=(',', ':'))
+    print('%d fiches de zone, dont %d avec fréquence.' % (len(INFOS), sum(1 for d in INFOS.values() if d.get('fr'))))
 
 
 if __name__ == '__main__':

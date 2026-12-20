@@ -46,7 +46,7 @@
     const c = window.EB_COMPTE;
     if (!c) { sync = 'local'; return; }
     try {
-      await c.F.setDoc(c.F.doc(c.db, 'modeles', c.uid), { liste: modeles, reglages: { firs: reg.firs, modele: reg.modele, meteo: !!reg.meteo, manuel: !!reg.manuel }, maj: Date.now() });
+      await c.F.setDoc(c.F.doc(c.db, 'modeles', c.uid), { liste: modeles, reglages: { firs: reg.firs, modele: reg.modele, meteo: !!reg.meteo, manuel: !!reg.manuel }, maj: Date.now() }, { merge: true });   // merge : garde les avions de la page Navigation
       localStorage.setItem('eb_modeles_uid', c.uid);
       sync = 'ok';
     } catch (e) { sync = 'erreur'; syncErr = e && e.code || ''; console.warn('Réglages : enregistrement sur le compte impossible', e); }
@@ -441,5 +441,6 @@
   }
 
   const btn = $('reglages-btn');
-  if (btn) btn.addEventListener('click', ouvrir);
+  // dans la vue Navigation, la roue dentée ouvre les réglages de la carte (cartes importées, avions)
+  if (btn) btn.addEventListener('click', () => { if (document.body.classList.contains('vnav') && window.ouvrirReglagesNav && window.ouvrirReglagesNav()) return; ouvrir(); });
 })();

@@ -50,6 +50,7 @@ jobs:
           git config user.email "maj-supaip@users.noreply.github.com"
           git add -A supaip
           if [ -f zones.js ]; then git add zones.js; fi
+          if [ -f zinfo.json ]; then git add zinfo.json; fi
           if [ -f adnames.js ]; then git add adnames.js; fi
           if [ -f supzones.js ]; then git add supzones.js; fi
           if [ -f terrains.json ]; then git add terrains.json; fi

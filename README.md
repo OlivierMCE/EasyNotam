@@ -125,3 +125,24 @@ Seule la carte du SIA fait foi.
 En haut à droite de chaque case METAR, un petit croquis des pistes (nord en haut, d'après la position des seuils, fichier léger
 `pistes.json` écrit par le même script) montre les numéros de piste (sans L, R ou C : un seul « 18 » pour 18L et 18R) et un petit triangle, pointe sur le cercle, du côté d'où vient le vent. Pas de flèche
 si le vent est variable (VRB) ou calme ; deux flèches pour un vent variable entre deux directions (`220V280`).
+
+## Navigation (carte et route)
+
+Troisième onglet de l'appli (`nav.html`, chargé dans un cadre comme la page NOTAM). Carte Leaflet (`lib/leaflet/`) :
+
+- **Fonds** : la carte 1:500 000 et la carte 1:100 000 sont des fichiers **MBTiles** que l'on importe dans les réglages de la carte
+  (roue dentée, dans l'onglet Navigation). Ils sont copiés sur l'appareil (stockage privé du navigateur, OPFS, sinon IndexedDB) et
+  ne sont jamais envoyés en ligne. `lib/mbtiles.js` lit la base SQLite page par page, sans la charger en mémoire, d'où des fichiers de plusieurs Go possibles.
+  Choix automatique : la 500k jusqu'à son zoom maximal, la 100k ensuite jusqu'au sien, puis la photo satellite (ortho IGN, en ligne, `data.geopf.fr`).
+  Les boutons sur le côté retirent ou remettent chaque fond. Une carte non importée est remplacée par le plan IGN (en ligne).
+- **Couches** (menu en haut à gauche) : aérodromes (`terrains.json`), TMA, zones R/D/P, TRA/CBA (`zones.js`), zones des SUP AIP (`supzones.js`), frontière.
+- **Gestes** : appui simple (ou clic) → zones à cet endroit, la zone choisie en surbrillance, avec classe, plafond, plancher, contact,
+  fréquences et horaires (`zinfo.json`) ; appui long (ou clic droit) → nouveau point, posé sur l'aérodrome le plus proche s'il y en a un.
+- **Route** : chaque branche affiche le cap magnétique, la distance et le temps à la seconde. Un appui sur un point ouvre sa fiche :
+  nom affiché sur la carte, altitude (à l'arrivée ou au départ), vitesse à partir du point, attente sur zone, consignes.
+- **Avions** : vitesse palier, montée et descente (vitesse, vario, conso), conso en palier selon l'altitude. Les temps et le carburant
+  de la route en tiennent compte (sans vent). Les avions sont enregistrés sur le compte, dans le document `modeles/{uid}` (champ `avions`),
+  donc la règle Firestore existante suffit.
+
+`zinfo.json` est produit par `build_zones.py` (eAIP : ENR 2.1, ENR 5.1, ENR 5.2, et AD 2.18 du terrain de chaque organisme pour les
+fréquences des espaces contrôlés), à chaque cycle AIRAC avec `zones.js`. La déclinaison magnétique est une approximation pour la France métropolitaine.
