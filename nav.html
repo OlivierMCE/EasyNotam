@@ -77,10 +77,6 @@ input,textarea{font:16px -apple-system,sans-serif;color:var(--ink);background:va
 .zd:not(:empty){margin-top:6px}
 
 /* marqueurs */
-.ad-m{width:14px;height:14px;border-radius:50%;border:2.5px solid #1f5fbf;background:#fff}
-.ad-t{background:none;border:0;box-shadow:none;padding:0;font:700 11px -apple-system,sans-serif;color:#123a75;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff}
-.ad-t::before{display:none}
-.loin .ad-t{display:none}
 .wp{width:26px;height:26px;border-radius:50%;background:var(--mag);border:3px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.4);color:#fff;font:700 12px -apple-system,sans-serif;display:grid;place-items:center}
 .wp.sel{outline:3px solid var(--blue)}
 .wp-lab{position:absolute;left:0;top:13px;font:700 12px -apple-system,sans-serif;color:#fff;background:var(--mag);border-radius:6px;padding:1px 6px;white-space:nowrap;transform:translate(16px,-50%);box-shadow:0 1px 3px rgba(0,0,0,.3)}
@@ -163,7 +159,8 @@ const lire = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); re
 const ecrire = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
 
 const vue = lire('eb_nav_vue', null);
-const map = L.map('carte', { zoomControl: false, tapHold: false, minZoom: 5, maxZoom: 17, zoomSnap: 0.5, wheelPxPerZoomLevel: 90 })
+
+const map = L.map('carte', { zoomControl: false, tapHold: false, minZoom: 5, maxZoom: 20, zoomSnap: 0.5, wheelPxPerZoomLevel: 90 })
   .setView(vue ? vue.c : [46.6, 2.4], vue ? vue.z : 6);
 map.attributionControl.setPrefix(false);
 map.on('moveend', () => ecrire('eb_nav_vue', { c: [map.getCenter().lat, map.getCenter().lng], z: map.getZoom() }));
@@ -210,7 +207,7 @@ function coucheMb(m, k) {
       return img;
     }
   });
-  const o = { minNativeZoom: m.minzoom, maxNativeZoom: m.maxzoom, maxZoom: 17, attribution: esc(m.meta.attribution ? String(m.meta.attribution).replace(/<[^>]+>/g, '') : NOMS[k]) };
+  const o = { minNativeZoom: m.minzoom, maxNativeZoom: m.maxzoom, maxZoom: 20, updateWhenZooming: false, keepBuffer: 3, attribution: esc(m.meta.attribution ? String(m.meta.attribution).replace(/<[^>]+>/g, '') : NOMS[k]) };
   if (m.bounds) o.bounds = L.latLngBounds([m.bounds[1], m.bounds[0]], [m.bounds[3], m.bounds[2]]);
   return new Couche(o);
 }
@@ -222,12 +219,13 @@ async function ouvrirCarte(k, f) {
 
 /* ---------- Fonds : 500k et 100k (importées) puis photo IGN, selon le zoom ---------- */
 const WMTS = l => 'https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=' + l + '&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}&FORMAT=';
-const ign = (l, f, nz) => L.tileLayer(WMTS(l) + f, { maxZoom: 17, maxNativeZoom: nz, attribution: '© IGN' });
+const ign = (l, f, nz, o) => L.tileLayer(WMTS(l) + f, Object.assign({ maxZoom: 20, maxNativeZoom: nz, updateWhenZooming: false, keepBuffer: 3, attribution: '© IGN' }, o));
 const planIGN = ign('GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2', 'image/png', 17);
 const FONDS = [
   { id: '500', nom: '500k', couche: null },
   { id: '100', nom: '100k', couche: null },
-  { id: 'sat', nom: 'Sat', couche: ign('ORTHOIMAGERY.ORTHOPHOTOS', 'image/jpeg', 17) }
+  /* photo : tuiles IGN jusqu'au niveau 19 (environ 30 cm par pixel) ; sur écran Retina, tuiles du niveau suivant affichées en demi-taille, plus nettes */
+  { id: 'sat', nom: 'Sat', couche: L.Browser.retina ? ign('ORTHOIMAGERY.ORTHOPHOTOS', 'image/jpeg', 18, { detectRetina: true, maxZoom: 21 }) : ign('ORTHOIMAGERY.ORTHOPHOTOS', 'image/jpeg', 19) }
 ];
 const permis = Object.assign({ '500': true, '100': true, sat: true }, lire('eb_nav_fonds', {}));
 /* zooms : la 500k jusqu'à son zoom maximal, la 100k ensuite jusqu'au sien, puis la photo */
@@ -245,9 +243,16 @@ function choisirFond() {
   if (!f && on.length) f = on.reduce((a, b) => Math.min(Math.abs(z - P[a.id][0]), Math.abs(z - P[a.id][1])) <= Math.min(Math.abs(z - P[b.id][0]), Math.abs(z - P[b.id][1])) ? a : b);
   const couche = f ? (f.couche || planIGN) : null;
   if (couche !== coucheActive) {
-    if (coucheActive) map.removeLayer(coucheActive);
-    coucheActive = couche;
-    if (couche) { couche.addTo(map); couche.bringToBack(); }
+    /* l'ancien fond reste dessous tant que le nouveau n'a pas fini de charger : pas d'écran vide au changement */
+    const ancien = coucheActive; coucheActive = couche;
+    if (couche) {
+      couche.setZIndex(2); couche.addTo(map);
+      if (ancien) {
+        ancien.setZIndex(1);
+        let fini = false; const retirer = () => { if (fini) return; fini = true; couche.off('load', retirer); if (ancien !== coucheActive) map.removeLayer(ancien); };
+        couche.on('load', retirer); setTimeout(retirer, 2500);
+      }
+    } else if (ancien) map.removeLayer(ancien);
   }
   fondActif = f || null;
   $('fonds').innerHTML = FONDS.map(x => `<button type="button" data-f="${x.id}" aria-pressed="${permis[x.id]}" class="${x === fondActif ? 'actif' : ''}" aria-label="Fond ${x.nom}${x.id !== 'sat' && !mb[x.id] ? ' (non importée : plan IGN)' : ''}">${x.nom}</button>`).join('')
@@ -257,7 +262,30 @@ $('fonds').addEventListener('click', e => { const b = e.target.closest('button')
 map.on('zoomend', choisirFond);
 
 /* ---------- Couches du menu ---------- */
-const frontiere = L.layerGroup(), ads = L.layerGroup(), tma = L.layerGroup(), rdp = L.layerGroup(), tra = L.layerGroup(), sup = L.layerGroup();
+/* aérodromes : un seul canvas (cercles et codes OACI) redessiné après chaque déplacement, au lieu de centaines de marqueurs */
+const CoucheAd = L.Layer.extend({
+  onAdd(m) {
+    this.cv = L.DomUtil.create('canvas', 'leaflet-zoom-hide'); this.cv.style.pointerEvents = 'none';
+    m.getPane('overlayPane').appendChild(this.cv);
+    m.on('moveend zoomend resize viewreset', this.dessiner, this); this.dessiner();
+  },
+  onRemove(m) { m.off('moveend zoomend resize viewreset', this.dessiner, this); this.cv.remove(); },
+  dessiner() {
+    const m = this._map; if (!m) return;
+    const t = m.getSize(), r = window.devicePixelRatio || 1, cv = this.cv;
+    L.DomUtil.setPosition(cv, m.containerPointToLayerPoint([0, 0]));
+    cv.width = t.x * r; cv.height = t.y * r; cv.style.width = t.x + 'px'; cv.style.height = t.y + 'px';
+    const g = cv.getContext('2d'); g.scale(r, r);
+    const z = m.getZoom(), noms = z >= 7.5, rayon = z < 7 ? 4.5 : 6;
+    g.font = '700 11px -apple-system,BlinkMacSystemFont,sans-serif'; g.textBaseline = 'middle'; g.lineJoin = 'round';
+    for (const a of ADS) {
+      const p = m.latLngToContainerPoint(a.p); if (p.x < -40 || p.y < -20 || p.x > t.x + 20 || p.y > t.y + 20) continue;
+      g.beginPath(); g.arc(p.x, p.y, rayon, 0, 7); g.fillStyle = '#fff'; g.fill(); g.lineWidth = 2.5; g.strokeStyle = '#1f5fbf'; g.stroke();
+      if (noms) { g.lineWidth = 3; g.strokeStyle = 'rgba(255,255,255,.9)'; g.strokeText(a.id, p.x + rayon + 4, p.y); g.fillStyle = '#123a75'; g.fillText(a.id, p.x + rayon + 4, p.y); }
+    }
+  }
+});
+const frontiere = L.layerGroup(), ads = new CoucheAd(), tma = L.layerGroup(), rdp = L.layerGroup(), tra = L.layerGroup(), sup = L.layerGroup();
 const COUCHES = [
   { id: 'ad', nom: 'Aérodromes', c: '#1f5fbf', g: ads, on: true, grp: 'Terrains' },
   { id: 'tma', nom: 'TMA', c: '#2a6fdb', g: tma, on: true, grp: 'Espaces aériens' },
@@ -293,11 +321,8 @@ fetch('terrains.json').then(r => r.json()).then(t => {
     const p = (v.pistes || []).filter(x => x.pos).map(x => x.pos); if (!p.length) continue;
     const pos = [p.reduce((s, x) => s + x[0], 0) / p.length, p.reduce((s, x) => s + x[1], 0) / p.length], nom = v.nom || id;
     ADS.push({ id, nom, p: pos, alt: v.alt });
-    const m = L.marker(pos, { icon: L.divIcon({ className: '', html: '<div class="ad-m"></div>', iconSize: [14, 14], iconAnchor: [7, 7] }), title: id + ' ' + nom, keyboard: false }).addTo(ads);
-    m.on('click', e => { L.DomEvent.stop(e); if (sansClic()) return; montrerInfo(pos, ADS.find(a => a.id === id)); });
-    m.bindTooltip(esc(id), { permanent: true, direction: 'right', className: 'ad-t', offset: [6, 0] });
   }
-  COUCHES[0].n = ADS.length; dessinerMenu();
+  COUCHES[0].n = ADS.length; dessinerMenu(); ads.dessiner && ads._map && ads.dessiner();
 }).catch(() => {});
 const styleZ = c => ({ color: c, weight: 1.1, fillOpacity: .025, opacity: .75, interactive: false });
 charger('zones.js').then(() => {
@@ -317,15 +342,13 @@ charger('supzones.js').then(() => {
   COUCHES[4].n = n; dessinerMenu();
 }).catch(() => {});
 COUCHES.forEach(k => k.on && k.g.addTo(map));
-const majLoin = () => $('carte').classList.toggle('loin', map.getZoom() < 7.5);
-map.on('zoomend', majLoin); majLoin();
 
 /* ---------- Gestes : appui simple = infos, appui long / clic droit = nouveau point ---------- */
 let bloqueClic = 0;
 const sansClic = () => Date.now() < bloqueClic;
-function plusProche(ll) {                       // un appui long près d'un aérodrome pose l'aérodrome lui-même
+function plusProche(ll, max = 22) {             // un appui long près d'un aérodrome pose l'aérodrome lui-même
   if (!map.hasLayer(ads)) return null;
-  const p = map.latLngToContainerPoint(ll); let best = null, d = 22;
+  const p = map.latLngToContainerPoint(ll); let best = null, d = max;
   for (const a of ADS) { const q = map.latLngToContainerPoint(a.p), e = Math.hypot(q.x - p.x, q.y - p.y); if (e < d) { d = e; best = a; } }
   return best;
 }
@@ -358,7 +381,8 @@ map.on('click', e => {
   if (sansClic()) return;
   if ($('menu').classList.contains('ouvert')) { fermerMenu(); return; }
   if (ouvert != null) { fermerWp(); return; }
-  montrerInfo([e.latlng.lat, e.latlng.lng]);
+  const a = plusProche(e.latlng, 16);
+  a ? montrerInfo(a.p, a) : montrerInfo([e.latlng.lat, e.latlng.lng]);
 });
 
 /* ---------- Infos sur les zones (et l'aérodrome) à cet endroit ---------- */
@@ -492,7 +516,7 @@ $('cartes').addEventListener('change', async e => {
     const g = await relire(k) || f;
     const m = await ouvrirCarte(k, g);
     infosCartes[k] = { nom: f.name, o: f.size, z: [m.minzoom, m.maxzoom] }; ecrire('eb_nav_cartes', infosCartes);
-    etat[k] = null; coucheActive && map.removeLayer(coucheActive); coucheActive = null; choisirFond();
+    etat[k] = null; choisirFond();
   } catch (x) { etat[k] = { err: x && x.message || 'Import impossible.' }; }
   dessinerCartes();
 });
@@ -600,7 +624,7 @@ dessinerMenu(); choisirFond(); tracer();
   if (!infosCartes[k]) return;
   const f = await relire(k);
   if (!f) { etat[k] = { err: "Carte introuvable sur l'appareil (effacée par le système ?) : importe-la à nouveau." }; return; }
-  try { await ouvrirCarte(k, f); coucheActive && map.removeLayer(coucheActive); coucheActive = null; choisirFond(); }
+  try { await ouvrirCarte(k, f); choisirFond(); }
   catch (e) { etat[k] = { err: e.message }; }
 });
 }
