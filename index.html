@@ -362,22 +362,23 @@
   .cam,.map{border-radius:18px}
   .icon{color:var(--blue)}
   /* ---------- Bascule Météo / NOTAM (en haut, au centre) ---------- */
-  .bascule{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;grid-template-columns:1fr 1fr;padding:3px;border-radius:980px;width:210px;
+  .bascule{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;grid-template-columns:1fr 1fr 1fr;padding:3px;border-radius:980px;width:min(282px,calc(100vw - 112px));
     background:var(--pill);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);
     box-shadow:inset 0 0 0 1px var(--glass-edge)}
   .bascule button{position:relative;z-index:1;border:0;background:transparent;color:var(--ink);font:600 14px -apple-system,BlinkMacSystemFont,sans-serif;
     padding:7px 0;border-radius:980px;cursor:pointer;transition:color .3s}
   .bascule button[aria-selected=true]{color:#fff}
-  .pouce{position:absolute;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);border-radius:980px;background:var(--blue);
+  .pouce{position:absolute;top:3px;bottom:3px;left:3px;width:calc((100% - 6px) / 3);border-radius:980px;background:var(--blue);
     box-shadow:0 2px 8px rgba(0,113,227,.35);transition:transform .5s var(--spring)}
   .bascule.notam .pouce{transform:translateX(100%)}
+  .bascule.nav .pouce{transform:translateX(200%)}
   .bascule:active .pouce{transition:transform .5s var(--spring),scale .15s}
   .bar .wrap{position:relative}
   body.notam .bar{background:var(--bar);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-color:var(--sep)}
   body.notam main.wrap{display:none}
   body.notam #maj{visibility:hidden}
-  #vue-notam{position:fixed;left:0;right:0;bottom:0;top:calc(48.5px + var(--haut));z-index:5;animation:vue .45s var(--ease) both}
-  #vue-notam iframe{width:100%;height:100%;border:0;display:block;background:var(--bg)}
+  #vue-notam,#vue-nav{position:fixed;left:0;right:0;bottom:0;top:calc(48.5px + var(--haut));z-index:5;animation:vue .45s var(--ease) both}
+  #vue-notam iframe,#vue-nav iframe{width:100%;height:100%;border:0;display:block;background:var(--bg)}
   body.carte-pleine #vue-notam{top:0;z-index:60}
   body:not(.notam) main.wrap{animation:vue .45s var(--ease) both}
   @keyframes vue{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
@@ -385,7 +386,7 @@
   .mini{display:none}
   #seg-vue{display:none}
   @media(max-width:600px){.carte{padding:8px}.map{height:min(78vh,720px);min-height:480px;border-radius:14px}}
-  #vue-notam[hidden],.deco[hidden]{display:none}
+  #vue-notam[hidden],#vue-nav[hidden],.deco[hidden]{display:none}
   /* ---------- Curseurs (heure, altitude) et interrupteur de modèle ---------- */
   .w-ligne{display:flex;align-items:center;gap:12px;margin:2px 0 12px}
   .sw{display:inline-flex;align-items:center;gap:10px;border:0;background:transparent;padding:4px 2px;cursor:pointer;font:600 14px -apple-system,sans-serif;color:var(--sub);-webkit-tap-highlight-color:transparent}
@@ -695,6 +696,7 @@ html.verrou #porte{display:grid}
     <span class="pouce" aria-hidden="true"></span>
     <button type="button" role="tab" data-v="meteo" aria-selected="true">Météo</button>
     <button type="button" role="tab" data-v="notam" aria-selected="false">NOTAM</button>
+    <button type="button" role="tab" data-v="nav" aria-selected="false">Navigation</button>
   </div>
   <button class="icon" id="maj" aria-label="Actualiser">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg>
@@ -1683,9 +1685,10 @@ html.verrou #porte{display:grid}
 
 </script>
 <div id="vue-notam" hidden><iframe id="notam" title="NOTAM" allow="fullscreen"></iframe></div>
+<div id="vue-nav" hidden><iframe id="nav" title="Navigation" allow="fullscreen"></iframe></div>
 
 <script>
-/* ---------- Bascule Météo / NOTAM ---------- */
+/* ---------- Bascule Météo / NOTAM / Navigation ---------- */
 {
   const bas = document.getElementById('bascule'), vue = document.getElementById('vue-notam'), cadre = document.getElementById('notam');
   let charge = false;
@@ -1701,12 +1704,20 @@ html.verrou #porte{display:grid}
     vue.getBoundingClientRect();
     return r;
   };
+  const vueNav = document.getElementById('vue-nav'), cadreNav = document.getElementById('nav');
+  // carte Navigation : chargée à la première ouverture ; la roue dentée y ouvre les réglages de la carte (cartes importées, avions)
+  window.ouvrirReglagesNav = () => { try { cadreNav.contentWindow.ouvrirReglagesNav(); return true; } catch (e) { return false; } };
   function montrer(v, memo = true) {
-    const notam = v === 'notam';
+    if (!['meteo', 'notam', 'nav'].includes(v)) v = 'meteo';
+    const notam = v === 'notam', nav = v === 'nav';
     if (notam) chargerNotam();
-    document.body.classList.toggle('notam', notam);
+    if (nav && !cadreNav.src) cadreNav.src = 'nav.html';
+    document.body.classList.toggle('notam', notam || nav);       // vue plein écran (la page Météo est masquée)
+    document.body.classList.toggle('vnav', nav);
     bas.classList.toggle('notam', notam);
+    bas.classList.toggle('nav', nav);
     vue.hidden = !notam;
+    vueNav.hidden = !nav;
     bas.querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.v === v)));
     document.title = 'EasyBrief';
     if (memo) try { localStorage.setItem('vue_app', v); } catch (e) {}
