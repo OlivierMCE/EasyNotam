@@ -1,5 +1,5 @@
-const CACHE = 'tri-notam-v133';
-const FILES = ['./', './index.html', './notam.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './reglages.js', './couches.js', './auth.js', './auth-config.js', './diag.js', './notam-core.js', './lib/pdf.min.mjs', './lib/pdf.worker.min.mjs', './nav.html', './lib/leaflet/leaflet.js', './lib/leaflet/leaflet.css', './lib/mbtiles.js'];
+const CACHE = 'tri-notam-v134';
+const FILES = ['./', './index.html', './notam.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './reglages.js', './couches.js', './auth.js', './auth-config.js', './diag.js', './notam-core.js', './lib/pdf.min.mjs', './lib/pdf.worker.min.mjs', './nav.html', './lib/maplibre/maplibre-gl.js', './lib/maplibre/maplibre-gl.css', './lib/fonts/Open%20Sans%20Bold/0-255.pbf', './lib/mbtiles.js'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 /* Ouverture depuis le cache : la version enregistrée s'affiche tout de suite, sans attendre le réseau,

@@ -128,7 +128,7 @@ si le vent est variable (VRB) ou calme ; deux flèches pour un vent variable ent
 
 ## Navigation (carte et route)
 
-Troisième onglet de l'appli (`nav.html`, chargé dans un cadre comme la page NOTAM). Carte Leaflet (`lib/leaflet/`) :
+Troisième onglet de l'appli (`nav.html`, chargé dans un cadre comme la page NOTAM). Carte MapLibre GL JS 5 (`lib/maplibre/`), dessinée en WebGL par la puce graphique : zoom continu et fluide. Les noms des aérodromes utilisent la police Open Sans Bold (`lib/fonts/`, licence Apache 2.0) :
 
 - **Fonds** : la carte 1:500 000 et la carte 1:100 000 sont des fichiers **MBTiles** que l'on importe dans les réglages de la carte
   (roue dentée, dans l'onglet Navigation). Ils sont copiés sur l'appareil (stockage privé du navigateur, OPFS, sinon IndexedDB) et
