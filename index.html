@@ -106,6 +106,12 @@
   /* Périodes qui ne concernent pas le vol */
   .loin{opacity:.32;transition:opacity .4s}
   .hors{font:13px -apple-system,sans-serif;color:var(--sub)}
+  /* Météo de la route envoyée par la carte Navigation */
+  .rtm{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:18px;box-shadow:var(--shadow);padding:10px 12px;margin:-10px 0 22px}
+  .rtm-ico{width:30px;height:30px;border-radius:8px;background:var(--rt,#d0109a);display:grid;place-items:center;flex:none;color:#fff}
+  .rtm-ico svg{width:18px;height:18px}
+  .rtm-t{flex:1;min-width:0;display:grid}.rtm-t b{font-size:15px}.rtm-t small{font-size:12.5px;color:var(--sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .rtm button{border:0;background:var(--fill);color:var(--blue);font:600 13px -apple-system,sans-serif;border-radius:980px;padding:7px 12px;cursor:pointer;flex:none}
   /* Heure de décollage */
   .deco{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--card);border-radius:12px;box-shadow:var(--shadow);
     padding:8px 12px;margin:-10px 0 22px}
@@ -717,6 +723,12 @@ html.verrou #porte{display:grid}
     <button>OK</button>
   </form>
 
+  <div class="rtm" id="rtm" hidden>
+    <span class="rtm-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="18" r="2.2"/><circle cx="19" cy="6" r="2.2"/><path d="M7 16.5 11 12l2 2 4.3-6.3"/></svg></span>
+    <span class="rtm-t"><b id="rtm-nom"></b><small id="rtm-sous"></small></span>
+    <button type="button" id="rtm-x">Ma liste</button>
+  </div>
+
   <div class="deco" hidden>
     <span class="deco-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20h20"/><path d="M3 15l4 1 4-2 9-5a2 2 0 0 0-2-3l-6 3-6-2-2 1 4 3-3 1-2-1-1 1z"/></svg></span>
     <label for="heure">Décollage <small>UTC</small></label>
@@ -811,9 +823,17 @@ html.verrou #porte{display:grid}
 
 <script>
   const CLE = 'af8e322af416495eb32409ac198a05a4';
-  const ids = (localStorage.getItem('cwx_ids') || 'LFBG,LFBL,LFBU,LFBH').split(',').filter(Boolean);
+  // route envoyée par la carte Navigation : ses terrains remplacent la liste, tant qu'on ne revient pas à « Ma liste »
+  const routeWx = (() => { try { const r = JSON.parse(localStorage.getItem('eb_route_brief') || 'null'); return r && r.wx && r.wx.length && localStorage.getItem('eb_route_meteo') !== '0' ? r : null; } catch (e) { return null; } })();
+  const ids = routeWx ? routeWx.wx.slice() : (localStorage.getItem('cwx_ids') || 'LFBG,LFBL,LFBU,LFBH').split(',').filter(Boolean);
   const champ = document.getElementById('ids');
   champ.value = ids.join(' ');
+  if (routeWx) {
+    const b = document.getElementById('rtm'); b.hidden = false; b.style.setProperty('--rt', routeWx.c || '#d0109a');
+    document.getElementById('rtm-nom').textContent = 'Météo de ma route · ' + (routeWx.nom || '');
+    document.getElementById('rtm-sous').textContent = ids.length + ' terrains : départ, arrivée et terrains à ' + (routeWx.L || 10) + ' NM ou moins de la route';
+    document.getElementById('rtm-x').onclick = () => { localStorage.setItem('eb_route_meteo', '0'); location.reload(); };
+  }
 
   // Date et heure UTC
   const horloge = () => {
@@ -834,6 +854,7 @@ html.verrou #porte{display:grid}
     e.preventDefault();
     const v = champ.value.toUpperCase().split(/[^A-Z0-9]+/).filter(Boolean);
     localStorage.setItem('cwx_ids', v.join(','));
+    localStorage.setItem('eb_route_meteo', '0');                   // une liste tapée à la main remplace celle de la route
     location.reload();
   };
   document.getElementById('maj').onclick = e => { e.currentTarget.classList.add('spin'); setTimeout(() => location.reload(), 350); };
@@ -1685,7 +1706,7 @@ html.verrou #porte{display:grid}
 
 </script>
 <div id="vue-notam" hidden><iframe id="notam" title="NOTAM" allow="fullscreen"></iframe></div>
-<div id="vue-nav" hidden><iframe id="nav" title="Navigation" allow="fullscreen"></iframe></div>
+<div id="vue-nav" hidden><iframe id="nav" title="Navigation" allow="fullscreen; web-share"></iframe></div>
 
 <script>
 /* ---------- Bascule Météo / NOTAM / Navigation ---------- */
@@ -1707,11 +1728,18 @@ html.verrou #porte{display:grid}
   const vueNav = document.getElementById('vue-nav'), cadreNav = document.getElementById('nav');
   // carte Navigation : chargée à la première ouverture ; la roue dentée y ouvre les réglages de la carte (cartes importées, avions)
   window.ouvrirReglagesNav = () => { try { cadreNav.contentWindow.ouvrirReglagesNav(); return true; } catch (e) { return false; } };
+  // nouvelle route envoyée par la carte Navigation : la page Météo se recharge avec ses terrains (tout de suite si elle est affichée)
+  let meteoPerimee = false;
+  addEventListener('storage', e => {
+    if (e.key !== 'eb_route_brief' && e.key !== 'eb_route_meteo') return;
+    if (vue.hidden && vueNav.hidden) location.reload(); else meteoPerimee = true;
+  });
   function montrer(v, memo = true) {
     if (!['meteo', 'notam', 'nav'].includes(v)) v = 'meteo';
+    if (v === 'meteo' && meteoPerimee) { try { localStorage.setItem('vue_app', 'meteo'); } catch (e) {} location.reload(); return; }
     const notam = v === 'notam', nav = v === 'nav';
     if (notam) chargerNotam();
-    if (nav && !cadreNav.src) cadreNav.src = 'nav.html';
+    if (nav && !cadreNav.src) cadreNav.src = 'nav.html?v=160';   // numéro de version : jamais une ancienne copie
     document.body.classList.toggle('notam', notam || nav);       // vue plein écran (la page Météo est masquée)
     document.body.classList.toggle('vnav', nav);
     bas.classList.toggle('notam', notam);
@@ -1724,6 +1752,7 @@ html.verrou #porte{display:grid}
     if (!notam) scrollTo({ top: 0 });
   }
   bas.addEventListener('click', e => { const b = e.target.closest('button'); if (b) montrer(b.dataset.v); });
+  window.montrerVue = montrer;
   let depart = 'meteo'; try { depart = localStorage.getItem('vue_app') || 'meteo'; } catch (e) {}
   montrer(depart, false);
   // EasyNotam se charge en arrière-plan pour que la bascule soit instantanée
@@ -1765,7 +1794,12 @@ html.verrou #porte{display:grid}
   installer('lien-wintem', 'wt-choix', 'wintem');
   installer('lien-fronts', 'fr-choix', 'fronts');
 }
-if ('serviceWorker' in navigator) { addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {})); }
+if ('serviceWorker' in navigator) {
+  /* sw.js toujours redemandé au serveur ; quand une nouvelle version prend la main, la page se recharge une fois */
+  const avant = !!navigator.serviceWorker.controller; let recharge = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (avant && !recharge) { recharge = true; location.reload(); } });
+  addEventListener('load', () => navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(r => { r.update().catch(() => {}); }).catch(() => {}));
+}
 </script>
 <script>
 /* ---------- Carte de France : METAR (sans heure de décollage) ou TAF (avec heure) ---------- */
@@ -2116,6 +2150,72 @@ if ('serviceWorker' in navigator) { addEventListener('load', () => navigator.ser
   </div>
 </div>
 <div id="compte" hidden><span id="compte-mail"></span><button type="button" id="compte-sortie">Se déconnecter</button></div>
+<dialog id="nouveautes" aria-labelledby="nv-titre">
+  <div class="nv-c">
+    <div class="nv-ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg></div>
+    <h2 id="nv-titre" tabindex="-1" autofocus>Nouveau : l’onglet Navigation</h2>
+    <p class="nv-sous">Prépare ta nav directement dans EasyBrief.</p>
+    <ul>
+      <li><span>🗺️</span><div><b>Trace ta route sur la carte</b>Pose tes points, choisis ton avion et ton altitude. Les temps, les caps et le carburant se calculent tout seuls.</div></li>
+      <li><span>📍</span><div><b>Trouve facilement tes points d’intérêt</b>Ton IP ou ta target se repèrent sans effort grâce au changement automatique de carte.</div></li>
+      <li><span>🎯</span><div><b>Prépare tes attaques</b>Marque tes IP, targets et touch and go, et choisis une attaque directe ou en pop-up : tout apparaît dans ton log.</div></li>
+      <li><span>✈️</span><div><b>Vois ce que tu traverses</b>Les zones s’affichent sur la carte, et la coupe verticale montre le relief et les espaces aériens le long de ta route.</div></li>
+      <li><span>📋</span><div><b>Emporte ta nav</b>Imprime ta data card (log de nav, terrains de déroutement) ou exporte ta route pour ton GPS.</div></li>
+      <li><span>🔗</span><div><b>Un briefing taillé pour ta route</b>En un clic, les onglets NOTAM et Météo ne gardent que ce qui concerne ton trajet.</div></li>
+    </ul>
+    <button type="button" id="nv-go">C’est parti</button>
+    <button type="button" id="nv-plus-tard">Plus tard</button>
+  </div>
+</dialog>
+<style>
+#nouveautes{border:0;padding:0;border-radius:22px;background:var(--card);color:var(--ink);width:min(420px,calc(100vw - 32px));max-height:calc(100dvh - 32px);box-shadow:0 24px 60px rgba(0,0,0,.28)}
+#nouveautes::backdrop{background:rgba(10,15,26,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#nouveautes[open]{animation:nvIn .5s var(--ease2) both}
+#nouveautes[open]::backdrop{animation:nvFond .35s ease both}
+@keyframes nvIn{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes nvFond{from{opacity:0}}
+.nv-c{padding:28px 24px 20px;display:flex;flex-direction:column;overflow-y:auto;max-height:calc(100dvh - 32px);box-sizing:border-box}
+.nv-ic{flex:none;width:52px;height:52px;border-radius:15px;background:var(--blue);color:#fff;display:grid;place-items:center;margin-bottom:14px}
+#nouveautes h2{outline:none;margin:0;font-size:22px;letter-spacing:-.02em}
+.nv-sous{margin:6px 0 18px;color:var(--sub)}
+#nouveautes ul{list-style:none;margin:0 0 22px;padding:0;display:flex;flex-direction:column;gap:12px}
+#nouveautes li{display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.4;color:var(--sub)}
+#nouveautes li>span{font-size:22px;line-height:1;width:30px;flex:none;text-align:center}
+#nouveautes li b{display:block;color:var(--ink);font-size:15px;margin-bottom:2px}
+#nouveautes li{opacity:0;animation:nvLi .5s var(--ease2) forwards}
+#nouveautes li:nth-child(1){animation-delay:.12s}#nouveautes li:nth-child(2){animation-delay:.2s}#nouveautes li:nth-child(3){animation-delay:.28s}#nouveautes li:nth-child(4){animation-delay:.36s}#nouveautes li:nth-child(5){animation-delay:.44s}#nouveautes li:nth-child(6){animation-delay:.52s}
+@keyframes nvLi{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#nv-go{height:50px;border:0;border-radius:13px;background:var(--blue);color:#fff;font-weight:600;font-size:16px;cursor:pointer;transition:transform .3s var(--ease2)}
+#nv-go:active{transform:scale(.97)}
+#nv-plus-tard{margin-top:6px;height:40px;border:0;background:none;color:var(--sub);font-size:14px;cursor:pointer}
+@media (prefers-reduced-motion:reduce){#nouveautes[open],#nouveautes[open]::backdrop,#nouveautes li{animation:none;opacity:1}}
+</style>
+<script>
+/* ---------- Fenêtre « Nouveautés » : une fois par appareil, après la connexion ---------- */
+{
+  const CLE = 'eb_nouveautes', VERSION = 'navigation-1';
+  let vu = false; try { vu = localStorage.getItem(CLE) === VERSION; } catch (e) {}
+  const dlg = document.getElementById('nouveautes');
+  if (!vu && dlg && dlg.showModal) {
+    const noter = () => { try { localStorage.setItem(CLE, VERSION); } catch (e) {} };
+    const fermer = () => { noter(); dlg.close(); };
+    document.getElementById('nv-go').onclick = () => { fermer(); if (window.montrerVue) window.montrerVue('nav'); };
+    document.getElementById('nv-plus-tard').onclick = fermer;
+    dlg.addEventListener('cancel', noter);
+    const html = document.documentElement;
+    const pret = () => !html.classList.contains('verrou') && !html.classList.contains('charge');
+    let minuterie = 0;
+    const suivre = () => {
+      if (!pret()) { clearTimeout(minuterie); minuterie = 0; if (dlg.open) dlg.close(); return; }   // reverrouillée : on la remontrera après la connexion
+      if (!minuterie && !dlg.open) minuterie = setTimeout(() => { minuterie = 0; if (pret() && !dlg.open && !dlg.dataset.fait) dlg.showModal(); }, 900);
+    };
+    dlg.addEventListener('close', () => { if (localStorage.getItem(CLE) === VERSION) { dlg.dataset.fait = '1'; o.disconnect(); } });
+    const o = new MutationObserver(suivre);
+    o.observe(html, { attributes: true, attributeFilter: ['class'] });
+    suivre();
+  }
+}
+</script>
 </body>
 </html>
 

@@ -44,6 +44,12 @@ jobs:
         run: |
           (command -v pdftotext || sudo apt-get install -y -qq poppler-utils || true)
           python build_terrains.py
+      - name: Fréquences et statut des aérodromes pour la data card (refait seulement quand le cycle AIRAC change)
+        id: adinfo
+        continue-on-error: true
+        run: |
+          (command -v pdftotext || sudo apt-get install -y -qq poppler-utils || true)
+          python build_adinfo.py
       - name: Enregistrer les changements
         run: |
           git config user.name "maj-supaip"
@@ -54,6 +60,7 @@ jobs:
           if [ -f adnames.js ]; then git add adnames.js; fi
           if [ -f supzones.js ]; then git add supzones.js; fi
           if [ -f terrains.json ]; then git add terrains.json; fi
+          if [ -f adinfo.json ]; then git add adinfo.json; fi
           if [ -f supzones_rapport.txt ]; then git add supzones_rapport.txt; fi
           if git diff --cached --quiet; then
             echo "Rien de nouveau."
