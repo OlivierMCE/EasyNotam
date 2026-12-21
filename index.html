@@ -30,6 +30,9 @@
   body{margin:0;background:var(--bg);color:var(--ink);
     font:17px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",sans-serif;
     -webkit-font-smoothing:antialiased;padding-bottom:env(safe-area-inset-bottom)}
+  /* Appli ouverte depuis l'écran d'accueil de l'iPhone : iOS la dessine d'abord trop courte de la hauteur de la barre d'état (bande vide en bas).
+     Une racine haute de 100vh (et non dvh) lui fait prendre tout l'écran. min-height : la barre du haut reste collée quand la page est longue */
+  @media (display-mode:standalone),(display-mode:fullscreen){html,body{min-height:100vh}}
   .wrap{max-width:720px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left))}
 
   /* Barre du haut façon iOS : floutée, petit titre qui apparaît au défilement */
