@@ -381,7 +381,7 @@
   .bascule:active .pouce{transition:transform .5s var(--spring),scale .15s}
   .bar .wrap{position:relative}
   body.notam .bar{background:var(--bar);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-color:var(--sep)}
-  /* ---------- Heure UTC et compte à rebours du briefing (au-dessus de la barre, sur toutes les vues) ---------- */
+  /* ---------- Heure UTC et compte à rebours du briefing (en haut de toutes les vues) ---------- */
   :root{--heures:34px; --cr-bientot:#A65300; --cr-passe:#C4231A}
   @media (prefers-color-scheme: dark){:root{--cr-bientot:#FF9F0A; --cr-passe:#FF6961}}
   .bar .wrap.heures{height:var(--heures);justify-content:flex-start;gap:7px;padding-top:4px;font-size:14px;letter-spacing:0;white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -401,6 +401,9 @@
   .hb-reste.passe{color:var(--cr-passe)}
   .hb-x{width:28px;height:30px;margin-left:-5px;padding:0;border:0;background:transparent;color:var(--sub);font-size:12px;cursor:pointer;-webkit-tap-highlight-color:transparent}
   .hb-x[hidden]{display:none}
+  /* iPhone : iOS floute le haut des applis de l'écran d'accueil jusque vers 105 px, sans réglage pour l'éviter.
+     La ligne des heures passe donc sous la bascule, où elle reste nette, et elle est centrée. */
+  @media (max-width:600px){.bar{display:flex;flex-direction:column}.bar>.wrap{width:100%}.bar>.wrap.heures{order:1;justify-content:center;padding-top:0;padding-bottom:4px}.bar>.wrap.nav-w{order:2}}
   @media (max-width:374px){.bar .wrap.heures{gap:4px}.hb-sep{margin:0 1px}.heures input+small{display:none}}
   body.notam main.wrap{display:none}
   body.notam #maj{visibility:hidden}
