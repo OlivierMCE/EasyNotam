@@ -137,7 +137,7 @@
   .nav-m a.on{color:var(--ink);font-weight:600;border-bottom-color:var(--blue)}
   .bar .wrap.nav-w{height:auto;display:block}
   body.notam .bar .wrap.nav-w{display:none}
-  main [id^=s-]{scroll-margin-top:calc(var(--haut) + 96px)}
+  main [id^=s-]{scroll-margin-top:calc(var(--haut) + var(--heures) + 96px)}
   .lbl .age{font-weight:500;text-transform:none;letter-spacing:0;margin-left:6px}
   .lbl .age.vieux{color:var(--red,#ff3b30)}
   /* Webcams : repliées par défaut, ouvertes d'un geste */
@@ -381,9 +381,30 @@
   .bascule:active .pouce{transition:transform .5s var(--spring),scale .15s}
   .bar .wrap{position:relative}
   body.notam .bar{background:var(--bar);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-color:var(--sep)}
+  /* ---------- Heure UTC et compte à rebours du briefing (au-dessus de la barre, sur toutes les vues) ---------- */
+  :root{--heures:34px; --cr-bientot:#A65300; --cr-passe:#C4231A}
+  @media (prefers-color-scheme: dark){:root{--cr-bientot:#FF9F0A; --cr-passe:#FF6961}}
+  .bar .wrap.heures{height:var(--heures);justify-content:flex-start;gap:7px;padding-top:4px;font-size:14px;letter-spacing:0;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .heures b{font-weight:650}
+  .heures small{font-size:11px;font-weight:500;color:var(--sub);margin-left:3px}
+  .hb-sep{width:1px;height:16px;background:var(--sep);margin:0 3px}
+  .heures label{color:var(--sub);font-size:13px}
+  /* 16 px : en dessous, Safari sur iPhone zoome la page à la saisie */
+  .heures input{-webkit-appearance:none;appearance:none;box-sizing:border-box;width:56px;height:26px;margin:0;border:0;border-radius:8px;padding:0;background:var(--pill);color:var(--ink);
+    font:600 16px/26px Inter,-apple-system,BlinkMacSystemFont,sans-serif;font-variant-numeric:tabular-nums;text-align:center}
+  .heures input::placeholder{color:var(--sub);opacity:1}
+  .heures input:focus{outline:2px solid var(--blue);outline-offset:1px}
+  .heures input.faux{outline-color:var(--cr-passe);color:var(--cr-passe)}
+  .heures input+small{margin-left:-3px}
+  .hb-reste{font-weight:700;color:var(--blue)}
+  .hb-reste.bientot{color:var(--cr-bientot)}
+  .hb-reste.passe{color:var(--cr-passe)}
+  .hb-x{width:28px;height:30px;margin-left:-5px;padding:0;border:0;background:transparent;color:var(--sub);font-size:12px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .hb-x[hidden]{display:none}
+  @media (max-width:374px){.bar .wrap.heures{gap:4px}.hb-sep{margin:0 1px}.heures input+small{display:none}}
   body.notam main.wrap{display:none}
   body.notam #maj{visibility:hidden}
-  #vue-notam,#vue-nav{position:fixed;left:0;right:0;bottom:0;top:calc(48.5px + var(--haut));z-index:5;animation:vue .45s var(--ease) both}
+  #vue-notam,#vue-nav{position:fixed;left:0;right:0;bottom:0;top:calc(48.5px + var(--heures) + var(--haut));z-index:5;animation:vue .45s var(--ease) both}
   #vue-notam iframe,#vue-nav iframe{width:100%;height:100%;border:0;display:block;background:var(--bg)}
   body.carte-pleine #vue-notam{top:0;z-index:60}
   body:not(.notam) main.wrap{animation:vue .45s var(--ease) both}
@@ -694,7 +715,14 @@ html.verrou #porte{display:grid}
   </div>
 </div>
 
-<div class="bar" id="bar"><div class="wrap">
+<div class="bar" id="bar"><div class="wrap heures">
+  <span title="Heure UTC"><b id="hb-utc">--:--:--</b><small>UTC</small></span>
+  <i class="hb-sep" aria-hidden="true"></i>
+  <label for="hb-heure">Briefing</label>
+  <input id="hb-heure" type="text" inputmode="numeric" maxlength="5" placeholder="--:--" autocomplete="off" aria-label="Heure du briefing en UTC, sur 24 heures" title="Heure du briefing en UTC (ex. 1430)"><small>UTC</small>
+  <span class="hb-reste" id="hb-reste" role="timer" aria-label="Temps restant avant le briefing"></span>
+  <button type="button" class="hb-x" id="hb-x" aria-label="Effacer l'heure du briefing" hidden>✕</button>
+</div><div class="wrap">
   <button class="icon" id="reglages-btn" type="button" aria-label="Réglages" aria-haspopup="dialog">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
   </button>
@@ -847,14 +875,62 @@ html.verrou #porte{display:grid}
     document.getElementById('rtm-x').onclick = () => { localStorage.setItem('eb_route_meteo', '0'); location.reload(); };
   }
 
-  // Date et heure UTC
-  const horloge = () => {
-    const d = new Date();
-    document.getElementById('date').textContent =
-      d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }) +
-      ' · ' + d.toISOString().slice(11, 16) + ' UTC';
-  };
-  horloge(); setInterval(horloge, 10000);
+  // Date, heure UTC et compte à rebours jusqu'au briefing (heure saisie en UTC)
+  {
+    const $ = id => document.getElementById(id), champB = $('hb-heure'), reste = $('hb-reste');
+    const GARDE = 2 * 3600e3;                                     // le compteur continue 2 h après l'heure, puis s'efface
+    let brief = null;                                             // { h: 'HH:MM', t: instant visé }
+    try { brief = JSON.parse(localStorage.getItem('eb_briefing') || 'null'); } catch (e) {}
+    const garder = b => {
+      brief = b;
+      try { if (b) localStorage.setItem('eb_briefing', JSON.stringify(b)); else localStorage.removeItem('eb_briefing'); } catch (e) {}
+    };
+    // prochaine fois qu'il sera cette heure ; une heure passée depuis moins de 2 h reste celle d'aujourd'hui
+    const viser = h => {
+      const now = Date.now(), [hh, mm] = h.split(':').map(Number);
+      let t = new Date(now).setUTCHours(hh, mm, 0, 0);
+      if (t > now + 864e5 - GARDE) t -= 864e5;                    // juste après minuit UTC, 23:50 vient de passer
+      if (t <= now - GARDE) t += 864e5;
+      return { h, t };
+    };
+    const duree = ms => {
+      const n = Math.floor(ms / 1000), p = v => String(v).padStart(2, '0');
+      return p(Math.floor(n / 3600)) + ':' + p(Math.floor(n / 60) % 60) + ':' + p(n % 60);
+    };
+    const afficher = () => {
+      const d = new Date(), now = Math.floor(d.getTime() / 1000) * 1000;   // seconde entière : l'heure et le compteur avancent ensemble
+      $('hb-utc').textContent = d.toISOString().slice(11, 19);
+      $('date').textContent = d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
+      if (brief && now - brief.t >= GARDE) { garder(null); champB.value = ''; }
+      const r = brief ? brief.t - now : 0;
+      reste.textContent = !brief ? '' : r >= 0 ? '−' + duree(r) : '+' + duree(-r);
+      reste.classList.toggle('bientot', !!brief && r > 0 && r <= 600e3);
+      reste.classList.toggle('passe', !!brief && r <= 0);
+      $('hb-x').hidden = !brief;
+    };
+    champB.value = brief ? brief.h : '';
+    // champ texte, pas type="time" : toujours sur 24 h, quel que soit le réglage de l'appareil. « 1430 » devient « 14:30 »
+    const lire = (h, m) => +h < 24 && +m < 60 ? h.padStart(2, '0') + ':' + m.padEnd(2, '0') : '';
+    const retenir = h => { champB.value = h; if (!brief || brief.h !== h) garder(viser(h)); afficher(); };
+    champB.oninput = () => {
+      const c = champB.value.replace(/\D/g, '').slice(0, 4), h = c.length === 4 ? lire(c.slice(0, 2), c.slice(2)) : '';
+      champB.classList.toggle('faux', c.length === 4 && !h);
+      if (h) { retenir(h); champB.blur(); }
+      else if (c.length === 4) champB.value = c.slice(0, 2) + ':' + c.slice(2);
+    };
+    champB.onfocus = () => champB.select();
+    champB.onkeydown = e => { if (e.key === 'Enter') champB.blur(); };
+    // en quittant le champ : « 9 » vaut 09:00, « 930 » 09:30, vide efface, une heure impossible rend la précédente
+    champB.onblur = () => {
+      const c = champB.value.replace(/\D/g, ''), h = !c ? '' : c.length < 3 ? lire(c, '00') : lire(c.slice(0, -2), c.slice(-2));
+      champB.classList.remove('faux');
+      if (h) retenir(h); else { if (!c) garder(null); champB.value = brief ? brief.h : ''; afficher(); }
+    };
+    $('hb-x').onclick = () => { champB.value = ''; garder(null); afficher(); };
+    const battre = () => { afficher(); setTimeout(battre, 1000 - Date.now() % 1000); };
+    battre();
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) afficher(); });
+  }
 
   // Barre floutée quand on défile
   const bar = document.getElementById('bar');
