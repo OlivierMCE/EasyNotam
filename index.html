@@ -80,7 +80,6 @@
   .etat.jaune{background:#ffd60a;color:#000}
   .etat.ambre{background:#7a0000;color:#fff}
   .etat.rouge{background:#ff2d20;color:#fff}
-  .motif{font-size:13px;color:var(--sub)}
   .ad header a{font-size:15px;color:var(--blue);text-decoration:none}
   .row{padding:8px 16px 14px}
   .row+.row{border-top:.5px solid var(--sep);margin-left:16px;padding-left:0}
@@ -151,16 +150,17 @@
   .webs summary svg{width:16px;height:16px;color:var(--sub);transition:transform .35s var(--spring)}
   .webs[open] summary svg{transform:rotate(90deg)}
   .webs .cams{margin-bottom:12px}
-  /* Croquis des pistes et du vent, en haut à droite de la case METAR */
-  .row.met{position:relative}
-  .row.met.cq{padding-right:116px;min-height:124px;box-sizing:border-box}
-  .croquis{position:absolute;right:10px;top:4px;width:102px;text-align:center;pointer-events:none}
-  .croquis svg{width:100px;height:100px;display:block;margin:0 auto}
-  .croquis span{display:block;margin-top:1px;font:600 10.5px -apple-system,sans-serif;color:var(--sub);white-space:nowrap}
+  /* Croquis des pistes et du vent, en haut à droite de la carte ; le METAR passe dessous, sur toute la largeur */
+  .ad header{position:relative}
+  .ad.cq .row.met .lbl{padding-right:82px;min-height:30px;box-sizing:border-box;white-space:nowrap}
+  .croquis{position:absolute;right:12px;top:8px;display:flex;gap:6px;pointer-events:none}
+  .croquis[hidden]{display:none}
+  .croquis svg{width:84px;height:84px;display:block;flex:none}
+  .croquis span{margin-top:15px;font:600 12px/1.4 -apple-system,sans-serif;color:var(--sub);white-space:nowrap}
   .cq-r{fill:var(--fill);stroke:var(--sep);stroke-width:1}
   .cq-nord{font:700 8px -apple-system,sans-serif;fill:var(--sub);text-anchor:middle;dominant-baseline:central}
   .cq-p line{stroke:var(--ink);stroke-linecap:butt;opacity:.8}
-  .cq-n text{font:700 9px -apple-system,sans-serif;fill:var(--ink);opacity:.75;text-anchor:middle;dominant-baseline:central;paint-order:stroke;stroke:var(--fill);stroke-width:2.4px;stroke-linejoin:round}
+  .cq-n text{font:700 11px -apple-system,sans-serif;fill:var(--ink);opacity:.75;text-anchor:middle;dominant-baseline:central;paint-order:stroke;stroke:var(--fill);stroke-width:2.4px;stroke-linejoin:round}
   .cq-v line{stroke:var(--blue);stroke-width:2.6;stroke-linecap:round}
   .cq-v path{fill:var(--blue)}
   /* Pistes et minimas IFR : bouton ⓘ et fenêtre */
@@ -957,8 +957,8 @@ html.verrou #porte{display:grid}
   // Une carte par aérodrome, apparition en cascade
   document.getElementById('liste').innerHTML = ids.map((id, i) => `
     <section class="ad" style="animation-delay:${i * 70}ms">
-      <header><div class="titre"><h2 class="etat">${id}</h2><button type="button" class="info-ad" data-ad="${id}" aria-label="Pistes et minimas IFR de ${id}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6"/><circle cx="12" cy="7.6" r=".6" fill="currentColor"/></svg></button><span class="motif"></span></div><a href="https://www.checkwx.com/weather/${id.toLowerCase()}" target="_blank" rel="noopener">Détails</a></header>
-      <div class="row met"><div class="croquis" data-ad="${id}" hidden></div><div class="lbl">METAR<span class="age" id="age-${id}"></span></div><div class="checkwx-container" data-type="METAR" data-station="${id}"></div></div>
+      <header><div class="titre"><h2 class="etat">${id}</h2><button type="button" class="info-ad" data-ad="${id}" aria-label="Pistes et minimas IFR de ${id}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6"/><circle cx="12" cy="7.6" r=".6" fill="currentColor"/></svg></button></div><div class="croquis" data-ad="${id}" hidden></div></header>
+      <div class="row met"><div class="lbl">METAR<span class="age" id="age-${id}"></span></div><div class="checkwx-container" data-type="METAR" data-station="${id}"></div></div>
       <div class="row"><div class="lbl">TAF</div><div class="checkwx-container taf" data-type="TAF" data-station="${id}"></div></div>
       <details class="row webs"${camsOuvertes ? ' open' : ''}><summary><span class="lbl">Webcams à proximité</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></summary><div class="cams" id="cams-${id}"><div class="cam sk"></div><div class="cam sk"></div></div></details>
     </section>`).join('');
@@ -1092,15 +1092,33 @@ html.verrou #porte{display:grid}
     return { ouvrir };
   })();
 
-  /* ---------- Croquis des pistes et du vent, en haut à droite de la case METAR ----------
+  /* ---------- Croquis des pistes et du vent, en haut à droite de la carte ----------
      pistes.json (build_terrains.py) : [QFU 1, QFU 2, lat 1, lon 1, lat 2, lon 2, largeur, cap vrai du QFU 1], nord en haut.
      Flèche = provenance du vent (vrai) ; VRB : pas de flèche ; « 220V280 » : deux flèches aux deux bornes. */
   const Croquis = (() => {
     let geo = null;
     fetch('pistes.json').then(r => r.ok ? r.json() : null).then(d => { geo = d; document.querySelectorAll('.croquis[data-ad]').forEach(e => dessiner(e.dataset.ad)); }).catch(() => {});
     const C = 50, R_PISTES = 24;
+    // une seule piste par axe : la plus longue ; ses numéros sont ceux de l'axe, sans L / R / C (LFPG : 08 et 09 d'un côté, 26 et 27 de l'autre)
+    const longueur = p => p[2] != null && p[4] != null ? Math.hypot(p[4] - p[2], (p[5] - p[3]) * Math.cos(p[2] * Math.PI / 180)) : 0;
+    function parAxe(ps) {
+      const axes = [];
+      ps.forEach(p => {
+        const a = p[7] == null ? null : axes.find(g => { const d = Math.abs(g[0][7] - p[7]) % 180; return Math.min(d, 180 - d) < 5; });
+        if (a) a.push(p); else axes.push([p]);
+      });
+      return axes.map(g => {
+        const p = g.reduce((m, o) => longueur(o) > longueur(m) ? o : m).slice();
+        if (g.length > 1) [0, 1].forEach(k => { p[k] = [...new Set(g.map(o => (o[k] || '').replace(/[LRC]$/, '')).filter(Boolean))].sort().join(' '); });
+        return p;
+      });
+    }
     function segments(ps) {
-      const avec = ps.filter(p => p[2] != null && p[4] != null);
+      // position ignorée si elle contredit le cap de la piste de plus de 12° (coordonnées imprécises : LFCZ, LFKT)
+      const place = p => { if (p[2] == null || p[4] == null) return false; if (p[7] == null) return true;
+        const c = Math.atan2((p[5] - p[3]) * Math.cos(p[2] * Math.PI / 180), p[4] - p[2]) * 180 / Math.PI, d = Math.abs(c - p[7] + 720) % 360;
+        return Math.min(d, 360 - d) <= 12; };
+      const avec = ps.filter(place);
       const lat0 = avec.length ? avec.reduce((s, p) => s + p[2] + p[4], 0) / (2 * avec.length) : 0;
       const k = Math.cos(lat0 * Math.PI / 180);
       const xy = (la, lo) => [lo * k, -la];
@@ -1111,24 +1129,9 @@ html.verrou #porte{display:grid}
       const ray = Math.max(1e-9, ...pts.map(q => Math.hypot(q[0] - cx, q[1] - cy)));
       segs = segs.map(s => ({ p: s.p, a: [C + (s.a[0] - cx) / ray * R_PISTES, C + (s.a[1] - cy) / ray * R_PISTES], b: [C + (s.b[0] - cx) / ray * R_PISTES, C + (s.b[1] - cy) / ray * R_PISTES] }));
       // pistes sans position : centrées, d'après leur cap
-      ps.filter(p => !(p[2] != null && p[4] != null) && p[7] != null).forEach(p => {
+      ps.filter(p => !place(p) && p[7] != null).forEach(p => {
         const t = p[7] * Math.PI / 180, dx = Math.sin(t) * R_PISTES, dy = -Math.cos(t) * R_PISTES;
         segs.push({ p, a: [C - dx, C - dy], b: [C + dx, C + dy] });
-      });
-      // pistes parallèles trop proches à cette échelle (18L / 18R…) : écartées pour qu'on voie chacune
-      const cap = s => ((Math.atan2(s.b[0] - s.a[0], -(s.b[1] - s.a[1])) * 180 / Math.PI) + 360) % 180;
-      const ECART = 6.5, faits = new Set();
-      segs.forEach(s => {
-        if (faits.has(s)) return;
-        const grp = segs.filter(o => !faits.has(o) && Math.min(Math.abs(cap(o) - cap(s)), 180 - Math.abs(cap(o) - cap(s))) < 8);
-        grp.forEach(o => faits.add(o));
-        if (grp.length < 2) return;
-        const t = cap(s) * Math.PI / 180, nx = Math.cos(t), ny = Math.sin(t);          // normale à l'axe
-        const off = o => ((o.a[0] + o.b[0]) / 2 - C) * nx + ((o.a[1] + o.b[1]) / 2 - C) * ny;
-        const tri = grp.map(o => ({ o, v: off(o) })).sort((a, b) => a.v - b.v), moy = tri.reduce((a, x) => a + x.v, 0) / tri.length;
-        for (let i = 1; i < tri.length; i++) if (tri[i].v - tri[i - 1].v < ECART) tri[i].n = tri[i - 1].v + ECART, tri[i].v = tri[i].n;
-        const moy2 = tri.reduce((a, x) => a + x.v, 0) / tri.length;
-        tri.forEach(x => { const d = x.v - moy2 + moy - off(x.o); if (Math.abs(d) > .01) { x.o.a = [x.o.a[0] + nx * d, x.o.a[1] + ny * d]; x.o.b = [x.o.b[0] + nx * d, x.o.b[1] + ny * d]; } });
       });
       return segs;
     }
@@ -1144,18 +1147,10 @@ html.verrou #porte{display:grid}
       const xt = C + ux * 42, yt = C + uy * 42, xb = C + ux * 49, yb = C + uy * 49;
       return `<path d="M${xt.toFixed(1)} ${yt.toFixed(1)}L${(xb + px * 3.6).toFixed(1)} ${(yb + py * 3.6).toFixed(1)}L${(xb - px * 3.6).toFixed(1)} ${(yb - py * 3.6).toFixed(1)}Z"/>`;
     }
-    function dessiner(id) {
-      const box = document.querySelector(`.croquis[data-ad="${id}"]`);
-      if (!box || !geo) return;
-      const ps = geo[id];
-      box.parentNode.classList.toggle('cq', !!(ps && ps.length));
-      if (!ps || !ps.length) { box.hidden = true; return; }
-      box.hidden = false;
-      const brut = document.querySelector(`.checkwx-container[data-type="METAR"][data-station="${id}"] .checkwx-item[data-brut]`)?.dataset.brut;
-      const segs = segments(ps), w = vent(brut);
-      const pistes = segs.map(s => `<line x1="${s.a[0].toFixed(1)}" y1="${s.a[1].toFixed(1)}" x2="${s.b[0].toFixed(1)}" y2="${s.b[1].toFixed(1)}" stroke-width="${s.p[6] < 25 ? 2.4 : 3.6}"/>`).join('');
-      // numéros de piste complets (18L, 18R…), chacun placé là où il ne touche ni un autre numéro ni une piste
-      const largeur = t => t.length * 5.3 + 1.5, HAUT = 8.5;
+    // Numéros de piste : chacun près de son propre seuil, sans toucher un autre numéro ni une piste.
+    // Quand deux seuils se touchent (23 et 26 à LFBG), l'ordre de pose compte : on les essaie tous et on garde le meilleur.
+    function placer(segs) {
+      const largeur = t => Math.max(...t.split(' ').map(x => x.length)) * 6.4 + 1.5, haut = t => 10 * t.split(' ').length;   // deux numéros sur un même axe : l'un sous l'autre
       const dansPiste = (x, y, w, h) => segs.some(s => {
         const n = Math.max(1, Math.ceil(Math.hypot(s.b[0] - s.a[0], s.b[1] - s.a[1])));
         for (let i = 0; i <= n; i++) { const px = s.a[0] + (s.b[0] - s.a[0]) * i / n, py = s.a[1] + (s.b[1] - s.a[1]) * i / n;
@@ -1165,36 +1160,53 @@ html.verrou #porte{display:grid}
       const etiq = [];
       segs.forEach(s => {
         const dx = s.b[0] - s.a[0], dy = s.b[1] - s.a[1], n = Math.hypot(dx, dy) || 1, ux = dx / n, uy = dy / n;
-        // [QFU, seuil, sens vers l'extérieur, sens d'atterrissage]
-        [[s.p[0], s.a, [-ux, -uy], [ux, uy]], [s.p[1], s.b, [ux, uy], [-ux, -uy]]].filter(x => x[0]).forEach(([q, pt, out, att]) => {
-          const g = [att[1], -att[0]], cote = /L$/.test(q) ? 1 : /R$/.test(q) ? -1 : 0;   // gauche en atterrissant
-          etiq.push({ q, pt, out, g, cote, w: largeur(q) });
-        });
+        [[s.p[0], s.a, [-ux, -uy]], [s.p[1], s.b, [ux, uy]]].filter(x => x[0]).forEach(([q, pt, out]) => etiq.push({ q, pt, out, w: largeur(q), h: haut(q) }));
       });
-      const poses = [{ x: C, y: 13, w: 9, q: null }];                  // le « N » du haut
+      const touche = (o, c, e) => Math.abs(o.x - c.x) < (o.w + e.w) / 2 + 1 && Math.abs(o.y - c.y) < (o.h + e.h) / 2 + 1;
       etiq.forEach(e => {
-        const demi = Math.abs(e.out[0]) * e.w / 2 + Math.abs(e.out[1]) * HAUT / 2;   // demi-taille de l'étiquette dans l'axe
-        const cands = [];
-        for (const o of [3, 6, 9, 12, 16]) for (const p of [0, 4, 8, 12, 16, -4, -8, -12, -16]) {
-          const pp = e.cote ? p * e.cote : p;
-          const x = e.pt[0] + e.out[0] * (o + demi) + e.g[0] * pp, y = e.pt[1] + e.out[1] * (o + demi) + e.g[1] * pp;
-          cands.push({ x, y, cout: o + Math.abs(p) * 0.7 + (e.cote && Math.sign(pp) !== e.cote && p ? 6 : 0) + (e.cote && !p ? 3 : 0) });
+        const demi = Math.abs(e.out[0]) * e.w / 2 + Math.abs(e.out[1]) * e.h / 2;   // demi-taille de l'étiquette dans l'axe
+        e.cands = [];
+        for (const o of [3, 6, 9, 12, 16, 0, -4, -8]) for (const p of [0, 4, 8, 12, 16, -4, -8, -12, -16]) {
+          const x = e.pt[0] + e.out[0] * (o + demi) - e.out[1] * p, y = e.pt[1] + e.out[1] * (o + demi) + e.out[0] * p;
+          const d = Math.hypot(x - e.pt[0], y - e.pt[1]);
+          let cout = Math.abs(o) + Math.abs(p) * 0.7;
+          if (etiq.some(a => a !== e && Math.hypot(x - a.pt[0], y - a.pt[1]) < d + 1)) cout += 40;   // plus près d'un autre seuil : on lirait le mauvais numéro
+          if (Math.hypot(x - C, y - C) + Math.hypot(e.w, e.h) / 2 > 42.5) cout += 60;
+          if (dansPiste(x, y, e.w, e.h)) cout += 80;
+          e.cands.push({ x, y, cout });
         }
-        cands.sort((a, b) => a.cout - b.cout);
-        const libre = c => Math.hypot(c.x - C, c.y - C) + Math.hypot(e.w, HAUT) / 2 <= 41.5
-          && !poses.some(o => Math.abs(o.x - c.x) < (o.w + e.w) / 2 + 1 && Math.abs(o.y - c.y) < HAUT + 1)
-          && !dansPiste(c.x, c.y, e.w, HAUT);
-        const c = cands.find(libre) || cands.find(c => !poses.some(o => Math.abs(o.x - c.x) < (o.w + e.w) / 2 + 1 && Math.abs(o.y - c.y) < HAUT + 1)) || cands[0];
-        poses.push({ x: c.x, y: c.y, w: e.w, q: e.q });
+        e.cands.sort((a, b) => a.cout - b.cout);
       });
-      const nums = poses.filter(o => o.q).map(o => `<text x="${o.x.toFixed(1)}" y="${o.y.toFixed(1)}">${esc(o.q)}</text>`).join('');
+      const N = { x: C, y: 13, w: 9, h: 10 };                                 // le « N » du haut
+      let mieux = null;
+      (function essayer(reste, poses, total) {
+        if (mieux && total >= mieux.total) return;
+        if (!reste.length) { mieux = { total, poses }; return; }
+        reste.forEach((e, i) => {
+          const c = e.cands.find(c => ![N, ...poses].some(o => touche(o, c, e))) || { ...e.cands[0], cout: 200 };
+          essayer(reste.filter((_, k) => k !== i), [...poses, { x: c.x, y: c.y, w: e.w, h: e.h, q: e.q }], total + c.cout);
+        });
+      })(etiq, [], 0);
+      return mieux ? mieux.poses : [];
+    }
+    function dessiner(id) {
+      const box = document.querySelector(`.croquis[data-ad="${id}"]`);
+      if (!box || !geo) return;
+      const ps = geo[id];
+      box.closest('.ad').classList.toggle('cq', !!(ps && ps.length));
+      if (!ps || !ps.length) { box.hidden = true; return; }
+      box.hidden = false;
+      const brut = document.querySelector(`.checkwx-container[data-type="METAR"][data-station="${id}"] .checkwx-item[data-brut]`)?.dataset.brut;
+      const segs = segments(parAxe(ps)), w = vent(brut);
+      const pistes = segs.map(s => `<line x1="${s.a[0].toFixed(1)}" y1="${s.a[1].toFixed(1)}" x2="${s.b[0].toFixed(1)}" y2="${s.b[1].toFixed(1)}" stroke-width="${s.p[6] < 25 ? 2.4 : 3.6}"/>`).join('');
+      const nums = placer(segs).flatMap(o => o.q.split(' ').map((q, i, l) => `<text x="${o.x.toFixed(1)}" y="${(o.y + (i - (l.length - 1) / 2) * 10).toFixed(1)}">${esc(q)}</text>`)).join('');
       let fl = '', txt = '';
       if (w) {
         if (w.entre) fl = fleche(w.entre[0]) + fleche(w.entre[1]);
         else if (w.dir != null && w.spd > 0) fl = fleche(w.dir);
         txt = w.spd === 0 ? 'calme' : (w.vrb ? 'VRB ' : w.dir != null ? String(w.dir).padStart(3, '0') + '° ' : '') + w.spd + (w.gst ? 'G' + w.gst : '') + ' kt';
       }
-      box.innerHTML = `<svg viewBox="0 0 100 100" role="img" aria-label="Pistes${w ? ', vent ' + esc(txt) : ''}"><circle class="cq-r" cx="50" cy="50" r="42"/><text class="cq-nord" x="50" y="13">N</text><g class="cq-p">${pistes}</g><g class="cq-n">${nums}</g><g class="cq-v">${fl}</g></svg>${txt ? `<span>${esc(txt)}</span>` : ''}`;
+      box.innerHTML = `${txt ? `<span>${esc(txt)}</span>` : ''}<svg viewBox="0 0 100 100" role="img" aria-label="Pistes${w ? ', vent ' + esc(txt) : ''}"><circle class="cq-r" cx="50" cy="50" r="42"/><text class="cq-nord" x="50" y="13">N</text><g class="cq-p">${pistes}</g><g class="cq-n">${nums}</g><g class="cq-v">${fl}</g></svg>`;
     }
     return { dessiner };
   })();
@@ -1424,13 +1436,12 @@ html.verrou #porte{display:grid}
   }
   function etatCouleur(item) {
     const carte = item.closest('.ad'); if (!carte) return;
-    const h2 = carte.querySelector('.etat'), motif = carte.querySelector('.motif');
+    const h2 = carte.querySelector('.etat');
     const { visi, base } = lireMetar(item.dataset.brut || item.textContent);
     ETATS.forEach(e => h2.classList.remove(e.cls));
-    if (visi === null) { motif.textContent = 'visibilité non lue'; return; }
+    if (visi === null) return;
     const e = ETATS.find(e => base >= e.base && visi >= e.visi);
     h2.classList.add(e.cls);
-    motif.textContent = `${e.nom} · ${base === Infinity ? 'aucun SCT/BKN/OVC' : 'base ' + base + ' ft'} · visi ${visi >= 10000 ? '≥ 10 km' : visi + ' m'}`;
   }
 
   new MutationObserver(() => document.querySelectorAll('.checkwx-item').forEach(mettreEnForme))
