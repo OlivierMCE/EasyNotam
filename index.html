@@ -7,6 +7,12 @@
 <meta name="theme-color" content="#F4F5F7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0A0F1A" media="(prefers-color-scheme: dark)">
 <title>EasyBrief</title>
+<script>
+/* iPhone et iPad : Safari zoome toute la page quand on touche un champ écrit en moins de 16 px, et ne revient pas en arrière.
+   maximum-scale l'en empêche ; iOS laisse quand même zoomer à deux doigts. Pas sur Android, où cela bloquerait ce zoom. */
+if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1))
+  document.querySelector('meta[name=viewport]').content += ', maximum-scale=1';
+</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="EasyBrief">
@@ -110,6 +116,7 @@
   .hors{font:13px -apple-system,sans-serif;color:var(--sub)}
   /* Météo de la route envoyée par la carte Navigation */
   .rtm{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:18px;box-shadow:var(--shadow);padding:10px 12px;margin:-10px 0 22px}
+  .rtm[hidden]{display:none}
   .rtm-ico{width:30px;height:30px;border-radius:8px;background:var(--rt,#d0109a);display:grid;place-items:center;flex:none;color:#fff}
   .rtm-ico svg{width:18px;height:18px}
   .rtm-t{flex:1;min-width:0;display:grid}.rtm-t b{font-size:15px}.rtm-t small{font-size:12.5px;color:var(--sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -195,7 +202,7 @@
   .terr-iac tr.sous th,.terr-iac tr.proche th{color:var(--ink);font-weight:600}
   .terr-iac{border-top:.5px solid var(--sep);padding:6px 0}
   .terr-t{display:flex;justify-content:space-between;align-items:baseline;font-weight:600;font-size:13px}
-  .terr-t a{color:var(--blue);text-decoration:none;font-weight:500}
+  .terr-t a{color:var(--blue);text-decoration:none;font-weight:500;padding:8px 10px;margin:-8px -10px}
   .terr-iac table{width:100%;border-collapse:collapse;font-size:13px;margin-top:3px;font-variant-numeric:tabular-nums}
   .terr-iac th{text-align:left;font-weight:500;color:var(--sub);padding:3px 8px 3px 4px;width:38%;border-radius:6px 0 0 6px}
   .terr-iac td{padding:3px 6px 3px 0;white-space:nowrap}
@@ -407,6 +414,8 @@
   /* iPhone : iOS floute le haut des applis de l'écran d'accueil jusque vers 105 px, sans réglage pour l'éviter.
      La ligne des heures passe donc sous la bascule, où elle reste nette, et elle est centrée. */
   @media (max-width:600px){.bar{display:flex;flex-direction:column}.bar>.wrap{width:100%}.bar>.wrap.heures{order:1;justify-content:center;padding-top:0;padding-bottom:4px}.bar>.wrap.nav-w{order:2}}
+  /* très petits écrans (320 px) : bascule et croquis des pistes un peu plus petits, pour que rien ne se chevauche */
+  @media (max-width:340px){.bascule{width:calc(100vw - 100px)}.bascule button{font-size:12.5px}.ad .croquis{gap:4px}.ad .croquis svg{width:66px;height:66px}.ad .croquis span{margin-top:8px;font-size:11px}.ad.cq .row.met .lbl{padding-right:62px}}
   @media (max-width:374px){.bar .wrap.heures{gap:4px}.hb-sep{margin:0 1px}.heures input+small{display:none}}
   body.notam main.wrap{display:none}
   body.notam #maj{visibility:hidden}
@@ -432,7 +441,7 @@
   .sw[aria-checked=true] .sw-t i{transform:translateX(20px)}
   .sw:active .sw-t i{width:30px}.sw[aria-checked=true]:active .sw-t i{transform:translateX(14px)}
   .sw:disabled{opacity:.45;cursor:default}
-  .sw-aide{font-size:12px;color:var(--sub);flex:1 1 0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sw-aide{font-size:12px;line-height:1.3;color:var(--sub);flex:1 1 0;min-width:0}
     /* curseur générique : piste + remplissage + bouton, mouvement à ressort */
   .gl{--m:15px;position:relative;height:38px;touch-action:pan-y;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;outline:0}
   .gl-piste{position:absolute;left:var(--m);right:var(--m);top:50%;height:10px;margin-top:-5px;border-radius:5px;background:var(--pill);box-shadow:inset 0 1px 2px rgba(0,0,0,.08);overflow:hidden}
@@ -1876,7 +1885,7 @@ html.verrou #porte{display:grid}
     if (v === 'meteo' && meteoPerimee) { try { localStorage.setItem('vue_app', 'meteo'); } catch (e) {} location.reload(); return; }
     const notam = v === 'notam', nav = v === 'nav';
     if (notam) chargerNotam();
-    if (nav && !cadreNav.src) cadreNav.src = 'nav.html?v=170';   // numéro de version : jamais une ancienne copie
+    if (nav && !cadreNav.src) cadreNav.src = 'nav.html?v=171';   // numéro de version : jamais une ancienne copie
     document.body.classList.toggle('notam', notam || nav);       // vue plein écran (la page Météo est masquée)
     document.body.classList.toggle('vnav', nav);
     bas.classList.toggle('notam', notam);
