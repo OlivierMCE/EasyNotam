@@ -88,45 +88,90 @@ VALEUR = r'(\d{2,4}|-|—|_|NU|NIL)(?:/\d{2,4})?'
 DISTANCES = re.compile(r'(?:^|\s)' + VALEUR + r'\s+' + VALEUR + r'\s+' + VALEUR + r'\s*$')
 
 
+# « 04 039 », « 30 299° », « 06R Planeurs 060 » ; ou « 23R » seul quand son orientation est tombée sur la ligne d'avant
+LIGNE_QFU = re.compile(r'\s*(\d{2})(?:\s?([LRC]))?\b(?!\s*x)(?:.*?\s(\d{3})\s?°?(?=\s|$)|(?<=[LRC])(?=\s|$))')
+COLONNES = ('TODA', 'ASDA', 'LDA')
+
+
 def tableaux_vac(pdf):
-    """Lignes du ou des tableaux de pistes de la VAC."""
+    """Tableaux de pistes de la VAC (un par configuration) : [(centre des colonnes TODA, ASDA et LDA, lignes)]."""
     t = subprocess.run(['pdftotext', '-layout', pdf, '-'], capture_output=True, text=True).stdout
-    out, dedans, lignes = [], False, t.split('\n')
+    tables, cols, lignes = [], None, t.split('\n')
     for i, l in enumerate(lignes):
-        if re.search(r'\bASDA\b.*\bLDA\b', l) and re.search(r'\bRWY\b', ' '.join(lignes[max(0, i - 2):i + 3])):
-            if out:                             # une seule configuration : la suivante est une variante (travaux, planeurs)
-                break
-            dedans = True
-            continue
-        if dedans:
-            if re.search(r'Aides\s+lumi|Lighting aids|Consignes|AMDT|©', l):
-                dedans = False
-                if out:
-                    break
+        if re.search(r'\bLDA\b\s*(\([\d*]\))?\s*$', l) and re.search(r'\bRWY\b.*\bQFU\b|\bQFU\b.*\bRWY\b', ' '.join(lignes[max(0, i - 2):i + 3])):
+            cols = {}
+            for c in COLONNES:
+                m = re.search(r'\b%s\b' % c, l)
+                if m:
+                    cols[c.lower()] = (m.start() + m.end()) / 2
+            tables.append((cols, []))
+        elif cols is not None:
+            if re.search(r'Aides\s+lumi|Lighting aids|Consignes|AMDT|PROFIL|©', l):
+                cols = None
                 continue
             l = re.sub(r'\([\d*]\)|\*|←', lambda m: ' ' * len(m.group(0)), l)
-            if l.strip():
-                out.append(l.rstrip())
-    return out
+            if l.strip() and not re.match(r'\s*\d{2}[LRC]?\s+TWY\b', l):       # « 09 TWY A1 » : départ d'une intersection
+                tables[-1][1].append(l.rstrip())
+    return [x for x in tables if any(LIGNE_QFU.match(l) for l in x[1])]
+
+
+def par_colonne(cols, lignes, rang):
+    """Distances lues colonne par colonne : gardées si la colonne a exactement une valeur par QFU, dans l'ordre."""
+    val = {c: [] for c in cols}
+    if len(cols) < 2:
+        return {}
+    ecart = min(abs(a - b) for a in cols.values() for b in cols.values() if a != b) / 2
+    for i, l in enumerate(lignes):
+        for m in re.finditer(r'(?<!\S)(\d{2,4}|-|—|_|NU|NIL)(?!\S)', l):
+            x = (m.start() + m.end()) / 2
+            c = min(cols, key=lambda k: abs(cols[k] - x))
+            if abs(cols[c] - x) <= ecart:
+                val[c].append((i, m.group(1)))
+    return {c: [v for _, v in vs] for c, vs in val.items()
+            if len(vs) == len(rang) and all(abs(v[0] - r[0]) <= 3 for v, r in zip(vs, rang))
+            } | {c: [vs[0][1]] * 2 for c, vs in val.items()     # une piste seule, une valeur centrée pour ses deux sens
+                 if len(vs) == 1 and len(rang) == 2 and rang[0][0] < vs[0][0] < rang[1][0]}
 
 
 def pistes_vac(pdf):
+    """Pistes de tous les tableaux de la VAC. Un QFU répété dans un autre tableau (travaux, planeurs) garde ses premières valeurs."""
+    out = {}
+    for cols, lignes in tableaux_vac(pdf):
+        for q, v in lire_tableau(cols, lignes).items():
+            out.setdefault(q, v)
+    return out
+
+
+def cap_ok(q, mag):
+    """Une orientation à plus de 20° du QFU est en fait une distance (« 34R   968   968   968 »)."""
+    return bool(mag) and abs((int(mag) - int(q[:2]) * 10 + 180) % 360 - 180) <= 20
+
+
+def sans_qfu(l):
+    m = LIGNE_QFU.match(l)
+    if not m:
+        return l
+    return l[m.end():] if cap_ok(m.group(1), m.group(3)) else re.sub(r'^\s*\d{2}\s?[LRC]?\b', ' ', l)
+
+
+def lire_tableau(cols, lignes):
     """{QFU: {mag, toda, asda, lda, dur}}. Dans le PDF, les distances sont parfois une ligne au-dessus ou au-dessous du QFU :
     on les prend dans l'ordre, piste par piste, et seulement si leur nombre correspond. Sinon elles manquent, sans être devinées."""
-    lignes = tableaux_vac(pdf)
-    rang = []
-    for i, l in enumerate(lignes):
-        m = re.match(r'\s*(\d{2})\s?([LRC]?)\b.*?\s(\d{3})\s?°?(?=\s|$)', l)
-        if m and not re.match(r'\s*\d{2}\s?[LRC]?\s*x', l):
-            rang.append((i, m.group(1) + m.group(2), m.group(3)))
-    dist = [(i, m.groups()) for i, l in enumerate(lignes) for m in [DISTANCES.search(l)] if m]
-    out = {q: {'mag': mag} for _, q, mag in rang}
+    rang = [(i, m.group(1) + (m.group(2) or ''), m.group(3)) for i, l in enumerate(lignes) for m in [LIGNE_QFU.match(l)] if m]
+    dist = [(i, m.groups()) for i, l in enumerate(lignes) for m in [DISTANCES.search(re.sub(r'\d+\s*x\s*\d+', ' ', sans_qfu(l)))] if m]
+    out = {q: {'mag': mag} if cap_ok(q, mag) else {} for _, q, mag in rang}
     if len(out) != len(rang) or not rang:
         return {}
     ent = lambda v: int(v) if v.isdigit() else None
     if len(dist) == len(rang) and all(abs(d[0] - r[0]) <= 3 for d, r in zip(dist, rang)):
         for (_, q, _), (_, d) in zip(rang, dist):
             out[q].update(toda=ent(d[0]), asda=ent(d[1]), lda=ent(d[2]))
+    for c, vs in par_colonne(cols, lignes, rang).items():       # deux lectures : en cas de désaccord, aucune n'est gardée
+        for (_, q, _), v in zip(rang, vs):
+            if c in out[q] and out[q][c] != ent(v):
+                out[q][c] = None
+            else:
+                out[q][c] = ent(v)
     revs = re.findall(r'(non\s+)?rev[êe]tue', '\n'.join(lignes), re.I)
     paires = [q for k, (_, q, _) in enumerate(rang) if not (k and oppose(q) == rang[k - 1][1])]
     if len(revs) == len(paires):
@@ -135,6 +180,25 @@ def pistes_vac(pdf):
                 if x in out:
                     out[x]['dur'] = not non
     return out
+
+
+def completer(pistes, vac):
+    """Fiche AD 2 : distances vides, ou écrites « ancienne nouvelle » pendant un amendement, reprises de la VAC."""
+    n = []
+    for p in pistes:
+        for k in ('toda', 'asda', 'lda'):
+            v = vac.get(p['q'], {}).get(k)
+            a = p.get(k)
+            if v is None or isinstance(a, int):
+                continue
+            if not a or str(v) in str(a).split():       # un texte (« atterrissage interdit ») est gardé tel quel
+                p[k] = v
+                if k == 'lda':
+                    n.append(p['q'])
+        t = str(p.get('tora', '')).split()
+        if len(t) == 2 and all(x.isdigit() for x in t):
+            p['tora'] = int(t[1])
+    return n
 
 
 def controler(code, rw, vac, fiche=None):

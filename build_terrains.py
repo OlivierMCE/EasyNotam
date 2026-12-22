@@ -17,7 +17,7 @@ from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_zones import SITE, dossier_airac, get
 import minimas_iac
-from aerodromes import controler, est_dur, telecharger_ad13, pistes_vac
+from aerodromes import completer, controler, est_dur, telecharger_ad13, pistes_vac
 
 ICI = os.path.dirname(os.path.abspath(__file__))
 SORTIE = os.path.join(ICI, 'terrains.json')
@@ -251,6 +251,7 @@ def main():
             vus = {p['q'] for p in e['pistes']}     # piste illisible dans la fiche AD 2 (QFU en cours de changement…) : AD 1.3 et VAC
             manque = [p for p in pistes_vfr(a['rw'], vac or {}) if p['q'] not in vus]
             e['pistes'] += manque
+            ecarts += ['%s %s : LDA vide ou en cours de changement dans la fiche AD 2, reprise de la VAC' % (code, q) for q in completer(e['pistes'], vac or {})]
             ecarts += ['%s %s : illisible dans la fiche AD 2, reprise de AD 1.3' % (code, p['q']) for p in manque]
         else:
             e = ad[code] = {'src': 'AD 1.3', 'pistes': pistes_vfr(a['rw'], vac or {})}
