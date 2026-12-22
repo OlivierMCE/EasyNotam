@@ -1551,7 +1551,6 @@ function fqTxt(a) {
   }
   return out.join(' · ') || '—';
 }
-const cond = c => `LDA ≥ ${c.lda} m${+c.larg ? ', largeur ≥ ' + c.larg + ' m' : ''}${c.dur ? ', en dur' : ''}`;
 function carteHtml() {
   const c = calcul(), a = avion(), k = dcCfg(), fd = fuelDep(), mini = +a.fuelMini || 0, hd = heureDeco();
   const fin = fd == null ? null : fd - c.F, jour = new Date().toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
@@ -1582,7 +1581,7 @@ function carteHtml() {
   <h2>Log de navigation</h2>
   <table class="dc-log"><thead><tr><th>Point</th><th>Alt. ft</th><th>HE UTC</th><th>Cumul</th><th>Fuel</th><th>Rm</th><th>NM</th><th>Temps</th><th>Notes</th></tr></thead><tbody>${lignes}</tbody></table>
   <p class="dc-n">${pts.some(x => x.type) ? '■ IP · ▲ target · ◆ touch and go. ' : ''}Rm, NM et temps : branche vers le point suivant. Fuel : restant au point (plein ${fd == null ? '—' : L1(fd)}, roulage compris).</p>
-  <h2>Terrains de déroutement et secours <small>le plus proche en chaque point · secours : ${cond(k.s)} · déroutement : ${cond(k.d)}</small></h2>
+  <h2>Terrains de déroutement et secours</h2>
   ${der.length ? `<table class="dc-der"><thead><tr><th>Aérodrome · OACI · alt</th><th>Pistes (m)</th><th>Fréquences (MHz)</th><th>Tronçon NM</th></tr></thead><tbody>${dl}</tbody></table>
   <p class="dc-n dc-loin">Au plus loin de la route : ${Math.round(loin.s)} NM d'un secours, ${loin.d ? Math.round(loin.d) + ' NM d\'un déroutement' : 'aucun terrain de déroutement ne convient'}. Terrains français seulement.</p>` : `<p class="dc-n">${ADI ? 'Aucun terrain ne remplit ces conditions.' : 'Liste des terrains indisponible (hors connexion).'}</p>`}
   <footer class="dc-f">EasyBrief · AIP France AIRAC ${ADI ? ADI.airac.split('-').reverse().join('/') : '—'} · Tronçon : partie de la route (NM depuis le départ) où ce terrain est le plus proche, G/D : côté · à vérifier avec les documents officiels</footer>
