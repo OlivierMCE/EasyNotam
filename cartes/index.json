@@ -1,10 +1,6 @@
 {
- "maj": "2026-12-22T13:01:37.670Z",
+ "maj": "2026-12-22T14:01:30.489Z",
  "temsi": [
-  {
-   "ech": "20261222120000",
-   "fichier": "temsi-20261222120000.pdf"
-  },
   {
    "ech": "20261222150000",
    "fichier": "temsi-20261222150000.pdf"
@@ -12,19 +8,11 @@
  ],
  "wintem": [
   {
-   "ech": "20261222120000",
-   "fichier": "wintem-20261222120000.pdf"
-  },
-  {
    "ech": "20261222150000",
    "fichier": "wintem-20261222150000.pdf"
   }
  ],
  "fronts": [
-  {
-   "ech": "20261221120000",
-   "fichier": "https://raw.githubusercontent.com/OlivierMCE/EasyNotam/cartes/cartes/fronts-202612211200.png"
-  },
   {
    "ech": "20261221180000",
    "fichier": "https://raw.githubusercontent.com/OlivierMCE/EasyNotam/cartes/cartes/fronts-202612211800.png"
@@ -36,6 +24,10 @@
   {
    "ech": "20261222060000",
    "fichier": "https://raw.githubusercontent.com/OlivierMCE/EasyNotam/cartes/cartes/fronts-202612220600.png"
+  },
+  {
+   "ech": "20261222120000",
+   "fichier": "https://raw.githubusercontent.com/OlivierMCE/EasyNotam/cartes/cartes/fronts-202612221200.png"
   }
  ]
 }
