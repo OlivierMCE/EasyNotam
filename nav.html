@@ -670,7 +670,7 @@ fetch('zinfo.json').then(r => r.json()).then(j => { ZI = j; }).catch(() => {});
 fetch('terrains.json').then(r => r.json()).then(t => {
   TER = t;
   for (const [id, v] of Object.entries(t.ad || {})) {
-    const p = (v.pistes || []).filter(x => x.pos).map(x => x.pos); if (!p.length) continue;
+    const p = (v.pistes || []).filter(x => x.pos).map(x => x.pos); if (!p.length && v.pos) p.push(v.pos); if (!p.length) continue;   // sans seuils publiés : point de référence du terrain
     ADS.push({ id, nom: v.nom || id, p: [p.reduce((s, x) => s + x[0], 0) / p.length, p.reduce((s, x) => s + x[1], 0) / p.length], alt: v.alt });
   }
   donner('ads', { type: 'FeatureCollection', features: ADS.map(a => ({ type: 'Feature', properties: { id: a.id }, geometry: { type: 'Point', coordinates: ll(a.p) } })) });
@@ -791,12 +791,12 @@ function pistesTxt(ps) {
     if (vus.has(i)) return; vus.add(i);
     const j = ps.findIndex((o, k) => !vus.has(k) && o.L === p.L && o.l === p.l && o.rev === p.rev); if (j >= 0) vus.add(j);
     const q = j >= 0 ? [p, ps[j]] : [p];
-    out.push(`<div class="adr"><b>${q.map(o => esc(o.q)).join('/')}</b><span>${p.L ? p.L.toLocaleString('fr-FR') + (p.l ? ' × ' + p.l : '') + ' m' : '—'}</span><small>${[q.some(o => o.mag) && 'QFU ' + q.map(o => esc(o.mag || '—')).join('/'), p.rev && p.rev !== 'unk' && esc(p.rev)].filter(Boolean).join(' · ')}</small></div>`);
+    out.push(`<div class="adr"><b>${q.map(o => esc(o.q)).join('/')}</b><span>${p.L ? p.L.toLocaleString('fr-FR') + (p.l ? ' × ' + p.l : '') + ' m' : '—'}</span><small>${[p.rev && esc(p.rev), q.some(o => o.mag) && 'QFU ' + q.map(o => esc(o.mag || '—')).join('/')].filter(Boolean).join(' · ')}</small></div>`);
   });
   return out.join('');
 }
 function vueAd(ad) {
-  const t = TER.ad[ad.id] || {}, vac = /^LF/.test(ad.id) && urlVac(ad.id), ad2 = t.src === 'AIP' && TER.base ? TER.base + 'FR-AD-2.' + ad.id + '-fr-FR.html' : null;
+  const t = TER.ad[ad.id] || {}, vac = t.vac && urlVac(ad.id), ad2 = t.src === 'AIP' && TER.base ? TER.base + 'FR-AD-2.' + ad.id + '-fr-FR.html' : null;
   const parRwy = {};                                         // approches groupées par piste : RWY 14L  ILS Y · ILS Z · RNP
   (t.iac || []).forEach(c => { const k = c.rwy || '—'; (parRwy[k] = parRwy[k] || []).push(c); });
   const iac = Object.entries(parRwy).map(([k, l]) => `<div class="adr ap"><b>${k === '—' ? 'AD' : 'RWY ' + esc(k)}</b>${l.map(c => `<a href="${esc(TER.base + c.pdf)}" target="_blank" rel="noopener">${esc(c.carte.replace(/^IAC\s*/, '').replace(/^RWY\w+\s*/, '').replace(/FNA\s*/, '').replace(/CAT\s*[\d_ ]+/, '').replace(/\s+(LOC|DME)\b.*$/, '').trim() || 'Carte')}</a>`).join('')}</div>`).join('');
@@ -804,7 +804,7 @@ function vueAd(ad) {
     <div class="adb"><h5>Pistes</h5>${pistesTxt(t.pistes || []) || '<div class="adr"><span>Non publiées</span></div>'}</div>
     ${iac ? `<div class="adb"><h5>Approches aux instruments</h5>${iac}</div>` : ''}
     ${infoZ.length ? `<button type="button" class="lien" id="ad-zones">Espaces aériens à cet endroit (${infoZ.length}) ›</button>` : ''}
-    ${t.src !== 'AIP' ? '<p class="exp">Terrain hors eAIP : pistes d\'après OurAirports, base libre non officielle.</p>' : TER.airac ? `<p class="exp">eAIP France, AIRAC ${esc(TER.airac)}.</p>` : ''}`;
+    ${TER.airac ? `<p class="exp">${t.src === 'AIP' ? 'eAIP France' : 'SIA, AD 1.3 et carte VAC'}, AIRAC ${esc(TER.airac)}.${t.vac ? '' : ' Pas de carte VAC publiée par le SIA.'}</p>` : ''}`;
   $('info-ad').hidden = false; $('info-nav').hidden = true; $('info-l').innerHTML = ''; $('info-add').hidden = true; $('info-ret').hidden = true;
   donner('surb', VIDEFC);
 }
@@ -1480,13 +1480,14 @@ const chargerAdi = () => ADI ? Promise.resolve(ADI) : fetch('adinfo.json').then(
 const DC_DEF = a => /^pc/i.test(a.id || '') || (a.unite === 'lb') ? { L: 25, min: 1000, larg: 20, dur: true, sec: 1600 } : { L: 15, min: 500, larg: 0, dur: false, sec: 0 };
 const dcCfg = () => Object.assign(DC_DEF(avion()), (lire('eb_nav_card', {}) || {})[avion().id] || {});
 const dcSave = o => { const t = lire('eb_nav_card', {}) || {}; t[avion().id] = o; ecrire('eb_nav_card', t); };
-const DUR = /rev[êe]tue|b[ée]ton|bitum|enrob|asphalt|macadam/i;
+/* revêtement : « dur » est calculé par aerodromes.py ; true en dur, false herbe, null non publié. « non revêtue » contient « revêtue » : la négation d'abord */
+const estDur = r => typeof r.dur === 'boolean' ? r.dur : /non\s*rev|gazon|herbe|water|eau\b/i.test(r.rev || '') ? false : /rev[êe]tue|b[ée]ton|bitum|enrob|asphalt|macadam/i.test(r.rev || '') ? true : null;
 function deroutements(k) {
   if (!ADI) return [];
   const out = [];
   for (const [id, a] of Object.entries(ADI.ad)) {
     if (!a.pos || a.pos[0] == null || /^Priv/.test(a.st)) continue;
-    const rw = a.rw.filter(r => r.L >= k.min && (!(+k.larg) || r.l >= +k.larg) && (!k.dur || DUR.test(r.rev)));
+    const rw = a.rw.filter(r => r.L >= k.min && (!(+k.larg) || r.l >= +k.larg) && (!k.dur || estDur(r) === true));
     if (!rw.length) continue;
     const r = surRoute(a.pos); if (r.d > k.L) continue;
     const lda = Math.max(...rw.map(x => Math.max(...(x.lda || [x.L]))));
@@ -1522,7 +1523,7 @@ function carteHtml() {
   const dl = der.map(o => {
     const st = /Milit/.test(o.a.st) ? 'MIL' : /Mixte/.test(o.a.st) ? 'MIXTE' : '', res = /R[ée]serv/.test(o.a.st) ? 'réservé État' : /Restreint/.test(o.a.st) ? 'restreint' : '';
     return `<tr class="${o.secours ? 'sec' : ''}"><td class="da"><b>${ESC(o.a.nom)}</b><small><em>${o.id}</em> · ${o.a.alt != null ? o.a.alt + ' ft' : ''}${st ? ' · <strong>' + st + '</strong>' : ''}${res ? ' · ' + res : ''}${o.secours ? ' · <strong class="s">SECOURS</strong>' : ''}</small></td>
-      <td class="dr">${o.rw.map(r => `<span><b>${r.q}</b> ${r.L}×${r.l}${r.lda ? ` · LDA ${r.lda.map(v => v || '?').join('/')}` : ''}${DUR.test(r.rev) ? '' : ' · herbe'}</span>`).join('')}</td>
+      <td class="dr">${o.rw.map(r => `<span><b>${r.q}</b> ${r.L}${r.l ? '×' + r.l : ''}${r.lda ? ` · LDA ${r.lda[0] === r.lda[1] ? r.lda[0] : r.lda.map(v => v || '—').join('/')}` : ' · LDA voir VAC'}${estDur(r) === true ? '' : estDur(r) === false ? ' · herbe' : ' · revêtement ?'}</span>`).join('')}</td>
       <td class="df">${fqTxt(o.a)}</td><td class="dk">${Math.round(o.r.pk)}<small>${o.r.d < 1 ? 'sur la route' : Math.round(o.r.d) + ' NM ' + o.r.cote}</small></td></tr>`;
   }).join('');
   return `<article class="dc">

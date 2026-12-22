@@ -210,6 +210,9 @@ if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.
   .terr-iac td small{color:var(--sub);margin-left:6px;font-size:11px}
   .terr-iac td.na{color:var(--sub);font-style:italic;white-space:normal}
   .terr-c .vide{margin:4px 0;color:var(--sub);font-style:italic;font-size:13px}
+  .terr-liens{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:2px 0 8px;font-size:12px;color:var(--sub)}
+  .terr-liens a{text-decoration:none;border-radius:980px;padding:7px 13px;background:rgba(10,132,255,.14);color:#0a84ff;font-weight:600;font-size:13px}
+  .terr-liens a::after{content:"↗";font-size:11px;opacity:.7;margin-left:5px}
   .terr-src{margin:10px 0 0;color:var(--sub);font-size:11px;line-height:1.4}
   /* Aérodromes sur deux colonnes quand la place le permet */
   @media (min-width:760px){#liste{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:stretch;margin-bottom:16px}#liste .ad{margin-bottom:0;display:flex;flex-direction:column}#liste .ad .webs{margin-top:auto}}
@@ -1035,9 +1038,9 @@ html.verrou #porte{display:grid}
         const j = ps.findIndex((o, k) => k > i && !vus.has(k) && o.L === p.L && o.l === p.l && o.rev === p.rev);
         const paire = j > 0 ? [p, ps[j]] : [p];
         vus.add(i); if (j > 0) vus.add(j);
-        const dist = paire.filter(o => o.tora != null).map(o =>
-          `<div class="terr-d"><b>${esc(o.q)}</b>${o.mag ? `<span>QFU ${esc(o.mag)}°</span>` : ''}<span>TORA ${nb(o.tora)}</span>${o.toda !== o.tora ? `<span>TODA ${nb(o.toda)}</span>` : ''}${o.asda !== o.tora ? `<span>ASDA ${nb(o.asda)}</span>` : ''}<span>LDA ${nb(o.lda)}</span></div>`).join('');
-        lignes.push(`<div class="terr-p"><div class="terr-q">${paire.map(o => esc(o.q)).join('/')}</div><div class="terr-dim">${p.L ? nb(p.L) + ' × ' + nb(p.l) + ' m' : '—'}<small>${esc(p.rev || '')}${p.pcn ? ' · ' + esc(p.pcn) : ''}</small></div></div>${dist}`);
+        const dist = paire.filter(o => o.tora != null || o.lda != null).map(o =>
+          `<div class="terr-d"><b>${esc(o.q)}</b>${o.mag ? `<span>QFU ${esc(o.mag)}°</span>` : ''}${o.tora != null ? `<span>TORA ${nb(o.tora)}</span>` : ''}${o.toda != null && o.toda !== o.tora ? `<span>TODA ${nb(o.toda)}</span>` : ''}${o.asda != null && o.asda !== o.tora ? `<span>ASDA ${nb(o.asda)}</span>` : ''}${o.lda != null ? `<span>LDA ${nb(o.lda)}</span>` : ''}</div>`).join('');
+        lignes.push(`<div class="terr-p"><div class="terr-q">${paire.map(o => esc(o.q)).join('/')}</div><div class="terr-dim">${p.L ? nb(p.L) + (p.l ? ' × ' + nb(p.l) : '') + ' m' : '—'}<small>${esc(p.rev || '')}${p.pcn ? ' · ' + esc(p.pcn) : ''}</small></div></div>${dist}`);
       });
       return lignes.join('') || '<p class="vide">Pistes non publiées.</p>';
     }
@@ -1062,9 +1065,11 @@ html.verrou #porte{display:grid}
       const t = donnees.ad[id];
       if (!t) return '<p class="vide">Terrain absent de la base.</p>';
       const cat = catAvion();
-      let html = `<div class="terr-s">Pistes<small>en m</small>${t.alt != null ? `<small style="margin-left:auto">Altitude AD ${nb(t.alt)} ft</small>` : ''}</div>${pistes(t.pistes || [])}`;
+      const racine = (donnees.base || '').replace(/FRANCE\/AIRAC[^/]*\/html\/eAIP\/?$/, '');
+      const liens = [t.vac && racine && ['Carte VAC', racine + 'Atlas-VAC/PDF_AIPparSSection/VAC/AD/AD-2.' + id + '.pdf'], t.src === 'AIP' && ['Fiche AD 2', donnees.base + 'FR-AD-2.' + id + '-fr-FR.html']].filter(Boolean);
+      let html = `<div class="terr-liens">${liens.map(([n, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${n}</a>`).join('')}${t.vac ? '' : '<span>Pas de carte VAC publiée par le SIA</span>'}</div><div class="terr-s">Pistes<small>en m</small>${t.alt != null ? `<small style="margin-left:auto">Altitude AD ${nb(t.alt)} ft</small>` : ''}</div>${pistes(t.pistes || [])}`;
       if (t.src !== 'AIP')
-        return html + '<p class="terr-src">Pas de fiche AD 2 dans l\'eAIP (terrain VFR) : pistes d\'après OurAirports, base libre non officielle. Voir la carte VAC.</p>';
+        return html + `<p class="terr-src">SIA, AIRAC ${esc(donnees.airac)} : pistes d'après la liste AD 1.3, distances d'après la carte VAC. Terrain VFR, sans fiche AD 2 ni minimas. Seule la carte officielle fait foi.</p>`;
       const w = t.iac && t.iac.length ? meteo(id) : null;
       const cats = ['A', 'B', 'C', 'D'].map(c => `<button type="button" data-cat="${c}"${c === cat ? ' class="on"' : ''}>${c}</button>`).join('');
       const wx = !w ? '' : w.manque ? `<p class="terr-wx">${esc(w.manque)}</p>`
@@ -1885,7 +1890,7 @@ html.verrou #porte{display:grid}
     if (v === 'meteo' && meteoPerimee) { try { localStorage.setItem('vue_app', 'meteo'); } catch (e) {} location.reload(); return; }
     const notam = v === 'notam', nav = v === 'nav';
     if (notam) chargerNotam();
-    if (nav && !cadreNav.src) cadreNav.src = 'nav.html?v=171';   // numéro de version : jamais une ancienne copie
+    if (nav && !cadreNav.src) cadreNav.src = 'nav.html?v=172';   // numéro de version : jamais une ancienne copie
     document.body.classList.toggle('notam', notam || nav);       // vue plein écran (la page Météo est masquée)
     document.body.classList.toggle('vnav', nav);
     bas.classList.toggle('notam', notam);
