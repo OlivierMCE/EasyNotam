@@ -145,6 +145,9 @@ Troisième onglet de l'appli (`nav.html`, chargé dans un cadre comme la page NO
   fréquences et horaires (`zinfo.json`) ; appui long (ou clic droit) → nouveau point, posé sur l'aérodrome le plus proche s'il y en a un.
 - **Route** : chaque branche affiche le cap magnétique, la distance et le temps à la seconde. Un appui sur un point ouvre sa fiche :
   nom affiché sur la carte, altitude (à l'arrivée ou au départ), vitesse à partir du point, attente sur zone, consignes.
+- **Data card** : log de nav et terrains le long de la route. En chaque point de la route (tous les NM au plus), l'appli garde le terrain de
+  secours le plus proche et le terrain de déroutement le plus proche, sans limite de distance. Chaque catégorie a sa LDA minimale (sens le plus
+  favorable), sa largeur et l'option « En dur » ; un déroutement remplit aussi les conditions du secours. Un terrain des deux listes est noté déroutement.
 - **Avions** : vitesse palier, montée et descente (vitesse, vario, conso), conso en palier selon l'altitude. Les temps et le carburant
   de la route en tiennent compte (sans vent). Les avions sont enregistrés sur le compte, dans le document `modeles/{uid}` (champ `avions`),
   donc la règle Firestore existante suffit.
