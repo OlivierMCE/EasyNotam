@@ -1702,8 +1702,10 @@ function cartePdf() {
   tableau(q('.dc-log'), { styles: { font: 'courier', fontSize: 7, cellPadding: { top: 1, bottom: 1, left: 1.1, right: 1.1 }, textColor: [27, 34, 51], lineColor: [223, 227, 234], lineWidth: { bottom: .25 } }, columnStyles: { 0: { cellWidth: 33 }, 8: { cellWidth: 'auto', font: 'helvetica' } } });
   const note = (el) => { doc.setFont('helvetica', 'normal').setFontSize(6.4).setTextColor(...GRIS); const l = doc.splitTextToSize(ptxt(el.textContent).trim(), W); doc.text(l, M, y + 1); y += l.length * 2.5 + 3; };
   if (notes[0]) note(notes[0]);
-  if (y > 210 - M - 20) { doc.addPage(); y = M + 3; }
-  y += 1; titre2(hs[1]);
+  doc.addPage(); y = M + 3;                                  // les terrains toujours sur leur propre page, avec le nom de la route
+  doc.setFont('helvetica', 'bold').setFontSize(6.5).setTextColor(...MAG).text('DATA CARD', M, y, { charSpace: .6 });
+  doc.setTextColor(...NAVY).text(ptxt(q('h1').textContent), M + W, y, { align: 'right' });
+  y += 6; titre2(hs[1]);
   const der = q('.dc-der');
   if (der) { tableau(der, { columnStyles: { 0: { cellWidth: 36 }, 3: { cellWidth: 18, halign: 'right' } } }); if (q('.dc-loin')) note(q('.dc-loin')); } else note(art.querySelector('h2 + .dc-n') || notes[notes.length - 1]);
   const pied = ptxt(q('.dc-f').textContent);
