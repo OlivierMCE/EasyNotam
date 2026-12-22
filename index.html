@@ -1796,6 +1796,13 @@ html.verrou #porte{display:grid}
     return Array.isArray(j.data) ? j.data.filter(x => typeof x === 'string') : [];
   }
   const cwxStation = t => (t.replace(/^\s*(METAR|SPECI|TAF)\s+(AMD\s+|COR\s+)?/, '').match(/^[A-Z0-9]{4}\b/) || [''])[0];
+  // aviationweather.gov garde le dernier TAF reçu même quand il n'est plus valable : on ne l'affiche plus, on donne sa date
+  function tafPerime(type, t) {
+    const p = type === 'TAF' && plage(t.split(/\s+/).find(x => plage(x)) || '');
+    if (!p || p[1] > Date.now()) return '';
+    const m = t.match(/\b(\d\d)(\d\d)(\d\d)Z\b/), d = m ? dateMsg(m[1], m[2], m[3]) : p[0];
+    return `<p class="cwx-err">Pas de TAF en vigueur (dernier émis le ${d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', timeZone: 'UTC' })} à ${d.toISOString().slice(11, 16)} UTC)</p>`;
+  }
   function cwxCase(type, id, html) {
     const c = document.querySelector(`.checkwx-container[data-type="${type}"][data-station="${id}"]`);
     if (c && c.innerHTML !== html) c.innerHTML = html;
@@ -1808,7 +1815,7 @@ html.verrou #porte{display:grid}
     for (const type of ['METAR', 'TAF']) for (const st of lots) {
       try {
         const brut = {}; (await meteoLot(type, st)).forEach(t => { const k = cwxStation(t); if (k && !brut[k]) brut[k] = t.trim().replace(/^METAR\s+/, ''); });
-        st.forEach(id => cwxCase(type, id, brut[id] ? `<div class="checkwx-item">${esc(brut[id])}</div>` : ''));
+        st.forEach(id => cwxCase(type, id, brut[id] ? tafPerime(type, brut[id]) || `<div class="checkwx-item">${esc(brut[id])}</div>` : ''));
       } catch (e) {
         if (!e.statut || e.statut === 401 || e.statut === 403) { secoursWidget(); return; }   // API injoignable depuis ce navigateur : widget CheckWX
         st.forEach(id => cwxCase(type, id, `<p class="cwx-err">Météo indisponible pour le moment (CheckWX, erreur ${e.statut}). Réessaie avec ↻.</p>`));
