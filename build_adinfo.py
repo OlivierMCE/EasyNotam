@@ -16,6 +16,8 @@ from aerodromes import telecharger_ad13, txt
 
 ICI = os.path.dirname(os.path.abspath(__file__))
 SORTIE = os.path.join(ICI, 'adinfo.json')
+# pistes laissées hors de la data card : Limoges 03R/21L, en herbe, réservée aux planeurs et remorqueurs basés (VAC)
+HORS_CARTE = {'LFBL': {'03R/21L'}}
 SERVICES = ('APP', 'TWR', 'AFIS', 'A/A', 'ATIS')
 
 
@@ -125,6 +127,7 @@ def main():
             print('  %s : %s' % (code, x))
             e.setdefault('fq', [])
         lda = {p['q']: p['lda'] for p in terr.get(code, {}).get('pistes', []) if isinstance(p.get('lda'), int)}
+        e['rw'] = [r for r in e['rw'] if r['q'] not in HORS_CARTE.get(code, ())]
         for r in e['rw']:
             v = [lda.get(q) for q in r['q'].split('/')]
             if any(v):
