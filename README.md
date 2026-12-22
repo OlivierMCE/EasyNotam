@@ -108,7 +108,12 @@ mais refait seulement quand le cycle AIRAC change (`python build_terrains.py --f
 - **minimas** de chaque carte IAC d'approche finale : DA ou MDA (H), RVR ou VIS et OCH par catégorie A à D,
   pour chaque type d'approche de la carte (ILS, LOC, LPV, LNAV/VNAV, LNAV, VOR, NDB, MVL…). Le tableau « MNM AD » du PDF est
   lu avec `pdftotext -bbox` (`minimas_iac.py`) ; les cases fusionnées valent pour toutes les catégories qu'elles couvrent ;
-- pour les terrains VFR sans fiche AD 2, pistes d'après la base libre OurAirports (non officielle).
+- pour les terrains VFR sans fiche AD 2, pistes, revêtement et seuils d'après la liste AD 1.3 du SIA, distances (TODA, ASDA, LDA)
+  d'après le tableau de la carte VAC. Une distance qui n'a pas pu être lue avec certitude reste vide.
+
+`aerodromes.py` lit ces deux sources, pour `terrains.json` comme pour `adinfo.json` (data card), et décide seul si une piste est en dur
+(champ `dur`). `terrains_rapport.txt` liste les écarts entre les sources et les terrains sans carte VAC. `verifier_base.py` contrôle les
+fichiers avant leur envoi : s'il trouve une erreur, la version précédente est gardée et le passage est marqué en rouge.
 
 Dans l'appli, un bouton ⓘ à côté du code OACI de chaque fiche de la page Météo ouvre les pistes et les minimas du terrain,
 avec un choix de catégorie d'avion (A à D, mémorisé) et le lien vers le PDF officiel de chaque carte.

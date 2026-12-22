@@ -50,6 +50,11 @@ jobs:
         run: |
           (command -v pdftotext || sudo apt-get install -y -qq poppler-utils || true)
           python build_adinfo.py
+      - name: Contrôle de la base des aérodromes (en cas d'erreur, la version précédente est gardée)
+        id: base
+        continue-on-error: true
+        run: |
+          python verifier_base.py || { git checkout -- terrains.json pistes.json adinfo.json terrains_rapport.txt; exit 1; }
       - name: Enregistrer les changements
         run: |
           git config user.name "maj-supaip"
@@ -61,6 +66,8 @@ jobs:
           if [ -f supzones.js ]; then git add supzones.js; fi
           if [ -f terrains.json ]; then git add terrains.json; fi
           if [ -f adinfo.json ]; then git add adinfo.json; fi
+          if [ -f pistes.json ]; then git add pistes.json; fi
+          if [ -f terrains_rapport.txt ]; then git add terrains_rapport.txt; fi
           if [ -f supzones_rapport.txt ]; then git add supzones_rapport.txt; fi
           if git diff --cached --quiet; then
             echo "Rien de nouveau."
@@ -82,7 +89,7 @@ jobs:
       # Les étapes de contours peuvent échouer sans bloquer l'envoi des SUP AIP,
       # mais l'échec doit se voir : le passage est alors marqué en rouge (et GitHub envoie un e-mail).
       - name: Signaler une étape en échec
-        if: steps.zones.outcome == 'failure' || steps.noms.outcome == 'failure' || steps.supzones.outcome == 'failure'
+        if: steps.zones.outcome == 'failure' || steps.noms.outcome == 'failure' || steps.supzones.outcome == 'failure' || steps.terrains.outcome == 'failure' || steps.adinfo.outcome == 'failure' || steps.base.outcome == 'failure'
         run: |
-          echo "::error::Étape en échec : zones=${{ steps.zones.outcome }} · noms=${{ steps.noms.outcome }} · contours SUP AIP=${{ steps.supzones.outcome }}. Les SUP AIP ont bien été enregistrés ; les contours concernés sont restés à leur version précédente."
+          echo "::error::Étape en échec : zones=${{ steps.zones.outcome }} · noms=${{ steps.noms.outcome }} · contours SUP AIP=${{ steps.supzones.outcome }} · pistes=${{ steps.terrains.outcome }} · data card=${{ steps.adinfo.outcome }} · contrôle des aérodromes=${{ steps.base.outcome }}. Les SUP AIP ont bien été enregistrés ; les fichiers concernés sont restés à leur version précédente."
           exit 1
