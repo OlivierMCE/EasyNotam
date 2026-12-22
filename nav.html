@@ -1551,7 +1551,6 @@ function fqTxt(a) {
   }
   return out.join(' · ') || '—';
 }
-const cond = c => `LDA ≥ ${c.lda} m${+c.larg ? ', largeur ≥ ' + c.larg + ' m' : ''}${c.dur ? ', en dur' : ''}`;
 function carteHtml() {
   const c = calcul(), a = avion(), k = dcCfg(), fd = fuelDep(), mini = +a.fuelMini || 0, hd = heureDeco();
   const fin = fd == null ? null : fd - c.F, jour = new Date().toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
@@ -1582,7 +1581,7 @@ function carteHtml() {
   <h2>Log de navigation</h2>
   <table class="dc-log"><thead><tr><th>Point</th><th>Alt. ft</th><th>HE UTC</th><th>Cumul</th><th>Fuel</th><th>Rm</th><th>NM</th><th>Temps</th><th>Notes</th></tr></thead><tbody>${lignes}</tbody></table>
   <p class="dc-n">${pts.some(x => x.type) ? '■ IP · ▲ target · ◆ touch and go. ' : ''}Rm, NM et temps : branche vers le point suivant. Fuel : restant au point (plein ${fd == null ? '—' : L1(fd)}, roulage compris).</p>
-  <h2>Terrains de déroutement et secours <small>le plus proche en chaque point · secours : ${cond(k.s)} · déroutement : ${cond(k.d)}</small></h2>
+  <h2>Terrains de déroutement et secours</h2>
   ${der.length ? `<table class="dc-der"><thead><tr><th>Aérodrome · OACI · alt</th><th>Pistes (m)</th><th>Fréquences (MHz)</th><th>Tronçon NM</th></tr></thead><tbody>${dl}</tbody></table>
   <p class="dc-n dc-loin">Au plus loin de la route : ${Math.round(loin.s)} NM d'un secours, ${loin.d ? Math.round(loin.d) + ' NM d\'un déroutement' : 'aucun terrain de déroutement ne convient'}. Terrains français seulement.</p>` : `<p class="dc-n">${ADI ? 'Aucun terrain ne remplit ces conditions.' : 'Liste des terrains indisponible (hors connexion).'}</p>`}
   <footer class="dc-f">EasyBrief · AIP France AIRAC ${ADI ? ADI.airac.split('-').reverse().join('/') : '—'} · Tronçon : partie de la route (NM depuis le départ) où ce terrain est le plus proche, G/D : côté · à vérifier avec les documents officiels</footer>
@@ -1702,8 +1701,10 @@ function cartePdf() {
   tableau(q('.dc-log'), { styles: { font: 'courier', fontSize: 7, cellPadding: { top: 1, bottom: 1, left: 1.1, right: 1.1 }, textColor: [27, 34, 51], lineColor: [223, 227, 234], lineWidth: { bottom: .25 } }, columnStyles: { 0: { cellWidth: 33 }, 8: { cellWidth: 'auto', font: 'helvetica' } } });
   const note = (el) => { doc.setFont('helvetica', 'normal').setFontSize(6.4).setTextColor(...GRIS); const l = doc.splitTextToSize(ptxt(el.textContent).trim(), W); doc.text(l, M, y + 1); y += l.length * 2.5 + 3; };
   if (notes[0]) note(notes[0]);
-  if (y > 210 - M - 20) { doc.addPage(); y = M + 3; }
-  y += 1; titre2(hs[1]);
+  doc.addPage(); y = M + 3;                                  // les terrains toujours sur leur propre page, avec le nom de la route
+  doc.setFont('helvetica', 'bold').setFontSize(6.5).setTextColor(...MAG).text('DATA CARD', M, y, { charSpace: .6 });
+  doc.setTextColor(...NAVY).text(ptxt(q('h1').textContent), M + W, y, { align: 'right' });
+  y += 6; titre2(hs[1]);
   const der = q('.dc-der');
   if (der) { tableau(der, { columnStyles: { 0: { cellWidth: 36 }, 3: { cellWidth: 18, halign: 'right' } } }); if (q('.dc-loin')) note(q('.dc-loin')); } else note(art.querySelector('h2 + .dc-n') || notes[notes.length - 1]);
   const pied = ptxt(q('.dc-f').textContent);
