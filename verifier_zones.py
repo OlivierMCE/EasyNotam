@@ -11,6 +11,7 @@ from concurrent.futures import ProcessPoolExecutor
 
 import build_zones as B
 import supzones as S
+from aerodromes import en_vigueur
 
 ICI = os.path.dirname(os.path.abspath(__file__))
 RE_V = re.compile(B.NUM)
@@ -123,7 +124,7 @@ def aip(zones):
     lues = {}
     for f in B.SECTIONS:
         page = B.get('%s/media/dvd/%s/FRANCE/AIRAC-%s/html/eAIP/%s' % (B.SITE, nom, airac, f)).decode('utf-8', 'replace')
-        page = re.sub(r'<del\b[^>]*>.*?</del>', ' ', page, flags=re.S | re.I)
+        page = en_vigueur(page)
         B.SECTION_EN_COURS[0] = f
         B.lire_section(page, lues)
         for tr in re.findall(r'<tr\b[^>]*>(.*?)</tr>', page, re.S | re.I):

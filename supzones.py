@@ -3,6 +3,7 @@
 Lit les PDF du dossier supaip/. Ne relit que les PDF nouveaux."""
 import json, math, os, re, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from aerodromes import en_vigueur
 from build_zones import SITE, cercle, dossier_airac, get, polygones, rayon_nm, texte
 
 ICI = os.path.dirname(os.path.abspath(__file__))
@@ -127,7 +128,7 @@ def ctr_ad(code):
         try:
             nom, airac = dossier_airac()
             page = get('%s/media/dvd/%s/FRANCE/AIRAC-%s/html/eAIP/FR-AD-2.%s-fr-FR.html' % (SITE, nom, airac, code), essais=2).decode('utf-8', 'replace')
-            page = re.sub(r'<del\b[^>]*>.*?</del>', ' ', page, flags=re.S | re.I)
+            page = en_vigueur(page)
             i = page.find('AD 2.17')
             j = page.find('AD 2.18', i + 10)
             t = texte(page[i:j]) if 0 <= i < j else ''
