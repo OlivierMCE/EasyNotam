@@ -660,7 +660,13 @@ const NotamCore = (() => {
         const b = znNorm(z.b || z.n); if (b.length >= 7) (bm[b] = bm[b] || []).push(z.k);
       }
     });
-    ZN.cles = Object.keys(ZN.by);
+    // parties d'une même zone (« R205/11 », « R205/2 ») : la clé citée par les NOTAM (« R205 ») les désigne toutes
+    d.z.forEach(function (z) {
+      const i = z.k.indexOf('/'); if (i < 0) return;
+      const g = z.k.slice(0, i);
+      (ZN.by[g] = ZN.by[g] || { parties: [] }).parties.push(z.k);
+    });
+    ZN.cles = Object.keys(ZN.by).filter(function (k) { return k.indexOf('/') < 0; });
     ZN.bases = Object.keys(bm).sort(function (a, b) { return b.length - a.length; }).map(function (b) { return { b: b, re: new RegExp('\\b' + b.replace(/ /g, '[^A-Z0-9]+') + '(?![A-Z0-9])', 'g'), keys: bm[b] }; });
     return (ZN.ready = true);
   }
@@ -674,23 +680,51 @@ const NotamCore = (() => {
     return (m[2].match(/\d{1,2}(?:\.\d)?|\b[A-H]\b/g) || []).filter(function (x) { return m[1] || /\d/.test(x); });
   }
 
+  /* parties d'une zone nommées juste après elle (« LF-R205/2 », « LF-R157 HIGH », « LF-R217/1.1, /3 ») ; toutes si aucune ne l'est */
+  function partiesDe(k, suite) {
+    const l = ZN.by[k].parties, vues = [];
+    let t = suite;
+    for (;;) {
+      const sep = /^['"\s\/,.\-]*(?:ET\s+[\/\s]*)?/.exec(t)[0], reste = t.slice(sep.length);
+      let pris = null, long = 0;
+      l.forEach(function (c) {
+        const mots = c.slice(k.length + 1).split('_');
+        for (let n = mots.length; n > 0; n--) {
+          const m = new RegExp('^' + mots.slice(0, n).join('[^A-Z0-9]+') + '(?![A-Z0-9]|\\.\\d)').exec(reste);
+          if (!m) continue;
+          if (/^\d+$/.test(mots[0]) && !/[\/.,\-]/.test(sep)) break;      // « R205 2 … » : pas une partie
+          if (m[0].length > long) { long = m[0].length; pris = [c]; } else if (m[0].length === long) pris.push(c);
+          break;
+        }
+      });
+      if (!pris) break;
+      pris.forEach(function (c) { if (vues.indexOf(c) < 0) vues.push(c); });
+      t = reste.slice(long);
+    }
+    return vues.length ? vues : l;
+  }
+
   /* zones de l'AIP citées dans un texte */
   function zonesCitees(text) {
     const found = {}, out = [];
-    function add(k) { if (ZN.by[k] && !found[k]) { found[k] = 1; out.push(ZN.by[k]); } }
+    function add(k, suite) {
+      if (!ZN.by[k] || found[k]) return;
+      if (ZN.by[k].parties) { partiesDe(k, suite || '').forEach(function (p) { add(p); }); return; }
+      found[k] = 1; out.push(ZN.by[k]);
+    }
     function resolve(head, tail) {
       const par = /^\s*\(\s*((?:[A-Z]\d?(?![A-Z0-9])\s*(?:,|\/|ET\b)?\s*)+)\)/.exec(tail);           // « LF-R31 (A1, A2, A3) »
       const lm = par || /^((?:\s*(?:[\/,&-]|ET|AND|OU)?\s*[A-Z]\d?(?![A-Z0-9]))+)/.exec(tail);
       const letters = (lm ? lm[1].match(/[A-Z]\d?(?![A-Z0-9])/g) || [] : []).filter(function (x) { return ZN.by[head + x]; });
       const mot = /^[\s-]*([A-Z]{1,4}\d?Z?\d?)(?![A-Z0-9])/.exec(tail);   // suffixe de plusieurs lettres : « CBA1 HZ », « TRA200 AZ1 »
-      if (letters.length) letters.forEach(function (x) { add(head + x); });
-      else if (mot && ZN.by[head + mot[1]]) add(head + mot[1]);
-      else if (ZN.by[head]) add(head);
+      if (letters.length) letters.forEach(function (x) { add(head + x, letters.length === 1 ? tail.replace(/^[\s-]*[A-Z]\d?/, '') : ''); });
+      else if (mot && ZN.by[head + mot[1]]) add(head + mot[1], tail.slice(mot[0].length));
+      else if (ZN.by[head]) add(head, tail);
       else {
         // toutes les sous-zones ; les zones tampons (FBZ : suffixe en Z) seulement s'il n'y a rien d'autre
         const l = ZN.cles.filter(function (k) { return k.indexOf(head) === 0 && /^[A-Z]{1,3}\d?Z?\d?$/.test(k.slice(head.length)); });
         const v = l.filter(function (k) { return !/[A-Z0-9]Z\d?$/.test(k.slice(head.length)); });
-        (v.length ? v : l).forEach(add);
+        (v.length ? v : l).forEach(function (k) { add(k); });
       }
     }
     const re = /(?:LF[\s-]*|\bEU[\s-]*|\bZONES?\s+|\b(?=CBA|TSA|TRA))(R|D|P|TRA|TSA|CBA|ZIT)[\s-]*(\d{1,4}(?:\.\d)?)(?![\d])/g;
@@ -719,7 +753,7 @@ const NotamCore = (() => {
         if (k.length) k.forEach(function (c) { pris[c] = 1; }); else tout = true;
       }
       const choix = Object.keys(pris);
-      (choix.length && !tout ? choix : o.keys).forEach(add);
+      (choix.length && !tout ? choix : o.keys).forEach(function (k) { add(k); });
     });
     return out;
   }

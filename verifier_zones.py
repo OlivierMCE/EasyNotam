@@ -138,6 +138,7 @@ def aip(zones):
             a = arcs_faux(t)
             if a:
                 out.append((re.split(r'\s\d+\s*°', t)[0][:40], a))
+    lues = B.regrouper(lues)
     ici = {z['k']: z for z in zones['z']}
     for k in sorted(set(lues) - set(ici)):
         out.append((lues[k]['n'], ['absente de zones.js']))
@@ -146,6 +147,16 @@ def aip(zones):
     for k in sorted(set(ici) & set(lues)):
         if json.dumps(ici[k]['p']) != json.dumps(lues[k]['p']):
             out.append((ici[k]['n'], ['contour différent de l\'AIP']))
+        if ici[k]['v'] != lues[k]['v']:
+            out.append((ici[k]['n'], ['limites verticales différentes de l\'AIP']))
+    with open(os.path.join(ICI, 'zinfo.json'), encoding='utf-8') as f:
+        infos = json.load(f)
+    for k, z in sorted(ici.items()):
+        i = infos.get(k)
+        if not i or not i['sup'] or not i['inf']:
+            out.append((z['n'], ['plafond ou plancher absent de zinfo.json']))
+        elif '%s / %s' % (i['sup'], i['inf']) != z['v'] and z['t'] not in ('TMA', 'CTA', 'LTA', 'UTA'):
+            out.append((z['n'], ['limites différentes entre zones.js et zinfo.json']))
     return out
 
 
