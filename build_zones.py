@@ -236,11 +236,43 @@ def lire_section(contenu, zones):
             continue
         cle, typ = cle_et_type(nom)
         vert = texte(cells[1]) if len(cells) > 1 else ''
-        vert = re.sub(r'\s*-{3,}\s*', ' / ', vert)
-        z = zones.setdefault(cle, {'k': cle, 'n': nom, 't': typ, 'b': base(nom), 'v': vert, 'p': []})
+        vert = re.sub(r'\s*-{3,}\s*', ' / ', separer_limites(vert))
+        # une fiche par nom et par limites : « LF R 205 /11 » et « /2 » n'ont ni le même plafond ni le même plancher
+        z = zones.setdefault((cle, nom, vert), {'k': cle, 'n': nom, 't': typ, 'b': base(nom), 'v': vert, 'p': []})
         z['p'] += [[[round(a, 4), round(b, 4)] for a, b in p] for p in polys]
-        if cle not in INFOS:
-            INFOS[cle] = infos_zone([texte(c) for c in cells], 'ENR-2.1' in SECTION_EN_COURS[0])
+        if (cle, nom, vert) not in INFOS:
+            INFOS[(cle, nom, vert)] = infos_zone([texte(c) for c in cells], 'ENR-2.1' in SECTION_EN_COURS[0])
+
+
+RE_LIMITE = r'(?:\d+\s*(?:ft)?\s*(?:AMSL|ASFC|AGL)|FL\s*\d+|SFC|GND|MSL|UNL)'
+
+
+def separer_limites(t):
+    """« FL065 SFC » (plafond puis plancher, sans le trait qui les sépare d'habitude) → « FL065 --- SFC »."""
+    return re.sub(r'^(%s)\s+(%s)$' % (RE_LIMITE, RE_LIMITE), r'\1 --- \2', t.strip(), flags=re.I)
+
+
+def regrouper(zones):
+    """Zones lues → {clé : zone}. Quand plusieurs parties partagent une clé, chacune reçoit la sienne : « R205/11 », « R205/2 ».
+    La partie avant « / » reste la clé citée par les NOTAM et les SUP AIP, qui retrouvent ainsi toutes les parties."""
+    groupes, out, infos = {}, {}, {}
+    for cle in zones:
+        groupes.setdefault(cle[0], []).append(cle)
+    for k, l in groupes.items():
+        for i, cle in enumerate(l):
+            z = zones[cle]
+            if len(l) > 1:
+                m = RE_NOM_LF.match(z['n'])
+                part = re.sub(r'[^A-Z0-9]+', ' ', z['n'][m.end():].upper()).strip().replace(' ', '_') if m else ''
+                z['k'] = '%s/%s' % (k, part or i + 1)
+                if z['k'] in out:
+                    z['k'] += '_%d' % (i + 1)
+            out[z['k']] = z
+            if cle in INFOS:
+                infos[z['k']] = INFOS[cle]
+    INFOS.clear()
+    INFOS.update(infos)
+    return out
 
 
 INFOS = {}
@@ -255,14 +287,14 @@ def court(t, n=260):
 def infos_zone(c, enr21):
     """Colonnes d'une ligne de l'eAIP → classe, plafond, plancher, contact, horaires, nature, observations."""
     if enr21 and len(c) >= 5:            # ENR 2.1 : limites latérales | classe | limites verticales | organisme et indicatif | observations
-        sup, _, inf = re.sub(r'\s*-{3,}\s*', '|', c[2]).partition('|')
+        sup, _, inf = re.sub(r'\s*-{3,}\s*', '|', separer_limites(c[2])).partition('|')
         m = RE_UNITE.match(c[3])
         d = {'cl': c[1], 'sup': sup.strip(), 'inf': inf.strip(), 'org': court(c[3]), 'obs': court(c[4])}
         if m:
             d['ad'] = m.group(1)
             d['ind'] = re.sub(r'\s*\((FR|EN)\).*$', '', m.group(4)).strip()
         return d
-    sup, _, inf = re.sub(r'\s*-{3,}\s*', '|', c[1] if len(c) > 1 else '').partition('|')   # ENR 5.x : limites | horaires | nature | organisme
+    sup, _, inf = re.sub(r'\s*-{3,}\s*', '|', separer_limites(c[1]) if len(c) > 1 else '').partition('|')   # ENR 5.x : limites | horaires | nature | organisme
     return {'sup': sup.strip(), 'inf': inf.strip(), 'hor': court(c[2], 200) if len(c) > 2 else '',
             'nat': court(c[3]) if len(c) > 3 else '', 'org': court(c[4]) if len(c) > 4 else ''}
 
@@ -311,6 +343,7 @@ def main():
         print('Lecture de', f)
         SECTION_EN_COURS[0] = f
         lire_section(en_vigueur(get(url).decode('utf-8', 'replace')), zones)
+    zones = regrouper(zones)
     if len(zones) < 300:
         sys.exit('Résultat suspect (%d zones seulement) : zones.js n\'est pas modifié.' % len(zones))
     data = {'airac': airac, 'z': sorted(zones.values(), key=lambda z: z['k'])}

@@ -89,21 +89,24 @@ def refs_aip(t):
     zs = zs.get('z', []) if isinstance(zs, dict) else []
     if not zs:
         return []
-    par_cle = {z['k']: z for z in zs}
+    par_cle = {}                                   # « R205 » → toutes ses parties (« R205/11 », « R205/2 »…)
+    for z in zs:
+        par_cle.setdefault(z['k'].split('/')[0], []).append(z)
     out, vus = [], set()
 
-    def ajoute(z):
-        if z['k'] not in vus:
-            vus.add(z['k'])
-            out.append(z)
+    def ajoute(l):
+        for z in l:
+            if z['k'] not in vus:
+                vus.add(z['k'])
+                out.append(z)
     for m in re.finditer(r'LF[\s-]*(R|D|P|TRA|TSA|CBA)[\s-]*(\d{1,4})\s*([A-Z]{0,2}\d?)(?![A-Za-z0-9])', t):
         tete, lettres = m.group(1) + m.group(2), m.group(3).upper()
         if tete + lettres in par_cle:
             ajoute(par_cle[tete + lettres])
         elif lettres == '' or not any(k.startswith(tete + lettres) for k in par_cle):
-            for k, z in par_cle.items():
+            for k, l in par_cle.items():
                 if k == tete or (k.startswith(tete) and re.fullmatch(r'[A-Y]{1,2}\d?', k[len(tete):])):
-                    ajoute(z)
+                    ajoute(l)
         for x in re.findall(r'[A-Z]{1,2}\d?', (re.match(r'(?:\s*(?:,|/|et\b)\s*[A-Z]{1,2}\d?(?![A-Za-z0-9]))+', t[m.end():]) or [''])[0]):      # « LF-D 54 CN et CS »
             if tete + x in par_cle:
                 ajoute(par_cle[tete + x])
@@ -111,7 +114,7 @@ def refs_aip(t):
         base = _norm(m.group(1) + ' ' + m.group(2))
         for z in zs:
             if _norm(z.get('b') or z.get('n') or '') == base:
-                ajoute(z)
+                ajoute([z])
     polys = []
     for z in out:
         polys += z['p']
