@@ -117,6 +117,14 @@ if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.
   /* Météo de la route envoyée par la carte Navigation */
   .rtm{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:18px;box-shadow:var(--shadow);padding:10px 12px;margin:-10px 0 22px}
   .rtm[hidden]{display:none}
+  /* hors connexion : même mention et même message que la carte du briefing NOTAM (.bf-mode et .bf-notes li.att de notam.html) */
+  .hl-m{--t-amber:#B25000;--t-amber-bg:rgba(255,149,0,.14);display:grid;gap:10px;margin:-10px 0 22px;padding:14px 16px 16px;border-radius:18px;background:var(--card);box-shadow:var(--shadow)}
+  @media (prefers-color-scheme: dark){.hl-m{--t-amber:#FFB340;--t-amber-bg:rgba(255,159,10,.18)}}
+  .hl-m[hidden]{display:none}
+  .hl-m b{justify-self:start;display:inline-flex;align-items:center;gap:6px;padding:2px 9px 2px 7px;border-radius:99px;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--t-amber);background:var(--t-amber-bg)}
+  .hl-m b i{width:6px;height:6px;border-radius:50%;background:currentColor}
+  .hl-m p{position:relative;margin:0;padding:8px 12px 8px 30px;border-radius:12px;font-size:13px;line-height:1.4;color:var(--t-amber);background:var(--t-amber-bg)}
+  .hl-m p::before{content:"!";position:absolute;left:10px;top:9px;width:14px;height:14px;border-radius:50%;display:grid;place-items:center;font-size:9.5px;font-weight:700;line-height:1;color:var(--card);background:var(--t-amber)}
   .rtm-ico{width:30px;height:30px;border-radius:8px;background:var(--rt,#d0109a);display:grid;place-items:center;flex:none;color:#fff}
   .rtm-ico svg{width:18px;height:18px}
   .rtm-t{flex:1;min-width:0;display:grid}.rtm-t b{font-size:15px}.rtm-t small{font-size:12.5px;color:var(--sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -621,6 +629,7 @@ h1,.date,.search,.carte{animation:rise .8s var(--ease2) both}
 </style>
 <script src="auth-config.js"></script>
 <script src="couches.js" defer></script>
+<script src="horsligne.js"></script>
 <script>try{var c=window.EB_AUTH&&window.EB_AUTH.firebase;if(c&&c.apiKey)document.documentElement.classList.add('charge')}catch(e){}</script>
 <script type="module" src="auth.js"></script>
 <script src="reglages.js" defer></script>
@@ -769,6 +778,7 @@ html.verrou #porte{display:grid}
     <button>OK</button>
   </form>
 
+  <div class="hl-m" id="hl-m" role="status" hidden></div>
   <div class="rtm" id="rtm" hidden>
     <span class="rtm-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="18" r="2.2"/><circle cx="19" cy="6" r="2.2"/><path d="M7 16.5 11 12l2 2 4.3-6.3"/></svg></span>
     <span class="rtm-t"><b id="rtm-nom"></b><small id="rtm-sous"></small></span>
@@ -1784,9 +1794,9 @@ html.verrou #porte{display:grid}
     if (el) el.textContent = (relaisOk ? 'Données aviationweather.gov (NOAA)' : 'Données CheckWX') + ' · actualisation automatique toutes les 30 min'; };
   sourceMeteo();
   async function relaisLot(type, st) {
-    const r = await fetch(`${RELAIS_METEO.replace(/\/$/, '')}/${type.toLowerCase()}/${st.join(',')}`);
+    const r = await EB_HL.demander(`${RELAIS_METEO.replace(/\/$/, '')}/${type.toLowerCase()}/${st.join(',')}`);
     if (!r.ok) throw new Error('relais HTTP ' + r.status);
-    const j = await r.json();
+    const j = r.json();
     return Array.isArray(j.data) ? j.data.filter(x => typeof x === 'string') : [];
   }
   async function meteoLot(type, st) {
@@ -1799,14 +1809,14 @@ html.verrou #porte{display:grid}
     return out;
   }
   async function cwxLot(type, st) {
-    const r = await fetch(`https://api.checkwx.com/${type.toLowerCase()}/${st.join(',')}`, { headers: { 'X-API-Key': CLE } });
+    const r = await EB_HL.demander(`https://api.checkwx.com/${type.toLowerCase()}/${st.join(',')}`, { headers: { 'X-API-Key': CLE } });
     if (r.status === 422 && st.length > 1) {                       // lot refusé : on le coupe en deux (un code inconnu ne bloque que lui)
       const m = Math.ceil(st.length / 2);
       return (await cwxLot(type, st.slice(0, m))).concat(await cwxLot(type, st.slice(m)));
     }
     if (r.status === 422) return [];                               // code refusé seul : pas de données pour lui
     if (!r.ok) { const e = new Error('HTTP ' + r.status); e.statut = r.status; throw e; }
-    const j = await r.json();
+    const j = r.json();
     return Array.isArray(j.data) ? j.data.filter(x => typeof x === 'string') : [];
   }
   const cwxStation = t => (t.replace(/^\s*(METAR|SPECI|TAF)\s+(AMD\s+|COR\s+)?/, '').match(/^[A-Z0-9]{4}\b/) || [''])[0];
@@ -1826,17 +1836,46 @@ html.verrou #porte{display:grid}
     if (cwxWidget) return;
     const n = relaisOk ? RELAIS_LOT : CWX_LOT;
     const lots = []; for (let i = 0; i < ids.length; i += n) lots.push(ids.slice(i, i + n));
+    let gardes = [];                                                // heures de réception des messages repris de l'appareil
+    const afficher = (type, id, t) => cwxCase(type, id, t ? tafPerime(type, t) || `<div class="checkwx-item">${esc(t)}</div>` : '');
     for (const type of ['METAR', 'TAF']) for (const st of lots) {
       try {
         const brut = {}; (await meteoLot(type, st)).forEach(t => { const k = cwxStation(t); if (k && !brut[k]) brut[k] = t.trim().replace(/^METAR\s+/, ''); });
-        st.forEach(id => cwxCase(type, id, brut[id] ? tafPerime(type, brut[id]) || `<div class="checkwx-item">${esc(brut[id])}</div>` : ''));
+        st.forEach(id => afficher(type, id, brut[id]));
+        EB_HL.garderMeteo(type, st, brut);
       } catch (e) {
+        const l = st.map(id => EB_HL.meteo(type, id));
+        if (l.some(Boolean) || navigator.onLine === false) {        // pas de réponse : derniers messages gardés sur l'appareil
+          st.forEach((id, i) => { if (l[i]) { afficher(type, id, l[i].texte); gardes.push(l[i].vu); }
+            else cwxCase(type, id, `<p class="cwx-err">Pas de connexion, et aucun ${type} récent enregistré.</p>`); });
+          if (!l.some(Boolean)) gardes.push(0);
+          continue;
+        }
         if (!e.statut || e.statut === 401 || e.statut === 403) { secoursWidget(); return; }   // API injoignable depuis ce navigateur : widget CheckWX
         st.forEach(id => cwxCase(type, id, `<p class="cwx-err">Météo indisponible pour le moment (CheckWX, erreur ${e.statut}). Réessaie avec ↻.</p>`));
       }
     }
+    horsConnexion(gardes);
     marquerVides();
   }
+  // bandeau en haut de la page tant que des messages affichés viennent de l'appareil ; nouvel essai chaque minute et au retour du réseau
+  let essaiMeteo = 0;
+  function horsConnexion(gardes) {
+    clearTimeout(essaiMeteo);
+    const b = document.getElementById('hl-m'); b.hidden = !gardes.length;
+    if (!gardes.length) return;
+    const t = Math.min(...gardes.filter(Boolean)), d = isFinite(t) ? new Date(t) : null, min = d ? Math.round((Date.now() - t) / 6e4) : 0;
+    b.innerHTML = '<b><i></i>Hors connexion</b><p>Pas de connexion : ' + (d
+      ? `METAR et TAF gardés sur cet appareil, reçus le ${d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', timeZone: 'UTC' })} à ${d.toISOString().slice(11, 16)}Z (${min < 1 ? 'à l’instant' : 'il y a ' + (min < 60 ? min + ' min' : Math.floor(min / 60) + ' h ' + String(min % 60).padStart(2, '0'))}). Les messages publiés depuis n’y sont pas.`
+      : 'aucun METAR ni TAF récent sur cet appareil. Ils se chargeront au retour du réseau.') + '</p>';
+    relaisOk = !!RELAIS_METEO; sourceMeteo();                        // la coupure ne condamne pas le relais jusqu'au prochain chargement
+    essaiMeteo = setTimeout(chargerMeteo, 60000);
+  }
+  addEventListener('online', () => setTimeout(chargerMeteo, 1500));
+  // briefing NOTAM du jour et du lendemain gardé sur l'appareil, même si l'onglet NOTAM n'est pas ouvert
+  const garderBriefing = () => { if (!document.documentElement.classList.contains('verrou')) EB_HL.garder(); };
+  addEventListener('load', () => setTimeout(garderBriefing, 6000));
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) setTimeout(garderBriefing, 3000); });
   // Secours : widget CheckWX limité aux 20 premiers aérodromes (au-delà, il échoue pour tous)
   function secoursWidget() {
     cwxWidget = true;
@@ -1890,7 +1929,7 @@ html.verrou #porte{display:grid}
     if (v === 'meteo' && meteoPerimee) { try { localStorage.setItem('vue_app', 'meteo'); } catch (e) {} location.reload(); return; }
     const notam = v === 'notam', nav = v === 'nav';
     if (notam) chargerNotam();
-    if (nav && !cadreNav.src) cadreNav.src = 'nav.html?v=177';   // numéro de version : jamais une ancienne copie
+    if (nav && !cadreNav.src) cadreNav.src = 'nav.html?v=178';   // numéro de version : jamais une ancienne copie
     document.body.classList.toggle('notam', notam || nav);       // vue plein écran (la page Météo est masquée)
     document.body.classList.toggle('vnav', nav);
     bas.classList.toggle('notam', notam);

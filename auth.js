@@ -9,13 +9,20 @@ const html = document.documentElement;
 const pret = () => { if (!html.classList.contains('charge') || html.classList.contains('charge-fin')) return;
   setTimeout(() => { html.classList.add('charge-fin'); setTimeout(() => html.classList.remove('charge', 'charge-fin'), 480); },
     Math.max(0, 600 - performance.now())); };
+/* sans réseau, l'accès reste ouvert 48 h après la dernière vérification réussie sur cet appareil */
+const accesRecent = () => { try { const o = JSON.parse(localStorage.getItem('eb_ok') || 'null'); return o && Date.now() - o.t < 48 * 3600e3 ? o : null; } catch (e) { return null; } };
+let ouvrirHorsLigne = () => false;
+// réseau trop faible pour vérifier le compte en 6 s : on ouvre sur le dernier accès, la vérification continue derrière
+setTimeout(() => { if (html.classList.contains('charge') && !html.classList.contains('charge-fin') && !window.EB_COMPTE) ouvrirHorsLigne(); }, 6000);
 // filet de sécurité : si la vérification n'aboutit pas, on affiche la connexion plutôt qu'un chargement sans fin
 setTimeout(() => { if (html.classList.contains('charge') && !window.EB_COMPTE) { html.classList.add('verrou'); pret(); } }, 15000);
 
 if (!CFG || !CFG.apiKey) { html.classList.remove('verrou'); pret(); }       // pas encore configuré : l'appli reste ouverte
 else (async () => {
   const msg = (t, ok) => { const m = $('porte-msg'); m.textContent = t || ''; m.className = ok ? 'ok' : ''; };
-  const ouvrir = email => { html.classList.remove('verrou'); pret(); $('compte-mail').textContent = email || ''; $('compte').hidden = false;
+  const entrer = email => { html.classList.remove('verrou'); pret(); $('compte-mail').textContent = email || ''; $('compte').hidden = false; };
+  ouvrirHorsLigne = () => { const o = accesRecent(); if (o) entrer(o.e); return !!o; };      // ne repousse pas la limite des 48 h
+  const ouvrir = email => { entrer(email);
     try { localStorage.setItem('eb_ok', JSON.stringify({ t: Date.now(), e: email })); } catch (e) {} };
   const fermer = t => { window.EB_COMPTE = null; html.classList.add('verrou'); pret(); $('compte').hidden = true; msg(t); try { localStorage.removeItem('eb_ok'); } catch (e) {} };
 
@@ -26,8 +33,7 @@ else (async () => {
     const a = app.initializeApp(CFG); auth = A.getAuth(a); db = F.getFirestore(a);
   } catch (e) {
     // hors ligne : on laisse entrer si la dernière vérification date de moins de 48 h
-    let ok = null; try { ok = JSON.parse(localStorage.getItem('eb_ok') || 'null'); } catch (e2) {}
-    if (ok && Date.now() - ok.t < 48 * 3600e3) { ouvrir(ok.e); return; }
+    if (ouvrirHorsLigne()) return;
     html.classList.add('verrou'); pret();
     msg('Connexion impossible (réseau). Réessayez en ligne.'); $('porte-go').textContent = 'Réessayer'; $('porte-form').onsubmit = ev => { ev.preventDefault(); location.reload(); }; return;
   }
@@ -39,7 +45,10 @@ else (async () => {
   async function verifier(user) {
     const ref = F.doc(db, 'users', user.uid);
     let snap;
-    try { snap = await F.getDoc(ref); } catch (e) { return { ok: false, t: 'Accès refusé (compte non autorisé ou supprimé).' }; }
+    try { snap = await F.getDoc(ref); } catch (e) {
+      // serveur injoignable : ce n'est pas un refus, le compte reste connecté sur cet appareil
+      if (!navigator.onLine || /unavailable|deadline-exceeded|network|offline/.test((e && e.code || '') + ' ' + (e && e.message || ''))) return { ok: false, reseau: true, t: 'Connexion impossible (réseau). Réessayez en ligne.' };
+      return { ok: false, t: 'Accès refusé (compte non autorisé ou supprimé).' }; }
     if (!snap.exists()) return { ok: false, t: 'Ce compte n’est plus autorisé. Contactez l’administrateur.' };
     const d = snap.data();
     if (d.actif === false) return { ok: false, t: 'Ce compte est suspendu. Contactez l’administrateur.' };
@@ -60,13 +69,18 @@ else (async () => {
       dispatchEvent(new CustomEvent('eb-compte', { detail: window.EB_COMPTE }));
       return true;
     }
+    if (r.reseau) {
+      if (!ouvrirHorsLigne()) { html.classList.add('verrou'); pret(); msg(r.t); }
+      addEventListener('online', () => setTimeout(() => { if (auth.currentUser && !window.EB_COMPTE) controle(auth.currentUser); }, 1500), { once: true });
+      return false;
+    }
     await A.signOut(auth); fermer(r.t); return false;
   }
 
   let creation = false;
   A.onAuthStateChanged(auth, user => { if (creation) return; if (user) controle(user); else { html.classList.add('verrou'); $('compte').hidden = true; pret(); } });
   // revérification régulière : un compte supprimé perd l'accès à la prochaine ouverture ou dans les 5 minutes
-  const recheck = () => { if (auth.currentUser) verifier(auth.currentUser).then(r => { if (!r.ok) A.signOut(auth).then(() => fermer(r.t)); }); };
+  const recheck = () => { if (auth.currentUser) { const u = auth.currentUser; verifier(u).then(r => { if (r.ok) ouvrir(u.email); else if (!(r.reseau && accesRecent())) A.signOut(auth).then(() => fermer(r.t)); }); } };
   setInterval(recheck, 5 * 60000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) recheck(); });
 

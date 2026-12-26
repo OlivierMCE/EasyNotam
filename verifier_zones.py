@@ -138,6 +138,7 @@ def aip(zones):
             a = arcs_faux(t)
             if a:
                 out.append((re.split(r'\s\d+\s*°', t)[0][:40], a))
+    B.lire_ctr(B.pages_ad('%s/media/dvd/%s/FRANCE/AIRAC-%s/html/eAIP/' % (B.SITE, nom, airac)), lues)
     lues = B.regrouper(lues)
     ici = {z['k']: z for z in zones['z']}
     for k in sorted(set(lues) - set(ici)):
@@ -155,7 +156,7 @@ def aip(zones):
         i = infos.get(k)
         if not i or not i['sup'] or not i['inf']:
             out.append((z['n'], ['plafond ou plancher absent de zinfo.json']))
-        elif '%s / %s' % (i['sup'], i['inf']) != z['v'] and z['t'] not in ('TMA', 'CTA', 'LTA', 'UTA'):
+        elif '%s / %s' % (i['sup'], i['inf']) != z['v'] and z['t'] not in ('TMA', 'CTA', 'LTA', 'UTA', 'CTR'):
             out.append((z['n'], ['limites différentes entre zones.js et zinfo.json']))
     return out
 

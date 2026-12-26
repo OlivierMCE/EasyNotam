@@ -472,6 +472,8 @@ h1,h2{font-family:var(--font-display);letter-spacing:-.025em}
 @keyframes bfPing { 0% { transform: scale(1); opacity: .55; } 70%, 100% { transform: scale(3); opacity: 0; } }
 .bf.src-pdf .bf-mode { color: var(--accent); background: var(--accent-soft); }
 .bf.src-pdf .bf-mode i::after { display: none; }
+.bf.hors .bf-mode { color: var(--t-amber); background: var(--t-amber-bg); }
+.bf.hors .bf-mode i::after { display: none; }
 .bf[data-mode="manuel"]:not(.src-pdf) .bf-mode { color: var(--muted); background: var(--fill); }
 .bf[data-mode="manuel"] .bf-mode i::after { display: none; }
 .bf-act { flex: none; display: flex; gap: 8px; align-items: center; }
@@ -798,10 +800,11 @@ html.fullmap .toMap { display: none; }
 
 
   <p class="legal">Mentions légales : outil d’aide à la lecture, non officiel. Seul le briefing du site officiel (SOFIA-Briefing, SIA) fait foi. L’auteur décline toute responsabilité en cas d’erreur, d’omission ou de bug, notamment sur un vol réel ; le commandant de bord reste seul responsable de la préparation de son vol.</p>
-  <p class="ver" id="ver">EasyBrief · version 128 · 26 déc. 2026<span id="verMotion"></span></p>
+  <p class="ver" id="ver">EasyBrief · version 129 · 26 déc. 2026<span id="verMotion"></span></p>
 </div>
 
 <button type="button" class="toMap" id="toMap" aria-hidden="true" tabindex="-1">↑ Carte</button>
+<script src="horsligne.js"></script>
 <script src="notam-core.js"></script>
 <script src="notam-horaires.js"></script>
 <script>
@@ -2114,7 +2117,9 @@ html.fullmap .toMap { display: none; }
   function majMode() {
     var m = modeManuel();
     bf.dataset.mode = m ? 'manuel' : 'auto';
-    setTxt('#bfMode span', state.source === 'pdf' ? 'PDF importé' : m ? 'Manuel' : 'Automatique');
+    var hors = brief.local && state.source === 'auto';
+    bf.classList.toggle('hors', hors);
+    setTxt('#bfMode span', state.source === 'pdf' ? 'PDF importé' : hors ? 'Hors connexion' : m ? 'Manuel' : 'Automatique');
     bf.classList.toggle('src-pdf', state.source === 'pdf');
     $('#bfVide p').textContent = m
       ? 'Mode manuel : importe le PIB imprimé depuis SOFIA-Briefing, ou dépose le fichier ici.'
@@ -2229,7 +2234,7 @@ html.fullmap .toMap { display: none; }
   /* ---------- Briefing du jour : PDF téléchargés chaque matin (notam/AAAA-MM-JJ/), filtrés selon les Réglages ---------- */
   var FIRS_TOUTES = ['LFBB', 'LFEE', 'LFFF', 'LFMM', 'LFRR'];
   /* fichiers publiés par le workflow sur la branche « notam » du dépôt (jour même et lendemain) */
-  var BASE_NOTAM = 'https://raw.githubusercontent.com/OlivierMCE/EasyNotam/notam/notam/';
+  var HL = window.EB_HL, BASE_NOTAM = HL.BASE;
   function hm(v) { var m = /^(\d{1,2}):(\d{2})$/.exec(v || ''); return m ? [+m[1], +m[2]] : null; }
   /* créneau de vol : jour (0 aujourd'hui, 1 demain, UTC), début et fin facultatifs ; rien = toute la journée */
   function creneau(c) {
@@ -2344,17 +2349,45 @@ html.fullmap .toMap { display: none; }
     return plusieursJours ? t + ' (' + f.d.slice(8, 10) + '/' + f.d.slice(5, 7) + ')' : t;
   }
   var FIRS_NOMS = { LFBB: 'Bordeaux', LFEE: 'Reims', LFFF: 'Paris', LFMM: 'Marseille', LFRR: 'Brest' };
-  async function chargerBriefing(auto) {
+  /* source du briefing : le serveur, ou la copie gardée sur l'appareil (horsligne.js) quand le réseau ne répond pas */
+  function sourceReseau() {
+    return {
+      index: function (d) { return HL.demander(BASE_NOTAM + d + '/index.json?t=' + Date.now(), { cache: 'no-store' }).then(function (x) { if (!x.ok && x.status !== 404) throw new Error('erreur ' + x.status); return x.ok ? x.json() : null; }); },
+      controle: function (J) {
+        return HL.demander(BASE_NOTAM + J.d + '/controle.json?t=' + encodeURIComponent(J.idx.produit || ''), { cache: J.idx.produit ? 'force-cache' : 'no-store' })
+          .then(function (x) { return x.ok ? x.json() : null; });
+      },
+      /* le texte des PDF est déjà lu sur GitHub (fichier .txt) ; sans lui, le PDF */
+      fichier: function (f) {
+        var url = function (nom) { return BASE_NOTAM + f.d + '/' + nom + '?t=' + encodeURIComponent(f.p || ''); }, cache = f.p ? 'force-cache' : 'no-store';
+        var pdf = function () { return fetch(url(f.f), { cache: cache }).then(function (r) { if (!r.ok) throw new Error('fichier ' + f.f + ' introuvable'); return r.arrayBuffer(); }); };
+        return f.t ? HL.demander(url(f.t), { cache: cache }, 30000).then(function (r) { return r.corps.replace(/\s/g, '').length > 20 ? r.corps : pdf(); }) : pdf();
+      }
+    };
+  }
+  function sourceAppareil() {
+    var lus = {}, lire = function (d) { return lus[d] || (lus[d] = HL.lireJour(d)); };
+    return {
+      local: true, lire: lire,
+      index: function (d) { return lire(d).then(function (x) { return x && x.idx; }); },
+      controle: function (J) { return lire(J.d).then(function (x) { return x && x.ctrl; }); },
+      fichier: function (f) { return lire(f.d).then(function (x) { if (!x || !x.textes[f.f]) throw new Error('fichier ' + f.f + ' non enregistré'); return x.textes[f.f]; }); }
+    };
+  }
+  async function chargerBriefing(auto, src) {
     if (brief.cours) return; brief.cours = true;
+    src = src || (navigator.onLine === false ? sourceAppareil() : sourceReseau());
+    clearTimeout(brief.essai);
     var g = choixBriefing(), btn = $('#jourBtn');
     btn.disabled = true;
     msg('', '');
     prog(4, 'Recherche du briefing ' + (g.cr.jour ? 'du lendemain' : 'du jour'));
     try {
       var jour = g.cr.date;
-      var lireIndex = async function (d) { var x = await fetch(BASE_NOTAM + d + '/index.json?t=' + Date.now(), { cache: 'no-store' }); return x.ok ? x.json() : null; };
+      var lireIndex = src.index;
       var idx = await lireIndex(jour);
-      if (!idx) throw new Error('absent');
+      if (!idx) throw new Error(src.local ? 'rien-garde' : 'absent');
+      var vu = src.local ? new Date((await src.lire(jour)).vu) : null;
       prog(9, 'Briefing du ' + jour.split('-').reverse().join('/') + ' trouvé');
       /* créneau qui passe minuit : on charge aussi le briefing du jour suivant */
       var jours = [{ d: jour, idx: idx }], manqueSuivant = '';
@@ -2379,22 +2412,14 @@ html.fullmap .toMap { display: none; }
       prog(12, 'Liste de contrôle SOFIA');
       var veille = new Date(Date.parse(jour) - 864e5).toISOString().slice(0, 10);   // pour signaler les nouveaux NOTAM
       await Promise.all(jours.concat({ d: veille, idx: {} }).map(function (J) {
-        return fetch(BASE_NOTAM + J.d + '/controle.json?t=' + encodeURIComponent(J.idx.produit || ''), { cache: J.idx.produit ? 'force-cache' : 'no-store' })
-          .then(function (x) { return x.ok ? x.json() : null; }).then(function (c) { if (c) ctrl[J.d] = c; }).catch(function () {});
+        return src.controle(J).then(function (c) { if (c) ctrl[J.d] = c; }).catch(function () {});
       }));
       /* téléchargements lancés ensemble, lecture dans l'ordre : la barre avance à chaque fichier lu.
          Le texte des PDF est déjà lu sur GitHub (fichier .txt) : on le prend tel quel, sans lancer le lecteur PDF.
          Sans .txt (ancien briefing) ou s'il manque, on lit le PDF comme avant. Chaque fichier est propre à une
          production (?t=produit) : le cache du navigateur peut le resservir sans le redemander. */
       var textes = [], P0 = 15, P1 = 93, part = (P1 - P0) / fic.length;
-      var charger = function (f, nom, texte) {
-        return fetch(BASE_NOTAM + f.d + '/' + nom + '?t=' + encodeURIComponent(f.p || ''), { cache: f.p ? 'force-cache' : 'no-store' })
-          .then(function (rp) { if (!rp.ok) throw new Error('fichier ' + nom + ' introuvable'); return texte ? rp.text() : rp.arrayBuffer(); });
-      };
-      var envois = fic.map(function (f) {
-        var pdf = function () { return charger(f, f.f, false); };
-        return f.t ? charger(f, f.t, true).then(function (t) { return t && t.replace(/\s/g, '').length > 20 ? t : pdf(); }, pdf) : pdf();
-      });
+      var envois = fic.map(src.fichier);
       envois.forEach(function (p) { p.catch(function () {}); });
       for (var i = 0; i < fic.length; i++) {
         prog(P0 + part * i + 1, nomFichier(fic[i], jours.length > 1));
@@ -2409,6 +2434,7 @@ html.fullmap .toMap { display: none; }
       a.header = Object.assign({}, a.header || {}, { title: (g.cr.jour ? 'Briefing du lendemain' : 'Briefing du jour') + (g.mod ? ' · ' + g.mod.nom : ''),
         production: idx.produit ? new Date(idx.produit) : (a.header && a.header.production), firs: g.firs,
         departure: g.cr.debut, durationMin: Math.round((g.cr.fin - g.cr.debut) / 6e4), to: g.cr.fin });
+      brief.local = !!src.local;
       var r = adopt(a); state.fileName = 'Briefing du ' + jour.split('-').reverse().join('/'); state.pages = 0; state.source = 'auto'; majMode();
       var nv = chercherNeufs(ctrl, jour, retenirJours(ctrl)); state.neufs = nv.neufs;
       var v = controler(brut, a, fic, ctrl, g.ads, g.cr);
@@ -2417,6 +2443,7 @@ html.fullmap .toMap { display: none; }
       render();
       var hhmm = function (d) { return d.toISOString().slice(11, 16); };
       var notes = [];
+      if (src.local) notes.push(['Pas de connexion : briefing gardé sur cet appareil, reçu le ' + jourCourt(vu) + ' à ' + hhmmZ(vu) + ' (' + age(vu) + '). Les NOTAM publiés depuis n’y sont pas.', 'att']);
       if (anomalies) notes.push(['Contrôle du briefing en échec : '
           + (v.nonLus.length ? v.nonLus.length + ' NOTAM non lus (' + v.nonLus.slice(0, 12).join(' ') + (v.nonLus.length > 12 ? '…' : '') + ') ' : '')
           + (v.dates.length ? v.dates.length + ' NOTAM aux dates mal lues (' + v.dates.slice(0, 12).join(' ') + ') ' : '')
@@ -2427,7 +2454,7 @@ html.fullmap .toMap { display: none; }
         notes.push([(nn ? nn + (nn > 1 ? ' nouveaux' : ' nouveau') : 'Aucun nouveau') + ' NOTAM depuis le briefing du ' + dRef + '.'
           + (nv.sans.length ? ' Comparaison impossible pour : ' + nv.sans.map(function (f) { return nomFichier({ f: f }); }).join(', ') + '.' : ''), '']);
       } else if (ctrl[jour]) notes.push(['Pas encore de briefing précédent sur cet appareil : les nouveaux NOTAM seront signalés à partir du prochain.', '']);
-      if (manqueSuivant) notes.push(['Le créneau passe minuit et le briefing du ' + manqueSuivant + ' n’est pas encore disponible.', 'att']);
+      if (manqueSuivant) notes.push(['Le créneau passe minuit et le briefing du ' + manqueSuivant + ' n’est pas ' + (src.local ? 'enregistré sur cet appareil.' : 'encore disponible.'), 'att']);
       if (horsListe.length) notes.push(['Non couverts par le briefing du jour : ' + horsListe.join(' ') + '. Importe le PDF SOFIA pour eux (Réglages).', 'att']);
       if (jours.length > 1) notes.push(['Créneau après minuit : briefing du ' + jours[1].d.split('-').reverse().join('/') + ' ajouté.', '']);
       if (g.cr.limite && hors) notes.push([hors + ' NOTAM hors créneau masqués.', '']);
@@ -2446,14 +2473,31 @@ html.fullmap .toMap { display: none; }
         notes: notes
       });
       if (state.known.size) listMsg(resume(r), '');
+      if (src.local) reessayer(); else HL.garder();
     } catch (e) {
-      var why = e && e.message === 'absent' ? 'Il n’est pas encore disponible' + (g.cr.jour ? ' (il est préparé vers 16 h).' : '.')
+      /* serveur injoignable ou réponse incomplète : la copie de l'appareil prend le relais */
+      if (!src.local && !(e && /^(?:absent|rien|lecteur)$/.test(e.message))) {
+        console.warn('Briefing en ligne inaccessible, copie de l’appareil', e);
+        brief.cours = false;
+        return await chargerBriefing(auto, sourceAppareil());
+      }
+      if (src.local) reessayer();
+      var why = e && e.message === 'rien-garde' ? 'Pas de connexion, et aucun briefing enregistré sur cet appareil pour ce jour. Il se chargera au retour du réseau.'
+        : e && e.message === 'absent' ? 'Il n’est pas encore disponible' + (g.cr.jour ? ' (il est préparé vers 16 h).' : '.')
         : e && e.message === 'rien' ? 'Rien à charger : choisis au moins une FIR ou un aérodrome dans Réglages.'
         : e && e.message === 'lecteur' ? 'Le lecteur de PDF n’a pas pu démarrer sur cet appareil. (' + (e.details || '') + ')'
         : 'Téléchargement impossible (' + (e && e.message ? e.message : 'erreur inconnue') + ').';
       await echecBriefing((g.cr.jour ? 'Briefing du lendemain' : 'Briefing du jour') + ' indisponible', why);
     } finally { brief.cours = false; btn.disabled = false; }
   }
+  /* briefing lu sur l'appareil : on retente le serveur au retour du réseau, et toutes les 2 min si l'appareil se croit connecté */
+  function enLigne() {
+    if ((state.last && !brief.local) || brief.cours || modeManuel() || state.source === 'pdf') return;
+    var d = choixBriefing().cr.date;
+    sourceReseau().index(d).then(function (x) { if (x) return chargerBriefing(true); reessayer(); }).catch(reessayer);
+  }
+  function reessayer() { clearTimeout(brief.essai); brief.essai = setTimeout(function () { if (navigator.onLine === false) reessayer(); else enLigne(); }, 12e4); }
+  window.addEventListener('online', function () { setTimeout(enLigne, 1500); });
   /* retour sur l'appli après plus de 5 min, sans heure de vol saisie : « maintenant » a changé */
   document.addEventListener('visibilitychange', function () {
     if (document.hidden || !state.last || brief.cours || Date.now() - (state.vuA || 0) < 3e5) return;

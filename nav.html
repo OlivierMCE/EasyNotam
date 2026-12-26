@@ -655,6 +655,7 @@ pret.then(majFonds);
 const COUCHES = [
   { id: 'ad', nom: 'Aérodromes', c: '#1f5fbf', on: true, grp: 'Terrains', l: ['ad-pt'] },
   { id: 'adn', nom: 'Noms des terrains', c: '#123a75', on: true, grp: 'Terrains', l: ['ad-nom'] },
+  { id: 'ctr', nom: 'CTR', c: '#0a2f8f', on: true, grp: 'Espaces', t: ['CTR'], ep: 2.2 },
   { id: 'tma', nom: 'TMA', c: '#2a6fdb', on: true, grp: 'Espaces', t: ['TMA'] },
   { id: 'p', nom: 'Zones P', c: '#b0001e', on: true, grp: 'Espaces', t: ['P'] },
   { id: 'r', nom: 'Zones R', c: '#d12f2f', on: true, grp: 'Espaces', t: ['R'] },
@@ -710,7 +711,7 @@ pret.then(() => {
   for (const k of COUCHES) if (k.t || k.id === 'sup') {
     const source = k.id === 'sup' ? 'supz' : 'zones', filter = ['==', ['get', 'cat'], k.id];
     map.addLayer({ id: k.id + '-f', type: 'fill', source, filter, paint: { 'fill-color': k.c, 'fill-opacity': .03 } });
-    map.addLayer({ id: k.id + '-l', type: 'line', source, filter, paint: Object.assign({ 'line-color': k.c, 'line-width': 1.1, 'line-opacity': .8 }, k.tirets ? { 'line-dasharray': [3, 2] } : {}) });
+    map.addLayer({ id: k.id + '-l', type: 'line', source, filter, paint: Object.assign({ 'line-color': k.c, 'line-width': k.ep || 1.1, 'line-opacity': .8 }, k.tirets ? { 'line-dasharray': [3, 2] } : {}) });
   }
   map.addLayer({ id: 'fr-l', type: 'line', source: 'front', paint: { 'line-color': '#444', 'line-width': 1.4, 'line-opacity': .7 } });
   map.addLayer({ id: 'surb-f', type: 'fill', source: 'surb', paint: { 'fill-color': ['get', 'c'], 'fill-opacity': .22 } });
@@ -1034,12 +1035,12 @@ $('info-add').addEventListener('click', () => { fermerInfo(); ajouter(infoP, inf
   function grouper() {
     const m = new Map();
     for (const z of ZD) {
-      const k = z.k && z.k.includes('/') ? z.k.split('/')[0] : /^(TMA|CTA|LTA|UTA)$/.test(z.t) ? z.n.replace(/\s+partie\b.*$/i, '').toUpperCase() : z.t + '|' + (z.k || z.n + '|' + z.v);
+      const k = z.k && z.k.includes('/') ? z.k.split('/')[0] : /^(CTR|TMA|CTA|LTA|UTA)$/.test(z.t) ? z.n.replace(/\s+partie\b.*$/i, '').toUpperCase() : z.t + '|' + (z.k || z.n + '|' + z.v);
       if (!m.has(k)) m.set(k, []); m.get(k).push(z);
     }
     groupes = { n: ZD.length, l: [...m.values()].map(l => {
       l = l.map(z => Object.assign({ b: bornes(z) }, z)).sort((a, b) => a.b.bas - b.b.bas || a.b.haut - b.b.haut || a.n.localeCompare(b.n, 'fr', { numeric: true }));
-      const code = (l[0].k || '').split('/')[0], num = /\d/.test(code) && !/^(TMA|CTA|LTA|UTA)/.test(l[0].t);
+      const code = (l[0].k || '').split('/')[0], num = /\d/.test(code) && !/^(CTR|TMA|CTA|LTA|UTA)/.test(l[0].t);
       let nom = l[0].n;
       if (l.length > 1) { for (const z of l) while (!z.n.startsWith(nom)) nom = nom.slice(0, -1); nom = nom.replace(/\s+partie\b.*$/i, '').replace(/[\s/(-]+$/, ''); }
       if (num && code.endsWith('Z') && !/Z\b/.test(nom)) nom += ' (zone tampon)';
@@ -1092,7 +1093,7 @@ $('info-add').addEventListener('click', () => { fermerInfo(); ajouter(infoP, inf
     if (norme(texte).length < 2) { $('rech-l').innerHTML = ''; return; }
     const l = resultats(texte);
     $('rech-l').innerHTML = l.map(s => `<div class="ph">${s.titre}</div>` + s.l.map(r => ligne(r) + (r.g && !r.z && r.g.l.length > 1 && r.g.l.length <= 8 && s.l.length <= 3 ? r.g.l.map(z => ligne({ g: r.g, z, nom: z.n }, true)).join('') : '')).join('')
-      + (s.plus ? '<p class="exp">Autres résultats : précise ta recherche.</p>' : '')).join('') || `<p class="exp">${/^CTR\b/.test(norme(texte)) ? 'Les CTR ne sont pas encore dans les données de la carte.' : villes || !demandees ? 'Aucun résultat.' : 'Recherche…'}</p>`;
+      + (s.plus ? '<p class="exp">Autres résultats : précise ta recherche.</p>' : '')).join('') || `<p class="exp">${villes || !demandees ? 'Aucun résultat.' : 'Recherche…'}</p>`;
     $('rech-l').scrollTop = 0;
   }
   /* place la carte : le résultat reste visible au-dessus de la fiche, qui occupe le bas de l'écran */
@@ -2349,7 +2350,7 @@ function dessinerCoupe() {
   });
   $('cp-info').textContent = k.sol === false ? 'Relief indisponible (hors connexion)' : k.sol ? '' : 'Relief en cours…';
 }
-const nomCourt = z => /^(TMA|CTA|LTA|UTA)$/.test(z.t) ? z.t + ' ' + z.n.replace(/^(TMA|CTA|LTA|UTA)\s*/, '').replace(/\s*partie\s*/i, ' ') : z.t + ' ' + z.n.replace(/^LF\s*/, '').replace(/^[RDP]\s+/, '');
+const nomCourt = z => /^(CTR|TMA|CTA|LTA|UTA)$/.test(z.t) ? z.t + ' ' + z.n.replace(/^(CTR|TMA|CTA|LTA|UTA)\s*/, '').replace(/\s*partie\s*/i, ' ') : z.t + ' ' + z.n.replace(/^LF\s*/, '').replace(/^[RDP]\s+/, '');
 function lireCoupe(xc) {                                     // ce qu'il y a sous le doigt ou la souris
   const k = coupeDonnees; if (!k) return; const E = echelles(), d = Math.max(0, Math.min(E.Dt, (xc - PAD.g) / (E.W - PAD.g - PAD.d) * E.Dt));
   const i = k.ech.reduce((b, e, n) => Math.abs(e.d - d) < Math.abs(k.ech[b].d - d) ? n : b, 0);

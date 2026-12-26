@@ -58,6 +58,17 @@ Seul SOFIA-Briefing fait foi.
 Si SOFIA change son site, c'est `notam_quotidien.cjs` qu'il faut adapter (opérations
 `postAreaPibRequest` / `AreaPibPdf` pour les FIR, `postAeroPibRequest` / `AeroPibPdf` pour les aérodromes).
 
+### Hors connexion
+
+`horsligne.js` garde sur l'appareil, avec l'heure de réception, de quoi relire le briefing sans réseau :
+
+- **NOTAM** : le briefing complet du jour et du lendemain (IndexedDB `easybrief`, environ 1 Mo par jour), téléchargé en arrière-plan
+  à l'ouverture de l'appli, même si l'onglet NOTAM n'est pas ouvert. Il est complet : FIR, modèle et créneau restent modifiables hors connexion ;
+- **METAR et TAF** : le dernier message de chaque terrain affiché (localStorage `eb_meteo`), 24 h au plus.
+
+La copie sert quand le serveur ne répond pas (15 s au plus, 30 s pour un fichier de NOTAM). La page l'indique alors avec l'heure de réception, et repasse
+sur les données en ligne au retour du réseau. Sans réseau, le compte reste ouvert 48 h après sa dernière vérification (`auth.js`).
+
 ### Modèles d'aérodromes et compte
 
 Chaque personne a ses propres modèles. Ils sont gardés sur l'appareil et synchronisés avec son compte
@@ -170,7 +181,7 @@ Troisième onglet de l'appli (`nav.html`, chargé dans un cadre comme la page NO
   ne sont jamais envoyés en ligne. `lib/mbtiles.js` lit la base SQLite page par page, sans la charger en mémoire, d'où des fichiers de plusieurs Go possibles.
   Choix automatique : la 500k jusqu'à son zoom maximal, la 100k ensuite jusqu'au sien, puis la photo satellite (ortho IGN, en ligne, `data.geopf.fr`).
   Les boutons sur le côté retirent ou remettent chaque fond. Une carte non importée est remplacée par le plan IGN (en ligne).
-- **Couches** (menu en haut à gauche) : aérodromes (`terrains.json`), TMA, zones R/D/P, TRA/CBA (`zones.js`), zones des SUP AIP (`supzones.js`), frontière.
+- **Couches** (menu en haut à gauche) : aérodromes (`terrains.json`), CTR, TMA, zones R/D/P, TRA/CBA (`zones.js`), zones des SUP AIP (`supzones.js`), frontière.
 - **Gestes** : appui simple (ou clic) → zones à cet endroit, la zone choisie en surbrillance, avec classe, plafond, plancher, contact,
   fréquences et horaires (`zinfo.json`) ; appui long (ou clic droit) → nouveau point, posé sur l'aérodrome le plus proche s'il y en a un ;
   sans lever le doigt, le point se déplace aussitôt. Deux doigts posés longtemps → règle entre les deux (distance, routes magnétiques aller
@@ -189,5 +200,5 @@ Troisième onglet de l'appli (`nav.html`, chargé dans un cadre comme la page NO
   de la route en tiennent compte (sans vent). Les avions sont enregistrés sur le compte, dans le document `modeles/{uid}` (champ `avions`),
   donc la règle Firestore existante suffit.
 
-`zinfo.json` est produit par `build_zones.py` (eAIP : ENR 2.1, ENR 5.1, ENR 5.2, et AD 2.18 du terrain de chaque organisme pour les
+`zinfo.json` est produit par `build_zones.py` (eAIP : ENR 2.1, ENR 5.1, ENR 5.2, AD 2.17 de chaque aérodrome pour les CTR, et AD 2.18 du terrain de chaque organisme pour les
 fréquences des espaces contrôlés), à chaque cycle AIRAC avec `zones.js`. La déclinaison magnétique est une approximation pour la France métropolitaine.
