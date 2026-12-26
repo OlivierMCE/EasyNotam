@@ -1,0 +1,521 @@
+    PIB Aérodromes
+      Date et Heure de production (UTC)  Date et heure de départ (UTC)       Durée
+      26-12-2026 15:32                   27-12-2026 00:00                    2400
+
+                                         Liste des Aérodromes
+                                         LFFE, LFFG, LFFH, LFFI, LFFJ,
+                                         LFFK, LFFL, LFFN, LFFO, LFFP,
+                                         LFFQ, LFFR, LFFT, LFFU, LFFV,
+      Règle de vol                       LFFW, LFFX, LFFY, LFFZ, LFGA,
+      IFR, VFR                           LFGB, LFGC, LFGE, LFGF,
+                                         LFGG, LFGH, LFGI, LFGJ, LFGK,
+                                         LFGL, LFGM, LFGN, LFGO,
+                                         LFGP, LFGQ, LFGR, LFGS,
+                                         LFGT, LFGU, LFGW
+
+    AÉRODROMES SÉLECTIONNÉS
+
+    LFFH CHATEAU THIERRY BELLEAU
+
+    OBSTACLES
+
+           LFFA-P1454/26
+             DU: 16 04 2026 14:56 AU: PERM
+             A)LFFH
+             Q) LFFF / QOBCE / IV / M / A / 000/999 / 4904N00321E005
+             E) PYLONE TREILLIS, RDL 139DEG/0.1NM THR 03.
+             PSN : 490342N 0032114E
+             HAUT : 128FT AGL
+             ALT AU SOMMET : 837FT AMSL
+             BALISAGE : DIURNE
+
+    LFFI ANCENIS
+
+    INSTALLATIONS ET SERVICES
+
+           LFFA-E0514/26
+             DU: 30 01 2026 12:50 AU: PERM
+             A)LFFI
+             Q) LFRR / QFAXX / IV / NBO / A / 000/999 / 4724N00111W005
+             E) EXPLOITANT D'AERODROME :
+             EDEIS AEROPORT DU PAYS D'ANCENIS
+             60, PLACE HELENE BOUCHER, ZAC AEROPOLE
+             44150 ANCENIS-SAINT-GEREON
+             TEL : 02 40 96 13 90
+             EXPLOITATION.ANCENIS(A)EDEIS.COM
+             HTTPS://ANCENIS.AEROPORT.FR
+             LUN-VEN : 0830-1230, 1400-1730.
+             REF AD 2 LFFI TXT 02
+
+    AIRE DE MANŒUVRE
+
+           LFFA-E0572/26
+             DU: 02 02 2026 14:20 AU: PERM
+             A)LFFI
+             Q) LFRR / QMRLT / IV / NBO / A / 000/999 / 4724N00111W005
+             E) CIRCUITS 'BASSE HAUTEUR' 500FT AAL MNM AUTORISES DANS LE CADRE DE
+             VOLS D'ENTRAINEMENT ET DE FORMATION AVEC INSTRUCTEUR A BORD
+             UNIQUEMENT.
+             REF AD 2 LFFI TXT 01
+
+    BALISAGE
+
+           LFFA-E0513/26
+             DU: 30 01 2026 12:51 AU: PERM
+             A)LFFI
+             Q) LFRR / QLGXX / IV / BO / A / 000/999 / 4724N00111W005
+             E) PCL :
+
+SIA France - SOFIA-Briefing                                                                                      1/8
+             ALLUMAGE BALISAGE VIA LE PCL   : 3 COUPS D'ALTERNAT.
+             EXTINCTION BALISAGE VIA LE PCL : 7 COUPS D'ALTERNAT.
+             REF AD 2 LFFI TXT 01
+
+     OBSTACLES
+
+           LFFA-P2138/26
+             DU: 08 06 2026 08:48 AU: 08 06 2027 23:59
+             A)LFFI
+             Q) LFRR / QOLXX / IV / M / AE / 000/005 / 4725N00111W004
+             E) BALISAGE INEXISTANT SUR LA LIGNE TRES HAUTE TENSION RELIANT CORDEMAIS A MAUGES SUR LOIRE RDL
+             348/1NM AD ANCENIS:
+             PSN MOYENNE: 472522.28N 0011103.28W
+             HAUTEUR 220FT
+             ALTITUDE 450FT
+
+     LFFJ JOINVILLE MUSSEY
+
+     INSTALLATIONS ET SERVICES
+
+           LFFA-E4748/26
+             DU: 06 10 2026 11:59 AU: 15 04 2027 23:59
+             A)LFFJ
+             Q) LFFF / QFATT / IV / BO / A / 000/999 / 4823N00509E005
+             E) NOTAM TRIGGER - SUP AIP 159/25.
+             ENTRAINEMENT D'AVIONS D'ARMES NECESSITANT LA CREATION A TITRE EXPERIMENTAL DE 3 ZONES
+             REGLEMENTEES TEMPORAIRES DANS LA REGION DE SAINT-DIZIER.
+             CE SUP AIP EST DISPONIBLE SUR WWW.SIA.AVIATION-CIVILE.GOUV.FR
+
+     LFFN BRIENNE LE CHATEAU
+
+     INSTALLATIONS ET SERVICES
+
+           LFFA-E4749/26
+             DU: 06 10 2026 12:00 AU: 15 04 2027 23:59
+             A)LFFN
+             Q) LFFF / QFATT / IV / BO / A / 000/999 / 4826N00429E005
+             E) NOTAM TRIGGER - SUP AIP 159/25.
+             ENTRAINEMENT D'AVIONS D'ARMES NECESSITANT LA CREATION A TITRE EXPERIMENTAL DE 3 ZONES
+             REGLEMENTEES TEMPORAIRES DANS LA REGION DE SAINT-DIZIER.
+             CE SUP AIP EST DISPONIBLE SUR WWW.SIA.AVIATION-CIVILE.GOUV.FR
+
+     AVERTISSEMENTS
+
+           LFFA-W2072/26
+             DU: 30 09 2026 05:10 AU: 30 12 2026 16:26
+             A)LFFN
+             Q) LFFF / QWULW / IV / BO / AW / 000/010 / 4824N00432E005
+             D) SR MINUS30-SS PLUS30
+             E) ACTIVITE D'AEROMODELISME A BRIENNE-LE-CHATEAU :
+             PSN : 482412N 0043156E - RDL128/2,5NM LFFN
+             F) SFC
+             G) 400FT AGL
+
+     LFFO BEAUVOIR FROMENTINE
+
+     AIRE DE MANŒUVRE
+
+           LFFA-E5673/26
+             DU: 09 12 2026 08:08 AU: 31 01 2027 23:59
+             A)LFFO
+             Q) LFRR / QMRLC / IV / NBO / A / 000/999 / 4653N00205W005
+             E) PISTE NON REVETUE 10/28 FERMEE.
+
+     LFFQ LA FERTE ALAIS
+
+     AVERTISSEMENTS
+
+SIA France - SOFIA-Briefing                                                                                        2/8
+           LFFA-W1648/26
+              DU: 04 08 2026 15:31 AU: PERM
+              A)LFFQ
+              Q) LFFF / QWBXX / V / M / AW / 012/040 / 4830N00220E002
+              E) ACTIVITE VOLTIGE NR 6216 'LA FERTE ALAIS AERODROME' MODIFIEE :
+              DANS CARTE VAC 'AD 2 LFFQ TXT 01' A LA RUBRIQUE 'ACTIVITES DIVERSES', REMPLACER TOUT LE TEXTE PAR :
+              'VOLTIGE SUR AD (NO 6216) : VOIR AIP ENR 5.5'.
+              REF AIP FRANCE AD 2 LFFQ TXT 01
+              F) 1200FT AMSL
+              G) 4000FT AMSL
+
+     LFFU CHATEAUNEUF SUR CHER
+
+     INSTALLATIONS ET SERVICES
+
+           LFFA-E2369/26
+              DU: 01 06 2026 00:00 AU: 31 05 2027 23:59
+              A)LFFU
+              Q) LFBB / QFATT / IV / BO / A / 000/999 / 4652N00223E005
+              E) NOTAM TRIGGER - SUP AIP 109/26.
+              CREATION DE 2 ZONES REGLEMENTEES TEMPORAIRES ('ZRT') DANS LE CADRE
+              DES PRESENTATIONS AERIENNES ET DES REPETITIONS ASSOCIEES SUR LA BASE AERIENNE D'AVORD.
+              LES ZRT SONT ACTIVABLES PAR NOTAM AVEC 24HR DE PREAVIS.
+              CE SUP AIP EST DISPONIBLE SUR WWW.SIA.AVIATION-CIVILE.GOUV.FR
+
+     LFFV VIERZON MEREAU
+
+     AIRE DE MANŒUVRE
+
+           LFFA-E5166/26
+              DU: 01 11 2026 16:19 AU: 01 01 2027 23:00
+              A)LFFV
+              Q) LFFF / QMXLC / IV / BO / A / 000/999 / 4712N00204E005
+              E) TWY B FERME
+
+     LFFW MONTAIGU SAINT GEORGES
+
+     INSTALLATIONS ET SERVICES
+
+           LFFA-E5090/26
+              DU: 29 10 2026 00:00 AU: 31 03 2027 23:59
+              A)LFFW
+              Q) LFRR / QFALB / IV / NBO / A / 000/999 / 4656N00120W005
+              E) AD RESERVE AUX AERONEFS BASES.
+
+     AIRE DE MANŒUVRE
+
+           LFFA-E5781/26
+              DU: 17 12 2026 11:23 AU: 31 03 2027 23:59
+              A)LFFW
+              Q) LFRR / QMRLC / IV / NBO / A / 000/999 / 4656N00120W005
+              E) PISTE 07L/25R FERMEE.
+
+     LFFX TOURNUS CUISERY
+
+     INSTALLATIONS ET SERVICES
+
+           LFFA-D7034/26
+              DU: 01 12 2026 10:09 AU: 31 01 2027 17:12
+              A)LFFX
+              Q) LFEE / QFALB / IV / NBO / A / 000/999 / 4634N00459E005
+              E) AERODROME RESERVE AUX AERONEFS BASES
+
+     LFGA COLMAR HOUSSEN
+
+     AIRE DE MANŒUVRE
+
+           LFFA-C5026/26
+
+SIA France - SOFIA-Briefing                                                                                         3/8
+              DU: 03 12 2026 15:57 AU: 02 03 2027 23:59
+              A)LFGA
+              Q) LFEE / QMRLT / IV / NBO / A / 000/999 / 4807N00722E005
+              E) TOUR DE PISTE INTERDIT POUR LES AERONEFS DONT LA DISTANCE DE
+              REFERENCE AU DECOLLAGE EST SUPERIEURE A 1200M.
+
+     ORGANISATION DE L'ESPACE AÉRIEN ET SERVICES DE LA CIRCULATION AÉRIENNE
+
+            LFFA-C5014/26
+              DU: 17 12 2026 00:00 AU: 12 04 2028 23:59
+              A)LFGA
+              Q) LFEE / QAZTT / IV / BO / AE / 000/030 / 4806N00722E007
+              E) NOTAM TRIGGER - SUP AIP 251/26.
+              CREATION D'UNE RMZ (RADIO MANDATORY ZONE) EXPERIMENTALE SUR
+              L'AERODROME.
+              CE SUP AIP EST DISPONIBLE SUR WWW.SIA.AVIATION-CIVILE.GOUV.FR
+
+            LFFA-C4700/26
+              DU: 01 12 2026 00:00 AU: 31 12 2026 23:59
+              A)LFGA
+              Q) LFEE / QSTAH / IV / BO / A / 000/999 / 4807N00722E005
+              E) HORAIRES CONTROLE D'AERODROME :
+              01, 03, 07, 08, 10, 14, 15, 17, 21, 22, 28, 29 : 0800-1100 1300-1700
+              24, 31 : 0800-1100 1300-1600
+              AUTRES JOURS : SERVICE NON ASSURE
+
+            LFFA-C4808/26
+              DU: 02 12 2026 07:00 AU: 30 12 2026 16:00
+              A)LFGA
+              Q) LFEE / QSFAH / IV / BO / A / 000/999 / 4807N00722E005
+              E) HORAIRES AFIS:
+              03 07 08 15 22 24 29 0700-0800
+              02 04 09 11 16 18 23 30 0700-1100 1300-1600
+              19 0730-1100 1200-1500
+              AFIS EN DEHORS DE CES HORAIRES ET DES HORAIRES ATC PPR 72HR
+
+            LFFA-C4250/26
+              DU: 29 10 2026 00:00 AU: 28 01 2027 23:59
+              A)LFGA
+              Q) LFEE / QCAAS / IV / BO / A / 000/999 / 4807N00722E005
+              E) FREQUENCE SOL 121.880MHZ HORS SERVICE.
+
+            LFFA-C4264/26
+              DU: 29 10 2026 07:00 AU: PERM
+              A)LFGA
+              Q) LFEE / QCACF / IV / BO / A / 000/999 / 4807N00722E005
+              E) BASCULEMENT FREQUENCE EN 8.33KHZ, NOUVELLE FREQUENCE :
+              COLMAR TOUR : 119.005MHZ
+              REF AIP : AD 2 LFGA COM 01
+
+     OBSTACLES
+
+            LFFA-P1479/26
+              DU: 27 04 2026 05:00 AU: 27 04 2027 16:00
+              A)LFGA
+              Q) LFEE / QOBCE / IV / M / A / 000/999 / 4807N00722E005
+              E) GRUE MOBILE SUR LE SITE LIEBHERR A PROXIMITE DE L'AD COLMAR
+              HOUSSEN, RDL229/0.24NM ARP LFGA COLMAR HOUSSEN
+              PSN : 480627.48N 0072116.51E
+              HAUTEUR : 53FT
+              ALT. AU SOMMET : 680FT
+              BALISAGE : JOUR ET NUIT
+
+            LFFA-P2338/26
+              DU: 29 06 2026 16:00 AU: 26 02 2027 17:00
+
+SIA France - SOFIA-Briefing                                                                                            4/8
+              A)LFGA
+              Q) LFEE / QOBCE / IV / M / A / 000/999 / 4807N00722E005
+              E) GRUES FIXES A PROXIMITE HLP 'COLMAR CENTRE HOSPITALIER' (LFWM) -
+              RDL190/2.17NM ARP LFGA :
+              - PSN : 480428.906N 0072058.125E
+              - HAUTEUR : 146FT
+              - ALT AU SOMMET : 789FT
+              - BALISAGE : JOUR ET NUIT
+
+           LFFA-P3524/26
+              DU: 25 10 2026 06:00 AU: 27 03 2027 17:00
+              A)LFGA
+              Q) LFEE / QOBCE / IV / M / A / 000/999 / 4807N00722E005
+              D) 0600-1700
+              E) GRUE ERIGEE RDL232/0.26NM ARP:
+              PSN: 480627.35N 0072114.67E
+              HAUTEUR 140FT
+              ALTITUDE AU SOMMET 764FT
+              BALISAGE JOUR NUIT
+
+     LFGB MULHOUSE HABSHEIM
+
+     AVERTISSEMENTS
+
+           LFFA-W2096/26
+              DU: 25 10 2026 06:04 AU: 24 01 2027 16:18
+              A)LFGB
+              Q) LFEE / QWBLW / IV / M / AW / 025/050 / 4744N00726E005
+              D) SR-1100 1300-SS
+              E) VOLTIGE SUR AD MULHOUSE-HABSHEIM:
+              AXE 020/200 LONGUEUR 2000M
+              PSN: ARP 474414N 0072547E
+              INFO: BALE INFO 130.905MHZ
+                HABSHEIM A/A 125.255MHZ
+              F) 2500FT AMSL
+              G) 5000FT AMSL
+
+     LFGC STRASBOURG NEUHOF
+
+     OBSTACLES
+
+           LFFA-P3727/26
+              DU: 19 10 2026 16:00 AU: 30 09 2027 17:00
+              A)LFGC
+              Q) LFEE / QOBCE / IV / M / A / 000/999 / 4833N00747E005
+              E) OBST : GRUE FIXE A TOUR A STRASBOURG
+              RDL039/0.37NM ARP LFGC
+              PSN : 483330N 0074700E
+              HAUT : 123FT
+              ALT AU SOMMET : 578FT
+              BALISAGE : JOUR ET NUIT.
+
+     LFGE AVALLON
+
+     INSTALLATIONS ET SERVICES
+
+           LFFA-E5475/26
+              DU: 26 11 2026 00:00 AU: 28 02 2027 17:28
+              A)LFGE
+              Q) LFFF / QFALB / IV / NBO / A / 000/999 / 4730N00354E005
+              E) AD RESERVE AUX AVIONS BASES ET A L'HELICOPTERE DU SAMU
+
+     LFGF BEAUNE CHALLANGES
+
+     INSTALLATIONS ET SERVICES
+
+           LFFA-D5143/26
+
+SIA France - SOFIA-Briefing                                                                                         5/8
+              DU: 02 09 2026 09:25 AU: 31 12 2026 23:59
+              A)LFGF
+              Q) LFEE / QFAXX / IV / NBO / A / 000/999 / 4701N00454E005
+              E) AD2 LFGF TXT2 14 REPARATIONS/REPAIRS : ATELIER AIR SERVICES 21
+              INDISPONIBLE
+
+            LFFA-D6307/26
+              DU: 24 10 2026 06:34 AU: 31 12 2026 23:59
+              A)LFGF
+              Q) LFEE / QFAXX / IV / NBO / A / 000/999 / 4701N00454E005
+              E) SERVICE DE PREVENTION DU PERIL ANIMALIER : PRESENCE FREQUENTE DE CHEVREUILS SUR L'AERODROME.
+
+     AIRE DE MANŒUVRE
+
+            LFFA-D5988/26
+              DU: 08 10 2026 19:13 AU: 31 12 2026 23:59
+              A)LFGF
+              Q) LFEE / QMXLT / IV / M / A / 000/999 / 4701N00454E005
+              E) TWY B NON REVETU FERME :
+              - RACCORDEMENT TWY B AVEC RWY 02/20 REVETUE AU SEUIL 02 UTILISABLE COMME DEGAGEMENT TEMPORAIRE
+
+     AIRE DE TRAFIC
+
+            LFFA-D6893/26
+              DU: 23 11 2026 13:18 AU: 31 12 2026 23:59
+              A)LFGF
+              Q) LFEE / QMKLC / IV / BO / A / 000/999 / 4701N00454E005
+              E) PARTIE NORD OUEST DU PARKING EN HERBE INUTILISABLE.
+
+     LFGI DIJON DAROIS
+
+     AIRE DE MANŒUVRE
+
+            LFFA-D3980/26
+              DU: 01 07 2026 12:30 AU: 31 12 2026 16:00
+              A)LFGI
+              Q) LFEE / QMRLT / IV / NBO / A / 000/999 / 4723N00457E005
+              E) PISTE NON REVETUE 02R/20L : ENTREE ET SORTIE IMPERATIVEMENT EN
+              BOUT DE PISTE.
+
+     AIRE DE TRAFIC
+
+            LFFA-D3981/26
+              DU: 01 07 2026 12:30 AU: 31 12 2026 16:00
+              A)LFGI
+              Q) LFEE / QMKLT / IV / M / A / 000/999 / 4723N00457E005
+              E) PARKING REVETU AU SUD DE LA STATION D'AVITAILLEMENT 'TOTAL'
+              RESERVE AUX AERONEFS DE L'AEROCLUB BASE.
+
+     LFGJ DOLE TAVAUX
+
+     ORGANISATION DE L'ESPACE AÉRIEN ET SERVICES DE LA CIRCULATION AÉRIENNE
+
+            LFFA-B5162/26
+              DU: 28 10 2026 15:00 AU: 10 01 2027 16:00
+              A)LFGJ
+              Q) LFEE / QACAH / IV / BO / AE / 000/025 / 4659N00526E010
+              E) HORAIRES ATS 'DOLE' :
+              - LUN-VEN : 0800-1800
+               SAUF 24 31 DEC : 0800-1600
+                 01 JAN : 1500-1630
+                 11 NOV, 25 DEC : NON ASSURE
+              - SAM : 0800-1030 1130-1600
+              - DIM : 0800-1130 1230-1600 SAUF 01 NOV : 0830-1000
+              EN DEHORS DE CES HORAIRES CTR DECLASSEE EN G ET CONTROLE D'AERODROME NON ASSURE.
+
+            LFFA-B5720/26
+
+SIA France - SOFIA-Briefing                                                                                            6/8
+              DU: 26 11 2026 00:00 AU: 26 02 2027 23:59
+              A)LFGJ
+              Q) LFEE / QCACF / IV / BO / AE / 000/025 / 4659N00526E010
+              E) FREQUENCE 'DOLE TWR' MODIFIEE :
+              LIRE '130.780MHZ' AU LIEU DE '130.775MHZ'.
+
+     OBSTACLES
+
+           LFFA-P3997/26
+              DU: 28 10 2026 16:13 AU: 28 02 2027 18:00
+              A)LFGJ
+              Q) LFEE / QOBCE / IV / M / A / 000/999 / 4703N00526E005
+              E) ARBRE SITUE A 0.45NM DU THR 23 - RDL 061/0.6NM ARP LFGJ :
+              - PSN : 470253N 0052645E
+              - ALTITUDE AU SOMMET : 689FT
+              - HAUTEUR : 45FT
+              - BALISAGE : NIL.
+
+     LFGK JOIGNY
+
+     INSTALLATIONS ET SERVICES
+
+           LFFA-E4807/26
+              DU: 08 10 2026 00:00 AU: PERM
+              A)LFGK
+              Q) LFFF / QFAXX / V / NBO / A / 000/999 / 4800N00323E005
+              E) DANGERS A LA NAVIGATION AERIENNE :
+              EVITER LE SURVOL DE LA LOCALISATION D'AEM 8235
+              REF AIP FRANCE AD 2 LFGK TXT 01
+
+     PROCÉDURES
+
+           LFFA-E4388/26
+              DU: 17 09 2026 07:37 AU: PERM
+              A)LFGK
+              Q) LFFF / QPECH / V / NBO / A / 000/999 / 4800N00323E005
+              E) PROCEDURES ET CONSIGNES PARTICULIERES
+              QFU 258 PREFERENTIEL AU DECOLLAGE CAUSE PENTE DESCENDANTE ET MEILLEUR
+              DEGAGEMENT
+              DEPART 08R :
+              - ZONE BOISEE A L'EST DANS LA TROUEE DE DECOLLAGE CONSTITUANT UN
+              OBSTACLE
+              - MONTEE PENTE MAX
+              - VERIFIER LES PERFORMANCES DE L'AERONEF EN FONCTION DES OBSTACLES
+              PUBLIES
+              - PROCEDURE DEPART COURT RECOMMANDEE
+              REF : AD 2 LFGK TXT 01
+
+     LFGL LONS LE SAUNIER COURLAOUX
+
+     ORGANISATION DE L'ESPACE AÉRIEN ET SERVICES DE LA CIRCULATION AÉRIENNE
+
+           LFFA-D0775/26
+              DU: 09 02 2026 10:02 AU: PERM
+              A)LFGL
+              Q) LFEE / QCACF / IV / BO / A / 000/999 / 4641N00528E005
+              E) FREQUENCE A/A : LIRE 120.190MHZ AU LIEU DE 123.500MHZ
+              REF : AD2 LFGL ATT01
+
+     LFGN PARAY LE MONIAL
+
+     ORGANISATION DE L'ESPACE AÉRIEN ET SERVICES DE LA CIRCULATION AÉRIENNE
+
+           LFFA-D6978/26
+              DU: 26 11 2026 16:20 AU: PERM
+              A)LFGN
+              Q) LFMM / QCAXX / V / BO / A / 000/999 / 4628N00408E005
+
+SIA France - SOFIA-Briefing                                                                                          7/8
+             E) NOUVELLE FREQUENCE CLERMONT INFORMATION : 120.680MHZ
+             (FREQUENCE 8.33)
+             REF AIP : AD 2 LFGN ATT 01
+
+     LFGO PONT SUR YONNE
+
+     AIRE DE MANŒUVRE
+
+           LFFA-E3332/26
+             DU: 07 07 2026 10:00 AU: PERM
+             A)LFGO
+             Q) LFFF / QMXCS / IV / BO / A / 000/999 / 4817N00315E005
+             E) CREATION DE DEUX VOIES DE SORTIE A SENS UNIQUE IDENTIFIEES S1 ET S2
+             SUR LA PISTE 14R/32L:
+             S1 SITUEE A 600M DU SEUIL 14R
+             S2 SITUEE A 600M DU SEUIL 32L
+             VOIES UTILISABLES UNIQUEMENT POUR DEGAGEMENT DE PISTE.
+             ENTREE INTERDITE, PANNEAUX SENS INTERDIT IMPLANTES.
+             CREATION D'UN TAXIWAY DE LIAISON ENTRE LES SEUILS 14L ET 14R AVEC UN
+             POINT D'ATTENTE COMMUN.
+             TRAVERSEE DE LA PISTE 14R POUR REJOINDRE LE SEUIL 14L NON AUTORISEE
+             REF :
+             AD 2 LFGO ATT 01
+             AD 2 LFGO TXT 01
+
+     LFGW VERDUN SOMMEDIEUE
+
+     INSTALLATIONS ET SERVICES
+
+           LFFA-D5917/26
+             DU: 06 10 2026 12:01 AU: 15 04 2027 23:59
+             A)LFGW
+             Q) LFEE / QFATT / IV / BO / A / 000/999 / 4907N00528E005
+             E) NOTAM TRIGGER - SUP AIP 159/25.
+             ENTRAINEMENT D'AVIONS D'ARMES NECESSITANT LA CREATION A TITRE EXPERIMENTAL DE 3 ZONES
+             REGLEMENTEES TEMPORAIRES DANS LA REGION DE SAINT-DIZIER.
+             CE SUP AIP EST DISPONIBLE SUR WWW.SIA.AVIATION-CIVILE.GOUV.FR
+
+SIA France - SOFIA-Briefing                                                                                        8/8

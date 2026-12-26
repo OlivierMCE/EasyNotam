@@ -1,0 +1,1413 @@
+     PIB FIR
+      Date et Heure de production (UTC)     Date et heure de départ (UTC)        Durée
+      26-12-2026 15:32                      27-12-2026 00:00                     2400
+
+      Règle de vol                          Plancher (en FL)                     Plafond (en FL)
+      IFR, VFR                              000                                  999
+
+      Liste des FIR
+      LFRR
+
+     EN-ROUTE
+
+     ORGANISATION DE L'ESPACE AÉRIEN ET PROCÉDURES
+
+     LFFF FIR PARIS FIR - LFRR FIR BREST - LFEE FIR REIMS - LFMM FIR MARSEILLE - LFBB FIR
+     BORDEAUX
+
+            LFFA-F2605/26
+              DU: 15 12 2026 17:40 AU: 15 03 2027 17:00
+              A)LFFF LFRR LFEE LFMM LFBB
+              Q) LFXX / QAFXX / IV / NBO / E / 000/195 / 4412N00040E460
+              E) TENDANCE AUTO INDISPONIBLE DANS LES METAR.
+
+     LFRQ QUIMPER PLUGUFFAN
+
+            LFFA-C5251/26
+              DU: 24 12 2026 00:00 AU: 27 12 2026 23:59
+              A)LFRQ
+              Q) LFRR / QACAH / IV / BO / AE / 000/025 / 4757N00409W010
+              E) HORAIRES ACTIVATION CTR QUIMPER :
+              24 : 0700-1500
+              25 : NON ASSURE
+              26 27 : 0800-1130 1245-1700
+              EN DEHORS DE CES HORAIRES, CTR DECLASSEE EN G, CONTROLE D'AERODROME
+              NON ASSURE.
+
+     LFRZ SAINT NAZAIRE MONTOIR
+
+            LFFA-C5370/26
+              DU: 26 12 2026 08:34 AU: 02 01 2027 23:59
+              A)LFRZ
+              Q) LFRR / QACAH / IV / BO / AE / 000/025 / 4721N00207W010
+              E) HORAIRES ATS :
+              - 26 DEC, 02 JAN : 0800-1200 1315-1700
+              - 31 DEC : 0600-1800
+              - 01 JAN : NON ASSURE
+              - AUTRES JOURS : PAS DE CHANGEMENT
+
+     LFRK CAEN CARPIQUET
+
+            LFFA-C5269/26
+              DU: 21 12 2026 00:00 AU: 03 01 2027 23:59
+              A)LFRK
+              Q) LFRR / QACAH / IV / BO / AE / 000/025 / 4909N00029W011
+              E) HORAIRES ACTIVATION CTR CAEN CARPIQUET
+              LUN-MER : 0600-2000
+              SAM : 0600-1900
+              DIM : 0600-2000
+              JEU 24 ET 31 DEC : 0600-1700
+              VEN 25 ET 01 JAN : 1000-1600
+              EN DEHORS DE CES HORAIRES, CTR DECLASSEE EN CLASSE G ET CTL
+
+SIA France - SOFIA-Briefing                                                                                           1/22
+              D'AERODROME NON ASSURE,
+              LES SERVICES ATS SONT SUSCEPTIBLES D'ETRE OUVERTS AVANT OU APRES CES
+              HORAIRES.
+
+     LFRD DINARD PLEURTUIT SAINT MALO
+
+           LFFA-B6165/26
+              DU: 24 12 2026 07:30 AU: 01 01 2027 19:00
+              A)LFRD
+              Q) LFRR / QACAH / IV / BO / AE / 000/025 / 4837N00203W013
+              E) HORAIRES D'ACTIVATION DE LA CTR 'DINARD' :
+              LUN-DIM : 0730-1900
+                SAUF 24 25 31 DEC : 0900-1445
+                SAUF 01 JAN : 0900-1445.
+
+     LFRO LANNION
+
+           LFFA-E3533/26
+              DU: 15 07 2026 15:44 AU: PERM
+              A)LFRO
+              Q) LFRR / QAZAH / IV / BO / AE / 000/025 / 4845N00327W004
+              E) HORAIRES AFIS (RMZ 'LANNION') :
+              - LUN-VEN : 0730-1100 1200-1600 (UTC HIV, ETE : -1HR)
+              - EN DEHORS DE CES HORAIRES : A/A OU SUR PPR 48HR PAR EMAIL A :
+              AFIS(A)LANNION.AEROPORT.FR
+              REF AD2 LFRO AD2.3 ET AD2 VAC LFRO TXT02
+
+     LFRU MORLAIX PLOUJEAN
+
+           LFFA-E5869/26
+              DU: 24 12 2026 00:00 AU: 04 01 2027 08:00
+              A)LFRU
+              Q) LFRR / QAZXX / IV / NBO / AE / 000/015 / 4836N00349W004
+              E) SERVICE AFIS (RMZ MORLAIX) NON ASSURE. DISPONIBLE AVEC PPR 48HR.
+
+     LFRR FIR BREST
+
+           LFFA-F2482/26
+              DU: 24 12 2026 00:00 AU: PERM
+              A)LFRR
+              Q) LFRR / QAPCH / I / BO / E / 195/660 / 4851N00333W001
+              E) ATTRIBUT FRA DU POINT SOMEN MODIFIE, LIRE 'FRA(D): LFFRANW, LFRB,
+              LFRJ, LFEC, LFRU, LFRO, FL195-660'
+              REF ENR 4.4 AIP FRANCE
+
+     SERVICES DE LA CIRCULATION AÉRIENNE ET VOLMET
+
+     LFRR FIR BREST - LFBB FIR BORDEAUX
+
+           LFFA-F2320/26
+              DU: 06 11 2026 13:19 AU: 17 03 2027 23:59
+              A)LFRR LFBB
+              Q) LFXX / QSUXX / I / BO / E / 195/325 / 4543N00221W301
+              E) REF. AIP FRANCE ENR 2.2.4.1 SECTEURS SUIVANTS MODIFIES POUR
+              EXPERIMENTATION
+              -ACC/UAC BORDEAUX-SECTEUR R1 MODIFIE COMME SUIT :
+              PART. 2-FL275 JUSQUE FL295
+              470240N,0001500W-470453N,0002709E-470015N,0005912E-463125N,0005707E-4
+              55300N,0005424E-451136N,0010552E-450154N,0003924E-442348N,0000127E-44
+              2356N,0001258W-444900N,0004300W-444900N,0014312W-455853N,0013936W-461
+              248N,0005631W-463000N,0001500W-463735N,0001500W-470240N,0001500W
+
+SIA France - SOFIA-Briefing                                                                                           2/22
+              PART. 1-FL195 JUSQUE FL275
+              470240N,0001500W-470453N,0002709E-470015N,0005912E-463125N,0005707E-4
+              55300N,0005424E-451136N,0010552E-450154N,0003924E-442348N,0000127E-44
+              2356N,0001258W-444900N,0004300W-444900N,0014312W-455853N,0013936W-463
+              000N,0012552W-464529N,0011827W-465429N,0010706W-470240N,0001500W
+              -ACC/UAC BREST-SECTEUR NS MODIFIE COMME SUIT :
+              PART. 3-FL305 JUSQUE FL325
+              482744N,0001500W-463000N,0001500W-461248N,0005631W-455853N,0013936W-4
+              61304N,0024000W-461841N,0030105W-463722N,0030621W-471705N,0025751W-48
+              0251N,0021532W-481050N,0004457W-482744N,0001500W
+              PART. 2-FL275 JUSQUE FL305
+              482744N,0001500W-475600N,0001500W-473116N,0004138W-471000N,0001500W-4
+              63000N,0001500W-461248N,0005631W-455853N,0013936W-461304N,0024000W-46
+              1841N,0030105W-463722N,0030621W-471705N,0025751W-480251N,0021532W-481
+              050N,0004457W-482744N,0001500W
+              PART. 1-FL195 JUSQUE FL275
+              482744N,0001500W-475600N,0001500W-473116N,0004138W-471000N,0001500W-4
+              70240N,0001500W-465429N,0010706W-464529N,0011827W-463000N,0012552W-45
+              5853N,0013936W-461304N,0024000W-461841N,0030105W-463722N,0030621W-471
+              705N,0025751W-480251N,0021532W-481050N,0004457W-482744N,0001500W
+
+     LFRR FIR BREST
+
+           LFFA-F2426/26
+              DU: 09 12 2026 00:00 AU: PERM
+              A)LFRR
+              Q) LFRR / QSUCF / I / BO / E / 325/355 / 4902N00116W073
+              E) FREQUENCE DU SECTEUR 'JF' MODIFIEE :
+              LIRE 133.635MHZ
+              REF GEN 3.4-7
+
+           LFFA-F2552/26
+              DU: 17 12 2026 00:00 AU: PERM
+              A)LFRR
+              Q) LFRR / QSUCF / I / BO / E / 195/355 / 4802N00353W071
+              E) FREQUENCE DU SECTEUR 'KS' MODIFIEE, LIRE 119.830MHZ - UAC BREST
+              REF GEN 3.4-7
+
+     LFRR FIR BREST - LFFF FIR PARIS FIR - LFEE FIR REIMS - LFBB FIR BORDEAUX
+
+           LFFA-F1418/25
+              DU: 10 10 2025 00:00 AU: PERM
+              A)LFRR LFFF LFEE LFBB
+              Q) LFXX / QSCXX / IV / NBO / E / 000/999 / 4912N00005E325
+              E) EN RAISON D'UNE MISE A JOUR TECHNIQUE, CERTAINS NUMEROS DE
+              TELEPHONES DU CENTRE DE DETECTION ET DE CONTROLE (CDC) DE
+              CINQ-MARS-LA-PILE VONT CHANGER.
+              SEULS LES NUMEROS SUIVANTS DOIVENT ETRE UTILISES:
+              CSCAM: 02.45.34.16.02 (862 927 1602)
+              BIV: 02.45.34.16.03 (862 927 1603)
+              MC: 02.45.34.16.05 (862 927 1605) ET 02.45.34.16.06 (862 927 1606)
+              TPO: 02.45.34.16.09 (862 927 1609)
+              OMC: 02.45.34.16.10 (862 927 1610)
+              FA: 02.45.34.16.11 (862 927 1611)
+              CHEF OPS: 02.45.34.14.00 (862 927 1400)
+              CDC CINQ MARS LA PILE POC : 02 45 34 28 63
+
+     INSTALLATIONS DE COMMUNICATION ET DE SURVEILLANCE
+
+     LFBB FIR BORDEAUX - LFEE FIR REIMS - LFMM FIR MARSEILLE - LFRR FIR BREST - LFFF FIR PARIS
+     FIR
+
+SIA France - SOFIA-Briefing                                                                                         3/22
+           LFFA-F1665/25
+             DU: 19 11 2025 09:49 AU: PERM
+             A)LFBB LFEE LFMM LFRR LFFF
+             Q) LFXX / QCDCS / I / BO / E / 195/999 / 4412N00040E460
+             E) MISE EN SERVICE DE LA FONCTONNALITE LOGON LIST D'EUROCONTROL POUR
+             LES CENTRES EN-ROUTE DE BORDEAUX ACC, BREST ACC, MARSEILLE ACC, PARIS ACC ET REIMS ACC.
+             SEULS LES AERONEFS VALIDES PAR EUROCONTROL DANS LA LOGON
+             LIST PEUVENT SE CONNECTER AUX SERVICES CPDLC DE CES ACC.
+
+    LFBB FIR BORDEAUX - LFEE FIR REIMS - LFFF FIR PARIS FIR - LFMM FIR MARSEILLE - LFRR FIR
+    BREST
+
+           LFFA-F2609/26
+             DU: 24 12 2026 00:00 AU: PERM
+             A)LFBB LFEE LFFF LFMM LFRR
+             Q) LFXX / QCDLT / IV / BO / E / 195/999 / 4412N00040E460
+             E) PARAGRAPHE SERVICE DE LIAISONS DE DONNEES (COMMUNICATIONS
+             CONTROLEUR-PILOTE PAR LIAISON DE DONNEES).
+             AJOUTER : LES VOLS DEMANDANT UN NIVEAU SUPERIEUR AU FL285 DOIVENT
+             INDIQUER SOIT LEUR CAPACITE ATN CPDLC (J1), SOIT, LE CAS ECHEANT,
+             LEUR EXEMPTION DE L'OBLIGATION D'EMPORT ATN CPDLC EN INDIQUANT
+             DAT/CPDLCX. LES PLANS DE VOL NE DOIVENT PAS INCLURE SIMULTANEMENT J1
+             ET DAT/CPDLCX. LES VOLS NON EQUIPES ATN CPDLC ET NON EXEMPTES DE
+             L'OBLIGATION D'EMPORT ATN CPDLC (REGLEMENT D'EXECUTION (UE)
+             2023/1770) DOIVENT ETRE PLANIFIES EN DESSOUS DU FL285.
+             REF AIP : GEN 3.4
+
+    GNSS - INSTALLATIONS DE RADIONAVIGATION
+
+    LFRB BREST BRETAGNE
+
+           LFFA-F0735/26
+             DU: 17 04 2026 10:00 AU: PERM
+             A)LFRB
+             Q) LFRR / QNMCS / V / BO / AE / 000/195 / 4827N00427W025
+             E) VOR/DME BZH MANQUANT SUR LA CARTE AU MILLION :
+             FREQ : 110.650MHZ/CH43Y
+             PSN : 482631.4N 0042639.1W.
+
+    EGJB GUERNSEY
+
+           EGGN-C8056/26
+             DU: 06 12 2026 12:00 AU: 06 01 2027 12:00
+             A)EGJB
+             Q) LFRR / QNVXX / IV / BO / AE / 000/999 / 4926N00236W025
+             E) VOR/DME GUR/GUERNSEY 109.4MHZ CH31X VOR OPR WITHOUT STANDBY TRANS.
+
+    RESTRICTIONS DE L'ESPACE AÉRIEN
+
+    LFFF FIR PARIS FIR - LFRR FIR BREST - LFBB FIR BORDEAUX
+
+           LFFA-R0446/26
+             DU: 19 03 2026 00:00 AU: 17 03 2027 23:59
+             A)LFFF LFRR LFBB
+             Q) LFXX / QRRTT / I / BO / W / 195/335 / 4657N00024W039
+             E) NOTAM TRIGGER - SUP AIP AIRAC 023/26 :
+             CREATION DE DEUX ZONES RESERVEES TEMPORAIRES (TRA), EN UIR, TRA90NL
+             ET TRA90NH, ET FBZ ASSOCIEES.
+             CE SUP AIP EST DISPONIBLE SUR WWW.SIA.AVIATION-CIVILE.GOUV.FR
+             F) FL195
+
+SIA France - SOFIA-Briefing                                                                                      4/22
+              G) FL335
+
+     LFBB FIR BORDEAUX - LFEE FIR REIMS - LFFF FIR PARIS FIR - LFRR FIR BREST
+
+            LFFA-R1000/26
+              DU: 16 04 2026 00:00 AU: 12 04 2028 23:59
+              A)LFBB LFEE LFFF LFRR
+              Q) LFXX / QRTTT / IV / BO / W / 125/215 / 4830N00131E238
+              E) NOTAM TRIGGER - SUP AIP 053/26 :
+              CREATION DE 95 ZONES REGLEMENTEES TEMPORAIRES ('ZRT') ET DE 4 ZONES
+              DANGEREUSES TEMPORAIRES ('ZDT') EN MOYENNE ET HAUTE ALTITUDE POUR LE TRANSIT ET LES EVOLUTIONS
+              DE DRONES D'ETAT DANS LE NORD DE LA FRANCE.LES ZRT SONT ACTIVABLES PAR NOTAM AVEC UN PREAVIS DE
+              6HR LORSQUE
+              ACTIVEES POUR RAISON DE SURETE ET A J-1 OUVRE AVANT 1100 (ETE -1HR)
+              DANS LE CADRE D'EXERCICE OU D'ENTRAINEMENT.
+              CE SUP AIP EST DISPONIBLE SUR WWW.SIA.AVIATION-CIVILE.GOUV.FR
+              F) FL125
+              G) FL215
+
+     LFRR FIR BREST - LFBB FIR BORDEAUX
+
+            LFFA-R1871/26
+              DU: 18 06 2026 14:25 AU: 21 01 2027 23:59
+              A)LFRR LFBB
+              Q) LFXX / QRTTT / IV / BO / W / 000/999 / 4551N00432W190
+              E) NOTAM TRIGGER - SUP AIP AIRAC 207/25 MODIFIE :
+              TIRS DE MISSILE EN ATLANTIQUE NECESSITANT LA CREATION DE 6 ZONES
+              REGLEMENTEES TEMPORAIRES ('ZRT'), DE 16 ZONES DANGEREUSES
+              TEMPORAIRES ('ZDT') ET FBZ ASSOCIEES.
+              CES 'ZRT/ZDT' SONT ACTIVEES PAR NOTAM A J-7.
+              -----------------------------------------------------------------
+              MODIFICATIONS :
+              - PAGE 8 : REMPLACER LES COORDONNES DE LA ZONE LFDB21Z PAR :
+              455421N 0013949W - 455643N 0013942W - 455237N 0011542W -
+              455136N 0011253W - 454929N 0011048W - 453516N 0010344W -
+              453127N 0010358W - 452845N 0011022W - 452848N 0014111W -
+              453113N 0014103W - 453110N 0015559W - 453117N 0015703W -
+              453136N 0015801W - 453207N 0015848W - 453246N 0015919W -
+              453330N 0015933W - 453415N 0015928W - 453848N 0015754W -
+              453930N 0020815W - 454128N 0025012W - 454139N 0025119W -
+              454203N 0025217W - 454239N 0025301W - 454323N 0025327W -
+              454410N 0025333W - 454714N 0025311W - 454756N 0025257W -
+              454833N 0025227W - 455904N 0024055W - 455942N 0023954W -
+              460001N 0023837W - 460136N 0022359W - 460134N 0022236W -
+              455421N 0013949W.
+              - A COMPTER DU 23/06/2026, FREQ LA ROCHELLE INFO : LIRE '124.205MHZ' (AU LIEU DE '124.200MHZ').
+              ------------------------------------------------------------------
+              CE SUP AIP EST DISPONIBLE SUR WWW.SIA.AVIATION-CIVILE.GOUV.FR
+              F) SFC
+              G) UNL
+
+     LFBB FIR BORDEAUX - LFRR FIR BREST
+
+            LFFA-R1168/26
+              DU: 01 05 2026 00:00 AU: 30 04 2027 23:59
+              A)LFBB LFRR
+              Q) LFXX / QRTTT / IV / BO / W / 000/095 / 4720N00522W181
+              E) NOTAM TRIGGER - SUP AIP 077/26.
+              CREATION DE 7 ZONES REGLEMENTEES TEMPORAIRES ('ZRT') AU PROFIT
+              D'ACTIVITES SPECIFIQUES DEFENSE, MISE EN SOMMEIL DES ZONES LF-D18A1
+              ET A2 ET MODIFICATION DES ZONES LF-D18A3 ET A5 EN FIR BREST ET
+              BORDEAUX.
+              LE CONTOURNEMENT OBLIGATOIRE, DANS UNE OU PLUSIEURS 'ZRT', POUR LES
+
+SIA France - SOFIA-Briefing                                                                                           5/22
+             VOLS CAG VFR SERA ANNONCE PAR NOTAM A J-2.
+             CE SUP AIP EST DISPONIBLE SUR WWW.SIA.AVIATION-CIVILE.GOUV.FR
+             F) SFC
+             G) FL095
+
+           LFFA-R2448/26
+             DU: 05 10 2026 08:00 AU: 31 12 2027 15:00
+             A)LFBB LFRR
+             Q) LFXX / QRTTT / I / BO / W / 355/445 / 4445N00227W078
+             E) NOTAM TRIGGER - SUP AIP 182/26.
+             CREATION D'UNE ZONE REGLEMENTEE TEMPORAIRE ('ZRT XWING') ET D'UNE
+             ZONE DANGEREUSE TEMPORAIRE ('ZDT XWING') POUR DES ESSAIS D'AERONEFS
+             SANS EQUIPAGE A BORD.
+             LES 'ZRT/ZDT' SONT ACTIVABLES PAR NOTAM AVEC UN PREAVIS DE 24HR.
+             CE SUP AIP EST DISPONIBLE SUR WWW.SIA.AVIATION-CIVILE.GOUV.FR
+             F) FL355
+             G) FL445
+
+    LFFF FIR PARIS FIR - LFRR FIR BREST
+
+           LFFA-R3554/26
+             DU: 10 12 2026 00:00 AU: 09 12 2027 23:59
+             A)LFFF LFRR
+             Q) LFXX / QRTTT / IV / BO / W / 000/020 / 4923N00115W048
+             E) NOTAM TRIGGER - SUP AIP 250/26.
+             CREATION DE 13 ZONES REGLEMENTEES TEMPORAIRES ('ZRT') ET DE 4 ZONES
+             DANGEREUSES TEMPORAIRES ('ZDT') AU PROFIT DE VOLS HORS VUE
+             D'AERONEFS SANS EQUIPAGE A BORD EN BAIE DE SEINE ET COTENTIN.
+             ZONES ACTIVABLES PAR NOTAM AVEC UN PREAVIS DE 24HR. ACTIVATION
+             DEROGATOIRE POSSIBLE AVEC UN PREAVIS DE 30 MIN EN CAS DE FORCE
+             MAJEURE.
+             CE SUP AIP EST DISPONIBLE SUR WWW.SIA.AVIATION-CIVILE.GOUV.FR
+             F) SFC
+             G) 2000FT AMSL
+
+    LFRO LANNION
+
+           LFFA-R2744/26
+             DU: 01 10 2026 00:00 AU: 30 09 2027 23:59
+             A)LFRO
+             Q) LFRR / QRTTT / IV / BO / AW / 000/025 / 4847N00336W006
+             E) NOTAM TRIGGER - SUP AIP 209/26.
+             CREATION DE 4 ZONES REGLEMENTEES TEMPORAIRES ('ZRT') AU PROFIT DE
+             VOLS EN VUE ET HORS VUE D'AERONEFS SANS EQUIPAGE EN BAIE DE LANNION.
+             LES 'ZRT' SERONT ACTIVEES PAR NOTAM AVEC 48HR DE PREAVIS.
+             CE SUP AIP EST DISPONIBLE SUR WWW.SIA.AVIATION-CIVILE.GOUV.FR
+             F) SFC
+             G) 2500FT AMSL
+
+    LFRR FIR BREST
+
+           LFFA-R3089/25
+             DU: 01 01 2026 00:00 AU: 31 12 2027 23:59
+             A)LFRR
+             Q) LFRR / QRTTT / IV / BO / W / 000/030 / 4712N00239W011
+             E) NOTAM TRIGGER - SUP AIP 206/25.
+             VOLS HORS VUE D'AERONEFS SANS EQUIPAGE A BORD AU LARGE DU CROISIC
+             NECESSITANT LA CREATION DE 3 ZONES REGLEMENTEES TEMPORAIRES ('ZRT').
+             CE SUP AIP EST DISPONIBLE SUR WWW.SIA.AVIATION-CIVILE.GOUV.FR
+             F) SFC
+             G) 3000FT AGL
+
+           LFFA-R2745/26
+
+SIA France - SOFIA-Briefing                                                                                      6/22
+             DU: 06 10 2026 06:00 AU: 08 04 2027 23:59
+             A)LFRR
+             Q) LFRR / QRTTT / IV / BO / W / 000/035 / 4818N00130W008
+             E) NOTAM TRIGGER - SUP AIP 211/26.
+             CREATION DES ZRT RAPACE ALPHA ET BRAVO.
+             CE SUP AIP EST DISPONIBLE SUR WWW.SIA.AVIATION-CIVILE.GOUV.FR
+             F) SFC
+             G) 3500FT AMSL
+
+           LFFA-R2989/26
+             DU: 26 10 2026 08:00 AU: 25 03 2027 15:00
+             A)LFRR
+             Q) LFRR / QRTCA / IV / BO / W / 000/015 / 4817N00438W001
+             D) 0800-1500
+             E) ZONE REGLEMENTEE TEMPORAIRE 'ZRT TOULINGUET':
+             - TIR ARME PETIT CALIBRE, ACTIVITE SPECIFIQUE DEFENSE.
+             - ZRT ACTIVABLE AVEC UN PREAVIS DE 15MIN: LUNDI-JEUDI 0800-1500 SAUF 11 NOV 2026
+             1- LIMITES LATERALES:
+             CERCLE DE 0.5NM DE RAYON CENTRE SUR 481647N 0043730W.
+             2- STATUT:
+             ZONE REGLEMENTEE TEMPORAIRE (ZRT) QUI SE SUBSTITUE AUX PORTIONS
+             D'ESPACES AERIENS AVEC LESQUELS ELLE INTERFERE ET QUI COEXISTE AVEC LA LF-P112.
+             3- SERVICES RENDUS:
+             INFO DE VOL ET ALERTE PAR LANVEOC APP 120.600MHZ.
+             4- CONDITIONS DE PENETRATION:
+             CONTOURNEMENT OBLIGATOIRE PENDANT L'ACTIVITE REELLE SAUF
+             AERONEFS SANS EQUIPAGE A BORD PARTICIPANT A L'ACTIVITE ET AERONEFS
+             MILITAIRES, DE DOUANE, DE POLICE, DE RECHERCHE ET DE SAUVETAGE, DE LUTTE CONTRE LES INCENDIES, DU
+             TRANSPORT MEDICAL AYANT A INTERVENIR DANS LE CADRE DE L'EXECUTION DE LEURS MISSIONS LORSQUE
+             CELLES-CI NE PERMETTENT PAS LE CONTOURNEMENT DE LA ZONE APRES CONTACT AVEC LANVEOC APP
+             120.600MHZ.
+             5-INFO: LANVEOC TWR/ APP 123.200MHZ - 120.600MHZ
+                 IROISE INFO   119.575 MHZ
+                 ARMOR       124.725 MHZ
+             6- ORGANISME GESTIONNAIRE: CLA BAN LANVEOC TEL. 02 98 23 30 11
+             F) SFC
+             G) 1500FT AMSL
+
+    LFRD DINARD PLEURTUIT SAINT MALO
+
+           LFFA-R0915/26
+             DU: 20 03 2026 13:15 AU: 14 03 2027 23:59
+             A)LFRD
+             Q) LFRR / QRTCA / IV / BO / AW / 000/002 / 4837N00201W002
+             E) ZONE REGLEMENTEE TEMPORAIRE (ZRT) 'BARRAGE DE LA RANCE' RDL 052/3NM ARP POUR VOLS D'AERONEFS
+             SANS EQUIPAGE A BORD HORS VUE:
+             1- LIMITES LATERALES:
+             483737N 0020212W
+             483752N 0020102W
+             483645N 0020023W
+             483627N 0020130W
+             483737N 0020212W
+             2 - STATUT:
+             ZRT QUI SE SUBSTITUE AUX PORTIONS D'ESPACE AERIEN AVEC LESQUELLES
+             ELLE INTERFERE.
+             3 - SERVICES RENDUS :
+             INFO DE VOL ET ALERTE RENDUS PAR DINARD TWR ET RENNES INFO.
+             4 - CONDITIONS DE PENETRATION CAG/CAM:
+             CONTOURNEMENT OBLIGATOIRE SAUF POUR:
+             - LES AERONEFS SANS EQUIPAGE A BORD EVOLUANT HORS VUE EFFECTUANT LES
+             MISSIONS DE SURVEILLANCE ET DE PREVENTION,
+             - LES AERONEFS SANS EQUIPAGE A BORD EVOLUANT EN VUE APRES CONTACT
+             PREALABLE AVEC LE GESTIONNAIRE DE LA ZRT.
+             - LES AERONEFS EFFECTUANT DES ACTIVITES MILITAIRES, DE DOUANE, DE
+
+SIA France - SOFIA-Briefing                                                                                      7/22
+             POLICE, DE RECHERCHE ET SAUVETAGE, DE LUTTE CONTRE LES INCENDIES, DU
+             TRANSPORT MEDICAL AYANT A INTERVENIR DANS LE CADRE DE L'EXECUTION DE
+             LEURS MISSIONS ET LORSQUE CELLES-CI NE PERMETTENT PAS LE CONTOURNEMENT DE LA ZONE, APRES
+             CONTACT PREALABLE AVEC LE
+             GESTIONNAIRE DE LA ZRT.
+             5 - GESTIONNAIRE: EDF/INSTADRONE TEL 02 99 16 37 38
+             6 - ACTIVITE REELLE CONNUE DU GESTIONNAIRE
+             F) SFC
+             G) 200FT AMSL
+
+     LFRH LORIENT LANN BIHOUE
+
+           LFFA-R0053/26
+             DU: 27 01 2026 00:00 AU: 27 01 2027 23:59
+             A)LFRH
+             Q) LFRR / QRTTT / IV / BO / AW / 000/040 / 4736N00314W009
+             E) NOTAM TRIGGER - SUP AIP 005/26.
+             EVOLUTIONS D'AERONEFS SANS EQUIPAGE A BORD HORS VUE A PROXIMITE DE
+             L'AD DE LORIENT LANN BIHOUE NECESSITANT LA CREATION D'UNE ZONE
+             REGLEMENTEE TEMPORAIRE ('ZRT PLOUHARNEL').
+             LA ZRT SERA ACTIVEE PAR NOTAM AVEC UN PREAVIS DE 24HR.
+             CE SUP AIP EST DISPONIBLE SUR WWW.SIA.AVIATION-CIVILE.GOUV.FR
+             F) SFC
+             G) 4000FT AMSL
+
+           LFFA-R0661/26
+             DU: 19 03 2026 00:00 AU: 14 04 2027 23:59
+             A)LFRH
+             Q) LFRR / QRTTT / IV / BO / AW / 000/040 / 4746N00326W005
+             E) NOTAM TRIGGER - SUP AIP 035/26 :
+             CREATION DE 2 ZONES REGLEMENTEES TEMPORAIRES (ZRT) SUR L'AERODROME
+             LORIENT LANN BIHOUE.
+             CE SUP AIP EST DISPONIBLE SUR WWW.SIA.AVIATION-CIVILE.GOUV.FR
+             F) SFC
+             G) 4000FT AMSL
+
+     AVERTISSEMENTS
+
+     LFRR FIR BREST
+
+           LFFA-W1531/26
+             DU: 25 07 2026 04:38 AU: 15 04 2027 19:01
+             A)LFRR
+             Q) LFRR / QWULW / IV / BO / W / 000/011 / 4808N00243W005
+             D) SR-SS
+             E) ACTIVITE AEROMODELISME NR 8549 'SAINT-BARNABE' MODIFIEE :
+             PSN MODIFIE : 480809N 0024325W (DEPLACEMENT DE 2500M VERS L'OUEST)
+             F) SFC
+             G) 500FT AGL
+
+           LFFA-W2011/26
+             DU: 01 10 2026 06:02 AU: 14 04 2027 18:51
+             A)LFRR
+             Q) LFRR / QWULW / IV / BO / W / 000/009 / 4726N00056W005
+             D) SR-SS
+             E) AEROMODELISME A SAINT SIGISMOND RDL 079/10NM ARP LFFI :
+             - PSN : 472623N 0005612W
+             F) SFC
+             G) 900FT AMSL
+
+     LFRH LORIENT LANN BIHOUE
+
+SIA France - SOFIA-Briefing                                                                                         8/22
+           LFFA-W2105/26
+              DU: 28 09 2026 00:00 AU: 28 12 2026 00:00
+              A)LFRH
+              Q) LFRR / QWBXX / IV / M / AW / 017/050 / 4750N00329W005
+              E) ACTIVITE VOLTIGE NR 6367 'LORIENT LANN-BIHOUE OUEST' SUSPENDUE.
+              PSN : 475014N 0032921W
+              F) 1700FT AMSL
+              G) 5000FT AMSL
+
+           LFFA-W2173/26
+              DU: 03 10 2026 06:16 AU: 02 01 2027 16:33
+              A)LFRH
+              Q) LFRR / QWBLW / IV / M / AW / 017/050 / 4750N00332W005
+              D) SR-SS
+              E) VOLTIGE QUIMPERLE SUD RDL307/6.9NM LFRH:
+              AXE 020/200 CENTRE SUR 474957N 0033320W
+              LONGUEUR 3200M
+              INFO: LORIENT TOUR 122.700MHZ
+                 LORIENT APP 123.000MHZ
+                 IROISE INFO 135.830MHZ
+              F) 1700FT AMSL
+              G) 5000FT AMSL
+
+     LFOO LES SABLES D'OLONNE TALMONT
+
+           LFFA-W2539/26
+              DU: 23 11 2026 15:50 AU: PERM
+              A)LFOO
+              Q) LFRR / QWPXX / IV / M / AW / 000/195 / 4629N00143W005
+              E) MODIFICATION ACTIVITE PARACHUTAGE NR520 'LES SABLES D'OLONNE AD'
+              (PSN : 462837N 0014322W)
+              EXTENSION DU PLAFOND AU FL195
+              REFERENCE AIP FRANCE ENR 5.5
+              F) SFC
+              G) FL195
+
+     LFRR FIR BREST
+
+           LFFA-W0916/26
+              DU: 22 05 2026 04:22 AU: 21 05 2027 19:50
+              A)LFRR
+              Q) LFRR / QWGLW / IV / M / W / 000/025 / 4817N00223W005
+              D) SR-SS
+              E) ACTIVITE DE TREUILLAGE PARAPENTE A 'ROUILLAC' - RDL 232/14.4NM ARP LFEB :
+              - PSN : 481729N 0022250W
+              - TREUIL EQUIPE D'UN FEU A ECLATS.
+              F) SFC
+              G) 2450FT AMSL
+
+           LFFA-W2648/26
+              DU: 11 12 2026 07:47 AU: 10 03 2027 18:07
+              A)LFRR
+              Q) LFRR / QWGLW / IV / M / W / 000/020 / 4736N00213W005
+              D) SR-SS
+              E) ACTIVITE DE TREUILLAGE PARAPENTE A BEGANNE, SITE 1 - RDL230/9.7NM ARP LFER :
+              -PSN : 473531N 0021303W
+              -TREUIL EQUIPE D'UN FEU A ECLATS.
+              F) SFC
+              G) 2000FT AMSL
+
+           LFFA-W2649/26
+              DU: 11 12 2026 07:47 AU: 10 03 2027 18:07
+              A)LFRR
+              Q) LFRR / QWGLW / IV / M / W / 000/020 / 4735N00215W005
+SIA France - SOFIA-Briefing                                                                                          9/22
+             D) SR-SS
+             E) ACTIVITE DE TREUILLAGE PARAPENTE A BEGANNE - SITE 2 :
+             RDL : 230/9.7NM ARP LFER
+             PSN : 473451N 0021433W
+             TREUIL EQUIPE D'UN FEU A ECLATS
+             F) SFC
+             G) 2000FT AMSL
+
+     OBSTACLES
+
+     LFXX AD OU HEL SANS CODE OACI
+
+           LFFA-P2328/26
+             DU: 29 06 2026 06:00 AU: 31 12 2026 18:00
+             A)LFXX
+             Q) LFRR / QOBCE / IV / M / AE / 000/002 / 4713N00134W001
+             E) NANTES QUAI MONCOUSU CENTRE HOSPITALIER :
+             OBST: 2 GRUES MOBILES PROCHES HELISTATION : RDL 258/0.47NM HLP HRP
+             PSN MOY : 471232N 0013401W
+             HAUTEUR : 164FT
+             ALTITUDE: 189FT
+             BALISAGE: JOUR ET NUIT
+
+           LFFA-P2778/26
+             DU: 24 07 2026 12:19 AU: 31 01 2027 19:00
+             A)LFXX
+             Q) LFRR / QOBCE / IV / M / AE / 000/004 / 4807N00142W001
+             E) RENNES PONT CHAILLOU BRAVO CENTRE HOSPITALIER HLP :
+             OBST : 3 GRUES A TOUR ERIGEES A PROXIMITE RENNES PONT CHAILLOU CH
+             RDL136/0.05NM ARP HELISTATION HREP
+             PSN MOY : 480708N 0014135W
+             HAUTEUR : 236FT
+             ALT AU SOMMET : 361FT
+             BALISAGE : JOUR ET NUIT
+
+           LFFA-P3108/26
+             DU: 31 08 2026 17:00 AU: 31 07 2027 17:00
+             A)LFXX
+             Q) LFRR / QOBCE / IV / M / AE / 000/003 / 4721N00309W001
+             E) BELLE-ILE-EN-MER CENTRE HOSPITALIER
+             GRUE ERIGEE RDL048/0.32NM HELISTATION
+             PSN: 472055N 0030923W
+             HAUTEUR 180FT
+             ALTITUDE 207FT
+             BALISAGE JOURT NUIT
+
+           LFFA-P4423/26
+             DU: 27 11 2026 08:05 AU: 30 06 2027 23:59
+             A)LFXX
+             Q) LFRR / QOBCE / IV / M / AE / 000/004 / 4807N00142W001
+             E) HLP 'RENNES PONTCHAILLOU BRAVO CENTRE HOSPITALIER'
+             OBST : GRUE
+             - PSN : 480709N 0014136W
+             - HAUTEUR MAX : 237FT
+             - ALT AU SOMMET: 361FT
+             - BALISAGE : JOUR ET NUIT
+             - LA FLECHE JOUXTE LE CONE D'ENVOL NORD-EST
+
+           LFFA-P4541/26
+             DU: 07 12 2026 15:01 AU: PERM
+             A)LFXX
+             Q) LFRR / QOBCE / IV / M / AE / 000/007 / 4829N00244W001
+             E) SAINT BRIEUC CENTRE HOSPITALIER
+
+SIA France - SOFIA-Briefing                                                                                        10/22
+              PYLONE A 'TREGUEUX', RDL 146/0.69NM HRP LF182 SAINT BRIEUC CENTRE HOSPITALIER
+              PSN : 482852.69N 0024428.237W
+              HAUT : 201FT
+              ALT AU SOMMET : 670FT
+              BALISAGE : JOUR ET NUIT
+              REF AIP FRANCE DATASET ENR 5.4
+
+     LFRN RENNES SAINT JACQUES
+
+            LFFA-P2547/26
+              DU: 08 07 2026 00:00 AU: 26 02 2027 23:59
+              A)LFRN
+              Q) LFRR / QOBCE / IV / M / AE / 000/005 / 4805N00141W001
+              E) OBST : GRUE A TOUR ET MOBILE ERIGEES A RENNES
+              RDL061/2.24NM ARP LFRN
+              PSN : 480523N 0014100W
+              HAUTEUR : 276FT
+              ALT AU SOMMET : 410FT
+              BALISAGE : JOUR NUIT
+
+            LFFA-P4140/26
+              DU: 12 11 2026 05:00 AU: 18 11 2027 17:00
+              A)LFRN
+              Q) LFRR / QOBCE / IV / M / AE / 000/004 / 4809N00146W001
+              E) OBST : GRUE A TOUR A PACE
+              -RDL341/4.83NM ARP LFRN RENNES - SAINT-JACQUES
+              PSN : 480853N 0014613W
+              HAUT: 192FT
+              ALT AU SOMMET: 358FT
+              BALISAGE: JOUR ET NUIT
+
+     LFRL LANVEOC POULMIC
+
+            LFFA-P3324/26
+              DU: 14 09 2026 06:00 AU: 31 03 2027 18:00
+              A)LFRL
+              Q) LFRR / QOBCE / IV / M / AE / 000/004 / 4820N00434W001
+              E) GRUE MOBILE A ROSCANVEL - RDL302/5.59NM ARP LFRL :
+              -PSN : 481957N 0043342W
+              -HAUTEUR : 230FT
+              -ALT AU SOMMET : 394FT
+              -BALISAGE : NIL.
+
+     LFRR FIR BREST
+
+            LFFA-P3484/26
+              DU: 22 09 2026 11:34 AU: PERM
+              A)LFRR
+              Q) LFRR / QOBCE / IV / M / E / 000/008 / 4739N00137W001
+              E) PARC EOLIEN 'BUTTE NOIRE' A 'JANS', RDL 174/9.05NM ARP LFSS
+              -EOLIENNE 1 :
+              PSN : 473804.96N 0013727.8W
+              HAUT : 657FT
+              ALT AU SOMMET : 798FT
+              BALISAGE : JOUR ET NUIT
+              -EOLIENNE 2 :
+              PSN : 473824.31N 0013722.46W
+              HAUT : 657FT
+              ALT AU SOMMET : 788FT
+              BALISAGE : JOUR ET NUIT
+              -EOLIENNE 3 :
+              PSN : 473839.73N 0013706.64W
+              HAUT : 657FT
+
+SIA France - SOFIA-Briefing                                                                                           11/22
+              ALT AU SOMMET : 775FT
+              BALISAGE : JOUR ET NUIT
+              -EOLIENNE 4 :
+              PSN : 473855.19N 0013701.1W
+              HAUT : 657FT
+              ALT AU SOMMET : 762FT
+              BALISAGE : JOUR ET NUIT
+              REF AIP FRANCE DATASET ENR 5.4
+
+            LFFA-P3581/26
+              DU: 05 10 2026 05:00 AU: PERM
+              A)LFRR
+              Q) LFRR / QOBCE / IV / M / E / 000/013 / 4824N00322W001
+              E) MAT A 'ST SERVAIS', RDL 126/21.7NM ARP LFRU
+              PSN : 482340.95N 0032210.99W
+              HAUT : 342FT
+              ALT AU SOMMET : 1237FT
+              BALISAGE : JOUR ET NUIT
+              REF AIP FRANCE DATASET ENR 5.4
+
+            LFFA-P3821/26
+              DU: 19 10 2026 14:30 AU: 18 01 2027 23:59
+              A)LFRR
+              Q) LFRR / QOBCE / IV / M / E / 000/005 / 4831N00403W001
+              E) PRESENCE OBSTACLE (PYLONE) :
+              - RDL 243/10.4NM ARP LFRU
+              - PSN : 483101N 0040308W
+              - HAUTEUR : 131FT
+              - ALTITUDE AU SOMMET : 489FT
+              - BALISAGE : NIL.
+
+            LFFA-P3982/26
+              DU: 02 11 2026 05:00 AU: PERM
+              A)LFRR
+              Q) LFRR / QOBCE / IV / M / E / 000/007 / 4816N00408W001
+              E) EOLIENNE A 'PONT DE BUIS LES QUIMERCH', RDL 097/12.66NM ARP LFRL
+              PSN : 481531.03N 0040744.45W
+              HAUT : 217FT
+              ALT AU SOMMET : 622FT
+              BALISAGE : JOUR ET NUIT
+              REF AIP FRANCE DATASET ENR 5.4
+
+            LFFA-P3987/26
+              DU: 09 11 2026 05:00 AU: PERM
+              A)LFRR
+              Q) LFRR / QOBCE / IV / M / E / 000/010 / 4758N00250W001
+              E) 2 EOLIENNES A 'MOREAC', RDL 147/6.99NM ARP LFED
+              -EOLIENNE 1 :
+              PSN : 475736.06N 0024957.44W
+              HAUT : 591FT
+              ALT AU SOMMET : 885FT
+              BALISAGE : JOUR ET NUIT
+              -EOLIENNE 2 :
+              PSN : 475730.98N 0024927.03W
+              HAUT : 591FT
+              ALT AU SOMMET : 944FT
+              BALISAGE : JOUR ET NUIT
+              REF AIP FRANCE DATASET ENR 5.4
+
+            LFFA-P4304/26
+              DU: 19 11 2026 15:13 AU: PERM
+              A)LFRR
+              Q) LFRR / QOBCE / IV / M / E / 000/005 / 4637N00143W001
+              E) OBST : PYLONE A VAIRE
+              RDL 005/8.16NM ARP LFOO LES SABLES-D'OLONNE - TALMONT
+SIA France - SOFIA-Briefing                                                                                            12/22
+              PSN : 463640N 0014233W
+              HAUT : 250FT
+              ALT AU SOMMET : 473FT
+              BALISAGE : JOUR ET NUIT
+              REF AIP FRANCE DATASET ENR 5.4
+
+            LFFA-P4586/26
+              DU: 10 12 2026 11:27 AU: PERM
+              A)LFRR
+              Q) LFRR / QOBCE / IV / M / E / 000/014 / 4819N00237W001
+              E) OBST : PARC 3 EOLIENNES DES HAUTS DE PLESSALA A LE MENE ET PLEMY
+              (22)
+              RDL 029.39/15.87NM LFRT - SAINT-BRIEUC-ARMOR
+              EOLIENNE 3 : 481927.14N 0023717.2W
+              HAUT : 493FT - ALT AU SOMMET : 1271FT
+              BALISAGE : JOUR ET NUIT
+              EOLIENNE 4 : 481917.28N 0023700.58W
+              HAUT : 493FT - ALT AU SOMMET : 1290FT
+              BALISAGE : JOUR ET NUIT
+              EOLIENNE 5 : 481909.46N 0023648.02W
+              HAUT : 493FT - ALT AU SOMMET : 1364FT
+              BALISAGE : JOUR ET NUIT
+              REF AIP FRANCE DATASET ENR 5.4
+
+     LFEB DINAN TRELIVAN
+
+            LFFA-P3498/26
+              DU: 29 09 2026 05:00 AU: PERM
+              A)LFEB
+              Q) LFRR / QOBCE / IV / M / AE / 000/008 / 4822N00208W001
+              E) MAT A 'YVIGNAC LA TOUR', RDL 198/4.93NM ARP LFEB
+              PSN : 482154.39N 0020827.48W
+              HAUT : 406FT
+              ALT AU SOMMET : 740FT
+              BALISAGE : JOUR ET NUIT
+              REF AIP FRANCE DATASET ENR 5.4
+
+     LFED PONTIVY
+
+            LFFA-P3742/26
+              DU: 12 10 2026 07:54 AU: PERM
+              A)LFED
+              Q) LFRR / QOBCE / IV / M / AE / 000/011 / 4805N00249W001
+              E) PARC DE 2 EOLIENNES A 'GUELTAS' ET 'NOYAL PONTIVY', RDL 071/4.63NM ARP LFED
+              -EOLIENNE 1 :
+              PSN : 480448.132N 0024910.3W
+              HAUT : 542FT
+              ALT AU SOMMET : 990FT
+              BALISAGE : JOUR ET NUIT
+              -EOLIENNE 2 :
+              PSN : 480459.392N 0024830.3W
+              HAUT : 542FT
+              ALT AU SOMMET : 1006FT
+              BALISAGE : JOUR ET NUIT
+              REF AIP FRANCE DATASET ENR 5.4
+
+     LFRQ QUIMPER PLUGUFFAN
+
+            LFFA-P3843/26
+              DU: 20 10 2026 13:15 AU: 01 09 2027 23:59
+              A)LFRQ
+              Q) LFRR / QOBCE / IV / M / AE / 000/005 / 4800N00408W001
+              E) OBSTACLE (PYLONE TELECOM)
+
+SIA France - SOFIA-Briefing                                                                                            13/22
+             RDL 047/1.9NM LFRQ ARP
+             PSN 475948 0040800W
+             HAUTEUR 180FT AGL
+             ALTITUDE 443FT AMSL
+             BALISAGE : NIL
+
+     LFRE LA BAULE ESCOUBLAC
+
+           LFFA-P3928/26
+             DU: 02 11 2026 06:00 AU: 01 11 2027 17:00
+             A)LFRE
+             Q) LFRR / QOBCE / IV / M / AE / 000/003 / 4718N00221W001
+             E) OBST : GRUE A TOUR ERIGEE A LA BAULE ESCOUBLAC
+             RDL330/0.28NM ARP LFRE LA BAULE ESCOUBLAC
+             PSN: 471733N 0022101W
+             HAUTEUR : 166FT
+             ALT AU SOMMET : 274FT
+             BALISAGE : JOUR ET NUIT.
+
+     LFRS NANTES ATLANTIQUE
+
+           LFFA-P4302/26
+             DU: 19 11 2026 14:19 AU: 06 12 2027 18:00
+             A)LFRS
+             Q) LFRR / QOBCE / IV / M / AE / 000/003 / 4713N00130W001
+             E) OBST : GRUE A TOUR ERIGEE A NANTES
+             -RDL046/5.75NM ARP LFRS
+             PSN: 471325N 0013024W
+             HAUTEUR : 216FT
+             ALT AU SOMMET : 246FT
+             BALISAGE : NIL
+
+     LFRJ LANDIVISIAU
+
+           LFFA-P4428/26
+             DU: 27 11 2026 13:17 AU: 05 01 2027 09:00
+             A)LFRJ
+             Q) LFRR / QOBCE / IV / M / AE / 000/004 / 4832N00409W001
+             E) PRESENCE D'UNE GRUE RDL 231/0.72NM THR 25 :
+             - PSN :483133N 0040851W
+             - ALTITUDE AU SOMMET : 357FT
+             - HAUTEUR : 184FT
+             - BALISAGE : JOUR ET NUIT
+
+     EGJB GUERNSEY
+
+           EGGN-C7784/26
+             DU: 14 12 2026 08:00 AU: 14 01 2027 18:00
+             A)EGJB
+             Q) LFRR / QOBCE / IV / M / AE / 000/004 / 4926N00233W001
+             E) CRANE OPR PSN 492556N 0023324W (PARISH OF ST MARTINS). MAX HGT
+             82FT AGL/388FT AMSL.
+
+     EGJJ JERSEY
+
+           EGGN-C8197/26
+             DU: 14 12 2026 06:09 AU: PERM
+             A)EGJJ
+             Q) LFRR / QOBCE / IV / M / AE / 000/004 / 4912N00207W001
+             E) MOBILE CRANES OPR WI 125M RADIUS OF PSN 491132N 0020702W
+             (WESTMOUNT). MAX CRANE HEIGHT 200FT AGL, 400FT AMSL.
+             UK AIP EGJJ AD 2.10 REFERS.
+
+SIA France - SOFIA-Briefing                                                                                       14/22
+     LFRZ SAINT NAZAIRE MONTOIR
+
+            LFFA-P4653/26
+              DU: 17 12 2026 06:00 AU: 30 01 2027 16:00
+              A)LFRZ
+              Q) LFRR / QOBCE / IV / M / AE / 000/003 / 4719N00210W001
+              D) 0600-1600
+              E) GRUE MOBILE ERIGEE A 'MONTOIR DE BRETAGNE' - RDL 281/0.55NM ARP LFRZ :
+              - PSN : 471844.107N 0021011.391W
+              - HAUTEUR : 230FT
+              - ALTITUDE AU SOMMET : 243FT
+              - BALISAGE : JOUR ET NUIT.
+
+     LFOV LAVAL ENTRAMMES
+
+            LFFA-P4688/26
+              DU: 17 12 2026 17:00 AU: PERM
+              A)LFOV
+              Q) LFRR / QOBCE / IV / M / AE / 000/008 / 4758N00046W001
+              E) OBST : MAT A NUILLE SUR VICOIN (53)
+              RDL194/4.25NM ARP LFOV LAVAL-ENTRAMMES
+              PSN : 475748.665N 0004607.59W
+              - HAUT : 394FT
+              - ALT AU SOMMET : 709FT
+              BALISAGE : JOUR ET NUIT
+              REF AIP FRANCE DATASET ENR 5.4
+
+     LFFI ANCENIS
+
+            LFFA-P2138/26
+              DU: 08 06 2026 08:48 AU: 08 06 2027 23:59
+              A)LFFI
+              Q) LFRR / QOLXX / IV / M / AE / 000/005 / 4725N00111W004
+              E) BALISAGE INEXISTANT SUR LA LIGNE TRES HAUTE TENSION RELIANT CORDEMAIS A MAUGES SUR LOIRE RDL
+              348/1NM AD ANCENIS:
+              PSN MOYENNE: 472522.28N 0011103.28W
+              HAUTEUR 220FT
+              ALTITUDE 450FT
+
+     LFXX AD OU HEL SANS CODE OACI
+
+            LFFA-P3216/26
+              DU: 03 09 2026 14:03 AU: 04 09 2027 08:00
+              A)LFXX
+              Q) LFRR / QOLAS / IV / M / AE / 000/011 / 4828N00244W001
+              E) OBST HELISTATION SAINT BRIEUC CENTRE HOSPITALIER :
+              BALISAGE LUMINEUX DE LA TOUR ANTENNE TELECOM HORS SERVICE
+              PSN : 482852N 0024428W
+              HAUTEUR : 682FT
+              ALTITUDE : 1044FT
+
+            LFFA-P3964/26
+              DU: 27 10 2026 09:10 AU: 27 01 2027 23:59
+              A)LFXX
+              Q) LFRR / QOLAS / IV / M / AE / 000/006 / 4838N00155W001
+              E) HELISTATION SAINT MALO CENTRE HOSPITALIER
+              BALISAGE PYLONE NR 35022 HORS SERVICE
+              - RDL 100/3.75NM ARP
+              - PSN : 483739.41N 0015437.34W
+              - HAUTEUR : 312FT
+              - ALT AU SOMMET : 502FT
+
+SIA France - SOFIA-Briefing                                                                                            15/22
+           LFFA-P4459/26
+              DU: 01 12 2026 08:55 AU: 01 03 2027 23:59
+              A)LFXX
+              Q) LFRR / QOLAS / IV / M / AE / 000/005 / 4729N00030W001
+              E) ANGERS CENTRE HOSPITALIER HELISTATION :
+              BALISAGE PYLONE 49004 (RDL110/2.03NM HELISTATION ANGERS CH) HORS SERVICE :
+              PSN : 472832N 0003022W
+              HAUTEUR : 262FT
+              ALTITUDE AU SOMMET : 410FT
+
+     LFRR FIR BREST
+
+           LFFA-P3612/26
+              DU: 02 10 2026 07:43 AU: 02 01 2027 23:59
+              A)LFRR
+              Q) LFRR / QOLAS / IV / M / E / 000/011 / 4810N00407W001
+              E) BALISAGE AU SOMMET DE L'OBSTACLE NR E2909-4 HORS SERVICE
+              RDL 012/12NM LFRQ ARP
+              PSN: 481012.94N 0040639.2W
+              HAUTEUR : 393FT
+              ALTITUDE AU SOMMET: 1039FT
+
+           LFFA-P3618/26
+              DU: 02 10 2026 12:05 AU: 04 01 2027 23:59
+              A)LFRR
+              Q) LFRR / QOLAS / IV / M / E / 000/007 / 4720N00039W001
+              E) BALISAGE PYLONE 49001 HORS SERVICE (RDL031/17.9NM LFOU):
+              - PSN : 472012N 0003857W
+              - HAUTEUR : 328FT AGL
+              - ALTITUDE AU SOMMET : 673FT AMSL.
+
+           LFFA-P3840/26
+              DU: 20 10 2026 09:15 AU: 19 01 2027 23:59
+              A)LFRR
+              Q) LFRR / QOLAS / IV / M / E / 000/010 / 4855N00017W001
+              E) BALISAGE AU SOMMET DE L OBSTACLE NR 14004 U/S
+              RDL 260/5.38NM LFAS ARP
+              PSN 485440N 0001648W
+              HAUTEUR 220FT AGL
+              ALTITUDE 981FT AMSL
+
+           LFFA-P3915/26
+              DU: 23 10 2026 09:28 AU: 22 01 2027 23:59
+              A)LFRR
+              Q) LFRR / QOLAS / IV / M / E / 000/007 / 4831N00434W001
+              E) BALISAGE AU SOMMET DES OBSTACLES NR E2906-1 ET E2906-4 HORS SERVICE (DEUX EOLIENNES SUR
+              QUATRE)
+              RDL 309/7.24 NM LFRB ARP
+              PSN: 483113N 0043353W
+              HAUTEUR : 394FT
+              ALTITUDE AU SOMMET: 604FT
+
+           LFFA-P3995/26
+              DU: 28 10 2026 15:31 AU: 27 01 2027 23:59
+              A)LFRR
+              Q) LFRR / QOLAS / IV / M / E / 000/006 / 4703N00155W003
+              E) BALISAGE EOLIENNES NR E4419-1-2-3-4-5-6 (SIX EOLIENNES SUR SIX) HORS SERVICE :
+              - RDL 034/12.99NM LFFO ARP
+              - PSN : 470355N 0015447W
+              - HAUTEUR : 415FT
+              - ALT AU SOMMET: 507FT
+
+           LFFA-P4105/26
+              DU: 05 11 2026 08:38 AU: 05 01 2027 23:59
+
+SIA France - SOFIA-Briefing                                                                                          16/22
+              A)LFRR
+              Q) LFRR / QOLAS / IV / M / E / 000/010 / 4655N00023W001
+              E) BALISAGE EOLIENNES E7909-3, E7909-6 ET E7909-9 HORS SERVICE - RDL 087/12.6NM ARP LFJB :
+              - PSN MOYENNE : 465450N 0002255W
+              - HAUTEUR : 460FT
+              - ALTITUDE AU SOMMET : 952FT.
+
+            LFFA-P4119/26
+              DU: 06 11 2026 14:59 AU: 05 02 2027 23:59
+              A)LFRR
+              Q) LFRR / QOLAS / IV / M / E / 000/006 / 4825N00445W002
+              E) BALISAGE OBSTACLES E2901-1/2/3/4 (4 EOLIENNES SUR 4) HORS SERVICE :
+              - RDL 264/12.98NM LFRB ARP
+              - PSN : 482528N 0044443W
+              - HAUTEUR : 288FT
+              - ALTITUDE AU SOMMET : 550FT
+
+            LFFA-P4193/26
+              DU: 12 11 2026 15:19 AU: 12 02 2027 23:59
+              A)LFRR
+              Q) LFRR / QOLAS / IV / M / E / 000/007 / 4831N00434W001
+              E) BALISAGE AU SOMMET DE L'OBSTACLE NR E2906 HORS SERVICE (DEUX EOLIENNES SUR QUATRE) - RDL
+              309/7.4NM LFRB ARP
+              EOLIENNE CONCERNEES : E2906-1 ET E2906-4
+              PSN MOYEN: 483114N 0043351W
+              HAUTEUR : 394FT
+              ALTITUDE AU SOMMET MAX : 604FT
+
+            LFFA-P4355/26
+              DU: 23 11 2026 08:23 AU: 21 02 2027 23:59
+              A)LFRR
+              Q) LFRR / QOLAS / IV / M / E / 000/010 / 4941N00153W001
+              E) BALISAGE SOMMET OBST CHEMINEE NR 50002 HORS SERVICE :
+              RDL151/4.5NM LFAU ARP
+              PSN : 494054N 0015250W
+              HAUTEUR : 344FT
+              ALTITUDE : 942FT.
+
+            LFFA-P4374/26
+              DU: 24 11 2026 11:03 AU: 23 02 2027 23:59
+              A)LFRR
+              Q) LFRR / QOLAS / IV / M / E / 000/007 / 4850N00234W001
+              E) BALISAGE AU SOMMET DE L'OBSTACLE NR E2236-6 U/S (1 EOLIENNE SUR 62) :
+              RDL 032/21.66 NM LFRT ARP
+              PSN : 485020N 0023408W
+              HAUTEUR : 686FT
+              ALTITUDE AU SOMMET : 686FT.
+
+            LFFA-P4473/26
+              DU: 01 12 2026 16:30 AU: 28 02 2027 23:59
+              A)LFRR
+              Q) LFRR / QOLAS / IV / M / E / 000/008 / 4741N00118W001
+              E) BALISAGE AU SOMMET DE L'OBSTACLE NR E4401-4 HS (UNE EOLIENNE SUR
+              CINQ)
+              RDL 231/5.33NM LFTQ ARP
+              PSN: 474057N 0011739W
+              HAUTEUR : 397FT AGL
+              ALTITUDE AU SOMMET: 732FT AMSL
+
+            LFFA-P4599/26
+              DU: 11 12 2026 07:17 AU: 09 03 2027 23:59
+              A)LFRR
+              Q) LFRR / QOLAS / IV / M / E / 000/013 / 4821N00255W001
+              E) BALISAGE AU SOMMET DE L OBSTACLE NR E2204-2 HORS SERVICE
+              (UNE EOLIENNE SUR SIX)
+SIA France - SOFIA-Briefing                                                                                           17/22
+              -RDL193/10.95NM LFRT ARP
+              PSN: 482125N 0025517W
+              HAUTEUR : 296FT
+              ALTITUDE AU SOMMET: 1290FT
+
+           LFFA-P4645/26
+              DU: 14 12 2026 13:19 AU: 15 03 2027 23:59
+              A)LFRR
+              Q) LFRR / QOLAS / IV / M / E / 000/006 / 4711N00238W001
+              E) BALISAGE EOLIENNES E4445-33 34 35 42 48 52 63 HORS SERVICE:
+              -RDL238/10NM LFRE ARP
+              -PSN MOYENNE : 471102N 0023805W (PARC MARITIME ST NAZAIRE)
+              -HAUTEUR/ALTITUDE AU SOMMET: 591FT.
+
+           LFFA-P4732/26
+              DU: 24 12 2026 16:56 AU: 24 03 2027 23:59
+              A)LFRR
+              Q) LFRR / QOLAS / IV / M / E / 000/007 / 4851N00234W002
+              E) BALISAGE AU SOMMET DE L OBSTACLE NR E2236 U/S (DEUX EOLIENNES SUR
+              SOIXANTE DEUX)
+              RDL 212/22.3NM LFRT ARP
+              EOLIENNES CONCERNEES : E2236-06 ET E2236-17
+              PSN : 485031N 0023346W
+              HAUTEUR : 686FT AGL
+              ALTITUDE AU SOMMET: 686FT AMSL
+
+     LFED PONTIVY
+
+           LFFA-P3839/26
+              DU: 20 10 2026 08:50 AU: 19 01 2027 23:59
+              A)LFED
+              Q) LFRR / QOLAS / IV / M / AE / 000/009 / 4805N00249W001
+              E) BALISAGE AU SOMMET DE L OBSTACLE NR E5601-6 U/S (UNE EOLIENNE SUR
+              SIX)
+              RDL 069/4.83NM LFED ARP
+              PSN: 480506N 0024840W
+              HAUTEUR : 382FT AGL
+              ALTITUDE AU SOMMET: 891FT AMSL.
+
+     LFOU CHOLET LE PONTREAU
+
+           LFFA-P4529/26
+              DU: 07 12 2026 08:21 AU: 08 03 2027 23:59
+              A)LFOU
+              Q) LFRR / QOLAS / IV / M / AE / 000/006 / 4706N00056W001
+              E) BALISAGE OBST NR 49063 (PYLONE) HORS SERVICE :
+              - RDL292/2.1NM ARP LFOU
+              - PSN : 470542.78N 0005534.13W
+              - HAUTEUR : 202FT
+              - ALTITUDE AU SOMMET : 595FT
+
+     LFRZ SAINT NAZAIRE MONTOIR
+
+           LFFA-P4681/26
+              DU: 17 12 2026 10:58 AU: 17 03 2027 23:59
+              A)LFRZ
+              Q) LFRR / QOLAS / IV / M / AE / 000/003 / 4719N00204W001
+              E) BALISAGE CLOCHER EGLISE DE DONGES HORS SERVICE :
+              - RDL082/3.4NM LFRZ
+              - PSN : 471907N 0020424W
+              - HAUTEUR : 214FT
+              - ALT AU SOMMET : 250FT
+
+SIA France - SOFIA-Briefing                                                                                        18/22
+    LFAU VAUVILLE
+
+           LFFA-P4725/26
+             DU: 22 12 2026 15:02 AU: 22 03 2027 23:59
+             A)LFAU
+             Q) LFRR / QOLAS / IV / M / AE / 000/010 / 4941N00153W001
+             E) BALISAGE AU SOMMET OBST NR 50002 (CHEMINEE) HORS SERVICE - RDL331/04 NM ARP LFAU :
+             - PSN : 494054.84N 0015250.02W
+             - HAUTEUR : 344FT
+             - ALT AU SOMMET : 942FT
+
+    AUTRES INFORMATIONS
+
+    LFMM FIR MARSEILLE - LFFF FIR PARIS FIR - LFRR FIR BREST - LFEE FIR REIMS - LFBB FIR
+    BORDEAUX
+
+           LFFA-F2313/26
+             DU: 06 11 2026 08:14 AU: 23 02 2027 23:59
+             A)LFMM LFFF LFRR LFEE LFBB
+             Q) LFXX / QXXCH / I / NBO / E / 000/999 / 4412N00042E455
+             E) RESTRICTIONS RUSSIE ET BIELORUSSIE :
+             1- IL EST INTERDIT A TOUT AERONEF EXPLOITE PAR DES TRANSPORTEURS AERIENS RUSSES, Y COMPRIS EN
+             TANT QUE TRANSPORTEUR CONTRACTUEL DANS LE CADRE D'ACCORDS DE PARTAGE DE CODES OU DE
+             RESERVATION DE CAPACITE, A TOUT AERONEF IMMATRICULE EN RUSSIE, A TOUT AERONEF NON IMMATRICULE
+             EN RUSSIE QUI EST DETENU, AFFRETE OU CONTROLE D'UNE AUTRE MANIERE PAR UNE PERSONNE PHYSIQUE OU
+             MORALE, UNE ENTITE OU UN ORGANISME RUSSE, D'ENTRER, DE QUITTER OU DE SURVOLER L'ESPACE AERIEN
+             SOUVERAIN FRANCAIS, SAUF EN CAS D'ATTERRISAGE OU DE SURVOL D'URGENCE ET SAUF POUR LES VOLS
+             TITULAIRES D'UNE AUTORISATION DEROGATOIRE DELIVREE PAR LES AUTORITEES FRANCAISES CONFORMEMENT
+             AUX DISPOSITIONS EUROPENNES APPLICABLES
+             2- IL EST INTERDIT A TOUT AERONEF EXPLOITE PAR DES TRANSPORTEURS AERIENS BIELORUSSES, Y COMPRIS
+             EN TANT QUE TRANSPORTEUR CONTRACTUEL DANS LE CADRE D'ACCORDS DE PARTAGE DE CODES OU DE
+             RESERVATION DE CAPACITE, D'ENTRER, DE QUITTER OU DE SURVOLER L'ESPACE AERIEN SOUVERAIN FRANCAIS
+             SAUF EN CAS D'URGENCE ET SAUF POUR LES VOLS TITULAIRES D'UNE AUTORISATION DEROGATOIRE DELIVREE
+             PAR LES AUTORITES FRANCAISES CONFORMEMENT AUX DISPOSITIONS EUROPENNES APPLICABLES
+             3- IL EST INTERDIT DE PARTICIPER SCIEMMENT ET VOLONTAIREMENT A DES ACTIVITES AYANT POUR OBJET OU
+             POUR EFFET DE CONTOURNER LES PRESENTES INTERDICTIONS.
+
+    LFBB FIR BORDEAUX - LFFF FIR PARIS FIR - LFRR FIR BREST - LFMM FIR MARSEILLE - LFEE FIR
+    REIMS
+
+           LFFA-F2461/26
+             DU: 25 11 2026 09:25 AU: 23 02 2027 23:59
+             A)LFBB LFFF LFRR LFMM LFEE
+             Q) LFXX / QXXCH / I / BO / E / 000/999 / 4412N00040E460
+             E) IL EST DEMANDE AUX TRANSPORTEURS AERIENS FRANCAIS ET AUX COMMANDANTS
+             DE BORD DES AERONEFS EFFECTUANT DES SERVICES AERIENS EXPLOITES PAR
+             LES TRANSPORTEURS TITULAIRES D'UNE LICENCE D'EXPLOITATION DELIVREE
+             PAR LA FRANCE, QU'ILS SOIENT TRANSPORTEUR CONTRACTUEL ET/OU
+             TRANSPORTEUR DE FAIT OU EFFECTUANT DES SERVICES AERIENS AU TRAVERS
+             D'UN ACCORD COMMERCIAL D'AFFRETEMENT OU DE PARTAGE DE CODE AINSI QUE
+             POUR TOUT VOL EFFECTUE AVEC UN AERONEF IMMATRICULE EN FRANCE DE NE
+             PAS FAIRE PENETRER LEURS AERONEFS DANS L'ESPACE AERIEN DU LIBAN (FIR
+             BEYROUTH (OLBB)) A L'EXCEPTION DE LA DESSERTE DE L'AEROPORT DE
+             BEYROUTH (OLBA) ET SELON LES CONDITIONS SUIVANTES :
+             - APPROCHE ET DEPART PAR LA MER,
+             - COORDINATION TOTALE AVEC LES AUTORITES LOCALES ET LE CONTROLE AERIEN,
+             - REALISATION PREALABLE D'UNE ANALYSE DU RISQUE ROBUSTE.
+
+    LFBB FIR BORDEAUX - LFFF FIR PARIS FIR - LFRR FIR BREST - LFEE FIR REIMS - LFMM FIR
+    MARSEILLE
+
+SIA France - SOFIA-Briefing                                                                                  19/22
+           LFFA-F2462/26
+             DU: 25 11 2026 09:27 AU: 20 01 2027 23:59
+             A)LFBB LFFF LFRR LFEE LFMM
+             Q) LFXX / QXXCH / I / BO / E / 000/999 / 4412N00040E460
+             E) EN RAISON DE LA SITUATION SECURITAIRE AU MALI, IL EST DEMANDE AUX
+             TRANSPORTEURS AERIENS FRANCAIS ET AUX COMMANDANTS DE BORD DES AERONEFS EFFECTUANT DES
+             SERVICES AERIENS EXPLOITES PAR LES TRANSPORTEURS TITULAIRES D'UNE LICENCE D'EXPLOITATION DELIVRE
+             PAR LA FRANCE, QU'ILS SOIENT TRANSPORTEUR CONTRACTUEL ET/OU TRANSPORTEUR DE FAIT OU EFFECTUANT
+             DES SERVICES AERIENS AU TRAVERS D'UN ACCORD COMMERCIAL D'AFFRETEMENT OU DE PARTAGE DE CODE
+             AINSI QUE POUR TOUT VOL EFFECTUE AVEC UN AERONEF IMMATRICULE EN FRANCE DE MAINTENIR EN
+             PERMANENCE UN NIVEAU DE VOL SUPERIEUR OU EGAL AU FL320 DANS LES PARTIES DES FIR DAKAR (GOOO) ET
+             FIR NIAMEY (DRRR) SITUES AU-DESSUS DU TERRITOIRE MALIEN ET DE NE PAS DESSERVIR NI IDENTIFIER EN
+             DEROUTEMENT L'AERODROME MODIBO - KEITA DE BAMAKO (GABS).
+             CE NOTAM REMPLACE LES RESTRICTIONS CONCERNANT L'ESPACE AERIEN MALIEN
+             PUBLIE DANS LE PARAGRAPHE 3.11 MALI DE L'AIC NR A19/26 ACTUELLEMENT EN VIGUEUR.
+
+           LFFA-F2568/26
+             DU: 09 12 2026 09:39 AU: 13 01 2027 23:59
+             A)LFBB LFFF LFRR LFEE LFMM
+             Q) LFXX / QXXCH / I / BO / E / 000/999 / 4412N00040E460
+             E) IL EST DEMANDE AUX TRANSPORTEURS AERIENS FRANCAIS ET AUX
+             COMMANDANTS DE BORD DES AERONEFS EFFECTUANT DES SERVICES AERIENS
+             EXPLOITES PAR LES TRANSPORTEURS TITULAIRES D'UNE LICENCE
+             D'EXPLOITATION DELIVREE PAR LA FRANCE, QU'ILS SOIENT TRANSPORTEUR
+             CONTRACTUEL ET/OU TRANSPORTEUR DE FAIT OU EFFECTUANT DES SERVICES
+             AERIENS AU TRAVERS D'UN ACCORD COMMERCIAL D'AFFRETEMENT OU DE PARTAGE
+             DE CODE AINSI QUE POUR TOUT VOL EFFECTUE AVEC UN AERONEF IMMATRICULE
+             EN FRANCE D'EXERCER UNE VIGILANCE ACCRUE LORS DU SURVOL DE L'ESPACE
+             AERIEN DE OMAN (FIR MUSCAT (OOMM)).
+             L'OPERATEUR AERIEN DOIT REALISER UNE ANALYSE DU RISQUE ROBUSTE PERMETTANT DE GARANTIR LA
+             REALISATION DU VOL DANS DES CONDITIONS DE SECURITE ET DE SURETE SATISFAISANTS AVANT TOUTE
+             PENETRATION DANS L'ESPACE AERIEN DE OMAN.
+
+           LFFA-F2569/26
+             DU: 09 12 2026 09:40 AU: 13 01 2027 23:59
+             A)LFBB LFFF LFRR LFEE LFMM
+             Q) LFXX / QXXCH / I / BO / E / 000/999 / 4412N00040E460
+             E) IL EST DEMANDE AUX TRANSPORTEURS AERIENS FRANCAIS ET AUX COMMANDANTS
+             DE BORD DES AERONEFS EFFECTUANT DES SERVICES AERIENS EXPLOITES PAR LES TRANSPORTEURS
+             TITULAIRES D'UNE LICENCE D'EXPLOITATION DELIVREE PAR LA FRANCE, QU'ILS SOIENT TRANSPORTEUR
+             CONTRACTUEL ET/OU TRANSPORTEUR DE FAIT OU EFFECTUANT DES SERVICES AERIENS AU TRAVERS D'UN
+             ACCORD COMMERCIAL D'AFFRETEMENT OU DE PARTAGE DE CODE AINSI QUE POUR TOUT VOL EFFECTUE AVEC
+             UN AERONEF IMMATRICULE EN FRANCE D'EXERCER UNE VIGILANCE ACCRUE LORS DU SURVOL DE L'ESPACE
+             AERIEN DES EMIRATS ARABES UNIS (FIR EMIRATES (OMAE)).
+             L'OPERATEUR AERIEN DOIT REALISER UNE ANALYSE DU RISQUE ROBUSTE
+             PERMETTANT DE GARANTIR LA REALISATION DU VOL DANS DES CONDITIONS DE
+             SECURITE ET DE SURETE SATISFAISANTS AVANT TOUTE PENETRATION DANS L'ESPACE AERIEN DES EMIRATS
+             ARABES UNIS.
+
+           LFFA-F2571/26
+             DU: 09 12 2026 09:44 AU: 13 01 2027 23:59
+             A)LFBB LFFF LFRR LFEE LFMM
+             Q) LFXX / QXXCH / I / BO / E / 000/999 / 4412N00040E460
+             E) IL EST DEMANDE AUX TRANSPORTEURS AERIENS FRANCAIS ET AUX
+             COMMANDANTS DE BORD DES AERONEFS EFFECTUANT DES SERVICES AERIENS
+             EXPLOITES PAR LES TRANSPORTEURS TITULAIRES D'UNE LICENCE
+             D'EXPLOITATION DELIVREE PAR LA FRANCE, QU'ILS SOIENT TRANSPORTEUR
+             CONTRACTUEL ET/OU TRANSPORTEUR DE FAIT OU EFFECTUANT DES SERVICES
+             AERIENS AU TRAVERS D'UN ACCORD COMMERCIAL D'AFFRETEMENT OU DE PARTAGE
+             DE CODE AINSI QUE POUR TOUT VOL EFFECTUE AVEC UN AERONEF IMMATRICULE
+             EN FRANCE D'EXERCER UNE VIGILANCE ACCRUE LORS DU SURVOL DE L'ESPACE
+             AERIEN DU KOWEIT (FIR KOWEIT (OKAC)).
+             L'OPERATEUR AERIEN DOIT REALISER UNE ANALYSE DU RISQUE ROBUSTE
+             PERMETTANT DE GARANTIR LA REALISATION DU VOL DANS DES CONDITIONS DE
+             SECURITE ET DE SURETE SATISFAISANTS AVANT TOUTE PENETRATION DANS
+SIA France - SOFIA-Briefing                                                                                  20/22
+             L'ESPACE AERIEN DU KOWEIT (FIR KOWEIT (OKAC)).
+
+    LFBB FIR BORDEAUX - LFEE FIR REIMS - LFFF FIR PARIS FIR - LFMM FIR MARSEILLE - LFRR FIR
+    BREST
+
+           LFFA-F2566/26
+             DU: 09 12 2026 09:35 AU: 13 01 2027 23:59
+             A)LFBB LFEE LFFF LFMM LFRR
+             Q) LFXX / QXXCH / I / BO / E / 000/999 / 4412N00040E460
+             E) IL EST DEMANDE AUX TRANSPORTEURS AERIENS FRANCAIS ET AUX COMMANDANTS DE BORD DES AERONEFS
+             EFFECTUANT DES SERVICES AERIENS EXPLOITES PAR LES TRANSPORTEURS TITULAIRES D'UNE LICENCE
+             D'EXPLOITATION DELIVREE PAR LA FRANCE, QU'ILS SOIENT TRANSPORTEUR CONTRACTUEL ET/OU
+             TRANSPORTEUR DE FAIT OU EFFECTUANT DES SERVICES AERIENS AU TRAVERS D'UN ACCORD COMMERCIAL
+             D'AFFRETEMENT OU DE PARTAGE DE CODE AINSI QUE POUR TOUT VOL EFFECTUE AVEC UN AERONEF
+             IMMATRICULE EN FRANCE DE NE PAS PENETRER DANS LA TOTALITE DE L'ESPACE AERIEN
+             IRANIEN (FIR TEHERAN (OIIX)).
+             CE NOTAM REMPLACE LES RESTRICTIONS CONCERNANT L'ESPACE AERIEN IRANIEN
+             (FIR TEHERAN (OIIX)) EMISES DANS LE PARAGRAPHE 3.14. IRAN DE L'AIC
+             A019/26 ACTUELLEMENT EN VIGUEUR.
+
+           LFFA-F2567/26
+             DU: 09 12 2026 09:38 AU: 13 01 2027 23:59
+             A)LFBB LFEE LFFF LFMM LFRR
+             Q) LFXX / QXXCH / I / BO / E / 000/999 / 4412N00040E460
+             E) IL EST DEMANDE AUX TRANSPORTEURS AERIENS FRANCAIS ET AUX
+             COMMANDANTS DE BORD DES AERONEFS EFFECTUANT DES SERVICES AERIENS
+             EXPLOITES PAR LES TRANSPORTEURS TITULAIRES D'UNE LICENCE
+             D'EXPLOITATION DELIVREE PAR LA FRANCE, QU'ILS SOIENT TRANSPORTEUR
+             CONTRACTUEL ET/OU TRANSPORTEUR DE FAIT OU EFFECTUANT DES SERVICES
+             AERIENS AU TRAVERS D'UN ACCORD COMMERCIAL D'AFFRETEMENT OU DE PARTAGE
+             DE CODE AINSI QUE POUR TOUT VOL EFFECTUE AVEC UN AERONEF IMMATRICULE
+             EN FRANCE DE NE PAS PENETRER DANS LA TOTALITE DE L'ESPACE AERIEN D'IRAK (FIR BAGDAD (ORBB)).
+             CE NOTAM REMPLACE LES RESTRICTIONS CONCERNANT L'ESPACE AERIEN IRAKIEN
+             (FIR BAGDAD (ORBB)) EMISES DANS LE PARAGRAPHE 3.2. IRAK DE L'AIC
+             A019/26 ACTUELLEMENT EN VIGUEUR.
+
+    LFBB FIR BORDEAUX - LFEE FIR REIMS - LFMM FIR MARSEILLE - LFFF FIR PARIS FIR - LFRR FIR
+    BREST
+
+           LFFA-F2570/26
+             DU: 09 12 2026 09:43 AU: 13 01 2027 23:59
+             A)LFBB LFEE LFMM LFFF LFRR
+             Q) LFXX / QXXCH / I / BO / E / 000/999 / 4412N00040E460
+             E) IL EST DEMANDE AUX TRANSPORTEURS AERIENS FRANCAIS ET AUX COMMANDANTS DE BORD DES AERONEFS
+             EFFECTUANT DES SERVICES AERIENS EXPLOITES PAR LES TRANSPORTEURS TITULAIRES D'UNE LICENCE
+             D'EXPLOITATION DELIVREE PAR LA FRANCE, QU'ILS SOIENT TRANSPORTEUR CONTRACTUEL ET/OU
+             TRANSPORTEUR DE FAIT OU EFFECTUANT DES SERVICES AERIENS AU TRAVERS D'UN ACCORD COMMERCIAL
+             D'AFFRETEMENT OU DE PARTAGE DE CODE AINSI QUE POUR TOUT VOL EFFECTUE AVEC UN AERONEF
+             IMMATRICULE EN FRANCE D'EXERCER UNE VIGILANCE ACCRUE LORS DU SURVOL DE L'ESPACE AERIEN DU QATAR
+             (FIR DOHA (OTDF)).
+             L'OPERATEUR AERIEN DOIT REALISER UNE ANALYSE DU RISQUE ROBUSTE PERMETTANT DE GARANTIR LA
+             REALISATION DU VOL DANS DES CONDITIONS DE
+             SECURITE ET DE SURETE SATISFAISANTS AVANT TOUTE PENETRATION DANS
+             L'ESPACE AERIEN DU QATAR (FIR DOHA (OTDF)).
+
+    LFBB FIR BORDEAUX - LFFF FIR PARIS FIR - LFMM FIR MARSEILLE - LFEE FIR REIMS - LFRR FIR
+    BREST
+
+           LFFA-F2572/26
+             DU: 09 12 2026 09:45 AU: 13 01 2027 23:59
+             A)LFBB LFFF LFMM LFEE LFRR
+             Q) LFXX / QXXCH / I / BO / E / 000/999 / 4412N00040E460
+
+SIA France - SOFIA-Briefing                                                                                   21/22
+             E) IL EST DEMANDE AUX TRANSPORTEURS AERIENS FRANCAIS ET AUX
+             COMMANDANTS DE BORD DES AERONEFS EFFECTUANT DES SERVICES AERIENS
+             EXPLOITES PAR LES TRANSPORTEURS TITULAIRES D'UNE LICENCE
+             D'EXPLOITATION DELIVREE PAR LA FRANCE, QU'ILS SOIENT TRANSPORTEUR
+             CONTRACTUEL ET/OU TRANSPORTEUR DE FAIT OU EFFECTUANT DES SERVICES
+             AERIENS AU TRAVERS D'UN ACCORD COMMERCIAL D'AFFRETEMENT OU DE PARTAGE
+             DE CODE AINSI QUE POUR TOUT VOL EFFECTUE AVEC UN AERONEF IMMATRICULE
+             EN FRANCE D'EXERCER UNE VIGILANCE ACCRUE LORS DU SURVOL DE L'ESPACE
+             AERIEN DU BAHREIN (FIR BAHREIN (OBBB)).
+             L'OPERATEUR AERIEN DOIT REALISER UNE ANALYSE DU RISQUE ROBUSTE
+             PERMETTANT DE GARANTIR LA REALISATION DU VOL DANS DES CONDITIONS DE
+             SECURITE ET DE SURETE SATISFAISANTS AVANT TOUTE PENETRATION DANS
+             L'ESPACE AERIEN DU BAHREIN (FIR BAHREIN (OBBB)).
+
+    LFFF FIR PARIS FIR - LFBB FIR BORDEAUX - LFMM FIR MARSEILLE - LFEE FIR REIMS - LFRR FIR
+    BREST
+
+           LFFA-F2573/26
+             DU: 09 12 2026 09:46 AU: 13 01 2027 23:59
+             A)LFFF LFBB LFMM LFEE LFRR
+             Q) LFXX / QXXCH / I / BO / E / 000/999 / 4412N00040E460
+             E) IL EST DEMANDE AUX TRANSPORTEURS AERIENS FRANCAIS ET AUX COMMANDANTS
+             DE BORD DES AERONEFS EFFECTUANT DES SERVICES AERIENS EXPLOITES PAR
+             LES TRANSPORTEURS TITULAIRES D'UNE LICENCE D'EXPLOITATION DELIVREE
+             PAR LA FRANCE, QU'ILS SOIENT TRANSPORTEUR CONTRACTUEL ET/OU
+             TRANSPORTEUR DE FAIT OU EFFECTUANT DES SERVICES AERIENS AU TRAVERS
+             D'UN ACCORD COMMERCIAL D'AFFRETEMENT OU DE PARTAGE DE CODE AINSI QUE
+             POUR TOUT VOL EFFECTUE AVEC UN AERONEF IMMATRICULE EN FRANCE D'EXERCER UNE VIGILANCE ACCRUE
+             LORS DU SURVOL DE L'ESPACE AERIEN DE JORDANIE (FIR AMMAN (OJAC)).
+             L'OPERATEUR AERIEN DOIT REALISER UNE ANALYSE DU RISQUE ROBUSTE
+             PERMETTANT DE GARANTIR LA REALISATION DU VOL DANS DES CONDITIONS DE
+             SECURITE ET DE SURETE SATISFAISANTS AVANT TOUTE PENETRATION DANS
+             L'ESPACE AERIEN DE JORDANIE (FIR AMMAN (OJAC)).
+
+    LFFF FIR PARIS FIR - LFBB FIR BORDEAUX - LFEE FIR REIMS - LFRR FIR BREST - LFMM FIR
+    MARSEILLE
+
+           LFFA-F2574/26
+             DU: 09 12 2026 09:52 AU: 13 01 2027 23:59
+             A)LFFF LFBB LFEE LFRR LFMM
+             Q) LFXX / QXXCH / I / BO / E / 000/999 / 4412N00040E460
+             E) IL EST DEMANDE AUX TRANSPORTEURS AERIENS FRANCAIS ET AUX
+             COMMANDANTS DE BORD DES AERONEFS EFFECTUANT DES SERVICES AERIENS
+             EXPLOITES PAR LES TRANSPORTEURS TITULAIRES D'UNE LICENCE
+             D'EXPLOITATION DELIVREE PAR LA FRANCE, QU'ILS SOIENT TRANSPORTEUR
+             CONTRACTUEL ET/OU TRANSPORTEUR DE FAIT OU EFFECTUANT DES SERVICES
+             AERIENS AU TRAVERS D'UN ACCORD COMMERCIAL D'AFFRETEMENT OU DE PARTAGE
+             DE CODE AINSI QUE POUR TOUT VOL EFFECTUE AVEC UN AERONEF IMMATRICULE
+             EN FRANCE DE NE PAS FAIRE PENETRER LEURS AERONEFS DANS L'ESPACE AERIEN D'ARABIE SAOUDITE (FIR
+             JEDDAH OEJD),
+             A L'EXCEPTION DES ROUTES SITUEES AU NORD DE LA LIGNE MATERIALISEE PAR
+             LES POINTS (AERODROMES) WEJH (OEWJ) - HALAIFA - GASSIM(OEGS) - MAGALA
+             DAMMAM (OEDF) - LADNA QUI POURRONT ETRE UTILISEES EN MAINTENANT EN
+             PERMANENCE UN NIVEAU DE VOL SUPERIEUR OU EGAL AU FL320,
+             A L'EXCEPTION DES ROUTES SITUEES SUR LA MER ROUGE A L'OUEST DES ROUTES M999 ET L677 INCLUSES QUI
+             POURRONT ETRE UTILISEES EN MAINTENANT EN PERMANENCE UN NIVEAU DE VOL SUPERIEUR OU EGAL AU FL320
+             ET POUR LA DESSERTE DE L'AERODROME DE JEDDAH (OEJN).
+             CE NOTAM REMPLACE LES RESTRICTIONS CONCERNANT L'ESPACE AERIEN
+             SAOUDIEN (FIR JEDDAH (OEJD)) EMISES DANS LE PARAGRAPHE 3.13 ARABIE
+             SAOUDITE DE L'AIC A019/26 ACTUELLEMENT EN VIGUEUR.
+
+SIA France - SOFIA-Briefing                                                                                 22/22
