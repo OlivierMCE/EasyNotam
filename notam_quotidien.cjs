@@ -147,15 +147,17 @@ function idsNotam(o, acc = new Set()) {
 
   index.fichiers = [...Object.values(index.fir).map(f => f.fichier), ...index.lots.map(l => l.fichier)].filter(Boolean);
   index.texte = textes;                     // PDF → texte déjà lu (FIR_LFBB.pdf → FIR_LFBB.txt)
-  const listes = Nouveaux.lireListes('notam');
-  index.nouveaux = Nouveaux.comparer(index, controle, listes);
+  const memoire = Nouveaux.lireMemoire('notam');
+  index.nouveaux = Nouveaux.comparer(jour, controle, memoire);
   console.log(index.nouveaux ? `Nouveaux depuis le ${index.nouveaux.depuis} : ${index.nouveaux.n.length}` : 'Pas de briefing précédent : nouveaux NOTAM non signalés');
   fs.writeFileSync(path.join(tmp, 'index.json'), JSON.stringify(index, null, 1));
   fs.writeFileSync(path.join(tmp, 'controle.json'), JSON.stringify(controle));
   fs.rmSync(DOSSIER, { recursive: true, force: true });
   fs.renameSync(tmp, DOSSIER);
-  listes[jour] = Nouveaux.listeDuJour(index, controle);
-  Nouveaux.ecrireListes('notam', listes);
+  Nouveaux.retenir(memoire, jour, controle);
+  const oublies = Nouveaux.nettoyer(memoire, aujourdhui);
+  Nouveaux.ecrireMemoire('notam', memoire);
+  console.log(`NOTAM déjà vus : ${Object.keys(memoire.vus).length} retenus, ${oublies} trop vieux oubliés`);
   // on ne garde que le jour même et le lendemain : les briefings passés sont déjà dans iCloud
   fs.readdirSync('notam').filter(d => /^\d{4}-\d{2}-\d{2}(\.tmp)?$/.test(d) && d.slice(0, 10) < aujourdhui)
     .forEach(d => { fs.rmSync(path.join('notam', d), { recursive: true, force: true }); console.log('Retiré :', d); });

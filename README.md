@@ -43,9 +43,10 @@ En haut de la page NOTAM, la carte du briefing indique la source (automatique, m
 **contrôle** (chaque NOTAM annoncé par SOFIA a bien été lu et affiché), la date de **création** et la période de
 **validité**. Pendant le chargement, une barre de progression remplace le compteur de fichiers.
 
-La mention **Nouveau** signale un NOTAM absent du briefing précédent. Le job fait la comparaison (`nouveaux.cjs`) sur toutes les FIR et
-tous les aérodromes, et l'écrit dans `index.json` (clé `nouveaux`) : elle est donc la même sur tous les appareils. `notam/listes.json`
-retient les numéros des 6 derniers briefings. La date du briefing comparé est indiquée dans la carte du briefing. Pas de mention sur un PDF importé.
+La mention **Nouveau** signale un NOTAM jamais vu dans le briefing d'un jour antérieur. Le job le calcule (`nouveaux.cjs`) et l'écrit
+dans `index.json` (clé `nouveaux`) : la mention est donc la même sur tous les appareils. `notam/vus.json` retient les numéros déjà vus, car
+SOFIA ne donne que les NOTAM actifs dans la journée : une zone active en semaine revient chaque lundi sans être nouvelle. Un NOTAM est
+oublié 30 jours après sa fin et sa dernière apparition (un an après sa dernière apparition s'il n'a pas de date de fin). La date du briefing comparé est indiquée dans la carte du briefing. Pas de mention sur un PDF importé.
 Dans la barre de recherche, une icône ouvre un menu qui trie la liste (par catégorie, nouveaux en premier, début le plus récent, fin la plus proche ; choix retenu
 sur l'appareil) et « Nouveaux seulement » filtre la liste et la carte (filtre levé à chaque ouverture, pour ne rien cacher par oubli).
 
