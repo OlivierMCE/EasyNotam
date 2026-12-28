@@ -4,6 +4,7 @@ name: Briefing NOTAM du jour (FIR et aérodromes)
 # souvent retardés de plusieurs heures ou sautés :
 #   « NOTAM du jour »      : 3 h, 3 h 30, 4 h, 4 h 30 (heure de Paris), jour = aujourdhui
 #   « NOTAM du lendemain » : 15 h, 15 h 30, 16 h, 16 h 30 (heure de Paris), jour = demain
+#   « NOTAM en journée »   : 7 h, 10 h, 13 h, 16 h, 19 h, 22 h (heure de Paris), jour = journee : le jour même, et le lendemain s'il est déjà publié
 # Les fichiers vont sur la branche « notam », remplacée à chaque passage : elle ne contient que le jour même et le lendemain.
 # Bouton « Run workflow » pour lancer à la main.
 
@@ -13,7 +14,7 @@ on:
       jour:
         description: 'Briefing à préparer'
         type: choice
-        options: [aujourdhui, demain]
+        options: [aujourdhui, demain, journee]
         default: aujourdhui
 
 permissions:
@@ -43,8 +44,14 @@ jobs:
           ls notam 2>/dev/null || echo "Aucun briefing publié pour l'instant."
       - name: Télécharger les PIB sur SOFIA-Briefing
         env:
-          JOUR: ${{ inputs.jour == 'demain' && 'demain' || 'aujourdhui' }}
-        run: node notam_quotidien.cjs
+          DEMANDE: ${{ inputs.jour }}
+        run: |
+          if [ "$DEMANDE" != journee ]; then JOUR="$DEMANDE" node notam_quotidien.cjs; exit; fi
+          fait=
+          JOUR=aujourdhui COMPLET=1 node notam_quotidien.cjs && fait=1
+          if [ -d "notam/$(date -u -d tomorrow +%F)" ]; then JOUR=demain COMPLET=1 node notam_quotidien.cjs && fait=1; fi
+          rm -rf notam/*.tmp
+          [ -n "$fait" ]
       - name: Publier sur la branche notam (remplacée, sans historique)
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
