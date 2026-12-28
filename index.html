@@ -631,7 +631,11 @@ h1,.date,.search,.carte{animation:rise .8s var(--ease2) both}
 <script src="couches.js" defer></script>
 <script src="horsligne.js"></script>
 <script>try{var c=window.EB_AUTH&&window.EB_AUTH.firebase;if(c&&c.apiKey)document.documentElement.classList.add('charge')}catch(e){}</script>
-<script type="module" src="auth.js"></script>
+<script>
+/* auth.js mal reçu (réseau, site en cours de mise à jour) : sans lui, l'écran de chargement ne se fermerait jamais. On le redemande, de plus en plus espacé. */
+function relancerAuth(n){setTimeout(function(){import('./auth.js?essai='+n).catch(function(){relancerAuth(n+1)})},Math.min(1000*n,10000))}
+</script>
+<script type="module" src="auth.js" onerror="relancerAuth(1)"></script>
 <script src="compte.js" defer></script>
 <script src="reglages.js" defer></script>
 <style id="porte-css">
@@ -2363,8 +2367,17 @@ if ('serviceWorker' in navigator) {
 <dialog id="nouveautes" aria-labelledby="nv-titre">
   <div class="nv-c">
     <div class="nv-ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg></div>
-    <h2 id="nv-titre" tabindex="-1" autofocus>Nouveau : l’onglet Navigation</h2>
-    <p class="nv-sous">Prépare ta nav directement dans EasyBrief.</p>
+    <h2 id="nv-titre" tabindex="-1" autofocus>Les nouveautés d’EasyBrief</h2>
+    <p class="nv-sous">Une page NOTAM repensée, et l’onglet Navigation pour préparer ta nav.</p>
+    <h3>NOTAM</h3>
+    <ul>
+      <li><span>🆕</span><div><b>Repère les nouveaux NOTAM</b>Ceux qui commencent aujourd’hui portent la mention rose « Nouveau ».</div></li>
+      <li><span>🕒</span><div><b>Suis les changements de la journée</b>Le briefing se met à jour toutes les 3 h. Un NOTAM absent le matin est signalé « Apparu dans la journée ».</div></li>
+      <li><span>🔎</span><div><b>Affiche seulement ce qui a changé</b>Filtre les nouveaux du jour, ceux apparus dans la journée ou ceux des 7 derniers jours.</div></li>
+      <li><span>🗂️</span><div><b>Va droit à l’essentiel</b>Les catégories s’ouvrent et se ferment d’un geste, sous une carte plus grande que tu peux replier.</div></li>
+      <li><span>🎡</span><div><b>Change de catégorie avec la roue</b>Glisse ton doigt sur le bord droit de l’écran pour passer d’une catégorie à l’autre.</div></li>
+    </ul>
+    <h3>Navigation</h3>
     <ul>
       <li><span>🗺️</span><div><b>Trace ta route sur la carte</b>Pose tes points, choisis ton avion et ton altitude. Les temps, les caps et le carburant se calculent tout seuls.</div></li>
       <li><span>📍</span><div><b>Trouve facilement tes points d’intérêt</b>Ton IP ou ta target se repèrent sans effort grâce au changement automatique de carte.</div></li>
@@ -2373,8 +2386,10 @@ if ('serviceWorker' in navigator) {
       <li><span>📋</span><div><b>Emporte ta nav</b>Imprime ta data card (log de nav, terrains de déroutement) ou exporte ta route pour ton GPS.</div></li>
       <li><span>🔗</span><div><b>Un briefing taillé pour ta route</b>En un clic, la Météo affiche les terrains de ton trajet et ta route apparaît sur la carte des NOTAM.</div></li>
     </ul>
-    <button type="button" id="nv-go">C’est parti</button>
-    <button type="button" id="nv-plus-tard">Plus tard</button>
+    <div class="nv-bas">
+      <button type="button" id="nv-go">C’est parti</button>
+      <button type="button" id="nv-plus-tard">Plus tard</button>
+    </div>
   </div>
 </dialog>
 <style>
@@ -2384,10 +2399,11 @@ if ('serviceWorker' in navigator) {
 #nouveautes[open]::backdrop{animation:nvFond .35s ease both}
 @keyframes nvIn{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}
 @keyframes nvFond{from{opacity:0}}
-.nv-c{padding:28px 24px 20px;display:flex;flex-direction:column;overflow-y:auto;max-height:calc(100dvh - 32px);box-sizing:border-box}
+.nv-c{padding:28px 24px 0;display:flex;flex-direction:column;overflow-y:auto;max-height:calc(100dvh - 32px);box-sizing:border-box}
 .nv-ic{flex:none;width:52px;height:52px;border-radius:15px;background:var(--blue);color:#fff;display:grid;place-items:center;margin-bottom:14px}
 #nouveautes h2{outline:none;margin:0;font-size:22px;letter-spacing:-.02em}
 .nv-sous{margin:6px 0 18px;color:var(--sub)}
+#nouveautes h3{margin:0 0 12px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--blue)}
 #nouveautes ul{list-style:none;margin:0 0 22px;padding:0;display:flex;flex-direction:column;gap:12px}
 #nouveautes li{display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.4;color:var(--sub)}
 #nouveautes li>span{font-size:22px;line-height:1;width:30px;flex:none;text-align:center}
@@ -2395,6 +2411,8 @@ if ('serviceWorker' in navigator) {
 #nouveautes li{opacity:0;animation:nvLi .5s var(--ease2) forwards}
 #nouveautes li:nth-child(1){animation-delay:.12s}#nouveautes li:nth-child(2){animation-delay:.2s}#nouveautes li:nth-child(3){animation-delay:.28s}#nouveautes li:nth-child(4){animation-delay:.36s}#nouveautes li:nth-child(5){animation-delay:.44s}#nouveautes li:nth-child(6){animation-delay:.52s}
 @keyframes nvLi{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* boutons toujours visibles : la liste défile derrière */
+.nv-bas{position:sticky;bottom:0;margin:0 -24px;padding:12px 24px 14px;display:flex;flex-direction:column;background:var(--card);box-shadow:0 -14px 14px -4px var(--card)}
 #nv-go{height:50px;border:0;border-radius:13px;background:var(--blue);color:#fff;font-weight:600;font-size:16px;cursor:pointer;transition:transform .3s var(--ease2)}
 #nv-go:active{transform:scale(.97)}
 #nv-plus-tard{margin-top:6px;height:40px;border:0;background:none;color:var(--sub);font-size:14px;cursor:pointer}
@@ -2403,13 +2421,13 @@ if ('serviceWorker' in navigator) {
 <script>
 /* ---------- Fenêtre « Nouveautés » : une fois par appareil, après la connexion ---------- */
 {
-  const CLE = 'eb_nouveautes', VERSION = 'navigation-1';
+  const CLE = 'eb_nouveautes', VERSION = 'notam-1';
   let vu = false; try { vu = localStorage.getItem(CLE) === VERSION; } catch (e) {}
   const dlg = document.getElementById('nouveautes');
   if (!vu && dlg && dlg.showModal) {
     const noter = () => { try { localStorage.setItem(CLE, VERSION); } catch (e) {} };
     const fermer = () => { noter(); dlg.close(); };
-    document.getElementById('nv-go').onclick = () => { fermer(); if (window.montrerVue) window.montrerVue('nav'); };
+    document.getElementById('nv-go').onclick = () => { fermer(); if (window.montrerVue) window.montrerVue('notam'); };
     document.getElementById('nv-plus-tard').onclick = fermer;
     dlg.addEventListener('cancel', noter);
     const html = document.documentElement;
