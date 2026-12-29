@@ -140,9 +140,13 @@ Adresse de la météo : `https://raw.githubusercontent.com/OlivierMCE/EasyNotam/
 
 ## Recherche dans la page Navigation
 
-La loupe cherche une ville, un aérodrome (code OACI ou nom) ou une zone (« R 205 », « TMA Aquitaine »), place la carte et met le résultat
+La loupe cherche une ville, un aérodrome (code OACI ou nom), une zone (« R 205 », « TMA Aquitaine ») ou des coordonnées, place la carte et met le résultat
 en évidence. Tout se fait sur l'appareil, donc aussi hors connexion : `terrains.json`, `zones.js`, `supzones.js`, et `villes.json` pour les
 communes de métropole. `villes.json` n'est lu qu'à la première recherche ; il est construit par `build_villes.py`, à relancer une fois par an.
+
+Les coordonnées sont lues par `coordonnees.js`, aussi utilisé par la fiche d'un point : NOTAM (`454403N 0005126W`, champ Q), degrés décimaux,
+degrés et minutes, degrés minutes secondes, MGRS, UTM, Lambert 93, lien Google Maps. `node verifier_coordonnees.cjs <dossier>` contrôle ces
+écritures, et toutes les positions des briefings enregistrés dans le dossier (branche `notam`).
 
 ## Contrôle du détourage des zones
 

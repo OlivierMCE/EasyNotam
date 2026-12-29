@@ -345,7 +345,7 @@ label.pill input{position:absolute;inset:0;opacity:0;cursor:pointer}
     <svg class="fl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
   </button>
   <div id="outils">
-    <button type="button" class="flot outil" id="btn-rech" aria-expanded="false" aria-controls="rech" aria-label="Rechercher une ville, un aérodrome ou une zone" title="Rechercher">
+    <button type="button" class="flot outil" id="btn-rech" aria-expanded="false" aria-controls="rech" aria-label="Rechercher une ville, un aérodrome, une zone ou des coordonnées" title="Rechercher">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button>
     <button type="button" class="flot outil" id="btn-route" aria-expanded="false" aria-controls="pan-route" aria-label="Réglages de la route" title="Route">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="18" r="2.2"/><circle cx="19" cy="6" r="2.2"/><path d="M7 16.5 11 12l2 2 4.3-6.3"/></svg></button>
@@ -359,7 +359,7 @@ label.pill input{position:absolute;inset:0;opacity:0;cursor:pointer}
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M15.5 4.5 20 9l-4.5 4.5"/><path d="M20 9H10a5.5 5.5 0 0 0 0 11h3"/></svg></button>
   </div>
   <form class="flot" id="rech" role="search" hidden autocomplete="off">
-    <div class="rq"><label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><input id="rech-q" type="search" enterkeyhint="search" spellcheck="false" autocorrect="off" autocapitalize="off" placeholder="Ville, aérodrome ou zone" aria-label="Rechercher une ville, un aérodrome ou une zone"></label><button type="button" class="pill" id="rech-x">Fermer</button></div>
+    <div class="rq"><label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><input id="rech-q" type="search" enterkeyhint="search" spellcheck="false" autocorrect="off" autocapitalize="off" placeholder="Ville, terrain, zone ou GPS" aria-label="Rechercher une ville, un aérodrome, une zone ou des coordonnées"></label><button type="button" class="pill" id="rech-x">Fermer</button></div>
     <div id="rech-l" aria-live="polite"></div>
   </form>
   <div class="flot" id="menu" role="menu" aria-label="Couches affichées"></div>
@@ -482,6 +482,7 @@ label.pill input{position:absolute;inset:0;opacity:0;cursor:pointer}
 
 <script src="lib/maplibre/maplibre-gl.js"></script>
 <script src="lib/mbtiles.js"></script>
+<script src="coordonnees.js"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -931,7 +932,7 @@ function vueAd(ad) {
   donner('surb', VIDEFC);
 }
 $('info-ad').addEventListener('click', e => {
-  if (e.target.id === 'ad-route') { fermerInfo(); ajouter(infoAd.p, infoAd.id); }
+  if (e.target.id === 'ad-route') { fermerInfo(); ajouter(infoAd.p, infoAd.coord ? '' : infoAd.id); }
   if (e.target.id === 'ad-zones') { $('info-ad').hidden = true; $('info-add').hidden = false; $('info-ret').hidden = false; $('info-ret').textContent = '‹ ' + infoAd.id; choisirZone(0, ''); }
 });
 $('info-ret').addEventListener('click', () => vueAd(infoAd));
@@ -942,9 +943,9 @@ function montrerInfo(p, ad, place) {                        // place : la carte 
   /* de la plus basse à la plus haute : un glissement vers le haut passe à la zone du dessus */
   infoZ = ZD.filter(z => on[z.cat] && z.p.some(r => dedans(p, r))).map(z => Object.assign({ b: bornes(z) }, z))
     .sort((a, b) => a.b.bas - b.b.bas || a.b.haut - b.b.haut);
-  $('info-t').textContent = ad ? (ad.ville ? `${ad.nom} (${ad.dep})` : ad.id + ' · ' + ad.nom) : dms(p[0], 'N', 'S') + ' ' + dms(p[1], 'E', 'W');
-  $('info-alt').textContent = ad && ad.alt != null ? `Altitude du terrain : ${ad.alt} ft` : '';
-  $('info-add').textContent = ad ? 'Ajouter ' + ad.id + ' à la route' : 'Poser un point ici';
+  $('info-t').textContent = ad ? (ad.ville ? ad.nom + (ad.dep ? ` (${ad.dep})` : '') : ad.id + ' · ' + ad.nom) : dms(p[0], 'N', 'S') + ' ' + dms(p[1], 'E', 'W');
+  $('info-alt').textContent = ad && ad.note ? ad.note : ad && ad.alt != null ? `Altitude du terrain : ${ad.alt} ft` : '';
+  $('info-add').textContent = ad && !ad.coord ? 'Ajouter ' + ad.id + ' à la route' : 'Poser un point ici';
   $('info').hidden = false;
   if (ad) vueAd(ad); else { $('info-ad').hidden = true; $('info-ret').hidden = true; $('info-add').hidden = false; choisirZone(0, ''); }
   if (place) return;
@@ -1021,9 +1022,9 @@ function estomper(on) {
   pret.then(() => COUCHES.filter(estZone).forEach(k => { map.setPaintProperty(k.id + '-l', 'line-opacity', on ? .22 : .8); map.setPaintProperty(k.id + '-f', 'fill-opacity', on ? 0 : .03); }));
 }
 $('info-x').addEventListener('click', fermerInfo);
-$('info-add').addEventListener('click', () => { fermerInfo(); ajouter(infoP, infoAd && infoAd.id); });
+$('info-add').addEventListener('click', () => { fermerInfo(); ajouter(infoP, infoAd && !infoAd.coord && infoAd.id); });
 
-/* ---------- Recherche : ville, aérodrome ou zone ---------- */
+/* ---------- Recherche : ville, aérodrome, zone ou coordonnées ---------- */
 {
   let villes = null, demandees = false, groupes = null, trouves = [];
   /* mots sans accents ni ponctuation, lettres doublées réduites : « Biscarosse » trouve Biscarrosse */
@@ -1067,6 +1068,8 @@ $('info-add').addEventListener('click', () => { fermerInfo(); ajouter(infoP, inf
   };
   function resultats(texte) {
     const q = norme(texte), out = []; if (q.length < 2) return out;
+    const co = COORD.lire(texte);                           // des coordonnées : rien d'autre à chercher
+    if (co.length) return [{ titre: co.length > 1 ? 'Positions' : 'Position', s: 200, l: co.slice(0, 40).map(c => ({ coord: c, nom: gps(c.p) })), plus: false }];
     const tri = (a, b) => b.s - a.s || (a.o || 0) - (b.o || 0) || String(a.nom).localeCompare(b.nom, 'fr', { numeric: true });
     const garder = (titre, l, max) => { if (l.length) { l.sort(tri); out.push({ titre, s: l[0].s, l: l.slice(0, max), plus: l.length > max }); } };
     const ads = [], oaci = colle(texte);
@@ -1086,10 +1089,12 @@ $('info-add').addEventListener('click', () => { fermerInfo(); ajouter(infoP, inf
     garder('Zones', zs.filter(z => !exact || z.s > 40), 12);   // « P6 » trouvée : P 62, P 63… ne sont plus proposées
     return out.sort((a, b) => b.s - a.s);
   }
+  const noteCoord = c => c.f + (c.r ? ` · rayon du NOTAM : ${c.r} NM` : '');
   const ligne = (r, part) => {
     const i = trouves.push(r) - 1;
     let c, tg, t, d;
-    if (r.ad) { c = '#1f5fbf'; tg = r.ad.id; t = r.ad.nom; d = r.ad.alt != null ? r.ad.alt + ' ft' : 'Aérodrome'; }
+    if (r.coord) { c = '#0071e3'; tg = 'GPS'; t = r.nom; d = noteCoord(r.coord); }
+    else if (r.ad) { c = '#1f5fbf'; tg = r.ad.id; t = r.ad.nom; d = r.ad.alt != null ? r.ad.alt + ' ft' : 'Aérodrome'; }
     else if (r.ville) { c = '#6e6e73'; tg = r.ville.dep; t = r.ville.nom; d = 'Ville'; }
     else { const l = r.z ? [r.z] : r.g.l; c = l[0].c; tg = l[0].t; t = r.nom; d = (l.length > 1 ? l.length + ' parties · ' : '') + limites(l); }
     return `<button type="button" class="rr${part ? ' part' : ''}" data-i="${i}"><span class="tg" style="background:${c}">${esc(tg)}</span><span><b>${esc(t)}</b><small>${esc(d)}</small></span></button>`;
@@ -1117,7 +1122,7 @@ $('info-add').addEventListener('click', () => { fermerInfo(); ajouter(infoP, inf
       map.fitBounds(bb, { padding: marges(), maxZoom: 11, duration: 900 });
       return;
     }
-    const v = r.ville, a = r.ad || { ville: true, id: v.nom.slice(0, 24), nom: v.nom, dep: v.dep, p: v.p };
+    const v = r.ville, a = r.coord ? { ville: true, coord: true, id: r.nom, nom: r.nom.replace(/° /g, '°\u00a0'), note: noteCoord(r.coord), p: r.coord.p } : r.ad || { ville: true, id: v.nom.slice(0, 24), nom: v.nom, dep: v.dep, p: v.p };
     montrerInfo(a.p, a, true);
     epingler(a.p, a.id);
     map.fitBounds([ll(a.p), ll(a.p)], { padding: marges(), maxZoom: 10.5, duration: 900 });
@@ -1574,22 +1579,8 @@ $('wp').addEventListener('input', e => {
   if (e.target.id === 'wp-popa') x.popA = n($('wp-popa').value);
   $('wp-titre').textContent = x.label || x.nom; groupe = e.target.id; tracer();
 });
-/* coordonnées tapées à la main : N43° 48.991' E001° 44.340', 43.8165 1.739, 43°48'59"N 1°44'20"E… le point s'y déplace */
-function lireCoord(t) {
-  const tok = String(t || '').toUpperCase().replace(/,/g, '.').match(/[NSEWO]|-?\d+(?:\.\d+)?/g) || [];
-  const grp = [], hem = [], avant = /[A-Z]/.test(tok[0] || ''); let cur = [];   // lettre avant (N43…) ou après (43…N) les nombres
-  for (const k of tok) {
-    if (/[NSEWO]/.test(k)) { if (cur.length) { grp.push(cur); cur = []; } hem[avant ? grp.length : grp.length - 1] = k; }
-    else cur.push(+k);
-  }
-  if (cur.length) grp.push(cur);
-  let g = grp;
-  if (g.length === 1) { const n = g[0]; if (n.length % 2) return null; g = [n.slice(0, n.length / 2), n.slice(n.length / 2)]; }   // sans lettres : 2, 4 ou 6 nombres
-  if (g.length !== 2) return null;
-  const val = (n, h, neg) => { if (!n.length || n.length > 3) return null; let v = Math.abs(n[0]) + (n[1] || 0) / 60 + (n[2] || 0) / 3600; if (n[0] < 0 || neg.includes(h)) v = -v; return v; };
-  const a = val(g[0], hem[0], 'S'), b = val(g[1], hem[1], 'WO');
-  return a != null && b != null && Math.abs(a) <= 90 && Math.abs(b) <= 180 ? [a, b] : null;
-}
+/* coordonnées tapées à la main, dans tous les formats de coordonnees.js : le point s'y déplace */
+const lireCoord = t => { const l = COORD.lire(t); return l.length ? l[0].p : null; };
 $('wp-gps').addEventListener('change', () => {
   const x = pts[ouvert]; if (!x) return; const q = lireCoord($('wp-gps').value);
   if (!q) { $('wp-gps').classList.add('alerte'); return; }
