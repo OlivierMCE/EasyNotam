@@ -92,6 +92,12 @@ def un_sup(args):
             f = forme(p)
             if f:
                 out.append('%s : %s' % (o['n'], f))
+    # plancher et plafond : ceux de supzones.js doivent être la lecture actuelle du PDF
+    relu = [{'n': o['n'], 'p': o['p']} for o in zones]
+    S.poser_limites(chemin, relu)
+    for o, r in zip(zones, relu):
+        if o.get('v') != r.get('v'):
+            out.append('%s : limites %s, %s dans le PDF' % (o['n'], o.get('v') or 'absentes', r.get('v') or 'illisibles'))
     # chaque sommet imprimé sous un intertitre « LIMITES LATÉRALES » doit se retrouver dans un contour
     # (intertitre sans nom de zone : exclusion ou zone tampon FBZ, pas dessinée)
     for o in titres:
@@ -156,7 +162,7 @@ def aip(zones):
         i = infos.get(k)
         if not i or not i['sup'] or not i['inf']:
             out.append((z['n'], ['plafond ou plancher absent de zinfo.json']))
-        elif '%s / %s' % (i['sup'], i['inf']) != z['v'] and z['t'] not in ('TMA', 'CTA', 'LTA', 'UTA', 'CTR'):
+        elif '%s / %s' % (i['sup'], i['inf']) != z.get('l', z['v']):
             out.append((z['n'], ['limites différentes entre zones.js et zinfo.json']))
     return out
 
