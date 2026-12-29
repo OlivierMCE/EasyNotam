@@ -389,6 +389,7 @@ body.peeking { padding-bottom: calc(46vh + 16px); }
 .mshape.sel .f { vector-effect: non-scaling-stroke; stroke-width: 3.5px; fill-opacity: .45; }
 .mshape.sib .f { fill-opacity: .08; stroke-dasharray: 7 5; }
 .mshape.done { opacity: .28; }
+#msvg.isole .mshape:not(.sel):not(.sib) { opacity: .16; }
 /* noms des zones d'un même SUP AIP, écrits sur la carte quand on touche l'une d'elles */
 .mzn { fill: var(--ink); font-family: var(--font); font-weight: 600; font-size: 11.5px; text-anchor: middle; paint-order: stroke; stroke: var(--surface); stroke-width: 3.5px; stroke-linejoin: round; pointer-events: none; opacity: .8; }
 .mzn.on { font-weight: 750; opacity: 1; }
@@ -653,7 +654,7 @@ html.fullmap .toMap { display: none; }
   .mpop.zones .mp-tags::-webkit-scrollbar { display: none; }
   .mpop.zones .mp-tags span { flex: none; }
 }
-@container mv (min-width: 640px) { .mpop { right: auto; width: min(420px, calc(100% - 76px)); left: 12px; bottom: 12px; max-height: calc(100% - 24px); } }
+@container mv (min-width: 640px) { .mpop { right: auto; width: min(420px, calc(100% - 76px)); left: 12px; bottom: 12px; max-height: calc(100% - 68px); } }
 /* carte flottante (petite) : bulle compacte, la carte reste visible au-dessus */
 .mapcard.peek .mpop { max-height: 56%; }
 .mapcard.peek .mp-tags { display: none; }
@@ -1469,12 +1470,14 @@ body.peeking .roue, html.fullmap .roue { display: none; }
     mp.shapes.forEach(function (o) { if (o.px) o.el.setAttribute('r', o.taille > 8 / k * US ? 0 : o.px / k * US); });
     declutter(k);
     mp.texts.forEach(function (o) { o.el.setAttribute('transform', 'translate(' + o.x * US + ' ' + o.y * US + ') scale(' + (US / k) + ')'); });
-    // noms de zones : la zone choisie d'abord ; ceux qui se chevauchent ou dépassent d'une petite zone sont masqués
+    // noms de zones : la zone choisie d'abord, au-dessus d'elle si elle est trop petite ; les autres seulement s'ils tiennent dans leur zone
     var ecrits = [];
     mp.texts.forEach(function (o) {
       if (!o.zone) return;
-      var c = { x: o.x * k, y: o.y * k, w: o.el.textContent.length * 3.8 + 3 };
-      var ok = k >= o.min && !ecrits.some(function (q) { return Math.abs(q.x - c.x) < q.w + c.w && Math.abs(q.y - c.y) < 15; });
+      var l = o.el.textContent.length * 6.6 + 8, tient = o.large * k >= l;
+      if (o.choisie && !tient) o.el.setAttribute('transform', 'translate(' + o.x * US + ' ' + (o.haut - 12 / k) * US + ') scale(' + (US / k) + ')');
+      var c = { x: o.x * k, y: (o.choisie && !tient ? o.haut - 12 / k : o.y) * k, w: l / 2 };
+      var ok = (o.choisie || tient) && !ecrits.some(function (q) { return Math.abs(q.x - c.x) < q.w + c.w && Math.abs(q.y - c.y) < 16; });
       if (ok) ecrits.push(c);
       o.el.style.display = ok ? '' : 'none';
     });
@@ -1705,6 +1708,8 @@ body.peeking .roue, html.fullmap .roue { display: none; }
     (mp.hl || []).forEach(function (o) { if (o.g) o.g.classList.remove('sel', 'sib'); });
     mp.hl = key && mp.byKey ? (mp.byKey[key] || []) : [];
     mp.hl.forEach(function (o) { if (o.g) o.g.classList.add(z == null || o.zi === z ? 'sel' : 'sib'); });
+    // zones d'un même SUP AIP : le reste de la carte s'estompe tant que la bulle est ouverte
+    $('#msvg').classList.toggle('isole', mp.hl.some(function (o) { return o.zones; }));
     nomsZones(z);
   }
   /* noms écrits au milieu de la zone choisie et de ses voisines (jusqu'à 8 zones) */
@@ -1722,11 +1727,11 @@ body.peeking .roue, html.fullmap .roue { display: none; }
       if (pris.some(function (q) { return Math.hypot(q[0] - c[0], q[1] - c[1]) < b.r / US * .3; })) return;
       pris.push(c);
       var t = svgEl('text', { x: 0, y: 4, class: 'mzn' + (o.zi === z ? ' on' : '') }, mp.zn); t.textContent = nomCourt(n);
-      mp.texts.push({ el: t, x: c[0], y: c[1], zone: true, min: o.zi === z ? 0 : 60 * US / 2 / b.r });
+      mp.texts.push({ el: t, x: c[0], y: c[1], zone: true, choisie: o.zi === z, large: c[2], haut: Math.min.apply(null, o.p.map(function (v) { return py(v[0]); })) });
     });
     mp.lastR = null; applyView();
   }
-  function nomCourt(n) { return n.replace(/^(?:ZRT|ZDT|ZIT|TRA|TSA)(?:\/(?:ZRT|ZDT))?\s+(?=\S{3})/, '').replace(/\s*\([^)]*\)/g, ''); }
+  function nomCourt(n) { return n.replace(/^(.*\bLF-?\s?[RDP]\s?\d+\s?[A-Z]?\d?)\s*["«“].*$/, '$1').replace(/^(?:ZRT|ZDT|ZIT|TRA|TSA)(?:\/(?:ZRT|ZDT))?\s+(?=\S{3})/, '').replace(/\s*\([^)]*\)/g, ''); }
   /* point bien à l'intérieur d'un contour : milieu du plus large segment intérieur, sur neuf lignes horizontales */
   function milieu(p) {
     var q = p.map(function (v) { return [px(v[1]), py(v[0])]; }), ys = q.map(function (v) { return v[1]; }), y0 = Math.min.apply(null, ys), y1 = Math.max.apply(null, ys), best = [q[0][0], q[0][1], -1];
