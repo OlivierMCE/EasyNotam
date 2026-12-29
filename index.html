@@ -2371,6 +2371,7 @@ if ('serviceWorker' in navigator) {
     <p class="nv-sous">Une page NOTAM repensée, et l’onglet Navigation pour préparer ta nav.</p>
     <h3>NOTAM</h3>
     <ul>
+      <li><span>🏷️</span><div><b>Distingue les zones d’un même SUP AIP</b>Touche une zone : les noms des zones du même SUP s’affichent directement sur la carte.</div></li>
       <li><span>🆕</span><div><b>Repère les nouveaux NOTAM</b>Ceux qui commencent aujourd’hui portent la mention rose « Nouveau ».</div></li>
       <li><span>🕒</span><div><b>Suis les changements de la journée</b>Le briefing se met à jour toutes les 3 h. Un NOTAM absent le matin est signalé « Apparu dans la journée ».</div></li>
       <li><span>🔎</span><div><b>Affiche seulement ce qui a changé</b>Filtre les nouveaux du jour, ceux apparus dans la journée ou ceux des 7 derniers jours.</div></li>
@@ -2421,7 +2422,7 @@ if ('serviceWorker' in navigator) {
 <script>
 /* ---------- Fenêtre « Nouveautés » : une fois par appareil, après la connexion ---------- */
 {
-  const CLE = 'eb_nouveautes', VERSION = 'notam-1';
+  const CLE = 'eb_nouveautes', VERSION = 'notam-2';
   let vu = false; try { vu = localStorage.getItem(CLE) === VERSION; } catch (e) {}
   const dlg = document.getElementById('nouveautes');
   if (!vu && dlg && dlg.showModal) {
