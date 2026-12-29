@@ -757,6 +757,7 @@ body.peeking .roue, html.fullmap .roue { display: none; }
 .mapfilters .mchip[aria-pressed="false"], .mapfilters .mchip.nf { background: var(--surface); }
 .mapfilters .mchip.nf[aria-pressed="true"] { background: var(--accent); }
 .mapcard:not(.peek) .mapzoom { top: 54px; }
+.mapcard:not(.peek) .basebar { top: 54px; max-height: calc(100% - 64px); overflow-y: auto; }   /* sous les catégories, qui passent au-dessus de la carte */
 @media (min-width: 1100px) {
   .mapcard:not(.full):not(.peek) { --l: min(100vw - 48px, 1400px); width: var(--l); margin-left: calc((100% - var(--l)) / 2); }
   .mapcard:not(.full):not(.peek) .mapview { height: clamp(380px, 68vh, 860px); }
