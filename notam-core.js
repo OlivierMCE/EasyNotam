@@ -789,14 +789,22 @@ const NotamCore = (() => {
     });
   }
 
-  /* → { shapes, zn : noms des zones dessinées, src : 'aip' | 'sup' | '', warn } */
+  /* plancher et plafond d'une zone : supzones.js écrit « plancher / plafond », zones.js « plafond / plancher » (ou seulement une classe) ; null si inconnus */
+  function limitesZone(z, src) {
+    const l = String(z.v || '').split(' / ');
+    if (l.length !== 2) return null;
+    const f = l.map(function (x) { return x.replace(/(\d)ft\b/i, '$1 ft').replace(/^FL(?=\d)/, 'FL '); });
+    return src === 'aip' ? { bas: f[1], haut: f[0] } : { bas: f[0], haut: f[1] };
+  }
+
+  /* → { shapes (z : rang de la zone), zones, zn : noms des zones dessinées, src : 'aip' | 'sup' | '', warn } */
   function shapesOf(it) {
     const g = it.geo || { shapes: [] }, refs = supRefs(it), out = { shapes: g.shapes, zn: '', src: '', warn: '' };
     let sup = [];
     if (SUPZ) refs.forEach(function (k) { sup = sup.concat(SUPZ[k] || []); });
     const prend = function (l, src) {
       out.shapes = []; out.src = src; out.zones = l;
-      l.forEach(function (z) { z.p.forEach(function (p) { out.shapes.push({ t: 'poly', p: p }); }); });
+      l.forEach(function (z, i) { z.p.forEach(function (p) { out.shapes.push({ t: 'poly', p: p, z: i }); }); });
       out.zn = l.map(function (z) { return z.n; }).filter(function (n, i, a) { return n && a.indexOf(n) === i; }).join(' · ');
     };
     const trigger = /NOTAM\s+TRIGGER|TRIGGER\s+NOTAM/.test(it.text || '');
@@ -805,7 +813,7 @@ const NotamCore = (() => {
       const polys = g.shapes.filter(function (s) { return s.t === 'poly'; });
       if (trigger && sup.length > polys.length) {
         const vus = supNommees(sup, (it.text || '').split(/-{5,}/).slice(1).join(' '));
-        prend(polys.length && vus.length === polys.length ? sup.map(function (z) { const i = vus.indexOf(z); return i < 0 ? z : { n: z.n, p: [polys[i].p] }; }) : sup, 'sup');
+        prend(polys.length && vus.length === polys.length ? sup.map(function (z) { const i = vus.indexOf(z); return i < 0 ? z : { n: z.n, p: [polys[i].p], v: z.v }; }) : sup, 'sup');
       }
     } else {
       const nom = trigger ? sup : supNommees(sup, it.text), aip = trigger && sup.length || nom.length ? [] : zonesAip(it);
@@ -922,7 +930,7 @@ const NotamCore = (() => {
     return pages.join('\n');
   }
 
-  const api = { setAdNames, setAdPos, rdlPoint, supRefs, setZones, setSupz, shapesOf, keyOf, fingerprint, PROFILE, adGroups, LEVELS, CATEGORIES, parse, parseHeader, categorize, analyze, highlight, buildSummary, pdfToText, fmtDate };
+  const api = { setAdNames, setAdPos, rdlPoint, supRefs, setZones, setSupz, shapesOf, limitesZone, keyOf, fingerprint, PROFILE, adGroups, LEVELS, CATEGORIES, parse, parseHeader, categorize, analyze, highlight, buildSummary, pdfToText, fmtDate };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   return api;
 })();

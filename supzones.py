@@ -9,7 +9,7 @@ from build_zones import SITE, cercle, dossier_airac, get, polygones, rayon_nm, t
 ICI = os.path.dirname(os.path.abspath(__file__))
 DOSSIER = os.path.join(ICI, 'supaip')
 SORTIE = os.path.join(ICI, 'supzones.js')
-VERSION = 15  # à augmenter quand la lecture est améliorée : tout est relu
+VERSION = 16  # à augmenter quand la lecture est améliorée : tout est relu
 RE_FICHIER = re.compile(r'SUP-AIP-(\d+)-(\d{4})\.pdf$')
 
 # ---------- liens avec l'AIP : positions d'aérodromes, radiales, renvois vers des zones publiées ----------
@@ -635,6 +635,131 @@ def zones_du_texte(t):
     return out
 
 
+# ---------- limites verticales de chaque zone ----------
+_ALT = r'(?:SFC|GND|UNL|FL ?\d{2,3}|\d[\d ]{1,6} ?(?:ft|m)(?: ?(?:AMSL|ASFC|AGL|AAL))?)'
+RE_LIM = re.compile(r'(%s)\s*(?:/|-{1,3}|–|à|au)\s*(%s)(?!\w)' % (_ALT, _ALT), re.I)
+RE_LV = re.compile(r'LIMITES\s+VERTICALES', re.I)
+
+
+def _alt(x):
+    """« FL65 » → « FL 065 », « 500FT ASFC » → « 500 ft ASFC »."""
+    x = re.sub(r'\s+', ' ', x.strip()).upper().replace('GND', 'SFC')
+    m = re.match(r'FL ?(\d+)$', x)
+    if m:
+        return 'FL ' + m.group(1).zfill(3)
+    m = re.match(r'(\d[\d ]*?) ?(FT|M)(?: ?(AMSL|ASFC|AGL|AAL))?$', x)
+    return m.group(1).replace(' ', '') + ' ' + m.group(2).lower() + (' ' + m.group(3) if m.group(3) else '') if m else x
+
+
+def _lim(t):
+    m = RE_LIM.search(t)
+    return _alt(m.group(1)) + ' / ' + _alt(m.group(2)) if m else ''
+
+
+def blocs_limites(chemin):
+    """Chaque intertitre « LIMITES LATÉRALES » : le nom au-dessus, les sommets en dessous, puis « plancher / plafond »
+    sous le « LIMITES VERTICALES » de la même colonne."""
+    lignes = ['' if RE_BORD.search(l) else l for l in layout(chemin).replace('\x0c', '\n').split('\n')]
+
+    def segs(l):
+        return [((m.start() + m.end()) / 2, m.group(0).strip()) for m in re.finditer(r'\S+(?: {1,2}\S+)*', l)]
+
+    def intertitres(l):
+        # seul dans sa colonne : « Identiques aux limites latérales de la zone… » n'en est pas un
+        return [(m.start() + m.end()) / 2 for m in RE_LL.finditer(l)
+                if re.search(r'(?:^|\s\s)\s*$', l[:m.start()]) and re.match(r'\s*:?(?:\s\s|\s*$)', l[m.end():])]
+
+    out, faits = [], -1
+    for i in range(len(lignes)):
+        if i <= faits or not intertitres(lignes[i]):
+            continue
+        centres, faits = intertitres(lignes[i]), i
+        for d in (1, 2):                                # intertitres décalés d'une ou deux lignes d'une colonne à l'autre
+            for x in intertitres(lignes[i + d]) if i + d < len(lignes) else []:
+                if min(abs(x - c) for c in centres) > 30:
+                    centres.append(x)
+                    faits = i + d
+
+        def col(x):
+            return min(range(len(centres)), key=lambda c: abs(centres[c] - x))
+        noms, k, vus = [[] for _ in centres], i - 1, 0
+        while k >= 0 and i - k < 9 and vus < 4:
+            if re.search(r'LIMITES|AMSL|ASFC|\bSFC\b|\bFL ?\d|°|SERVICES|\w\.\s*$', lignes[k]):
+                break
+            if lignes[k].strip():
+                vus += 1
+                for x, tx in segs(lignes[k]):
+                    if not re.match(r'\(?ERNIP|\(', tx):
+                        noms[col(x)].insert(0, tx)
+            if all(n and RE_TYPE.match(n[0]) for n in noms):
+                break
+            k -= 1
+        corps, lim, titre = [[] for _ in centres], [''] * len(centres), [None] * len(centres)
+        for m in range(i + 1, len(lignes)):
+            if all(lim) or m > faits and intertitres(lignes[m]) or re.search(r'ORGANISMES?\s+[AÀ]|INFORMATION DES USAGERS', lignes[m]):
+                break
+            for h in RE_LV.finditer(lignes[m]):
+                titre[col((h.start() + h.end()) / 2)] = m
+            for x, tx in segs(lignes[m]):
+                c = col(x)
+                if titre[c] is None:
+                    corps[c].append(tx)
+                elif not lim[c] and m - titre[c] <= 5:
+                    lim[c] = _lim(tx)
+        for c in range(len(centres)):
+            out.append({'n': re.sub(r'\s+', ' ', ' '.join(noms[c])).strip(), 't': ' '.join(corps[c]), 'v': lim[c]})
+    return out
+
+
+def lignes_limites(chemin):
+    """Tableaux sans intertitre (« ZRT PARTHENAY … FL125/FL135 ») : la limite écrite au plus près du nom de la zone."""
+    out = []
+    for page in layout(chemin).split('\x0c'):
+        l = page.split('\n')
+        noms = [(i, m.group(1)) for i, x in enumerate(l) for m in [re.match(r'\s*((?:ZRT|ZDT|TSA|TRA|ZIT)\S*(?: \S+)+)', x)] if m]
+        for k, (i, n) in enumerate(noms):               # nom sur deux lignes : « ZRT SAUMUR », puis « HIGH »
+            for x in l[i + 1:i + 4]:
+                m = re.match(r'\s*((?:(?:LIFT|DELAY|EXTENDED) )?(?:HIGH|LOW))\b', x)
+                if m:
+                    noms[k] = (i, n + ' ' + m.group(1))
+                    break
+                if RE_TYPE.match(x.strip()):
+                    break
+        lims = [(i, _lim(x)) for i, x in enumerate(l) if _lim(x)]
+        for i, n in noms:
+            pres = sorted((abs(i - j), v) for j, v in lims)
+            if pres and pres[0][0] <= 2 and (len(pres) < 2 or pres[1][0] > pres[0][0]):
+                out.append({'n': n, 'v': pres[0][1]})
+    return out
+
+
+def poser_limites(chemin, zones):
+    """Ajoute « v » (plancher / plafond) à chaque zone. Rien n'est écrit quand la lecture est ambiguë : l'appli renvoie alors au SUP."""
+    def cle(n):
+        return _norm(re.sub(r'\([^)]*\)', ' ', n))
+
+    def choix(l):
+        return l[0]['v'] if len({b['v'] for b in l}) == 1 else ''
+    blocs = [b for b in blocs_limites(chemin) if b['v']]
+    for b in blocs:
+        p = polys_ou_ref(b['t'])
+        b['p'] = [(round(x, 4), round(y, 4)) for x, y in p[0]] if p else []
+    for z in zones:
+        p = [tuple(q) for q in z['p'][0]]
+        meme = [b for b in blocs if b['p'] == p]
+        nom = [b for b in blocs if cle(b['n']) and cle(b['n']) == cle(z['n'])]
+        v = choix([b for b in meme if b in nom]) or choix(meme) or choix(nom)
+        if v:
+            z['v'] = v
+    reste = [z for z in zones if 'v' not in z]
+    if reste and not blocs:
+        l = lignes_limites(chemin)
+        for z in reste:
+            v = choix([b for b in l if cle(b['n']) == cle(z['n'])])
+            if v:
+                z['v'] = v
+
+
 MOTS = {'UNE': 1, 'UN': 1, 'DEUX': 2, 'TROIS': 3, 'QUATRE': 4, 'CINQ': 5, 'SIX': 6, 'SEPT': 7, 'HUIT': 8, 'NEUF': 9, 'DIX': 10, 'ONZE': 11, 'DOUZE': 12,
         'TREIZE': 13, 'QUATORZE': 14, 'QUINZE': 15, 'SEIZE': 16, 'DIX-SEPT': 17, 'DIX-HUIT': 18, 'DIX-NEUF': 19, 'VINGT': 20}
 
@@ -693,6 +818,10 @@ def main():
         except Exception as e:
             print('  erreur', e)
             z = []
+        try:
+            poser_limites(os.path.join(DOSSIER, f), z)
+        except Exception as e:
+            print('  limites verticales:', e)
         res[cle] = z
         k = manque(os.path.join(DOSSIER, f), z)
         if k:
