@@ -390,6 +390,7 @@ body.peeking { padding-bottom: calc(46vh + 16px); }
 .mshape.sib .f { fill-opacity: .08; stroke-dasharray: 7 5; }
 .mshape.done { opacity: .28; }
 #msvg.isole .mshape:not(.sel):not(.sib) { opacity: .16; }
+#msvg.isole .mshape.dbl:not(.sel):not(.sib) { opacity: 0; }
 /* noms des zones d'un même SUP AIP, écrits sur la carte quand on touche l'une d'elles */
 .mzn { fill: var(--ink); font-family: var(--font); font-weight: 600; font-size: 11.5px; text-anchor: middle; paint-order: stroke; stroke: var(--surface); stroke-width: 3.5px; stroke-linejoin: round; pointer-events: none; opacity: .8; }
 .mzn.on { font-weight: 750; opacity: 1; }
@@ -1470,14 +1471,15 @@ body.peeking .roue, html.fullmap .roue { display: none; }
     mp.shapes.forEach(function (o) { if (o.px) o.el.setAttribute('r', o.taille > 8 / k * US ? 0 : o.px / k * US); });
     declutter(k);
     mp.texts.forEach(function (o) { o.el.setAttribute('transform', 'translate(' + o.x * US + ' ' + o.y * US + ') scale(' + (US / k) + ')'); });
-    // noms de zones : la zone choisie d'abord, au-dessus d'elle si elle est trop petite ; les autres seulement s'ils tiennent dans leur zone
+    // noms de zones : la zone choisie d'abord, au-dessus d'elle si elle est trop petite ; les autres au milieu de leur
+    // zone, même s'ils en dépassent, tant qu'elle reste visible (24 px) et qu'aucun nom n'en touche un autre
     var ecrits = [];
     mp.texts.forEach(function (o) {
       if (!o.zone) return;
-      var l = o.el.textContent.length * 6.6 + 8, tient = o.large * k >= l;
+      var l = o.el.textContent.length * 6.6 + 8, tient = o.large * k >= l * .6;
       if (o.choisie && !tient) o.el.setAttribute('transform', 'translate(' + o.x * US + ' ' + (o.haut - 12 / k) * US + ') scale(' + (US / k) + ')');
       var c = { x: o.x * k, y: (o.choisie && !tient ? o.haut - 12 / k : o.y) * k, w: l / 2 };
-      var ok = (o.choisie || tient) && !ecrits.some(function (q) { return Math.abs(q.x - c.x) < q.w + c.w && Math.abs(q.y - c.y) < 16; });
+      var ok = (o.choisie || o.large * k >= 24) && !ecrits.some(function (q) { return Math.abs(q.x - c.x) < q.w + c.w && Math.abs(q.y - c.y) < 16; });
       if (ok) ecrits.push(c);
       o.el.style.display = ok ? '' : 'none';
     });
@@ -1709,7 +1711,12 @@ body.peeking .roue, html.fullmap .roue { display: none; }
     mp.hl = key && mp.byKey ? (mp.byKey[key] || []) : [];
     mp.hl.forEach(function (o) { if (o.g) o.g.classList.add(z == null || o.zi === z ? 'sel' : 'sib'); });
     // zones d'un même SUP AIP : le reste de la carte s'estompe tant que la bulle est ouverte
-    $('#msvg').classList.toggle('isole', mp.hl.some(function (o) { return o.zones; }));
+    var iso = mp.hl.some(function (o) { return o.zones; });
+    $('#msvg').classList.toggle('isole', iso);
+    // les mêmes contours, redessinés par d'autres NOTAM du même SUP AIP, s'effacent : empilés, ils cacheraient le pointillé
+    (mp.dbl || []).forEach(function (o) { if (o.g) o.g.classList.remove('dbl'); });
+    mp.dbl = iso ? mp.items.filter(function (o) { return o.t === 'poly' && mp.hl.indexOf(o) < 0 && mp.hl.some(function (h) { return h.p === o.p; }); }) : [];
+    mp.dbl.forEach(function (o) { if (o.g) o.g.classList.add('dbl'); });
     nomsZones(z);
   }
   /* noms écrits au milieu de la zone choisie et de ses voisines (jusqu'à 8 zones) */
