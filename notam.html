@@ -1710,12 +1710,17 @@ body.peeking .roue, html.fullmap .roue { display: none; }
     (mp.hl || []).forEach(function (o) { if (o.g) o.g.classList.remove('sel', 'sib'); });
     mp.hl = key && mp.byKey ? (mp.byKey[key] || []) : [];
     mp.hl.forEach(function (o) { if (o.g) o.g.classList.add(z == null || o.zi === z ? 'sel' : 'sib'); });
-    // zones d'un même SUP AIP : le reste de la carte s'estompe tant que la bulle est ouverte
-    var iso = mp.hl.some(function (o) { return o.zones; });
+    // une zone est choisie (SUP AIP, zone active…) : le reste de la carte s'estompe tant que la bulle est ouverte ; pas pour une simple position
+    var iso = mp.hl.some(function (o) { return o.t === 'poly' || o.t === 'circle' && !o.apx; });
     $('#msvg').classList.toggle('isole', iso);
-    // les mêmes contours, redessinés par d'autres NOTAM du même SUP AIP, s'effacent : empilés, ils cacheraient le pointillé
+    // un même contour redessiné par plusieurs NOTAM (qui citent le même SUP AIP) ne reste qu'une fois : empilés, ils ne seraient plus transparents
     (mp.dbl || []).forEach(function (o) { if (o.g) o.g.classList.remove('dbl'); });
-    mp.dbl = iso ? mp.items.filter(function (o) { return o.t === 'poly' && mp.hl.indexOf(o) < 0 && mp.hl.some(function (h) { return h.p === o.p; }); }) : [];
+    var vus = new Set(mp.hl.map(function (o) { return o.p; }));
+    mp.dbl = iso ? mp.items.filter(function (o) {
+      if (o.t !== 'poly' || mp.hl.indexOf(o) >= 0) return false;
+      if (vus.has(o.p)) return true;
+      vus.add(o.p); return false;
+    }) : [];
     mp.dbl.forEach(function (o) { if (o.g) o.g.classList.add('dbl'); });
     nomsZones(z);
   }
@@ -1771,14 +1776,14 @@ body.peeking .roue, html.fullmap .roue { display: none; }
     e.z = e.z === i ? null : i;
     Array.prototype.forEach.call(box.querySelectorAll('[data-pz]'), function (b) { var on = +b.getAttribute('data-pz') === e.z; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
     popHl(e.key, e.z);
-    if (e.zones.length <= 8) popCadre(); else if (e.z != null) montrerZone(mp.hl.filter(function (o) { return o.zi === e.z; }));
+    popCadre();
   }
-  /* toutes les zones du NOTAM si elles sont peu nombreuses, sinon celle qui est choisie */
+  /* la zone choisie, ou toutes celles du NOTAM quand aucune ne l'est */
   function popCadre(vite) {
-    var e = POP.list[POP.i]; if (!e || !e.zones || e.zones.length < 2) return;
-    montrerZone(mp.hl.filter(function (o) { return o.t === 'poly' && (e.zones.length <= 8 || o.zi === e.z); }), vite);
+    var e = POP.list[POP.i]; if (!e || !mp.hl) return;
+    montrerZone(mp.hl.filter(function (o) { return o.t !== 'ad' && (e.z == null || o.zi === e.z); }), vite);
   }
-  /* La bulle cache une partie de la carte : si les zones l à montrer débordent de la partie libre, la carte glisse (et recule s'il le faut). */
+  /* La bulle cache une partie de la carte : les zones l viennent au milieu de la partie libre ; la carte recule seulement si elles n'y tiennent pas. */
   function montrerZone(l, vite) {
     if (!l.length || !mp.view) return;
     var s = mapSize(), v = mp.view, m = $('#mapview').getBoundingClientRect(), p = $('#mpop'), k = s.w / v.w, g = 14;
@@ -1789,18 +1794,18 @@ body.peeking .roue, html.fullmap .roue { display: none; }
     }
     if (x1 - x0 < 60 || y1 - y0 < 50) return;
     var b = { x0: 1e9, x1: -1e9, y0: 1e9, y1: -1e9 };
-    l.forEach(function (o) { o.p.forEach(function (q) { var x = px(q[1]), y = py(q[0]); b.x0 = Math.min(b.x0, x); b.x1 = Math.max(b.x1, x); b.y0 = Math.min(b.y0, y); b.y1 = Math.max(b.y1, y); }); });
-    var ex = function (x) { return (x - v.cx) * k + s.w / 2; }, ey = function (y) { return (y - v.cy) * k + s.h / 2; };
-    if (ex(b.x0) >= x0 && ex(b.x1) <= x1 && ey(b.y0) >= y0 && ey(b.y1) <= y1) return;
+    var add = function (x, y, r) { b.x0 = Math.min(b.x0, x - r); b.x1 = Math.max(b.x1, x + r); b.y0 = Math.min(b.y0, y - r); b.y1 = Math.max(b.y1, y + r); };
+    l.forEach(function (o) { if (o.t === 'poly') o.p.forEach(function (q) { add(px(q[1]), py(q[0]), 0); }); else add(px(o.lon), py(o.lat), o.apx ? 0 : o.r / 60 * sec(o.lat)); });
     var k2 = Math.min(k, (x1 - x0) / (b.x1 - b.x0 || 1e-6), (y1 - y0) / (b.y1 - b.y0 || 1e-6));
     var but = { cx: (b.x0 + b.x1) / 2 - ((x0 + x1) / 2 - s.w / 2) / k2, cy: (b.y0 + b.y1) / 2 - ((y0 + y1) / 2 - s.h / 2) / k2, w: s.w / k2 };
-    if (vite || fsCalm()) { mp.view = but; applyView(); return; }
+    mp.cadre = but;
+    if (vite || fsCalm()) { mp.view = Object.assign({}, but); applyView(); return; }
     var d = { cx: v.cx, cy: v.cy, w: v.w }, t0 = 0, mien = mp.view;
     var pas = function (t) {
       if (mp.view !== mien || mp.ptrs.size) return;                   // la carte a été prise en main : on n'insiste pas
       t0 = t0 || t; var a = Math.min(1, (t - t0) / 320), q = 1 - Math.pow(1 - a, 3);
       mien.cx = d.cx + (but.cx - d.cx) * q; mien.cy = d.cy + (but.cy - d.cy) * q; mien.w = d.w + (but.w - d.w) * q; applyView();
-      if (a < 1) requestAnimationFrame(pas);
+      if (a < 1) requestAnimationFrame(pas); else Object.assign(mien, but);
     };
     requestAnimationFrame(pas);
   }
@@ -1828,6 +1833,11 @@ body.peeking .roue, html.fullmap .roue { display: none; }
       '<button type="button" class="mp-go" data-pp="go">Voir dans la liste ›</button></div></div>';
     popHl(e.key, e.z);
   }
+  /* la carte change de taille (plein écran, rotation) : la zone choisie revient au milieu, sauf si la carte a été déplacée depuis */
+  function recadre() {
+    var c = mp.cadre, v = mp.view;
+    if (!$('#mpop').hidden && c && v.cx === c.cx && v.cy === c.cy && v.w === c.w) popCadre(true);
+  }
   function popShow(list, at) {
     var box = $('#mpop'), seen = {};
     POP.list = list.filter(function (e) {
@@ -1854,7 +1864,7 @@ body.peeking .roue, html.fullmap .roue { display: none; }
   }
   function popStep(d) {
     var n = POP.list.length; if (n < 2) return;
-    POP.i = (POP.i + d + n) % n; popPage(d > 0 ? 1 : -1);
+    POP.i = (POP.i + d + n) % n; popPage(d > 0 ? 1 : -1); popCadre();
   }
   function mapTap(e) {
     // toutes les zones sous le doigt, de la plus haute à la plus basse
@@ -2362,7 +2372,7 @@ body.peeking .roue, html.fullmap .roue { display: none; }
       if (e.key !== 'Escape') return;
       if (!$('#mpop').hidden) popClose(); else if (FS.on) fullSet(false);
     });
-    if (window.ResizeObserver) new ResizeObserver(auCalme(function () { if (mp.view && !$('#mapcard').hidden) applyView(); })).observe(v);
+    if (window.ResizeObserver) new ResizeObserver(auCalme(function () { if (!mp.view || $('#mapcard').hidden) return; applyView(); recadre(); })).observe(v);
   }
 
   /* ---------- Dossier SUP AIP : fichiers gardés dans l'appareil (IndexedDB), liens cliquables dans les NOTAM ---------- */
