@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-31T02:01:21.770Z",
+ "maj": "2026-12-31T02:33:12.027Z",
  "temsi": [
   {
    "ech": "20261231000000",
@@ -14,10 +14,6 @@
  ],
  "fronts": [
   {
-   "ech": "20261230000000",
-   "fichier": "https://raw.githubusercontent.com/OlivierMCE/EasyNotam/cartes/cartes/fronts-202612300000.png"
-  },
-  {
    "ech": "20261230060000",
    "fichier": "https://raw.githubusercontent.com/OlivierMCE/EasyNotam/cartes/cartes/fronts-202612300600.png"
   },
@@ -28,6 +24,10 @@
   {
    "ech": "20261230180000",
    "fichier": "https://raw.githubusercontent.com/OlivierMCE/EasyNotam/cartes/cartes/fronts-202612301800.png"
+  },
+  {
+   "ech": "20261231000000",
+   "fichier": "https://raw.githubusercontent.com/OlivierMCE/EasyNotam/cartes/cartes/fronts-202612310000.png"
   }
  ]
 }
